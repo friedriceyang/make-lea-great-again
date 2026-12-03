@@ -1,0 +1,32 @@
+# ---- 临时 / 缓存 / 工作目录 ----
+.tmp/
+.workbuddy/
+_v36prof0/
+Thumbs.db
+.DS_Store
+*.log
+
+# ---- 数据库与数据库备份（业务库不入库，单独备份） ----
+*.db
+*.db.*
+*.bak
+*.bak_*
+
+# ---- 历史备份目录 ----
+backup/
+
+# ---- 历史 / 验收截图 ----
+*.png
+nightcity/verify/
+reports/fy_lines_v1/
+
+# ---- 可复跑生成的头像素材 ----
+nightcity/data/avatar.b64
+
+# ---- 旧版遗留数据脚本 ----
+data/data.js
+
+# ---- 表格台账（含客户/订单经营数据，本地留存不进 Git） ----
+*.xlsx
+*.xlsx.json
+*.xls

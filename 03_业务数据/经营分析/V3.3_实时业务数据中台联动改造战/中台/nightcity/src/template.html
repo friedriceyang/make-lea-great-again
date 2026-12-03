@@ -182,9 +182,14 @@ P.bid=()=>({h:feedTick()+`<div class="grid g12">${panel('省份分布','标讯 T
  $('#bq').oninput=f;$('#bp').onchange=f;$('#bs').onclick=e=>{by=!by;e.target.classList.toggle('on',by);f()};f()}});
 P.opp=()=>{const m=Object.fromEntries(D.match.map(x=>[x.name,x.value])),mt=D.match.reduce((a,x)=>a+x.value,0),lead=D.opp[0].value;
  const prov={};D.feed.forEach(f=>prov[f.p]=(prov[f.p]||0)+f.bg);const top=Object.entries(prov).sort((a,b)=>b[1]-a[1]).slice(0,10);
- return {h:`<div class="grid g3">${kpi('公开标讯',D.inq_n,'条','已入库')+kpi('已匹配',mt,'条','M1 '+m.M1+' · M2 '+m.M2+' · M3 '+m.M3,'c')+kpi('线索',lead,'条','商机池','m')}</div>
+ const mtLabel=D.match.map(x=>x.name+' '+x.value).join(' · ');
+ return {h:`<div class="grid g3">${kpi('公开标讯',D.inq_n,'条','已入库')+kpi('已匹配',mt,'条',mtLabel,'c')+kpi('线索',lead,'条','商机池','m')}</div>
  <div class="grid g2">${panel('商机漏斗','数据库口径 · 未接入赢单 / 金额预测',`<div class="fun">${[['公开标讯',D.inq_n,'#8a5cff','100%'],['已匹配',mt,'#00f0ff',Math.max(34,mt/D.inq_n*100+34)+'%'],['线索',lead,'#fcee0a',Math.max(26,lead/D.inq_n*100+26)+'%']].map(([l,v,c,w])=>`<div style="background:${c};width:${w}">${l}<small>${v}</small></div>`).join('')}</div><div class="note"><b>转化：</b>标讯→匹配 ${(mt/D.inq_n*100).toFixed(1)}% · 匹配→线索 ${(lead/mt*100).toFixed(1)}%。赢单 / 预计金额尚未接入，不做估算。</div>`,'c')}
- ${panel('预算规模 TOP10 省份','最新 '+D.feed.length+' 条标讯合计 · 万元',hbars(top.map(([p,v])=>({l:p,v,t:wan(v),c:'#fcee0a'}))))}</div>`}};
+ ${panel('预算规模 TOP10 省份','最新 '+D.feed.length+' 条标讯合计 · 万元',hbars(top.map(([p,v])=>({l:p,v,t:wan(v),c:'#fcee0a'}))))}</div>
+ ${panel('商机线索清单','共 '+D.opp_list.length+' 条 · 均待验证 · 未进入审批流程',`<div class="ctl"><input id="oq" placeholder="搜索需求 / 客户编码…"></div><div id="otab"></div>`)}`,
+ i:()=>{const f=()=>{const q=$('#oq').value.trim();const r=D.opp_list.filter(o=>!q||(o.demand+o.cust+o.src).includes(q));
+  $('#otab').innerHTML=table([['需求'],['预算'],['风险'],['负责人'],['下一步'],['来源'],['日期']],r.map(o=>`<tr><td title="${esc(o.demand)}">${esc(o.demand).slice(0,42)}</td><td>${esc(o.budget)}</td><td><span class="tag tg-r">${esc(o.risk).slice(0,12)}</span></td><td>${esc(o.owner)}</td><td>${esc(o.next).slice(0,24)}</td><td>${esc(o.src)}</td><td>${esc(o.date)}</td></tr>`));};
+ $('#oq').oninput=f;f()}}};
 P.agent=()=>{const SC={'已完成':'#39ff88','进行中':'#00f0ff','待启动':'#fcee0a','阻断-待授权':'#ff2a6d'};
  const ORDER=['00杨炒饭','01杨炒面','02杨炒粉','03杨炒饼','04杨炒蛋','05杨炒锅','06杨炒勺'];
  const roles=Object.entries(D.roles);

@@ -108,6 +108,15 @@ with sync_playwright() as p:
                     'fake_online_label': online_lamp})
     pg.screenshot(path=os.path.join(SHOT, 'agent.png'))
 
+    # 商机线索清单：表行数与搜索过滤
+    pg.click('.tab[data-k="opp"]')
+    pg.wait_for_timeout(300)
+    opp_rows = pg.eval_on_selector_all('#otab tr', 'els=>els.length')
+    pg.fill('#oq', 'zzz-no-such-term-xyz')
+    pg.wait_for_timeout(150)
+    opp_filtered = pg.eval_on_selector_all('#otab tr', 'els=>els.length')
+    report.append({'opp_rows': opp_rows, 'opp_filtered': opp_filtered})
+
     # 390 窄屏复测总览
     br2 = p.chromium.launch(headless=True, executable_path=CHROME)
     pg2 = br2.new_page(viewport={'width': 390, 'height': 844})

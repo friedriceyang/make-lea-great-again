@@ -140,6 +140,14 @@ match_cnt = Counter(m["match_level"] for m in snap["v37_match"])
 match = [{"name": k, "value": v} for k, v in sorted(match_cnt.items())]
 opp_cnt = Counter(o["stage"] or "线索" for o in snap["opportunities"])
 opp = [{"name": k, "value": v} for k, v in opp_cnt.most_common()]
+opp_list = [{
+    "id": o["opp_id"], "cust": o.get("cust_id", ""),
+    "demand": o.get("demand", ""), "budget": o.get("budget", ""),
+    "risk": o.get("risk", ""), "owner": o.get("owner_role", ""),
+    "next": o.get("next_task", ""), "src": o.get("source", ""),
+    "date": o.get("source_date", ""), "verify": o.get("verify_status", ""),
+    "approval": o.get("approval_status", ""),
+} for o in snap["opportunities"]]
 
 # ---------- 七岗任务：状态归一 ----------
 STATUS_MAP = {
@@ -229,6 +237,7 @@ D = {
     "inq_cat": inq_cat_list,
     "match": match,
     "opp": opp,
+    "opp_list": opp_list,
     "roles": roles_out,
     "alerts": alerts,
     "approvals": approvals,

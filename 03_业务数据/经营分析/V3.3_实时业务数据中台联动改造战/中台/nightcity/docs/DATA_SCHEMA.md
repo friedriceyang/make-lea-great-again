@@ -17,7 +17,8 @@
 | feed | [{n,b,p,bg,dl,c,t}] | 标讯：项目名、采购单位、省份、预算(元)、剩余天数、品类、时间。**不要放联系人/电话** |
 | inq_n / inq_prov / inq_cat | int / [[省,数]] / [{name,value}] | 标讯总数、省份TOP10、品类 |
 | match | [{name:"M1",value}] | 标讯匹配等级 |
-| opp | [{name:"线索",value}] | 商机池 |
+| opp | [{name:"线索",value}] | 商机池阶段计数 |
+| opp_list | [{id,cust,demand,budget,risk,owner,next,src,date,verify,approval}] | 商机线索明细：需求/预算/风险/负责人/下一步/来源/日期/核验状态/审批状态。无证据链接 URL 不造数；线索均待验证、未进入审批流程。 |
 | roles | {岗位名:{状态:数}} | 状态取 已完成/进行中/待启动/阻断-待授权 |
 | agent_activity | {岗位名:{logs:[{task,at,type}]}} | 各岗审计工作记录：按任务去重、保留最近时间，最多 8 条；仅真实操作留痕，非在线心跳，无记录岗位不伪造。 |
 | alerts | [{id,t,d,src,scope,method,o,s,rul,at}] | 待核告警：id 编号、t 类型、d 描述、src 来源、scope 影响范围、method 处置方法、o 负责人、s 状态、rul 处置口径、at 发现时间。无显式等级与影响金额字段，不补造。 |

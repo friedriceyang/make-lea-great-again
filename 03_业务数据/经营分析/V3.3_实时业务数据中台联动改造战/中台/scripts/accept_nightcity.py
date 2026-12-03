@@ -76,6 +76,14 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     side = pg.text_content('#mside') if clicked else ''
     report.append({'province_clicked': clicked, 'side_text_len': len(side or '')})
+    # 地图归省：注脚口径说明 + 推断标记（辽宁含推断户：沈阳牧泽 / 沈阳天章乐活）
+    leg = pg.text_content('#mleg')
+    report.append({'map_leg_has_unmatched': '未上图' in leg,
+                   'map_leg_has_infer_note': '名称地名推断' in leg})
+    ln = pg.evaluate("""()=>{const t=[...document.querySelectorAll('#msvg path[data-n]')].find(p=>p.dataset.n==='辽宁');if(t){t.dispatchEvent(new MouseEvent('click',{bubbles:true}));return true}return false}""")
+    pg.wait_for_timeout(200)
+    ln_marks = pg.eval_on_selector_all('#mside .pr span[style*="--o"]', 'e=>e.length')
+    report.append({'liaoning_clicked': ln, 'infer_marks_in_liaoning': ln_marks})
     pg.screenshot(path=os.path.join(SHOT, 'province.png'))
 
     # KPI 下钻：总览点「成交客户 / 集中度」卡片 → 应切入客户视图

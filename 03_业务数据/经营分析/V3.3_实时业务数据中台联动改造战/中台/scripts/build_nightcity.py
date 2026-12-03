@@ -134,6 +134,62 @@ for c in snap["customers"]:
         "rt": c.get("risk_tags") or "",
     })
 
+# ---------- FY 成交客户地域兜底：台账已核验优先，名称地名推断兜底（待主体核验） ----------
+def _norm_name(x):
+    return re.sub(r"\s+", "", (x or "").replace("（", "(").replace("）", ")"))
+
+CITY2PROV = {
+    # 黑龙江
+    "哈尔滨": "黑龙江", "齐齐哈尔": "黑龙江", "牡丹江": "黑龙江", "佳木斯": "黑龙江",
+    "大庆": "黑龙江", "绥化": "黑龙江",
+    # 吉林
+    "长春": "吉林", "通化": "吉林", "吉林市": "吉林",
+    # 辽宁
+    "沈阳": "辽宁", "大连": "辽宁", "鞍山": "辽宁",
+    # 江苏
+    "南京": "江苏", "南通": "江苏", "连云港": "江苏",
+    # 湖北 / 四川 / 山东
+    "武汉": "湖北", "成都": "四川", "宜宾": "四川",
+    "济南": "山东", "青岛": "山东", "烟台": "山东",
+}
+PROV2PROV = {
+    "黑龙江": "黑龙江", "吉林": "吉林", "辽宁": "辽宁", "江苏": "江苏", "湖北": "湖北",
+    "四川": "四川", "山东": "山东", "海南": "海南", "云南": "云南", "甘肃": "甘肃",
+    "广东": "广东", "广西": "广西", "浙江": "浙江", "河南": "河南", "河北": "河北",
+    "湖南": "湖南", "福建": "福建", "安徽": "安徽", "山西": "山西",
+}
+# 非外部客户 / 无主体：强制不映射到外部省份（内部主体类型待 P-02 核验）
+GEO_EXCLUDE = {"未署名客户", "天章长春分公司", "天章沈阳分公司", "哈市分公司经理"}
+
+_archived_prov = {}
+for c in snap["customers"]:
+    pr = prof_by_id.get(c["cust_id"], {})
+    if pr.get("province") and pr["province"] != "未知":
+        _archived_prov[_norm_name(c["name"])] = pr["province"]
+
+def infer_province(name):
+    if name in GEO_EXCLUDE:
+        return None, None
+    nn = _norm_name(name)
+    if nn in _archived_prov:
+        return _archived_prov[nn], "台账档案"
+    if "甘南" in name:  # 甘南藏族自治州 → 甘肃
+        return "甘肃", "名称地名推断·待核验"
+    for kw, prov in {**CITY2PROV, **PROV2PROV}.items():
+        if kw in name:
+            return prov, "名称地名推断·待核验"
+    return None, None
+
+fy_geo = {}
+for _rows in snap["fy_month_customers"].values():
+    for g in _rows:
+        nm = g["name"]
+        if nm in fy_geo:
+            continue
+        prov, basis = infer_province(nm)
+        if prov:
+            fy_geo[nm] = {"p": prov, "basis": basis}
+
 # ---------- 渠道 / 产品线 ----------
 channel = [{"name": ch["name"], "cnt": ch["cnt"], "amt": round(ch["amt"], 2)}
            for ch in snap["dash"]["channel"]]
@@ -261,6 +317,7 @@ D = {
     "category": category,
     "tier": [{"name": t, "value": n} for t, n in sorted(tier.items())],
     "cust": cust,
+    "fy_geo": fy_geo,
     "concentration": concentration,
     "v37m": snap["v37_summary"]["monthly"],
     "v37cats": snap["v37_summary"]["cats"],

@@ -4,7 +4,7 @@
 snapshot.json / fy.json，再调用 build.py 注入单文件看板。
 口径纪律：
 - 只读数据库，不写业务表；成本/毛利/库存保持空态；不展示标讯联系人/电话。
-- 红冲（负金额）单独统计，不计入正向；未覆盖月份不填 0、不造客户。
+- 净额=正向+红冲；红冲金额不在页面单独上图（数据层保留 negative 仅用于计算净额）；未覆盖月份不填 0、不造客户。
 - 两套口径（v37 去重整单 / orders 交易明细 / backend 后台实取）并列，不相加。
 """
 import json, os, re, sqlite3, subprocess, sys
@@ -156,9 +156,19 @@ for t in snap["tasks"]:
     roles[role][st] += 1
 roles_out = {r: dict(c) for r, c in sorted(roles.items())}
 
-# ---------- 告警 / 台账日志 ----------
-alerts = [{"id": a["alert_id"], "t": a["type"], "o": a["owner"], "s": a["status"]}
-          for a in snap["alerts"]]
+# ---------- 告警 / 审批 / 台账日志 ----------
+alerts = [{
+    "id": a["alert_id"], "t": a["type"], "d": a.get("description", ""),
+    "src": a.get("source", ""), "scope": a.get("scope", ""),
+    "method": a.get("method", ""), "o": a.get("owner", ""),
+    "s": a.get("status", ""), "rul": a.get("ruling", ""), "at": a.get("created_at", ""),
+} for a in snap["alerts"]]
+approvals = [{
+    "id": p["apr_id"], "obj": p.get("obj", ""), "act": p.get("action", ""),
+    "s": p.get("status", ""), "apr": p.get("approver", ""),
+    "period": p.get("period", ""), "receipt": p.get("receipt", ""),
+    "src": p.get("source", ""),
+} for p in snap["approvals"]]
 log = []
 for a in sorted(snap["audit_log"], key=lambda x: x["log_id"], reverse=True)[:120]:
     log.append({
@@ -204,6 +214,7 @@ D = {
     "opp": opp,
     "roles": roles_out,
     "alerts": alerts,
+    "approvals": approvals,
     "log": log,
 }
 

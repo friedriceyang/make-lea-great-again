@@ -89,6 +89,15 @@ with sync_playwright() as p:
     report.append({'kpi_go_targets': kpi_go, 'kpi_drill_cust_active': on_cust,
                     'cust_rows_after_drill': cust_rows_after})
 
+    # 风险与决策：结构化告警 + 审批中心卡片渲染
+    pg.click('.tab[data-k="risk"]')
+    pg.wait_for_timeout(300)
+    rk_total = pg.eval_on_selector_all('#view .rk', 'els=>els.length')
+    rk_appr = pg.eval_on_selector_all('#view .rk.appr', 'els=>els.length')
+    rk_alert = pg.eval_on_selector_all('#view .rk:not(.appr)', 'els=>els.length')
+    report.append({'risk_cards': rk_total, 'risk_approvals': rk_appr, 'risk_alerts': rk_alert})
+    pg.screenshot(path=os.path.join(SHOT, 'risk.png'))
+
     # 390 窄屏复测总览
     br2 = p.chromium.launch(headless=True, executable_path=CHROME)
     pg2 = br2.new_page(viewport={'width': 390, 'height': 844})

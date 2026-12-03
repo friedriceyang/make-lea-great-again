@@ -19,7 +19,8 @@
 | match | [{name:"M1",value}] | 标讯匹配等级 |
 | opp | [{name:"线索",value}] | 商机池 |
 | roles | {岗位名:{状态:数}} | 状态取 已完成/进行中/待启动/阻断-待授权 |
-| alerts | [{id,t,o,s}] | 待核告警 |
+| alerts | [{id,t,d,src,scope,method,o,s,rul,at}] | 待核告警：id 编号、t 类型、d 描述、src 来源、scope 影响范围、method 处置方法、o 负责人、s 状态、rul 处置口径、at 发现时间。无显式等级与影响金额字段，不补造。 |
+| approvals | [{id,obj,act,s,apr,period,receipt,src}] | 人工审批事项：id 编号、obj 对象、act 动作、s 状态、apr 审批人、period 前置条件、receipt 回执、src 来源。外部动作均须人工授权。 |
 | log | [{id,tb,ch,t}] | 台账变更日志 |
 | jd / jw | {cnt,amt} | 京东慧采 / 军网汇总 |
 | v37cats | {品类:订单数} | 商品大类 |

@@ -69,7 +69,9 @@ with sync_playwright() as p:
         pg.click('#cX')
         pg.wait_for_timeout(150)
 
-    # 省份点击：找有成交的 path，JS 派发 click（避免被 svg 容器拦截命中）
+    # 省份点击：先回总览页等地图渲染，再找有成交的 path，JS 派发 click（避免被 svg 容器拦截命中）
+    pg.click('.tab[data-k="ov"]')
+    pg.wait_for_timeout(400)
     clicked = pg.evaluate("""()=>{const ps=[...document.querySelectorAll('#msvg path[data-n]')];const hit=ps.find(p=>p.classList.contains('has'));if(hit){hit.dispatchEvent(new MouseEvent('click',{bubbles:true}));return hit.dataset.n}return null}""")
     pg.wait_for_timeout(300)
     side = pg.text_content('#mside') if clicked else ''

@@ -50,6 +50,21 @@ for r in con.execute("SELECT order_code, customer_name, period, order_date FROM 
             first_last[k][0] = d
         if d and d > first_last[k][1]:
             first_last[k][1] = d
+# 客户集中度（v37 去重整单口径：先按 order_code 去重，再按客户名聚合，仅有名客户）
+_tot_dedup = con.execute("""SELECT ROUND(SUM(amt),2) FROM (
+    SELECT order_code, amount amt,
+           ROW_NUMBER() OVER (PARTITION BY order_code ORDER BY order_date) rn
+    FROM v37_orders) WHERE rn=1""").fetchone()[0] or 0
+ranked = [r[1] for r in con.execute("""SELECT customer_name, SUM(amt) a FROM (
+    SELECT order_code, customer_name, amount amt,
+           ROW_NUMBER() OVER (PARTITION BY order_code ORDER BY order_date) rn
+    FROM v37_orders) WHERE rn=1 AND customer_name IS NOT NULL AND TRIM(customer_name)<>''
+    GROUP BY customer_name ORDER BY a DESC""")]
+concentration = {
+    "named": len(ranked),
+    "total_amt": round(_tot_dedup, 2),
+    "top5_pct": round(sum(ranked[:5]) / _tot_dedup * 100, 1) if _tot_dedup else 0,
+}
 con.close()
 
 # ---------- 客户：分层 / 省份 / 档案六板块字段（台账口径，待主体核验） ----------
@@ -176,6 +191,7 @@ D = {
     "category": category,
     "tier": [{"name": t, "value": n} for t, n in sorted(tier.items())],
     "cust": cust,
+    "concentration": concentration,
     "v37m": snap["v37_summary"]["monthly"],
     "v37cats": snap["v37_summary"]["cats"],
     "jd": snap["v37_summary"]["jd"],

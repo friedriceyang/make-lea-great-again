@@ -46,6 +46,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 /* kpi */
 .k{padding:12px 14px}.k .l{font:11px var(--mono);color:var(--dim);letter-spacing:.12em}.k .v{font:700 36px/1.05 var(--hd);margin:4px 0 2px;color:var(--y);text-shadow:0 0 18px rgba(252,238,10,.35);font-variant-numeric:tabular-nums}.k .v small{font-size:14px;color:var(--dim);margin-left:4px;text-shadow:none}.k .s{font:11px var(--mono);color:var(--dim)}
 .k.c .v{color:var(--c);text-shadow:0 0 18px rgba(0,240,255,.4)}.k.m .v{color:var(--m);text-shadow:0 0 18px rgba(255,42,109,.45)}.k.g .v{color:var(--g);text-shadow:0 0 18px rgba(57,255,136,.4)}.k.pp .v{color:#b79cff;text-shadow:0 0 18px rgba(138,92,255,.5)}
+.kpi-go{cursor:pointer;transition:.15s}.kpi-go:hover{border-color:var(--y);box-shadow:0 0 14px rgba(252,238,10,.25)}
 /* bars */
 .hb{display:grid;grid-template-columns:minmax(70px,1.1fr) 3fr auto;gap:10px;align-items:center;padding:5px 0;font-size:13px}
 .hb .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .t{height:10px;background:rgba(255,255,255,.05);position:relative;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)}
@@ -120,7 +121,7 @@ const SB={};D.cust.forEach(c=>SB[c.n]=c);
 const MON=D.monthly,K=D.kpi,B=D.backend,fyData=FY.months.filter(m=>m.status==='data');
 /* ---- components ---- */
 const panel=(t,tag,body,cls='')=>`<section class="p ${cls}"><div class="ph">${t}<em>${tag||''}</em></div><div class="pb">${body}</div></section>`;
-const kpi=(l,v,u,s,c='')=>`<section class="p ${c==='m'?'m':c==='c'?'c':c==='pp'?'pp':''}"><div class="k ${c}"><div class="l">${l}</div><div class="v">${v}<small>${u||''}</small></div><div class="s">${s||'&nbsp;'}</div></div></section>`;
+const kpi=(l,v,u,s,c='',goTo='')=>`<section class="p ${c==='m'?'m':c==='c'?'c':c==='pp'?'pp':''}${goTo?' kpi-go':''}" ${goTo?`data-go="${goTo}"`:''}><div class="k ${c}"><div class="l">${l}</div><div class="v">${v}<small>${u||''}</small></div><div class="s">${s||'&nbsp;'}</div></div></section>`;
 function hbars(items,o={}){const mx=Math.max(...items.map(i=>i.v),1e-9);return items.map((i,k)=>`<div class="hb" ${i.click?`data-i="${k}" style="cursor:pointer"`:''}><span class="n" title="${esc(i.l)}">${esc(i.l)}</span><span class="t"><i style="width:${Math.max(1.5,i.v/mx*100)}%;--bc:${i.c||o.c||'var(--c)'};animation-delay:${k*.05}s"></i></span><span class="v">${i.t??(o.f?o.f(i.v):i.v)}</span></div>`).join('')}
 function vbars(items,o={}){const n=items.length,W=Math.max(n*64,400),H=210,pt=24,pb=34,bw=Math.min(34,W/n*.55),mx=Math.max(...items.map(i=>i.v),1e-9),cm=o.line?Math.max(...items.map(i=>i.l2||0),1):1;
  let s=`<svg class="vb" viewBox="0 0 ${W} ${H}" width="100%" role="img">`;for(let g=0;g<=3;g++){const y=pt+(H-pt-pb)*g/3;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#262638" stroke-dasharray="2 4"/>`}
@@ -140,7 +141,7 @@ const riskTag=r=>/高/.test(r)?'tg-r':/中/.test(r)?'tg-o':'tg-g';
 const dlTag=d=>d<=3?'tg-r':d<=7?'tg-a':'tg-b';
 /* ---- pages ---- */
 const P={};
-P.ov=()=>({h:feedTick()+`<div class="grid g4">${kpi('成交总额',(B.total.amt/1e4).toFixed(2),'万','后台实取重算 · FY 累计')+kpi('订单总数',n0(B.total.cnt),'单','完成 '+n0(B.total.finished_cnt)+' · 在途 '+n0(B.total.intransit_cnt),'c')+kpi('成交客户',K.cust_cnt,'户','台账客户 · 复购 '+K.repurchase_cust,'g')+kpi('待核告警',K.check_pending,'项','待审批 '+K.approval_pending+' · 未关闭 '+K.alert_open,'m')}</div>
+P.ov=()=>({h:feedTick()+`<div class="grid g4">${kpi('成交总额',(B.total.amt/1e4).toFixed(2),'万','后台实取重算 · FY 累计','','perf')+kpi('订单总数',n0(B.total.cnt),'单','完成 '+n0(B.total.finished_cnt)+' · 在途 '+n0(B.total.intransit_cnt),'c','perf')+kpi('成交客户',K.cust_cnt,'户','台账客户 · 复购 '+K.repurchase_cust,'g','cust')+kpi('待核告警',K.check_pending,'项','待审批 '+K.approval_pending+' · 未关闭 '+K.alert_open,'m','risk')+kpi('前5客户集中度',D.concentration.top5_pct.toFixed(1),'%','v37 去重整单口径 · '+D.concentration.named+' 户','pp','cust')}</div>
 <div class="grid g21">${panel('月度销售额','后台实取重算 · 万元',vbars(B.monthly.map(m=>({l:m.period.slice(5)+'月',v:m.amt/1e4,l2:m.cnt,c:'#00f0ff'})),{f:v=>v.toFixed(0),line:1})+'<div class="lg"><span><i style="background:#00f0ff"></i>销售额（万）</span><span><i style="background:#ff2a6d"></i>订单量（单）</span></div>')}
 ${panel('客户分层','A/B/C/D',donut(D.tier.map(t=>({l:t.name+' 类',v:t.value,c:TC[t.name]})),{u:'CUSTOMERS'}),'pp')}</div>
 <div class="grid g3">${panel('渠道金额','万元',hbars(D.channel.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt),c:PAL[k]}))),'c')}
@@ -287,6 +288,7 @@ const TABS=[['ov','经营总览'],['perf','业绩视图'],['cust','客户视图'
 $('#tabs').innerHTML=TABS.map(([k,l],i)=>`<button class="tab" data-k="${k}"><span><i>${String(i+1).padStart(2,'0')}</i>${l}</span></button>`).join('');
 function go(k){if(!P[k])k='ov';const r=P[k]();$('#view').innerHTML=`<div class="view">${r.h}</div>`;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));if(r.i)r.i();try{history.replaceState(null,'','#'+k)}catch(e){}scrollTo(0,0)}
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.k)};
+$('#view').addEventListener('click',e=>{const el=e.target.closest('.kpi-go');if(el)go(el.dataset.go)});
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;const ks=TABS.map(t=>t[0]),i=ks.indexOf(location.hash.slice(1)||'ov');if(e.key==='ArrowRight')go(ks[(i+1)%ks.length]);if(e.key==='ArrowLeft')go(ks[(i+ks.length-1)%ks.length])});
 $('#ver').textContent=D.meta.data_version;$('#gen').textContent=D.gen.slice(0,16);
 const tk=()=>{$('#clk').textContent=new Date().toLocaleTimeString('zh-CN',{hour12:false})};tk();setInterval(tk,1000);

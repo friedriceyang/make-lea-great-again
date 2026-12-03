@@ -2183,6 +2183,11 @@
    "rt": "品类集中"
   }
  ],
+ "concentration": {
+  "named": 53,
+  "total_amt": 12259350.5,
+  "top5_pct": 27.4
+ },
  "v37m": [
   {
    "period": "2026-04",

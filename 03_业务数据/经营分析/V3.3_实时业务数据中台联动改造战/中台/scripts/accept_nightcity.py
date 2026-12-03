@@ -78,6 +78,17 @@ with sync_playwright() as p:
     report.append({'province_clicked': clicked, 'side_text_len': len(side or '')})
     pg.screenshot(path=os.path.join(SHOT, 'province.png'))
 
+    # KPI 下钻：总览点「成交客户 / 集中度」卡片 → 应切入客户视图
+    pg.click('.tab[data-k="ov"]')
+    pg.wait_for_timeout(300)
+    kpi_go = pg.eval_on_selector_all('.kpi-go[data-go]', 'els=>els.map(e=>e.dataset.go)')
+    pg.click('.kpi-go[data-go="cust"]')
+    pg.wait_for_timeout(250)
+    on_cust = pg.evaluate("!!document.querySelector('.tab[data-k=\"cust\"].on')")
+    cust_rows_after = pg.eval_on_selector_all('#ctab .cust-row', 'els=>els.length')
+    report.append({'kpi_go_targets': kpi_go, 'kpi_drill_cust_active': on_cust,
+                    'cust_rows_after_drill': cust_rows_after})
+
     # 390 窄屏复测总览
     br2 = p.chromium.launch(headless=True, executable_path=CHROME)
     pg2 = br2.new_page(viewport={'width': 390, 'height': 844})

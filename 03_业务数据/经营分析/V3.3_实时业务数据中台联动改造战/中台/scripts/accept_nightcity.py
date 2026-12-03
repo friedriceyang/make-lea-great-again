@@ -129,6 +129,12 @@ with sync_playwright() as p:
     reason_rows = pg.eval_on_selector_all('#mreason tbody tr', 'els=>els.length')
     report.append({'match_reason_rows': reason_rows})
 
+    # 商品情报字段框架：8 个待接入维度
+    pg.click('.tab[data-k="goods"]')
+    pg.wait_for_timeout(300)
+    framework_rows = pg.eval_on_selector_all('.view table tbody tr', 'els=>els.length')
+    report.append({'goods_framework_rows': framework_rows})
+
     # 390 窄屏复测总览
     br2 = p.chromium.launch(headless=True, executable_path=CHROME)
     pg2 = br2.new_page(viewport={'width': 390, 'height': 844})

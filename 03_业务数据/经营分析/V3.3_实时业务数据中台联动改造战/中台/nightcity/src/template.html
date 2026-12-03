@@ -213,10 +213,11 @@ P.risk=()=>{const rc={};D.cust.forEach(c=>{const k=/高/.test(c.r)?'高':/中/.t
  ${panel('审批中心 · 待决策','共 '+D.approvals.length+' 项 · 外部动作均须人工授权',apr,'c')}</div>
  <div class="grid g12">${panel('待核告警','共 '+D.alerts.length+' 项 · 无显式等级与影响金额字段，未补造',al,'m')}
  ${panel('高风险客户 TOP12','台账风险标记 · 按金额',table([['客户'],['分层'],['金额（万）','r'],['订单','r'],['风险']],hi.map(c=>`<tr><td>${esc(c.n)}</td><td><span class="tag" style="color:${TC[c.t]}">${c.t}</span></td><td class="r">${c.a.toFixed(2)}</td><td class="r">${c.o}</td><td><span class="tag tg-r">${esc(c.r)}</span></td></tr>`)))}`}};
-P.goods=()=>{const vc=Object.entries(D.v37cats).sort((a,b)=>b[1]-a[1]);return {h:`<div class="grid g2">${panel('产品线金额','快照口径 · 万元',hbars(D.category.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt)+' · '+c.cnt+'笔',c:PAL[k%6]}))),'c')}
+P.goods=()=>{const FRAMEWORK=[['品牌','待商品主数据品牌字段回填'],['SKU 编码','待商品主数据 SKU 字段回填'],['规格型号','待商品主数据规格字段回填'],['单价 · 控价','待价格体系表授权只读'],['授权资质','待资质核验与授权清单'],['库存','待库存接口接入'],['供货周期','待供应商供货周期数据'],['供应商','待供应商主数据接入']];const vc=Object.entries(D.v37cats).sort((a,b)=>b[1]-a[1]);return {h:`<div class="grid g2">${panel('产品线金额','快照口径 · 万元',hbars(D.category.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt)+' · '+c.cnt+'笔',c:PAL[k%6]}))),'c')}
  ${panel('商品大类订单数','V3.7 口径 · 笔',hbars(vc.map(([l,v],k)=>({l,v,c:PAL[k%6]}))))}</div>
  <div class="grid g2">${kpi('京东慧采',(D.jd.amt/1e4).toFixed(2),'万',D.jd.cnt+' 笔','c')}${kpi('军网',(D.jw.amt/1e4).toFixed(2),'万',D.jw.cnt+' 笔')}</div>
- <div class="note"><b>空态：</b>成本、毛利、库存、SKU 级价格情报尚未接入，不展示、不估算。</div>`}};
+ ${panel('商品情报字段框架','待商品主数据接入 · 当前不展示估算值',table([['字段维度'],['现状'],['接入前提']],FRAMEWORK.map(f=>`<tr><td><b>${f[0]}</b></td><td><span class="tag tg-d">暂无来源</span></td><td>${f[1]}</td></tr>`)))}
+ <div class="note"><b>空态：</b>成本、毛利、库存、SKU 级价格情报尚未接入，不展示、不估算；上表字段为后续商品主数据接入预留框架，现状未核实前不作为可供货或报价依据。</div>`}};
 P.main=()=>{const cats=['G采通','后保物资','B采通'],cc=['#00f0ff','#fcee0a','#ff2a6d'];const rows=fyData.map(m=>{const g=l=>((m.products.find(p=>p.label===l)||{}).value)||0;return {m,g}});
  const mx=Math.max(...rows.map(r=>r.m.positive));const W=400,H=210,bw=50;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
  rows.forEach((r,k)=>{const cx=W/rows.length*(k+.5);let y=H-34;cats.concat(['其他']).forEach((c,j)=>{const v=Math.max(0,c==='其他'?r.m.positive-cats.reduce((a,x)=>a+r.g(x),0):r.g(c)),h=Math.max(0,(H-60)*v/mx);y-=h;s+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${h}" fill="${cc[j]||'#8a5cff'}" opacity=".9"/>`});s+=`<text x="${cx}" y="${H-14}" fill="#7d7d95" font-size="11" text-anchor="middle">${r.m.label}</text><text x="${cx}" y="${y-6}" fill="#fcee0a" font-size="11" text-anchor="middle">${(r.m.positive/1e4).toFixed(0)}</text>`});s+='</svg>';

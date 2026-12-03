@@ -93,6 +93,13 @@ td{padding:7px 10px;border-bottom:1px solid #1b1b29;white-space:nowrap;max-width
 .mdl .bd{padding:16px 18px}.mk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}@media(max-width:760px){.mk{grid-template-columns:repeat(2,1fr)}}.mk div{border:1px solid var(--line);border-left:2px solid var(--c);padding:8px 10px}.mk span{display:block;font:11px var(--mono);color:var(--dim)}.mk strong{font:700 22px var(--hd);color:var(--c)}.mk .y{color:var(--y)}.mk .r{color:var(--m)}.mk .g{color:var(--g)}
 .cmpb{font:12px/1.8 var(--mono);color:var(--dim);border:1px dashed #333;padding:9px 12px;margin-bottom:14px}.cmpb b{color:var(--c);font-weight:400}.cmpb .up{color:var(--g)}.cmpb .dn{color:var(--m)}
 .mdl h5{font:700 14px var(--hd);letter-spacing:.14em;color:var(--y);margin:14px 0 8px}
+.cb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:760px){.cb{grid-template-columns:1fr}}
+.cb .blk{border:1px solid var(--line);padding:12px 14px;background:rgba(10,10,18,.5)}
+.cb .blk h6{font:700 13px var(--hd);letter-spacing:.1em;color:var(--c);margin-bottom:8px}
+.cb .row{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:3px 0;font:12px/1.6 var(--mono)}
+.cb .row .k{color:var(--dim)}.cb .row .val{color:var(--tx)}
+.cb .note2{font:11px var(--mono);color:var(--dim);margin-top:8px;line-height:1.6}
+.cust-row{cursor:pointer}
 .foot{margin-top:16px;display:flex;gap:14px;flex-wrap:wrap;font:11px var(--mono);color:#55556b;border-top:1px solid var(--line);padding-top:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div class="wrap">
@@ -100,6 +107,7 @@ td{padding:7px 10px;border-bottom:1px solid #1b1b29;white-space:nowrap;max-width
 <div class="chip"><span class="dot"></span>LINK <b id="ver"></b></div><div class="chip y">SNAPSHOT <b id="gen"></b></div><div class="chip m">NET-TIME <b id="clk"></b></div><a class="chip" href="../../legacy.html" style="text-decoration:none;color:var(--sub)">旧版指挥舱 ↗</a></div>
 <nav class="tabs" id="tabs"></nav>
 <main id="view"></main><div class="mdl" id="mdl"><div class="box"><div class="hd"><div style="flex:1"><h3 id="mT"></h3><small id="mS"></small></div><button id="mP">‹ 上月</button><button id="mN">下月 ›</button><button id="mX">关闭 ✕</button></div><div class="bd" id="mB"></div></div></div>
+<div class="mdl" id="custMdl"><div class="box"><div class="hd"><div style="flex:1"><h3 id="cT"></h3><small id="cS"></small></div><button id="cX">关闭 ✕</button></div><div class="bd" id="cB"></div></div></div>
 <div class="foot"><span>口径：历史累计快照，非实时订单；动效仅为演示，不改动任何数值</span><span>成本 / 毛利 / 库存未接入，保持空态</span><span>红冲单独统计，不计入有效销售额</span><span>不展示标讯联系人与电话</span><span>← → 切换页面</span></div>
 </div>
 <script>
@@ -146,7 +154,8 @@ P.perf=()=>{const v=D.v37m,mom=v.map((m,k)=>k?(m.amt/v[k-1].amt-1)*100:null);
  <div class="note"><b>口径提示：</b>本页为中台 V3.7 月度口径（含 7、8、10、11 月），与「财年画像」使用的交易明细文件（仅覆盖至 2026-09-20）来源不同，金额不能直接相加或对比。</div>`}};
 P.cust=()=>({h:`<div class="grid g12">${panel('分层分布','A/B/C/D',donut(D.tier.map(t=>({l:t.name+' 类',v:t.value,c:TC[t.name]})),{u:'CUSTOMERS'}),'pp')}
 ${panel('客户清单','按累计金额排序 · 万元',`<div class="ctl"><input id="cq" placeholder="搜索客户 / 省份…"><select id="ct"><option value="">全部分层</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div id="ctab"></div>`)}</div>`,i:()=>{const f=()=>{const q=$('#cq').value.trim(),t=$('#ct').value;const r=D.cust.filter(c=>(!t||c.t===t)&&(!q||(c.n+c.p).includes(q))).sort((a,b)=>b.a-a.a);
- $('#ctab').innerHTML=table([['客户'],['分层'],['省份'],['金额（万）','r'],['订单','r'],['风险']],r.map(c=>`<tr><td title="${esc(c.n)}">${esc(c.n)}</td><td><span class="tag" style="color:${TC[c.t]}">${c.t}</span></td><td>${esc(c.p)}</td><td class="r">${c.a.toFixed(2)}</td><td class="r">${c.o}</td><td><span class="tag ${riskTag(c.r)}">${esc(c.r)}</span></td></tr>`))};
+ $('#ctab').innerHTML=table([['客户'],['分层'],['省份'],['金额（万）','r'],['订单','r'],['风险']],r.map(c=>`<tr class="cust-row" data-n="${esc(c.n)}"><td title="${esc(c.n)}">${esc(c.n)}</td><td><span class="tag" style="color:${TC[c.t]}">${c.t}</span></td><td>${esc(c.p)}</td><td class="r">${c.a.toFixed(2)}</td><td class="r">${c.o}</td><td><span class="tag ${riskTag(c.r)}">${esc(c.r)}</span></td></tr>`));
+ $('#ctab').querySelectorAll('.cust-row').forEach(tr=>tr.onclick=()=>openCust(tr.dataset.n))};
  $('#cq').oninput=f;$('#ct').onchange=f;f()}});
 const MC=['#22657a','#2d9aa0','#2dc1b8','#b1de6a','#f4c049'],MN='#141c28';let mapScope='FY',mapSel=null;
 function provData(sc){const agg={};(sc==='FY'?fyData:fyData.filter(m=>m.key===sc)).forEach(m=>m.customers.forEach(c=>{agg[c.n]=(agg[c.n]||0)+c.v}));
@@ -237,6 +246,25 @@ let selM=null,tierF='ALL';const mdl=$('#mdl');
 const prevData=m=>{let r=null;for(const x of FM){if(x.key>=m.key)break;if(x.status==='data')r=x}return r};
 function openM(i){selM=FM[i];tierF='ALL';mdl.classList.add('open');renderM()}
 const closeM=()=>mdl.classList.remove('open');$('#mX').onclick=closeM;mdl.onclick=e=>{if(e.target===mdl)closeM()};
+/* ---- 客户档案弹窗 ---- */
+const custMdl=$('#custMdl'),cv=x=>x?esc(x):'—';
+function renderCust(c){
+ $('#cT').innerHTML=`${esc(c.n)} <span class="tag" style="color:${TC[c.t]}">${c.t} 类</span>`;
+ $('#cS').textContent=[c.p,c.city].filter(Boolean).join(' / ')||'地区未知';
+ const blk=(t,rows,note)=>`<section class="blk"><h6>${t}</h6>${rows.map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="val">${r[1]}</span></div>`).join('')}${note?`<div class="note2">${note}</div>`:''}</section>`;
+ $('#cB').innerHTML=`<div class="cb">
+  ${blk('① 客户画像',[['分层',c.t+' 类'],['地区',[c.p,c.city].filter(Boolean).join(' / ')||'—'],['行业',cv(c.ind)],['关键词',cv(c.kw)],['证据等级',cv(c.ev)],['核验状态',cv(c.vs)]])}
+  ${blk('② 历史业绩（台账口径）',[['累计金额',c.a.toFixed(2)+' 万'],['订单数',n0(c.o)+' 笔'],['活跃月数',c.m+' 个月'],['最近成交',cv(c.ld)],['品类数',c.ctg+' 类']],'台账口径·待与订单主表同源重算；本月业绩、客单价尚未接入，不估算。')}
+  ${blk('③ 采购偏好',[['主营品类',cv(c.mp)],['Top 一级',cv(c.t1)],['Top 二级',cv(c.t2)]])}
+  ${blk('④ 复购分析',[['复购笔数',n0(c.rp)+' 笔'],['复购品类',cv(c.rl2)],['交叉品类',cv(c.cb)],['结构类型',cv(c.st)]],'复购率待同源订单重算后确认。')}
+  ${blk('⑤ 风险记录',[['风险标记',cv(c.r)],['风险标签',cv(c.rt)]],'风险标签来自台账待核标记，不表述为已认定事实风险。')}
+  ${blk('⑥ 合作策略',[['拓展候选',cv(c.ec)]],'拓展候选为内部假设，未经客户确认；无授权不外联、不报价、不承诺供货。')}
+ </div>`;
+}
+function openCust(name){const c=SB[name];if(!c)return;renderCust(c);custMdl.classList.add('open')}
+const closeCust=()=>custMdl.classList.remove('open');
+$('#cX').onclick=closeCust;custMdl.onclick=e=>{if(e.target===custMdl)closeCust()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&custMdl.classList.contains('open')){closeCust();e.stopPropagation()}},true);
 $('#mP').onclick=()=>{const i=FM.indexOf(selM);if(i>0){selM=FM[i-1];tierF='ALL';renderM()}};$('#mN').onclick=()=>{const i=FM.indexOf(selM);if(i<11){selM=FM[i+1];tierF='ALL';renderM()}};
 addEventListener('keydown',e=>{if(!mdl.classList.contains('open'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowLeft')$('#mP').click();if(e.key==='ArrowRight')$('#mN').click();e.stopPropagation()},true);
 function renderM(){const m=selM,i=FM.indexOf(m);$('#mT').textContent=m.key.replace('-','年')+'月 · 月度经营舱';$('#mS').textContent=m.status==='data'?'FY26 / '+m.key+' / 来源数据截止 '+FY.sourceCutoff:'无数据';$('#mP').disabled=i<=0;$('#mN').disabled=i>=11;

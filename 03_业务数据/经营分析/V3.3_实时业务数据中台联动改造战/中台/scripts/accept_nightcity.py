@@ -53,8 +53,24 @@ with sync_playwright() as p:
         pg.click('#mX')
         pg.wait_for_timeout(200)
 
+    # 客户档案弹窗：清单首行点击 → 六板块渲染
+    pg.click('.tab[data-k="cust"]')
+    pg.wait_for_timeout(300)
+    cust_rows = pg.eval_on_selector_all('#ctab .cust-row', 'els=>els.length')
+    report.append({'cust_rows': cust_rows})
+    if cust_rows:
+        pg.click('#ctab .cust-row >> nth=0')
+        pg.wait_for_timeout(200)
+        cmdl_open = pg.evaluate("document.getElementById('custMdl').classList.contains('open')")
+        ctitle = pg.text_content('#cT')
+        blks = pg.eval_on_selector_all('#cB .blk', 'e=>e.length')
+        report.append({'cust_modal_open': cmdl_open, 'cust_title': ctitle, 'cust_blks': blks})
+        pg.screenshot(path=os.path.join(SHOT, 'cust_modal.png'))
+        pg.click('#cX')
+        pg.wait_for_timeout(150)
+
     # 省份点击：找有成交的 path，JS 派发 click（避免被 svg 容器拦截命中）
-    clicked = pg.evaluate("""()=>{const ps=[...document.querySelectorAll('#msvg path[data-n]')];const hit=ps.find(p=>p.getAttribute('fill')!=='#1a1a26');if(hit){hit.dispatchEvent(new MouseEvent('click',{bubbles:true}));return hit.dataset.n}return null}""")
+    clicked = pg.evaluate("""()=>{const ps=[...document.querySelectorAll('#msvg path[data-n]')];const hit=ps.find(p=>p.classList.contains('has'));if(hit){hit.dispatchEvent(new MouseEvent('click',{bubbles:true}));return hit.dataset.n}return null}""")
     pg.wait_for_timeout(300)
     side = pg.text_content('#mside') if clicked else ''
     report.append({'province_clicked': clicked, 'side_text_len': len(side or '')})

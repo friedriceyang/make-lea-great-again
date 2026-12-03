@@ -52,14 +52,16 @@ for r in con.execute("SELECT order_code, customer_name, period, order_date FROM 
             first_last[k][1] = d
 con.close()
 
-# ---------- 客户：分层 / 省份 ----------
+# ---------- 客户：分层 / 省份 / 档案六板块字段（台账口径，待主体核验） ----------
 prof_by_id = {p["cust_id"]: p for p in snap["customer_profile"]}
+struct_by_id = {x["cust_id"]: x for x in snap["customer_structure"]}
 cust = []
 tier = Counter()
 for c in snap["customers"]:
     t = c["tier"] or "D"
     tier[t] += 1
     prof = prof_by_id.get(c["cust_id"], {})
+    st = struct_by_id.get(c["cust_id"], {})
     cust.append({
         "n": c["name"],
         "t": t,
@@ -67,6 +69,27 @@ for c in snap["customers"]:
         "o": c["orders"] or 0,
         "p": prof.get("province") or "未知",
         "r": c["risk_level"] or "低",
+        # 画像
+        "city": prof.get("city") or "",
+        "ind": prof.get("industry") or "",
+        "kw": prof.get("keywords") or "",
+        "ev": prof.get("evidence_level") or "",
+        "vs": prof.get("verify_status") or "",
+        # 历史业绩 / 复购
+        "m": c.get("months") or 0,
+        "rp": c.get("repurchase") or 0,
+        "ld": c.get("last_date") or "",
+        "ctg": c.get("categories") or 0,
+        # 采购偏好 / 结构
+        "mp": c.get("main_products") or "",
+        "t1": st.get("top_l1") or "",
+        "t2": st.get("top_l2") or "",
+        "rl2": st.get("repeat_l2") or "",
+        "cb": st.get("combo") or "",
+        "st": st.get("struct_type") or "",
+        "ec": st.get("expand_candidate") or "",
+        # 风险标签
+        "rt": c.get("risk_tags") or "",
     })
 
 # ---------- 渠道 / 产品线 ----------

@@ -12,7 +12,7 @@
 | v37m | 同上(amt,cnt) | 另一口径的月度，"业绩视图"用 |
 | channel / category | [{name,amt,cnt}] | 渠道、产品线 |
 | tier | [{name:"A",value}] | 客户分层计数 |
-| cust | [{n,t,a,o,p,r}] | 名称、分层A-D、金额(**万元**)、订单数、省份(未知写"未知")、风险文案(含"高/中/低") |
+| cust | [{n,t,a,o,p,r, city,ind,kw,ev,vs, m,rp,ld,ctg, mp,t1,t2,rl2,cb,st,ec, rt}] | 名称、分层A-D、金额(**万元**)、订单数、省份、风险文案；扩展字段：city 城市、ind 行业、kw 关键词、ev 证据等级、vs 核验状态、m 活跃月数、rp 复购笔数、ld 最近成交、ctg 品类数、mp 主营品类文本、t1/t2 一级/二级top品类、rl2 复购品类、cb 交叉品类、st 结构类型、ec 拓展候选、rt 风险标签。扩展字段均为台账/画像口径，主体未核验前须标注「待核」，无来源留空。 |
 | feed | [{n,b,p,bg,dl,c,t}] | 标讯：项目名、采购单位、省份、预算(元)、剩余天数、品类、时间。**不要放联系人/电话** |
 | inq_n / inq_prov / inq_cat | int / [[省,数]] / [{name,value}] | 标讯总数、省份TOP10、品类 |
 | match | [{name:"M1",value}] | 标讯匹配等级 |

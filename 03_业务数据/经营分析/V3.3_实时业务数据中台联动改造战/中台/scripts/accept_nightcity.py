@@ -9,7 +9,7 @@ URL = 'http://127.0.0.1:8899/nightcity/dist/index.html'
 SHOT = r'D:\makeleagreatagain\03_业务数据\经营分析\V3.3_实时业务数据中台联动改造战\中台\nightcity\verify'
 os.makedirs(SHOT, exist_ok=True)
 
-TABS = [['ov', '经营总览'], ['perf', '业绩视图'], ['cust', '客户视图'], ['bid', '投标项目'],
+TABS = [['ov', '经营总览'], ['perf', '业绩视图'], ['cust', '客户视图'],
         ['opp', '商机视图'], ['agent', 'Agent监控'], ['risk', '风险与决策'], ['goods', '商品情报'],
         ['main', '主营分析'], ['match', '标讯匹配']]
 

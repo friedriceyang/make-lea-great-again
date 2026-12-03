@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>炒炒军团 · 经营指挥舱 V3.7A</title>
+<script src="lib/echarts.min.js"></script>
+<style>
+:root{
+  --bg:#05070d; --bg2:#0a1220; --panel:rgba(13,22,38,.82); --panel2:rgba(18,30,50,.66);
+  --line:rgba(96,150,220,.18); --txt:#e9f2ff; --sub:#7d92b8; --faint:#56657f;
+  --cyan:#3fd6e6; --blue:#4d9fff; --purple:#9b8cff; --green:#3ee08c; --yellow:#ffd23f;
+  --red:#f0565a; --pink:#ff5470;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:13px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(1200px 600px at 15% -10%,rgba(77,159,255,.12),transparent 60%),
+    radial-gradient(1000px 500px at 90% 0%,rgba(155,140,255,.10),transparent 55%),
+    linear-gradient(180deg,var(--bg2),var(--bg));}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;
+  background-image:linear-gradient(rgba(96,150,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(96,150,220,.06) 1px,transparent 1px);
+  background-size:34px 34px;}
+.wrap{max-width:1500px;margin:0 auto;padding:14px 18px 48px}
+.top{display:flex;align-items:center;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.brand .en{font-size:10px;letter-spacing:.32em;color:var(--purple)}
+.brand .cn{font-size:18px;font-weight:700}.brand .cn span{color:var(--cyan)}
+.meta{margin-left:auto;color:var(--sub);font-size:11px;display:flex;gap:14px;align-items:center}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green)}
+button{background:rgba(155,140,255,.14);color:var(--txt);border:1px solid var(--line);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px}
+button:hover{border-color:var(--purple)}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.tabs button.on{background:rgba(63,214,230,.16);color:var(--cyan);border-color:rgba(63,214,230,.4)}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--cyan);border-radius:10px;padding:14px 16px;box-shadow:0 0 18px rgba(63,214,230,.06) inset}
+.kpi .lab{color:var(--sub);font-size:11px}.kpi .num{font-size:25px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .sub{color:var(--faint);font-size:10px;margin-top:4px}.kpi .cmp{font-size:10px;margin-top:3px;color:var(--sub)}
+/* 面板与图表网格 */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.panel h2{font-size:13px;margin-bottom:10px;color:var(--txt);display:flex;justify-content:space-between;align-items:center}
+.panel h2 .hint{font-size:10px;color:var(--faint);font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1100px){.grid2,.grid3{grid-template-columns:1fr}}
+.chart{width:100%;height:300px}
+.chart.sm{height:260px}
+.empty{color:var(--faint);font-size:11px;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:8px}
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:400;font-size:11px;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;border:1px solid var(--line)}
+.t-A{color:var(--green)}.t-B{color:var(--cyan)}.t-C{color:var(--yellow)}.t-D{color:var(--faint)}
+.st-待核验,.st-待核,.st-待启动,.st-待申请,.st-未进入流程{color:var(--yellow)}
+.st-已完成,.st-已闭环{color:var(--green)}.st-进行中{color:var(--cyan)}.st-阻断-待授权{color:var(--pink)}
+.bar{height:8px;background:rgba(155,140,255,.15);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.search{background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:7px 10px;border-radius:6px;width:260px}
+.note{color:var(--faint);font-size:11px;margin-top:8px}
+.scroll{max-height:520px;overflow:auto}
+.ai{background:linear-gradient(135deg,rgba(63,214,230,.10),rgba(155,140,255,.10));border:1px solid rgba(63,214,230,.25)}
+.ai .body{font-size:12px;line-height:1.7;color:#d7e6ff}
+.ai ul{padding-left:18px}.ai li{margin:4px 0}
+.flag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:10px;background:rgba(255,84,112,.15);color:var(--pink);border:1px solid rgba(255,84,112,.3)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filters select{background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:6px 8px;border-radius:6px;font-size:12px}
+
+/* ===== V6 能量晶体 Hero ===== */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero-crystal{position:relative;height:348px;border:1px solid rgba(63,214,230,.22);border-radius:16px;overflow:hidden;
+  background:radial-gradient(720px 420px at 50% 55%,rgba(63,214,230,.10),transparent 62%),radial-gradient(500px 300px at 50% 100%,rgba(155,140,255,.10),transparent 60%),rgba(8,14,26,.72);
+  box-shadow:0 0 30px rgba(63,214,230,.08) inset}
+#crystalCanvas{width:100%;height:100%;display:block}
+.hero-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.hero-center .big{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.1;
+  background:linear-gradient(180deg,#eaffff,#3fd6e6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 26px rgba(63,214,230,.45)}
+.hero-center .big small{font-size:14px;color:#7d92b8;font-weight:400;margin-left:6px;vertical-align:middle}
+.hero-center .cap{margin-top:6px;color:#9db4d8;font-size:11px;letter-spacing:.18em}
+.hero-center .sub{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#7d92b8;font-size:10px;letter-spacing:.04em}
+.hero-side{display:flex;flex-direction:column;gap:12px}
+.hero-stat{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--cyan);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden;animation:kpiIn .5s ease both}
+.hero-stat:nth-child(1){animation-delay:.05s}.hero-stat:nth-child(2){animation-delay:.14s}.hero-stat:nth-child(3){animation-delay:.23s}.hero-stat:nth-child(4){animation-delay:.32s}
+.hero-stat::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(63,214,230,.6),transparent);animation:scanline 4.5s linear infinite}
+.hero-stat .lab{color:var(--sub);font-size:11px}
+.hero-stat .num{font-size:24px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums;color:var(--txt);animation:numGlow 3.2s ease-in-out infinite}
+.hero-stat .num em{font-style:normal;font-size:12px;color:var(--faint);margin-left:5px}
+.hero-stat .sub{color:var(--faint);font-size:10px;margin-top:3px}
+.hero-stat.g{border-left-color:var(--green)} .hero-stat.g .num{color:var(--green)}
+.hero-stat.y{border-left-color:var(--yellow)} .hero-stat.y .num{color:var(--yellow)}
+.hero-stat.p{border-left-color:var(--purple)} .hero-stat.p .num{color:var(--purple)}
+@keyframes numGlow{0%,100%{text-shadow:0 0 0 rgba(63,214,230,0)}50%{text-shadow:0 0 14px rgba(63,214,230,.35)}}
+@keyframes scanline{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.panel{position:relative}
+.panel h2{position:relative}
+.kpi{animation:kpiIn .5s ease both}
+/* ===== V7A NEXUS CORE 星际能源中枢 ===== */
+.nexus{display:grid;grid-template-columns:280px 1fr 320px;gap:14px;margin-bottom:14px}
+.nx-left,.nx-right{display:flex;flex-direction:column;gap:10px}
+.nx-side-title{font-size:10px;letter-spacing:.22em;color:var(--sub);padding:0 2px}
+.nx-mini{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--cyan);border-radius:10px;padding:11px 13px}
+.nx-mini .lab{color:var(--sub);font-size:10px}
+.nx-mini .num{font-size:21px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.nx-mini .num em{font-style:normal;font-size:11px;color:var(--faint);margin-left:4px}
+.nx-mini .sub{color:var(--faint);font-size:10px;margin-top:3px}
+.nx-core{position:relative;height:430px;border:1px solid rgba(63,214,230,.22);border-radius:16px;overflow:hidden;background:radial-gradient(900px 500px at 50% 45%,rgba(20,40,70,.5),transparent 70%)}
+.nx-core::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(300px 200px at 50% 50%,rgba(5,10,18,.55),transparent 70%)}
+#nexusCanvas{position:absolute;inset:0;width:100%;height:100%}
+.nx-hud{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.nx-level{font-size:11px;letter-spacing:.2em;color:var(--yellow);margin-bottom:10px;text-shadow:0 0 10px rgba(255,210,63,.4)}
+.nx-big{font-size:46px;font-weight:800;line-height:1.1;background:linear-gradient(180deg,#eaffff,#3fd6e6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(63,214,230,.45))}
+.nx-big small{font-size:13px;color:#cfe0ff;font-weight:400;margin-left:6px;-webkit-text-fill-color:#cfe0ff}
+.nx-cap{margin-top:8px;color:#c3d6f2;font-size:11px;letter-spacing:.2em}
+.nx-today{position:absolute;bottom:58px;left:0;right:0;color:var(--faint);font-size:10px;letter-spacing:.04em}
+.nx-orbit-stats{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--sub);font-size:10px}
+.nx-flow{display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto}
+.nx-flow .panel{margin-bottom:0;padding:11px 13px}
+.nx-flow h3{font-size:11px;color:var(--txt);margin-bottom:8px}
+.nx-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:11px}
+.nx-row:last-child{border-bottom:0}
+.nx-row .nm{color:#d7e6ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-row .vl{color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nx-alert{color:var(--pink)}
+.nx-agents{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:14px}
+.nx-agent{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;position:relative;overflow:hidden}
+.nx-agent .adot{width:10px;height:10px;border-radius:50%;margin:0 auto 7px;box-shadow:0 0 10px currentColor}
+.nx-agent .role{font-size:11px;font-weight:600}
+.nx-agent .st{font-size:10px;color:var(--faint);margin-top:4px}
+.nx-agent .pulse{position:absolute;inset:0;border-radius:12px;animation:agentGlow 3s ease-in-out infinite;pointer-events:none}
+.st-done{color:var(--green)}.st-run{color:var(--cyan)}.st-wait{color:var(--yellow)}.st-block{color:var(--red)}
+.motion-btn{font-size:11px;padding:5px 10px}
+@media(max-width:1100px){.nx-agents{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.nexus{grid-template-columns:1fr}}
+@keyframes agentGlow{0%,100%{box-shadow:inset 0 0 0 rgba(63,214,230,0)}50%{box-shadow:inset 0 0 24px rgba(63,214,230,.12)}}
+@keyframes kpiIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 月详情弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(3,7,14,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-mask.show{display:flex}
+.modal{background:var(--bg2);border:1px solid rgba(63,214,230,.3);border-radius:16px;max-width:880px;width:100%;max-height:84vh;overflow:auto;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h2{font-size:16px}
+.modal-close{background:rgba(155,140,255,.14);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;color:var(--txt)}
+.modal-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.mkpi{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--cyan);border-radius:10px;padding:11px 13px}
+.mkpi .lab{color:var(--sub);font-size:10px}.mkpi .num{font-size:20px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.mkpi .sub{color:var(--faint);font-size:10px;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="en">CHAOCHAO LEGION · NEXUS CORE</div><div class="cn">炒炒军团 · 星际能源中枢 <span>V3.7A</span></div></div>
+    <div class="meta">
+      <button class="motion-btn" id="motionBtn" title="切换动画强度">动效：完整</button>
+      <span><span class="dot"></span><span id="metaTime">-</span></span>
+      <span id="metaVer"></span>
+      <button onclick="reloadData(true)">刷新数据</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  <div class="note" id="metaNote"></div>
+</div>
+<script src="data/data.js?v=20261202b"></script>
+<script>
+let DATA = window.SNAPSHOT || {};
+let DASH = DATA.dash || {kpi:{},monthly:[],channel:[],category:[],top_customers:[],cust_tier:[],task_role:[],task_status:[],opp_stage:[],opp_verify:[],alert_type:[],alert_status:[],match_level:[],pool_priority:[],inq_cat:[],inq_paper:[],v37_level:[]};
+window.__DBG={get charts(){return charts},get DASH(){return DASH},get DATA(){return DATA},get cur(){return cur}};
+const TABS=["经营总览","业绩视图","客户视图","财年画像","投标项目","商机视图","Agent监控","风险与决策","商品情报","主营分析","标讯匹配"];
+let cur=TABS[0];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>{n=Number(n||0);return n>=10000?(n/10000).toFixed(2)+"万":n.toFixed(0)};
+const fmtY=n=>{n=Number(n||0);return n>=10000?(n/10000).toFixed(2)+"万":n.toFixed(2)};
+const tagTier=t=>`<span class="tag t-${esc(t)}">${esc(t)}</span>`;
+const stCls=s=>"st-"+esc(String(s).split(" ")[0]);
+const PALETTE=['#3fd6e6','#4d9fff','#9b8cff','#3ee08c','#ffd23f','#ff5470','#5b8def','#7ee7c4'];
+const charts={};
+
+function kpiCard(lab,num,sub,cmp){return `<div class="kpi"><div class="lab">${lab}</div><div class="num">${num}</div><div class="sub">${sub||""}</div><div class="cmp">${cmp||"环比：—（期间不足，暂不可比）"}</div></div>`}
+
+/* ---------- ECharts 通用 ---------- */
+function baseGrid(){return {left:48,right:20,top:36,bottom:34,containLabel:true}}
+function tip(){return {trigger:'axis',backgroundColor:'rgba(10,18,32,.92)',borderColor:'rgba(96,150,220,.3)',textStyle:{color:'#e9f2ff',fontSize:11}}}
+const drawQueue=[]; let queueBusy=false;
+function draw(id,opt){
+  const el=$(id); if(!el) return;
+  drawQueue.push({id,opt,el});
+  pumpQueue();
+}
+function pumpQueue(){
+  if(queueBusy) return; queueBusy=true;
+  const step=()=>{
+    const item=drawQueue.shift();
+    if(item){
+      const el=$(item.id);
+      if(el){
+        try{
+          const old=charts[item.id];
+          if(old && old.getDom && old.getDom()!==el){try{old.dispose()}catch(e){} delete charts[item.id];}
+          if(!charts[item.id]) charts[item.id]=echarts.init(el);
+          charts[item.id].resize();
+          const opt=Object.assign({animation:true,animationDuration:900,animationEasing:'cubicOut',animationDurationUpdate:500},item.opt);
+          charts[item.id].setOption(opt,true);
+          charts[item.id].resize();
+        }catch(e){ el.innerHTML=`<div class="empty">绘图异常：${esc(String(e&&e.message||e))}</div>`; }
+      }
+    }
+    if(drawQueue.length){ setTimeout(step,50); } else { queueBusy=false; }
+  };
+  step();
+}
+function emptyChart(id,txt){const el=$(id);if(el)el.innerHTML=`<div class="empty">${esc(txt||"暂无数据")}</div>`;}
+window.addEventListener('resize',()=>{Object.values(charts).forEach(c=>c.resize())});
+
+/* ===== V7A NEXUS CORE 星际能源晶体引擎（纯 Canvas 2D，数据来自 DASH，不接虚构实时订单） ===== */
+window.NexusCore=(function(){
+  let raf=0,ctx=null,canvas=null,W=0,H=0,cx=0,cy=0;
+  let particles=[],reds=[],rays=[],sparks=[],stars=[],ripples=[];
+  let pulse=0,scale=1,targetScale=1,glow=0.3,rot=0,radar=0;
+  let running=false,lastInject=0,lastRed=0,lastBig=0,mode='full';
+  let cnt=0,amt=0,rep=0,cust=0,repNodes=12;
+  let fyMonths=[],fyCust={},fyPulses=[],lastFyPulse=0;
+
+  function readMode(){return window.localStorage?(localStorage.getItem('nexus_motion')||'full'):'full';}
+  function resize(){
+    if(!canvas)return;
+    const r=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;canvas.width=W*dpr;canvas.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);cx=W/2;cy=H/2;
+  }
+  function build(){
+    const k=DASH.kpi||{};
+    cnt=Number(k.valid_cnt||0);amt=Number(k.valid_amt||0);rep=Number(k.repurchase_cust||0);cust=Number(k.cust_cnt||0);
+    targetScale=0.72+0.28*Math.min(1,cnt/2500);
+    glow=0.25+0.55*Math.min(1,amt/10000000);
+    repNodes=Math.max(4,Math.round((cust?rep/cust:0)*24));
+    const rayN=mode==='low'?70:150;
+    rays=[];for(let i=0;i<rayN;i++){const a=i/rayN*Math.PI*2;rays.push({a,len:.7+Math.random()*.5,gold:Math.random()<.3,off:Math.random()*Math.PI*2});}
+    const starN=mode==='low'?50:120;
+    stars=[];for(let i=0;i<starN;i++){stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,tw:Math.random()*Math.PI*2,vx:(Math.random()-.5)*.0003});}
+    fyMonths=(DATA.fy_monthly||[]).slice();
+    fyCust=DATA.fy_month_customers||{};
+    fyPulses=[];
+  }
+  function inject(){
+    const y=cy+(Math.random()-.5)*H*.5;
+    particles.push({x:-10,y,tx:cx,ty:cy,t:0,dur:600+Math.random()*380,gold:Math.random()<.35});
+  }
+  function injectRed(){
+    const a=Math.PI/2+(Math.random()-.5)*1.2;
+    reds.push({x:cx,y:cy,a,r:10,v:.6+Math.random()*.5,life:1});
+  }
+  function drawCore(R){
+    const g=ctx.createRadialGradient(0,0,R*0.1,0,0,R*1.35);
+    g.addColorStop(0,`rgba(63,214,230,${0.22+glow*0.3})`);g.addColorStop(1,"rgba(63,214,230,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*1.35,0,Math.PI*2);ctx.fill();
+    const f=R*0.78;
+    ctx.beginPath();ctx.moveTo(0,-f);ctx.lineTo(f*0.72,0);ctx.lineTo(0,f);ctx.lineTo(-f*0.72,0);ctx.closePath();
+    ctx.fillStyle="rgba(63,214,230,.16)";ctx.fill();
+    ctx.strokeStyle="rgba(126,231,196,.85)";ctx.lineWidth=1.4;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,-f);ctx.lineTo(f*0.72,0);ctx.lineTo(0,f);ctx.closePath();
+    ctx.fillStyle="rgba(77,159,255,.22)";ctx.fill();
+    ctx.beginPath();ctx.moveTo(0,-f);ctx.lineTo(-f*0.72,0);ctx.lineTo(0,f);ctx.closePath();
+    ctx.fillStyle="rgba(155,140,255,.18)";ctx.fill();
+    ctx.strokeStyle="rgba(126,231,196,.35)";ctx.lineWidth=0.8;
+    ctx.beginPath();ctx.moveTo(0,-f);ctx.lineTo(0,f);ctx.moveTo(-f*0.72,0);ctx.lineTo(f*0.72,0);ctx.stroke();
+    const core=ctx.createRadialGradient(0,0,0,0,0,f*0.32);
+    core.addColorStop(0,`rgba(234,255,255,${0.55+glow*0.4})`);core.addColorStop(1,"rgba(63,214,230,0)");
+    ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,f*0.32,0,Math.PI*2);ctx.fill();
+  }
+  function frame(ts){
+    if(!running)return;
+    raf=requestAnimationFrame(frame);
+    ctx.clearRect(0,0,W,H);
+    rot+=0.0012;radar+=0.004;pulse*=0.94;
+    scale+=(targetScale-scale)*0.03;
+    const low=mode==='low';
+    stars.forEach(s=>{s.x+=s.vx;if(s.x<0)s.x=1;if(s.x>1)s.x=0;const a=.22+.35*Math.abs(Math.sin(ts/1000+s.tw));ctx.fillStyle=`rgba(157,180,216,${a})`;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);ctx.fill();});
+    const R=Math.min(W,H)*0.42*scale*(1+pulse*.12);
+    if(!low){ctx.save();ctx.translate(cx,cy);ctx.rotate(radar);
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R*1.45,-0.35,0);ctx.closePath();
+      ctx.fillStyle="rgba(63,214,230,.06)";ctx.fill();
+      ctx.strokeStyle="rgba(63,214,230,.25)";ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(R*1.45,0);ctx.stroke();ctx.restore();}
+    rays.forEach(r=>{
+      const ex=cx+Math.cos(r.a)*R*r.len,ey=cy+Math.sin(r.a)*R*r.len;
+      const col=r.gold?"255,210,63":"63,214,230";
+      const g=ctx.createLinearGradient(cx,cy,ex,ey);
+      g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(1,`rgba(${col},.5)`);
+      ctx.strokeStyle=g;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();
+      ctx.fillStyle=`rgba(${col},.8)`;ctx.beginPath();ctx.arc(ex,ey,1.3,0,Math.PI*2);ctx.fill();
+    });
+    const pMax=low?10:22,pInt=low?700:420;
+    if(ts-lastInject>pInt&&particles.length<pMax){inject();lastInject=ts;}
+    particles=particles.filter(p=>{
+      p.t+=16/p.dur;p.x+=(p.tx-p.x)*0.06;p.y+=(p.ty-p.y)*0.06;
+      const col=p.gold?"255,210,63":"126,231,196";
+      ctx.fillStyle=`rgba(${col},.95)`;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();
+      if(p.t>=1){pulse=1;sparks.push({a:Math.random()*Math.PI*2,r:R*0.2*Math.random()});ripples.push({r:R*0.5,life:1,gold:p.gold});return false;}
+      return true;
+    });
+    if(ts-lastRed>2600&&reds.length<8){injectRed();lastRed=ts;}
+    reds=reds.filter(r=>{
+      r.r+=r.v;r.life-=0.012;
+      const x=cx+Math.cos(r.a)*r.r,y=cy+Math.sin(r.a)*r.r;
+      ctx.fillStyle=`rgba(240,86,90,${Math.max(0,r.life)*.8})`;
+      ctx.beginPath();ctx.arc(x,y,1.6,0,Math.PI*2);ctx.fill();
+      return r.life>0;
+    });
+    if(!low&&ts-lastBig>3400){ripples.push({r:R*0.6,life:1,gold:true});lastBig=ts;}
+    ripples=ripples.filter(r=>{r.r+=1.6;r.life-=0.02;
+      ctx.strokeStyle=`rgba(${r.gold?"255,210,63":"126,231,196"},${Math.max(0,r.life)*.5})`;
+      ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,r.r,0,Math.PI*2);ctx.stroke();return r.life>0;});
+    ctx.save();ctx.translate(cx,cy);
+    [ {r:R*1.18,dash:[6,10],col:"63,214,230",off:rot},
+      {r:R*1.36,dash:[3,14],col:"255,210,63",off:-rot*0.7} ].forEach(o=>{
+      ctx.save();ctx.rotate(o.off);ctx.setLineDash(o.dash);ctx.strokeStyle=`rgba(${o.col},.4)`;ctx.lineWidth=1;
+      ctx.beginPath();ctx.arc(0,0,o.r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=`rgba(${o.col},.9)`;ctx.beginPath();ctx.arc(o.r,0,2,0,Math.PI*2);ctx.fill();ctx.restore();
+    });
+    ctx.save();ctx.rotate(-rot*0.5);ctx.strokeStyle="rgba(155,140,255,.35)";ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(0,0,R*1.27,0,Math.PI*2);ctx.stroke();
+    for(let i=0;i<repNodes;i++){const a=i/repNodes*Math.PI*2;
+      ctx.fillStyle="rgba(155,140,255,.85)";ctx.beginPath();ctx.arc(Math.cos(a)*R*1.27,Math.sin(a)*R*1.27,1.6,0,Math.PI*2);ctx.fill();}
+    ctx.restore();ctx.restore();
+    drawFyLines(R,ts);
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);drawCore(R);ctx.restore();
+    sparks=sparks.filter(s=>{s.r+=0.4;if(s.r>R*0.6)return false;
+      ctx.fillStyle="rgba(255,210,63,.7)";ctx.beginPath();ctx.arc(cx+Math.cos(s.a)*s.r,cy+Math.sin(s.a)*s.r,1.2,0,Math.PI*2);ctx.fill();return true;});
+  }
+  function fyLabel(p){const s=String(p).split("-");const y=s[0],m=+s[1];return (y==="2027"?"次年":"")+m+"月";}
+  function drawFyLines(R,ts){
+    if(!fyMonths.length)return;
+    const r0=R*1.12, r1=R*1.78;
+    let maxAmt=0; fyMonths.forEach(m=>{if(m.amt>maxAmt)maxAmt=m.amt;});
+    fyMonths.forEach((m,i)=>{
+      const a=-Math.PI/2+i*Math.PI/6;
+      const x0=cx+Math.cos(a)*r0,y0=cy+Math.sin(a)*r0;
+      const x1=cx+Math.cos(a)*r1,y1=cy+Math.sin(a)*r1;
+      if(m.has_data){
+        const w=1.5+7.5*(maxAmt?m.amt/maxAmt:0);
+        const g=ctx.createLinearGradient(x0,y0,x1,y1);
+        g.addColorStop(0,"rgba(63,214,230,.18)");g.addColorStop(1,"rgba(77,159,255,.8)");
+        ctx.strokeStyle=g;ctx.lineWidth=w;ctx.lineCap="round";
+        ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+        ctx.fillStyle="rgba(234,242,255,.95)";ctx.beginPath();ctx.arc(x1,y1,3,0,Math.PI*2);ctx.fill();
+        const lx=cx+Math.cos(a)*(r1+20),ly=cy+Math.sin(a)*(r1+20);
+        ctx.fillStyle="#9db4d8";ctx.font="10px Microsoft YaHei";ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillText(fyLabel(m.period),lx,ly);
+      }else{
+        ctx.strokeStyle="rgba(96,150,220,.14)";ctx.lineWidth=1;ctx.setLineDash([3,6]);
+        ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.setLineDash([]);
+      }
+    });
+    if(ts-lastFyPulse>1100&&fyPulses.length<6){fyPulses.push({i:Math.floor(Math.random()*fyMonths.length),t:0});lastFyPulse=ts;}
+    fyPulses=fyPulses.filter(pl=>{
+      pl.t+=0.018;
+      const m=fyMonths[pl.i];if(!m||!m.has_data)return false;
+      const a=-Math.PI/2+pl.i*Math.PI/6;
+      const rr=r1-(r1-r0)*pl.t;
+      const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;
+      ctx.fillStyle="rgba(126,231,196,.95)";ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fill();
+      return pl.t<1;
+    });
+  }
+  function onCanvasClick(ev){
+    if(!fyMonths.length)return;
+    const rect=canvas.getBoundingClientRect();
+    const x=ev.clientX-rect.left,y=ev.clientY-rect.top;
+    const dx=x-cx,dy=y-cy;const ang=Math.atan2(dy,dx);
+    let best=0,bd=1e9;
+    fyMonths.forEach((m,i)=>{const a=-Math.PI/2+i*Math.PI/6;let d=Math.abs(((ang-a+Math.PI*3)%(Math.PI*2))-Math.PI);if(d<bd){bd=d;best=i;}});
+    const m=fyMonths[best];
+    if(m&&m.has_data&&typeof window.__onPickMonth==="function")window.__onPickMonth(m.period);
+  }
+  function countUp(el,target){
+    if(!el)return;const dur=1100,t0=performance.now();
+    (function step(ts){const p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(step);})(t0);
+  }
+  function drawStatic(){
+    ctx.clearRect(0,0,W,H);const R=Math.min(W,H)*0.42*targetScale;
+    ctx.save();ctx.translate(cx,cy);drawCore(R);ctx.restore();
+  }
+  function start(){
+    canvas=document.getElementById("nexusCanvas");
+    if(!canvas){running=false;return;}
+    mode=readMode();
+    ctx=canvas.getContext("2d");resize();build();
+    canvas.addEventListener("click",onCanvasClick);
+    countUp(document.getElementById("nexusCount"),cnt);
+    if(mode==='off'){drawStatic();return;}
+    running=true;lastInject=0;lastRed=0;lastBig=0;raf=requestAnimationFrame(frame);
+  }
+  function stop(){running=false;cancelAnimationFrame(raf);particles=[];reds=[];sparks=[];ripples=[];fyPulses=[];if(canvas)canvas.removeEventListener("click",onCanvasClick);}
+  function setMode(m){mode=m;if(window.localStorage)localStorage.setItem('nexus_motion',m);stop();if(document.getElementById('nexusCanvas'))start();}
+  function simulateOrder(){if(!running)return;inject();} // 隔离演示：仅生成动画粒子，不改业务数据、不写数据库
+  function getMode(){return readMode();}
+  window.addEventListener("resize",()=>{if(running)resize();});
+  return {start,stop,setMode,getMode,simulateOrder};
+})();
+window.CrystalHero=window.NexusCore;
+
+function render(){
+  const d=DATA,k=DASH.kpi||{};
+  $("metaTime").textContent="数据时间 "+(d.meta?.generated_at||"-");
+  $("metaVer").textContent=d.meta?.data_version||"";
+  $("metaNote").textContent=(d.meta?.source||"")+"；"+(d.meta?.deploy||"");
+  $("tabs").innerHTML=TABS.map(t=>`<button class="${t===cur?'on':''}" onclick="setTab('${t}')">${t}</button>`).join("");
+  const v=$("view");
+  if(cur==="经营总览")v.innerHTML=viewOverview(d);
+  else if(cur==="业绩视图")v.innerHTML=viewPerf(d);
+  else if(cur==="客户视图")v.innerHTML=viewCustomers(d);
+  else if(cur==="财年画像")v.innerHTML=viewV37Profile(d);
+  else if(cur==="投标项目")v.innerHTML=viewV37Inquiry(d);
+  else if(cur==="商机视图")v.innerHTML=viewOpp(d);
+  else if(cur==="Agent监控")v.innerHTML=viewAgent(d);
+  else if(cur==="商品情报")v.innerHTML=viewProducts(d);
+  else if(cur==="主营分析")v.innerHTML=viewProfile(d);
+  else if(cur==="标讯匹配")v.innerHTML=viewTender(d);
+  else v.innerHTML=viewRisk(d);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>drawViewCharts()));
+  setTimeout(()=>{Object.values(charts).forEach(c=>{try{c.resize()}catch(e){}});},300);
+  setTimeout(()=>{try{drawViewCharts()}catch(e){}},450);
+  if(cur==="经营总览"){setTimeout(()=>{try{window.NexusCore.start()}catch(e){}},80);}else{window.NexusCore.stop();}
+}
+function setTab(t){cur=t;render()}
+
+/* ================= 01 经营总览（指挥舱首页） ================= */
+function viewOverview(d){
+  const k=DASH.kpi||{};
+  const mon=DASH.monthly||[]; const periods=mon.map(m=>m.period);
+  const top=(DASH.top_customers||[]).slice(0,10);
+  const cats=DASH.category||[]; const chan=DASH.channel||[];
+  const tasks=d.tasks||[];
+  const openAlerts=(d.alerts||[]).filter(a=>a.status&&a.status.indexOf("待核")>=0);
+  const pool=d.action_pool||[];
+  const top5=(DASH.top_customers||[]).slice(0,5);
+  const opp5=(d.opportunities||[]).slice(0,5);
+  const metaDate=(DATA.meta&&DATA.meta.generated_at||"").slice(0,10).replace(/-/g,"");
+  const briefFile=metaDate?`reports/日报_${metaDate}.md`:"";
+  const briefLink=briefFile?`<div class="row"><div>📄 <a href="${briefFile}" target="_blank" style="color:var(--cyan)">日报_${metaDate}.md</a>（中台归档 · md 原文）</div><div class="sub">看板地址：http://127.0.0.1:8899/ ｜ 同局域网：http://192.168.35.84:8899/</div></div>`:'<div class="note">当日简报尚未归档到 reports/ 目录</div>';
+  const ROLES=["00杨炒饭","01杨炒面","02杨炒粉","03杨炒饼","04杨炒蛋","05杨炒锅","06杨炒勺"];
+  const byRole={};(d.tasks||[]).forEach(t=>{(byRole[t.role]=byRole[t.role]||[]).push(t.status)});
+  const agentState=sts=>{if(sts.some(s=>s==="阻断-待授权"))return["st-block","阻断"];if(sts.some(s=>s==="进行中"))return["st-run","进行中"];if(sts.some(s=>s==="待启动"||s==="待核验"))return["st-wait","待启动"];return["st-done","已完成"];};
+  const amt=Number(k.valid_amt||0);
+  const level=amt>=8000000?"Lv.5":amt>=5000000?"Lv.4":amt>=3000000?"Lv.3":amt>=1000000?"Lv.2":"Lv.1";
+  const agents=ROLES.map(r=>{const sts=byRole[r]||[];const [cls,st]=agentState(sts);return `<div class="nx-agent"><div class="adot ${cls}"></div><div class="role">${r}</div><div class="st">${st} · ${sts.length}任务</div><div class="pulse"></div></div>`;}).join("");
+  const mini=[
+    {lab:"有效销售金额",num:fmtY(k.valid_amt),unit:"元",sub:"正向订单 · 不含红冲"},
+    {lab:"有效订单数量",num:k.valid_cnt??"-",unit:"笔",sub:"历史累计 · 正向"},
+    {lab:"成交客户数",num:k.cust_cnt??"-",unit:"户",sub:"有交易底座"},
+    {lab:"复购客户数",num:k.repurchase_cust??"-",unit:"户",sub:"复购次数 > 0"},
+    {lab:"增长机会",num:k.opp_cnt??"-",unit:"条",sub:"研究候选 · 非需求"},
+    {lab:"客单价",num:fmtY(k.aov),unit:"元/笔",sub:"金额÷有效订单"}
+  ].map(m=>`<div class="nx-mini"><div class="lab">${m.lab}</div><div class="num">${m.num}<em>${m.unit}</em></div><div class="sub">${m.sub}</div></div>`).join("");
+  const flowTop=top5.map(c=>`<div class="nx-row"><span class="nm">${esc(c.name)}</span><span class="vl">${c.amt_wan}万 · ${c.orders}笔</span></div>`).join("");
+  const flowOpp=opp5.map(o=>`<div class="nx-row"><span class="nm">${esc(o.cust_id)}</span><span class="vl">线索 · ${esc((o.demand||"").slice(0,14))}</span></div>`).join("");
+  const flowAlert=openAlerts.map(a=>`<div class="nx-row"><span class="nm nx-alert">${esc((a.type||"").slice(0,18))}</span><span class="vl">${esc(a.owner||"")}</span></div>`).join("");
+  return `<div class="nexus">
+    <div class="nx-left"><div class="nx-side-title">经营数据 · 累计口径</div>${mini}</div>
+    <div class="nx-core">
+      <canvas id="nexusCanvas"></canvas>
+      <div class="nx-hud">
+        <div class="nx-level">核心能级 ${level}</div>
+        <div class="nx-big"><span id="nexusCount">0</span><small>笔有效订单</small></div>
+        <div class="nx-cap">NEXUS CORE · 订单能量晶体</div>
+        <div class="nx-today">今日订单 — 笔 · 今日金额 — 元（实时订单通道未接入，当前展示历史累计口径）</div>
+      </div>
+      <div class="nx-orbit-stats">累计能量 ${fmtY(k.valid_amt)} 元 · 复购轨迹 ${k.repurchase_cust??"-"} 户 · 红冲 14 行独立负向事件，不计入成长</div>
+    </div>
+    <div class="nx-right">
+      <div class="nx-side-title">实时战况 · 库内最新动态</div>
+      <div class="nx-flow">
+        <div class="panel"><h3>最新成交 TOP5</h3>${flowTop||'<div class="note">暂无</div>'}</div>
+        <div class="panel"><h3>AI 发现 · 商机线索</h3>${flowOpp||'<div class="note">暂无</div>'}</div>
+        <div class="panel"><h3>待核告警（${openAlerts.length}）</h3>${flowAlert||'<div class="note">暂无待核</div>'}</div>
+      </div>
+    </div>
+  </div>
+  <div class="nx-agents">${agents}</div>
+  <div class="kpis">
+    ${kpiCard("有效销售金额",fmtY(k.valid_amt),"元 · 正向订单，不含红冲","统计范围：本批有交易订单")}
+    ${kpiCard("有效订单数量",(k.valid_cnt??"-"),"笔 · 正向订单","统计范围：本批有交易订单")}
+    ${kpiCard("成交客户数",k.cust_cnt??"-","户 · 有交易客户底座","统计范围：customers 表")}
+    ${kpiCard("客单价",fmtY(k.aov),"元/笔 · 有效金额÷有效订单","统计范围：本批有交易订单")}
+    ${kpiCard("复购客户数",k.repurchase_cust??"-","户 · 复购次数>0","统计范围：customers 表")}
+    ${kpiCard("增长机会",k.opp_cnt??"-","条 · 内部研究候选，非现有需求","统计范围：opportunities")}
+  </div>
+  <div class="panel" style="margin:14px 0"><h2>每日经营简报 <span class="hint">00 杨炒饭每日发布 · 归档于中台 reports 目录</span></h2><div class="scroll">${briefLink}</div></div>
+  <div class="grid2">
+    <div class="panel"><h2>月度销售额趋势 <span class="hint">金额 / 订单量双轴 · 缺失月份不填零</span></h2><div id="c_line" class="chart"></div></div>
+    <div class="panel"><h2>月度销售额柱状对比 <span class="hint">点击柱体查看当月概览</span></h2><div id="c_bar" class="chart"></div></div>
+  </div>
+  <div class="grid3">
+    <div class="panel"><h2>渠道销售占比（金额）</h2><div id="c_channel" class="chart sm"></div></div>
+    <div class="panel"><h2>品类销售结构（金额）</h2><div id="c_cat" class="chart sm"></div></div>
+    <div class="panel"><h2>月度订单量趋势</h2><div id="c_orders" class="chart sm"></div></div>
+  </div>
+  <div class="panel"><h2>客户销售贡献 TOP10 <span class="hint">金额(万) / 订单笔数</span></h2><div id="c_top" class="chart"></div></div>
+  <div class="grid2">
+    <div class="panel ai"><h2>AI 经营解读 <span class="hint">内部研究 · 事实来自库内订单，推断待核实</span></h2><div class="body" id="ai_body"></div></div>
+    <div class="panel"><h2>七岗 Agent 任务状态 <span class="hint">无实时心跳，仅展示台账记录</span></h2><div id="c_task" class="chart sm"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>经营异常预警（${openAlerts.length} 待核）</h2><div class="scroll">${openAlerts.map(a=>`<div class="row"><div>${esc(a.type)}</div><div class="sub">${esc(a.owner)}</div></div>`).join("")||'<div class="note">暂无待核异常</div>'}</div></div>
+    <div class="panel"><h2>优先行动池（${pool.length} 项 · 内部研究待验证）</h2><div class="scroll">${pool.slice(0,8).map(p=>`<div class="row"><div><span class="tag ${p.priority==='P1'?'t-A':'t-C'}">${esc(p.priority)}</span> ${esc(p.cust_id)}</div><div>${esc(p.opp_type||"")}</div></div>`).join("")||'<div class="note">暂无行动项</div>'}</div></div>
+  </div>`;
+}
+
+/* ---------- 首页图表绘制 ---------- */
+function drawOverview(){
+  const mon=DASH.monthly||[]; const periods=mon.map(m=>m.period);
+  const amt=mon.map(m=>m.amt), cnt=mon.map(m=>m.cnt), cust=mon.map(m=>m.cust_cnt);
+  if(!mon.length){emptyChart('c_line','暂无月度数据');return;}
+  draw('c_line',{tooltip:tip(),legend:{data:['销售额','订单量','成交客户'],textStyle:{color:'#9db4d8',fontSize:11},top:4},grid:baseGrid(),
+    xAxis:{type:'category',data:periods,axisLine:{lineStyle:{color:'rgba(96,150,220,.3)'}}},
+    yAxis:[{type:'value',axisLabel:{color:'#7d92b8'}},{type:'value',axisLabel:{color:'#7d92b8'}}],
+    series:[
+      {name:'销售额',type:'line',smooth:true,data:amt,itemStyle:{color:'#3fd6e6'},areaStyle:{opacity:.12},lineStyle:{width:2.5}},
+      {name:'订单量',type:'bar',yAxisIndex:1,data:cnt,itemStyle:{color:'#4d9fff',opacity:.7}},
+      {name:'成交客户',type:'line',smooth:true,data:cust,itemStyle:{color:'#9b8cff'}}]});
+  draw('c_bar',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:periods,axisLine:{lineStyle:{color:'rgba(96,150,220,.3)'}}},
+    yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},
+    series:[{type:'bar',data:amt,itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#3fd6e6'},{offset:1,color:'#4d9fff'}]),borderRadius:[6,6,0,0]},barWidth:'46%',
+      label:{show:true,position:'top',color:'#9db4d8',formatter:p=>fmt(p.value)}}]});
+  const chan=DASH.channel||[], cats=DASH.category||[];
+  draw('c_channel',{tooltip:{trigger:'item',backgroundColor:'rgba(10,18,32,.92)',textStyle:{color:'#e9f2ff',fontSize:11}},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',radius:['42%','68%'],data:chan.map((c,i)=>({name:c.name,value:c.amt,itemStyle:{color:PALETTE[i%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+  draw('c_cat',{tooltip:{trigger:'item',backgroundColor:'rgba(10,18,32,.92)',textStyle:{color:'#e9f2ff',fontSize:11}},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',roseType:'radius',radius:['30%','66%'],data:cats.map((c,i)=>({name:c.name,value:c.amt,itemStyle:{color:PALETTE[(i+2)%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+  draw('c_orders',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:periods,axisLine:{lineStyle:{color:'rgba(96,150,220,.3)'}}},
+    yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},
+    series:[{type:'line',smooth:true,data:cnt,itemStyle:{color:'#3ee08c'},areaStyle:{opacity:.12},lineStyle:{width:2.5}}]});
+  const top=(DASH.top_customers||[]).slice(0,10).slice().reverse();
+  draw('c_top',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'value',axisLabel:{color:'#7d92b8'}},
+    yAxis:{type:'category',data:top.map(c=>c.name),axisLabel:{color:'#cfe0ff',fontSize:10}},
+    series:[{type:'bar',data:top.map(c=>c.amt_wan),itemStyle:{color:'#9b8cff',borderRadius:[0,6,6,0]},label:{show:true,position:'right',color:'#9db4d8',formatter:p=>p.value+'万'}}]});
+  const tr=DASH.task_role||[], ts=DASH.task_status||[];
+  draw('c_task',{tooltip:{trigger:'item',backgroundColor:'rgba(10,18,32,.92)',textStyle:{color:'#e9f2ff',fontSize:11}},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',radius:['40%','66%'],data:ts.map((t,i)=>({name:t.name,value:t.value,itemStyle:{color:PALETTE[i%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+  renderAI();
+}
+
+function renderAI(){
+  const mon=DASH.monthly||[], k=DASH.kpi||{}, top=DASH.top_customers||[];
+  if(!mon.length){$("ai_body").innerHTML='<div class="note">暂无订单数据可解读</div>';return;}
+  const hi=mon.slice().sort((a,b)=>b.amt-a.amt)[0];
+  const total=mon.reduce((s,m)=>s+m.amt,0);
+  const top1=top[0], top3share=top.slice(0,3).reduce((s,c)=>s+(c.amt_wan||0),0);
+  const repRate=k.cust_cnt?Math.round(k.repurchase_cust/k.cust_cnt*100):0;
+  const orderAmtTrend = mon.length>=2 ? (mon[mon.length-1].amt-mon[0].amt) : 0;
+  const missing=['2026-07','2026-08','2026-10','2026-11'].filter(m=>!mon.find(x=>x.period===m));
+  $("ai_body").innerHTML=`<ul>
+    <li>有效销售额 <b>${fmtY(k.valid_amt)}</b> 元 / ${k.valid_cnt} 笔，成交 <b>${k.cust_cnt}</b> 户，客单价 <b>${fmtY(k.aov)}</b> 元；复购客户 <b>${k.repurchase_cust}</b> 户（占 ${repRate}%）。</li>
+    <li>金额最高月份为 <b>${hi.period}</b>（${fmtY(hi.amt)} 元 / ${hi.cnt} 笔）；${orderAmtTrend>=0?'首末月金额小幅上行':'首末月金额回落'}，需结合订单量与客户数背离判断。</li>
+    <li>客户集中度：TOP1 <b>${esc(top1?top1.name:'—')}</b> ${top1?top1.amt_wan+'万':''}，TOP3 合计约 ${top3share.toFixed(1)} 万；头部依赖与防流失需关注。</li>
+    <li>数据缺口：${missing.length?missing.join('、')+' 无订单记录，按缺失处理、不计为零销售':'无'}；商机/标讯中隔离测试数据已单独标注，未计入真实经营。</li>
+    <li class="note">以上为基于库内历史订单的内部研究解读，客户需求、预算与供货能力待 P-02/P-03 核验，未授权前不对外承诺。</li>
+  </ul>`;
+}
+
+/* ---------- 视图图表调度 ---------- */
+function drawViewCharts(){
+  Object.keys(charts).forEach(id=>{ if(!document.getElementById(id)){ charts[id].dispose(); delete charts[id]; } });
+  if(cur==="经营总览") drawOverview();
+  else if(cur==="业绩视图") drawPerf();
+  else if(cur==="客户视图") drawCustomers();
+  else if(cur==="商机视图") drawOpp();
+  else if(cur==="Agent监控") drawAgent();
+  else if(cur==="风险与决策") drawRisk();
+  else if(cur==="商品情报") drawProducts();
+  else if(cur==="标讯匹配") drawTender();
+}
+
+/* ================= 02 业绩分析视图 ================= */
+function wan2(x){return +(Number(x||0)/10000).toFixed(2);}
+function backendBlock(d){
+  const b=d.backend||{}, t=b.total||{}, mon=b.monthly||[], chan=b.channels||[];
+  if(!mon.length) return `<div class="panel"><h2>后台实取口径</h2><div class="note">暂无后台实取数据</div></div>`;
+  const kpis=[
+    {lab:"后台订单总量",num:t.cnt??"-",unit:"笔",sub:"G采通实取 · 订单级"},
+    {lab:"后台成交金额",num:wan2(t.amt),unit:"万元",sub:"下单口径 · 含在途/取消"},
+    {lab:"已完成",num:t.finished_cnt,unit:"笔",sub:wan2(t.finished_amt)+" 万元"},
+    {lab:"在途",num:t.intransit_cnt,unit:"笔",sub:wan2(t.intransit_amt)+" 万元"},
+    {lab:"已取消",num:t.canceled_cnt,unit:"笔",sub:wan2(t.canceled_amt)+" 万元"}
+  ].map(m=>`<div class="nx-mini"><div class="lab">${m.lab}</div><div class="num">${m.num}<em>${m.unit}</em></div><div class="sub">${m.sub}</div></div>`).join("");
+  const rows=mon.map(m=>`<tr><td>${esc(m.period)}</td><td class="num">${wan2(m.amt)}</td><td class="num">${m.cnt}</td><td class="num">${m.finished_cnt}</td><td class="num">${m.intransit_cnt}</td><td class="num">${m.canceled_cnt}</td></tr>`).join("");
+  return `<div class="panel" style="margin:14px 0">
+    <h2>后台实取口径 · G采通 2026-04 至今 <span class="hint">2026-12-02 重算回填 · 与台账全渠道口径并列，不相加不相减</span></h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0">${kpis}</div>
+    <div class="grid2">
+      <div class="panel"><h3>后台月度销售额（万元）/ 订单量</h3><div id="be_month" class="chart"></div></div>
+      <div class="panel"><h3>后台渠道金额对比（万元）</h3><div id="be_chan" class="chart"></div></div>
+    </div>
+    <div class="grid3">
+      <div class="panel"><h3>订单状态金额结构</h3><div id="be_status" class="chart sm"></div></div>
+      <div class="panel" style="grid-column:span 2"><h3>后台口径月度明细</h3><div class="scroll"><table><thead><tr><th>月份</th><th>金额(万)</th><th>订单笔数</th><th>完成</th><th>在途</th><th>取消</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+    </div>
+  </div>`;
+}
+function viewPerf(d){
+  const mon=DASH.monthly||[];
+  return `<div class="filters">
+    <span>年份</span><select><option>2026</option></select>
+    <span>渠道</span><select id="fChan" onchange="render()"><option value="all">全部</option>${(DASH.channel||[]).map(c=>`<option>${esc(c.name)}</option>`).join("")}</select>
+  </div>
+  ${backendBlock(d)}
+  <div class="grid2">
+    <div class="panel"><h2>月度销售额折线</h2><div id="p_amt" class="chart"></div></div>
+    <div class="panel"><h2>月度订单量折线</h2><div id="p_cnt" class="chart"></div></div>
+    <div class="panel"><h2>月度成交客户数曲线</h2><div id="p_cust" class="chart"></div></div>
+    <div class="panel"><h2>客单价趋势曲线</h2><div id="p_aov" class="chart"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>渠道销售金额对比</h2><div id="p_chan_amt" class="chart"></div></div>
+    <div class="panel"><h2>渠道订单量对比</h2><div id="p_chan_cnt" class="chart"></div></div>
+  </div>
+  <div class="panel"><h2>月度明细（金额 / 笔数 / 客户数 / 客单价）</h2><div class="scroll"><table><thead><tr><th>月份</th><th>金额(元)</th><th>订单笔数</th><th>成交客户</th><th>客单价(元)</th></tr></thead><tbody>
+    ${mon.map(m=>`<tr><td>${esc(m.period)}</td><td class="num">${m.amt.toFixed(2)}</td><td class="num">${m.cnt}</td><td class="num">${m.cust_cnt}</td><td class="num">${m.aov}</td></tr>`).join("")}
+  </tbody></table></div></div>
+  <div class="note">成本、毛利、库存未授权接入，保持空态；7-8 月等无记录月份按缺失处理，不填零、不认定下降。</div>`;
+}
+function drawBackend(){
+  const b=DATA.backend||{}, mon=b.monthly||[], chan=b.channels||[], t=b.total||{};
+  if(!mon.length){['be_month','be_chan','be_status'].forEach(i=>emptyChart(i,'暂无后台数据'));return;}
+  const p=mon.map(m=>m.period);
+  const amt=mon.map(m=>wan2(m.amt)), cnt=mon.map(m=>m.cnt);
+  draw('be_month',{tooltip:tip(),legend:{data:['销售额(万)','订单量'],textStyle:{color:'#9db4d8',fontSize:11},top:4},grid:baseGrid(),
+    xAxis:{type:'category',data:p,axisLine:{lineStyle:{color:'rgba(96,150,220,.3)'}}},
+    yAxis:[{type:'value',axisLabel:{color:'#7d92b8'}},{type:'value',axisLabel:{color:'#7d92b8'}}],
+    series:[{name:'销售额(万)',type:'bar',data:amt,itemStyle:{color:'#3fd6e6',borderRadius:[6,6,0,0]}},
+      {name:'订单量',type:'line',yAxisIndex:1,smooth:true,data:cnt,itemStyle:{color:'#9b8cff'}}]});
+  draw('be_chan',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:chan.map(c=>c.name),axisLabel:{color:'#cfe0ff',fontSize:10}},yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},
+    series:[{type:'bar',data:chan.map(c=>wan2(c.amt)),itemStyle:{color:'#4d9fff',borderRadius:[6,6,0,0]},barWidth:'42%',label:{show:true,position:'top',color:'#9db4d8',formatter:q=>q.value+'万'}}]});
+  const st=[{name:'已完成',value:wan2(t.finished_amt)},{name:'在途',value:wan2(t.intransit_amt)},{name:'已取消',value:wan2(t.canceled_amt)}];
+  draw('be_status',{tooltip:{trigger:'item'},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',radius:['42%','68%'],data:st.map((s,i)=>({name:s.name,value:s.value,itemStyle:{color:PALETTE[i%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+}
+function drawPerf(){
+  drawBackend();
+  const mon=DASH.monthly||[], p=mon.map(m=>m.period);
+  if(!mon.length){['p_amt','p_cnt','p_cust','p_aov'].forEach(i=>emptyChart(i,'暂无月度数据'));return;}
+  const line=(id,data,color,name)=>draw(id,{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:p,axisLine:{lineStyle:{color:'rgba(96,150,220,.3)'}}},yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},series:[{name:name,type:'line',smooth:true,data:data,itemStyle:{color},areaStyle:{opacity:.12},lineStyle:{width:2.5}}]});
+  line('p_amt',mon.map(m=>m.amt),'#3fd6e6','销售额');
+  line('p_cnt',mon.map(m=>m.cnt),'#4d9fff','订单量');
+  line('p_cust',mon.map(m=>m.cust_cnt),'#9b8cff','成交客户');
+  line('p_aov',mon.map(m=>m.aov),'#3ee08c','客单价');
+  const ch=DASH.channel||[];
+  draw('p_chan_amt',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:ch.map(c=>c.name),axisLabel:{color:'#cfe0ff',fontSize:10}},yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},series:[{type:'bar',data:ch.map(c=>c.amt),itemStyle:{color:'#3fd6e6',borderRadius:[6,6,0,0]},barWidth:'42%'}]});
+  draw('p_chan_cnt',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:ch.map(c=>c.name),axisLabel:{color:'#cfe0ff',fontSize:10}},yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},series:[{type:'bar',data:ch.map(c=>c.cnt),itemStyle:{color:'#9b8cff',borderRadius:[6,6,0,0]},barWidth:'42%'}]});
+}
+
+/* ================= 03 客户分析视图 ================= */
+function viewCustomers(d){
+  const rows=d.customers||[];
+  const tier=DASH.cust_tier||[];
+  const top=DASH.top_customers||[];
+  return `<div class="grid2">
+    <div class="panel"><h2>客户分层环形图</h2><div id="cu_tier" class="chart sm"></div></div>
+    <div class="panel"><h2>客户复购分布</h2><div id="cu_rep" class="chart sm"></div></div>
+  </div>
+  <div class="panel"><h2>客户销售贡献 TOP15 <span class="hint">金额(万) / 订单笔数</span></h2><div id="cu_top" class="chart"></div></div>
+  <div class="panel"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><h2>客户底座（${rows.length}）</h2><input class="search" placeholder="搜索编码 / 名称" oninput="filterCust(this.value)"></div>
+  <div class="scroll"><table id="custTable"><thead><tr><th>编码</th><th>名称</th><th>分层</th><th>金额(万)</th><th>笔数</th><th>活跃月</th><th>复购</th><th>行动优先级</th><th>风险</th><th>研究状态</th></tr></thead><tbody>
+  ${rows.map(c=>`<tr><td>${esc(c.cust_id)}</td><td>${esc(c.name)}</td><td>${tagTier(c.tier)}</td>
+    <td class="num">${c.amt_wan}</td><td class="num">${c.orders}</td><td class="num">${c.months}</td><td class="num">${c.repurchase}</td>
+    <td>${esc(c.action_priority)}</td><td>${esc(c.risk_level)}</td><td class="${stCls(c.research_status)}">${esc(c.research_status)}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+function filterCust(q){q=q.toLowerCase();document.querySelectorAll("#custTable tbody tr").forEach(tr=>{tr.style.display=tr.innerText.toLowerCase().includes(q)?"":"none"})}
+function drawCustomers(){
+  const tier=DASH.cust_tier||[], rows=DATA.customers||[];
+  draw('cu_tier',{tooltip:{trigger:'item',backgroundColor:'rgba(10,18,32,.92)',textStyle:{color:'#e9f2ff',fontSize:11}},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',radius:['42%','68%'],data:tier.map((t,i)=>({name:t.name,value:t.value,itemStyle:{color:PALETTE[i%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+  // 复购区间：0 / 1-50 / 51-100 / >100
+  const buckets=[{n:'无复购',v:0},{n:'1-50',v:0},{n:'51-100',v:0},{n:'>100',v:0}];
+  rows.forEach(c=>{const r=c.repurchase||0; if(r<=0)buckets[0].v++; else if(r<=50)buckets[1].v++; else if(r<=100)buckets[2].v++; else buckets[3].v++;});
+  draw('cu_rep',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:buckets.map(b=>b.n),axisLabel:{color:'#cfe0ff',fontSize:10}},yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},
+    series:[{type:'bar',data:buckets.map(b=>b.v),itemStyle:{color:'#4d9fff',borderRadius:[6,6,0,0]},label:{show:true,position:'top',color:'#9db4d8'}}]});
+  const top=(DASH.top_customers||[]).slice(0,15).slice().reverse();
+  draw('cu_top',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'value',axisLabel:{color:'#7d92b8'}},yAxis:{type:'category',data:top.map(c=>c.name),axisLabel:{color:'#cfe0ff',fontSize:10,formatter:n=>n.length>12?n.slice(0,12)+'…':n}},
+    series:[{type:'bar',data:top.map(c=>c.amt_wan),barWidth:'55%',itemStyle:{color:'#3fd6e6',borderRadius:[0,6,6,0]},label:{show:true,position:'right',color:'#9db4d8',formatter:p=>p.value+'万'}}]});
+}
+
+/* ================= 06 商机分析视图 ================= */
+function viewOpp(d){
+  const rows=d.opportunities||[];
+  return `<div class="panel" style="border-left:2px solid var(--yellow)"><div class="note">商机均为<b>历史行为推导的内部研究候选</b>，非现有需求；核验状态待验证、审批未进入流程。下表与图表不区分测试/真实成交，未授权前不接触客户。</div></div>
+  <div class="grid2">
+    <div class="panel"><h2>商机阶段漏斗</h2><div id="o_funnel" class="chart sm"></div></div>
+    <div class="panel"><h2>核验状态分布</h2><div id="o_verify" class="chart sm"></div></div>
+  </div>
+  <div class="panel"><h2>商机线索（${rows.length}，历史行为推导，非现有需求）</h2><div class="scroll"><table><thead><tr><th>编号</th><th>客户</th><th>需求线索</th><th>阶段</th><th>核验状态</th><th>责任岗</th><th>下一步</th><th>审批</th></tr></thead><tbody>
+  ${rows.map(o=>`<tr><td>${esc(o.opp_id)}</td><td>${esc(o.cust_id)}</td><td>${esc(o.demand)}</td>
+    <td>${esc(o.stage)}</td><td class="${stCls(o.verify_status)}">${esc(o.verify_status)}</td><td>${esc(o.owner_role)}</td>
+    <td>${esc(o.next_task)}</td><td class="${stCls(o.approval_status)}">${esc(o.approval_status)}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+function drawOpp(){
+  const stage=DASH.opp_stage||[], verify=DASH.opp_verify||[];
+  if(stage.length<=1){emptyChart('o_funnel','当前商机均处于「线索」阶段，漏斗暂为单阶段');}
+  else draw('o_funnel',{tooltip:{trigger:'item'},series:[{type:'funnel',data:stage.map((s,i)=>({name:s.name,value:s.value,itemStyle:{color:PALETTE[i%PALETTE.length]}}))}]});
+  draw('o_verify',{tooltip:{trigger:'item',backgroundColor:'rgba(10,18,32,.92)',textStyle:{color:'#e9f2ff',fontSize:11}},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',radius:['42%','68%'],data:verify.map((v,i)=>({name:v.name,value:v.value,itemStyle:{color:PALETTE[i%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+}
+
+/* ================= 07 Agent 监控视图 ================= */
+function viewAgent(d){
+  const rows=d.tasks||[];
+  return `<div class="note">本环境无真实实时心跳，视图展示最近任务记录与更新时间，不虚构在线状态。</div>
+  <div class="grid2">
+    <div class="panel"><h2>各岗位任务数量</h2><div id="ag_role" class="chart sm"></div></div>
+    <div class="panel"><h2>任务状态分布</h2><div id="ag_status" class="chart sm"></div></div>
+  </div>
+  <div class="panel"><h2>Agent 任务台账</h2><div class="scroll"><table><thead><tr><th>任务</th><th>岗位</th><th>标题</th><th>状态</th><th>结果回填</th><th>关联客户</th><th>更新时间</th></tr></thead><tbody>
+  ${rows.map(t=>`<tr><td>${esc(t.task_id)}</td><td>${esc(t.role)}</td><td>${esc(t.title)}</td>
+    <td class="${stCls(t.status)}">${esc(t.status)}</td><td>${esc(t.result)}</td><td>${esc(t.related_cust)}</td><td>${esc(t.updated_at||t.created_at)}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+function drawAgent(){
+  const role=DASH.task_role||[], st=DASH.task_status||[];
+  draw('ag_role',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:role.map(r=>r.name),axisLabel:{color:'#cfe0ff',fontSize:10,rotate:20}},yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},
+    series:[{type:'bar',data:role.map(r=>r.value),itemStyle:{color:'#9b8cff',borderRadius:[6,6,0,0]},label:{show:true,position:'top',color:'#9db4d8'}}]});
+  draw('ag_status',{tooltip:{trigger:'item',backgroundColor:'rgba(10,18,32,.92)',textStyle:{color:'#e9f2ff',fontSize:11}},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',radius:['42%','68%'],data:st.map((s,i)=>({name:s.name,value:s.value,itemStyle:{color:PALETTE[i%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+}
+
+/* ================= 08 风险与决策视图 ================= */
+function viewRisk(d){
+  const al=(d.alerts||[]), ap=(d.approvals||[]), sk=(d.sku_checks||[]), bl=(d.cards||[]).filter(c=>c.blocker);
+  const k=DASH.kpi||{};
+  return `<div class="kpis">
+    ${kpiCard("待核异常",k.alert_open,"条 · 见下方告警")}
+    ${kpiCard("待审批",k.approval_pending,"项 · 未授权执行")}
+    ${kpiCard("待核验商品",k.check_pending,"项 · 无证据不认定可供货")}
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>风险状态分布</h2><div id="rk_status" class="chart sm"></div></div>
+    <div class="panel"><h2>待核验 / 待审批 / 阻断计数</h2><div id="rk_cnt" class="chart sm"></div></div>
+  </div>
+  <div class="panel"><h2>数据异常与风险告警</h2><div class="scroll"><table><thead><tr><th>编号</th><th>类型</th><th>描述</th><th>责任岗</th><th>状态</th><th>裁决依据</th></tr></thead><tbody>
+  ${al.map(a=>`<tr><td>${esc(a.alert_id)}</td><td>${esc(a.type)}</td><td>${esc(a.description)}</td><td>${esc(a.owner)}</td><td class="${stCls(a.status)}">${esc(a.status)}</td><td>${esc(a.ruling)}</td></tr>`).join("")}
+  </tbody></table></div></div>
+  <div class="panel"><h2>行动卡阻断与核验状态</h2><div class="scroll"><table><thead><tr><th>卡</th><th>客户</th><th>状态</th><th>阻断原因</th><th>商品核验</th><th>主体核验</th><th>审批</th></tr></thead><tbody>
+  ${bl.map(c=>`<tr><td>${esc(c.card_id)}</td><td>${esc(c.cust_id)}</td><td>${esc(c.status)}</td><td>${esc(c.blocker)}</td><td>${esc(c.product_check)}</td><td>${esc(c.entity_check)}</td><td>${esc(c.approval_status)}</td></tr>`).join("")}
+  </tbody></table></div></div>
+  <div class="grid2">
+    <div class="panel"><h2>商品 / SKU 核验准备</h2><div class="scroll"><table><thead><tr><th>编号</th><th>品类</th><th>SKU</th><th>状态</th><th>证据</th><th>授权</th></tr></thead><tbody>
+    ${sk.map(s=>`<tr><td>${esc(s.check_id)}</td><td>${esc(s.category)}</td><td>${esc(s.sku)}</td><td class="${stCls(s.status)}">${esc(s.status)}</td><td>${esc(s.evidence)}</td><td>${esc(s.auth_status)}</td></tr>`).join("")}
+    </tbody></table></div></div>
+    <div class="panel"><h2>审批待办</h2><div class="scroll"><table><thead><tr><th>编号</th><th>事项</th><th>授权范围</th><th>状态</th><th>责任岗</th><th>回执</th></tr></thead><tbody>
+    ${ap.map(a=>`<tr><td>${esc(a.apr_id)}</td><td>${esc(a.obj)}</td><td>${esc(a.action)}</td><td class="${stCls(a.status)}">${esc(a.status)}</td><td>${esc(a.approver)}</td><td>${esc(a.receipt)}</td></tr>`).join("")}
+    </tbody></table></div></div>
+  </div>`;
+}
+function drawRisk(){
+  const st=DASH.alert_status||[], k=DASH.kpi||{};
+  draw('rk_status',{tooltip:{trigger:'item',backgroundColor:'rgba(10,18,32,.92)',textStyle:{color:'#e9f2ff',fontSize:11}},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',radius:['42%','68%'],data:st.map((s,i)=>({name:s.name,value:s.value,itemStyle:{color:PALETTE[i%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+  draw('rk_cnt',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:['待核验','待审批','待核异常'],axisLabel:{color:'#cfe0ff',fontSize:10}},yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},
+    series:[{type:'bar',data:[k.check_pending,k.approval_pending,k.alert_open],itemStyle:{color:'#ffd23f',borderRadius:[6,6,0,0]},label:{show:true,position:'top',color:'#9db4d8'}}]});
+}
+
+/* ================= 09 商品情报视图 ================= */
+function viewProducts(d){
+  const stats=d.product_stats||[], oppRows=d.opp_products||[];
+  const structs=d.customer_structure||[];
+  const sc={}; structs.forEach(x=>{const k=x.struct_type||"未知";sc[k]=(sc[k]||0)+1;});
+  const cat=DASH.category||[];
+  return `<div class="panel" style="border-left:2px solid var(--yellow)"><div class="note">订单表无商品名称/SKU/规格/品牌/数量字段，本轮为<b>品类级</b>分析；金额=正向订单金额（不含红冲），<b>不等于利润</b>，缺成本数据不计毛利；月度趋势仅覆盖真实有数据月份，缺失月份不填零。</div></div>
+  <div class="grid2">
+    <div class="panel"><h2>品类销售金额（柱状）</h2><div id="pr_cat" class="chart sm"></div></div>
+    <div class="panel"><h2>品类金额占比（环形）</h2><div id="pr_share" class="chart sm"></div></div>
+  </div>
+  <div class="panel"><h2>品类销售排行榜（金额 / 订单 / 客户 / 复购 / 占比）</h2><div class="scroll"><table><thead><tr><th>品类（一级/二级）</th><th>业务方向</th><th>金额</th><th>订单数</th><th>购买客户</th><th>复购客户</th><th>金额占比</th><th>客户覆盖</th></tr></thead><tbody>
+  ${stats.map(p=>`<tr><td>${esc(p.l1)} / ${esc(p.l2)}</td><td>${esc((d.category_dict||[]).find(x=>x.cat_key===p.stat_key)?.biz_direction||"其他")}</td>
+    <td class="num">${fmt(p.amt)}</td><td class="num">${p.order_cnt}</td><td class="num">${p.cust_cnt}</td><td class="num">${p.repeat_cust_cnt}</td>
+    <td class="num">${((p.amt_share||0)*100).toFixed(1)}%</td><td class="num">${((p.cust_coverage||0)*100).toFixed(1)}%</td></tr>`).join("")}
+  </tbody></table></div></div>
+  <div class="panel"><h2>客户采购结构分布</h2><div class="scroll">${Object.entries(sc).map(([k,v])=>`<div class="row"><div>${esc(k)}</div><div class="num">${v}户</div></div>`).join("")||'<div class="note">无数据</div>'}</div></div>
+  <div class="panel"><h2>商品机会候选（V3.6 · 结构较窄高复购重筛，${oppRows.length} 户）</h2><div class="scroll"><table><thead><tr><th>客户</th><th>已购品类</th><th>笔数</th><th>复购</th><th>金额(元)</th><th>候选拓展品类</th><th>证据等级</th><th>供货状态</th><th>风险</th></tr></thead><tbody>
+  ${oppRows.map(p=>`<tr><td>${esc(p.cust_id)}</td><td>${esc(p.existing_l1)} / ${esc(p.existing_l2)}</td><td class="num">${p.order_cnt}</td><td class="num">${p.repurchase}</td>
+    <td class="num">${Number(p.amt||0).toFixed(2)}</td><td>${esc(p.candidate_cat)}</td><td>${esc(p.evidence_level)}</td><td>${esc(p.supply_status)}</td><td>${esc(p.risk)}</td></tr>`).join("")}
+  </tbody></table></div></div>
+  <div class="note">增长候选（交叉采购方向）为内部经营假设，未经客户确认，不认定为真实需求；商品供货能力待 P-03 核验。</div>`;
+}
+function drawProducts(){
+  const cat=DASH.category||[];
+  draw('pr_cat',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:cat.map(c=>c.name),axisLabel:{color:'#cfe0ff',fontSize:10,rotate:18}},yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},
+    series:[{type:'bar',data:cat.map(c=>c.amt),itemStyle:{color:'#3fd6e6',borderRadius:[6,6,0,0]},barWidth:'46%'}]});
+  draw('pr_share',{tooltip:{trigger:'item',backgroundColor:'rgba(10,18,32,.92)',textStyle:{color:'#e9f2ff',fontSize:11}},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',radius:['42%','68%'],data:cat.map((c,i)=>({name:c.name,value:c.amt,itemStyle:{color:PALETTE[i%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+}
+
+/* ================= 10 主营分析视图 ================= */
+function viewProfile(d){
+  const prof=d.customer_profile||[];
+  const prov={}; prof.forEach(p=>{const k=p.province||"未知";prov[k]=(prov[k]||0)+1;});
+  const rows=prof.map(p=>`<tr>
+    <td>${esc(p.cust_id)}</td><td>${esc((d.customers||[]).find(c=>c.cust_id===p.cust_id)?.name||"")}</td>
+    <td>${esc(p.province)} / ${esc(p.city)}</td><td>${esc(p.industry)}</td><td>${esc(p.main_business)}</td>
+    <td>${esc(p.keywords)}</td><td>${esc(p.fact_note)}</td><td>${esc(p.inference_note)}</td>
+    <td>${esc(p.hypothesis_note)}</td><td class="${stCls(p.verify_status)}">${esc(p.verify_status)}</td></tr>`).join("");
+  return `<div class="panel" style="border-left:2px solid var(--yellow)"><div class="note">未获公开资料检索授权：企业主营/行业/注册地址均标<b>未知</b>，未伪造；地区由名称地名线索推断，主体未核验。事实=历史订单；推断=名称/品类弱线索；假设=潜在方向；未知=未获取项。</div></div>
+  <div class="panel"><h2>省份分布（推断口径）</h2><div class="scroll">${Object.entries(prov).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><div>${esc(k)}</div><div class="num">${v}户</div></div>`).join("")||'<div class="note">无地区数据</div>'}</div></div>
+  <div class="panel"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><h2>客户主营与采购关联（${prof.length}）</h2><input class="search" placeholder="搜索编码 / 名称 / 地区" oninput="filterProf(this.value)"></div>
+  <div class="scroll"><table id="profTable"><thead><tr><th>编码</th><th>名称</th><th>地区(推断)</th><th>行业</th><th>主营</th><th>采购品类</th><th>事实(历史采购)</th><th>推断</th><th>潜在假设</th><th>核验状态</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function filterProf(q){q=q.toLowerCase();document.querySelectorAll("#profTable tbody tr").forEach(tr=>{tr.style.display=tr.innerText.toLowerCase().includes(q)?"":"none"})}
+
+/* ================= 12 标讯匹配视图 ================= */
+function viewTender(d){
+  const tend=d.tenders||[], mat=d.tender_matches||[], nameMap={}; (d.customers||[]).forEach(c=>nameMap[c.cust_id]=c.name);
+  const ruleRows=(d.rule_versions||[]).map(r=>`<tr>
+    <td><span class="tag ${r.status==='现行'?'t-A':'t-D'}">${esc(r.version)}</span> ${esc(r.status)}</td>
+    <td>${esc(r.rule_scope)}</td><td>${esc(r.m1_rule)}</td><td>${esc(r.m2_rule)}</td><td>${esc(r.m3_rule)}</td><td>${esc(r.m0_rule)}</td>
+    <td>${esc(r.weights)}</td><td>${esc(r.degrade_rule)}</td><td>${esc(r.change_note)}</td><td>${esc(r.supersedes||"—")}</td></tr>`).join("");
+  const poolRows=(d.action_pool||[]).map(p=>`<tr>
+    <td>${esc(p.pool_id)}</td><td><span class="tag ${p.priority==='P1'?'t-A':'t-C'}">${esc(p.priority)}</span></td>
+    <td>${esc(p.cust_id)} ${esc(nameMap[p.cust_id]||"")}</td><td>${esc(p.opp_type)}</td><td>${esc(p.evidence)}</td>
+    <td>${esc(p.hypothesis)}</td><td>${esc(p.risk)}</td><td>${esc(p.next_action)}</td><td>${esc(p.owner_role)}</td>
+    <td>${esc(p.status)}</td><td>${esc(p.blocker)}</td><td>${esc(p.exit_condition)}</td></tr>`).join("");
+  const mRows=mat.map(m=>{const rv=m.review_level||m.match_level;return `<tr>
+    <td>${esc(m.match_id)}</td><td>${esc(m.tender_id)}</td><td>${esc(m.cust_id)} ${esc(nameMap[m.cust_id]||"")}</td>
+    <td><span class="tag ${lvlCls[rv]||""}">${esc(rv)}</span>${m.review_level&&m.review_level!==m.match_level?`<div class="note">初版 ${esc(m.match_level)}</div>`:""}</td>
+    <td>${esc(m.review_note||m.reason)}</td><td>${esc(m.risk)}</td><td>${esc(m.supply_status)}</td><td>${esc(m.entity_status)}</td>
+    <td>${esc(m.next_action)}</td><td>${esc(m.status)}</td></tr>`}).join("");
+  const tRows=tend.map(t=>`<tr>
+    <td>${esc(t.tender_id)}</td><td>${esc(t.title)}</td><td>${esc(t.buyer)}</td><td>${esc(t.province)} / ${esc(t.city)}</td>
+    <td>${esc(t.category_l1)} / ${esc(t.category_l2)}</td><td>${esc(t.budget)}</td><td>${esc(t.deadline)}</td><td>${esc(t.source)}</td>
+    <td class="${stCls(t.verify_status)}">${esc(t.verify_status)}</td></tr>`).join("");
+  return `<div class="panel" style="border-left:2px solid var(--red)"><div class="note"><span class="flag">隔离测试数据</span> 本轮未获 P-04 公开检索授权，标讯均为 <b>is_test=1 隔离测试数据</b>，非真实公告、不计入商机统计。匹配等级 M1/M2/M3/M0 <b>不代表真实需求、客户授权、可投标或客户必然参与</b>；未授权前不接触客户、不报价、不投标。</div></div>
+  <div class="grid2">
+    <div class="panel"><h2>匹配等级分布（隔离测试）</h2><div id="td_level" class="chart sm"></div></div>
+    <div class="panel"><h2>等级匹配数量</h2><div id="td_bar" class="chart sm"></div></div>
+  </div>
+  <div class="panel"><h2>优先行动池（${(d.action_pool||[]).length} 项，内部研究待验证）</h2><div class="scroll"><table><thead><tr><th>编号</th><th>优先级</th><th>客户</th><th>机会类型</th><th>证据</th><th>经营假设</th><th>风险</th><th>下一步内部行动</th><th>责任岗</th><th>状态</th><th>阻断</th><th>退出条件</th></tr></thead><tbody>${poolRows}</tbody></table></div></div>
+  <div class="panel"><h2>匹配规则版本（v1.0 归档 / v1.1 现行）</h2><div class="scroll"><table><thead><tr><th>版本</th><th>适用范围</th><th>M1</th><th>M2</th><th>M3</th><th>M0</th><th>权重</th><th>降级规则</th><th>变更说明</th><th>替代</th></tr></thead><tbody>${ruleRows}</tbody></table></div></div>
+  <div class="panel"><h2>标讯列表（${tend.length}，隔离测试）</h2><div class="scroll"><table><thead><tr><th>编号</th><th>标题</th><th>采购单位</th><th>地区</th><th>品类</th><th>预算</th><th>截止</th><th>来源</th><th>核验状态</th></tr></thead><tbody>${tRows}</tbody></table></div></div>
+  <div class="panel"><h2>客户匹配记录（${mat.length}，复核等级按 v1.1）</h2><div class="scroll"><table><thead><tr><th>匹配ID</th><th>标讯</th><th>客户</th><th>复核等级</th><th>匹配依据/复核说明</th><th>风险</th><th>供货状态</th><th>主体状态</th><th>下一步内部动作</th><th>状态</th></tr></thead><tbody>${mRows}</tbody></table></div></div>`;
+}
+const lvlCls={M1:"t-A",M2:"t-B",M3:"t-C",M0:"t-D"};
+function drawTender(){
+  const lv=DASH.match_level||[];
+  draw('td_level',{tooltip:{trigger:'item',backgroundColor:'rgba(10,18,32,.92)',textStyle:{color:'#e9f2ff',fontSize:11}},legend:{bottom:0,textStyle:{color:'#9db4d8',fontSize:10}},
+    series:[{type:'pie',radius:['42%','68%'],data:lv.map((m,i)=>({name:m.name,value:m.value,itemStyle:{color:PALETTE[i%PALETTE.length]}})),label:{color:'#cfe0ff',fontSize:10}}]});
+  draw('td_bar',{tooltip:tip(),grid:baseGrid(),xAxis:{type:'category',data:lv.map(m=>m.name),axisLabel:{color:'#cfe0ff'}},yAxis:{type:'value',axisLabel:{color:'#7d92b8'}},
+    series:[{type:'bar',data:lv.map(m=>m.value),itemStyle:{color:'#4d9fff',borderRadius:[6,6,0,0]},label:{show:true,position:'top',color:'#9db4d8'}}]});
+}
+
+/* ================= V3.7 财年画像 / 投标项目 ================= */
+const parseJ=s=>{try{return JSON.parse(s||"[]")}catch(e){return []}};
+let inqFilter="all";
+function setInqFilter(f){inqFilter=f;render()}
+const catCls={纸品办公:"t-A",工程物资:"t-C",办公设备:"t-B",其他:"t-D"};
+
+function viewV37Profile(d){
+  const s=d.v37_summary||{}, prof=d.v37_profile||[], inq=d.v37_inquiry||[];
+  const longN=inq.filter(x=>x.days_left!==null&&x.days_left>5).length;
+  const maxAmt=Math.max(...(s.monthly||[]).map(x=>x.amt),1);
+  const monRows=(s.monthly||[]).map(m=>`<div class="row"><div>${esc(m.period)}</div><div style="flex:1"><div class="bar"><i style="width:${(m.amt/maxAmt*100).toFixed(1)}%"></i></div></div><div class="num">${fmt(m.amt)} / ${m.cnt}笔</div></div>`).join("");
+  const catRows=Object.entries(s.cats||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><div>${esc(k)}</div><div class="num">${v}行</div></div>`).join("");
+  const rows=prof.map(p=>{
+    const cats=parseJ(p.cats_json); const top=parseJ(p.top_skus_json); const brands=parseJ(p.paper_brands_json);
+    const mainCat=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0]?.[0]||"—";
+    const skuRows=top.slice(0,6).map(x=>`<div class="row"><div style="flex:1">${esc(x[0])}</div><div class="num">×${x[1]}</div></div>`).join("");
+    const brandTxt=brands.length?brands.map(b=>`${esc(b[0])}×${b[1]}`).join("、"):"—";
+    const mon=parseJ(p.monthly_json); const monMax=Math.max(...Object.values(mon),1);
+    const monDetail=Object.entries(mon).sort().map(([k,v])=>`<div class="row"><div>${k}</div><div style="flex:1"><div class="bar"><i style="width:${(v/monMax*100).toFixed(1)}%"></i></div></div><div class="num">${fmt(v)}</div></div>`).join("");
+    return `<tr>
+      <td>${esc(p.cust_id)}</td><td>${esc(p.name)}</td><td>${esc(p.region||"—")}</td>
+      <td class="num">${p.fy_order_cnt}</td><td class="num">${fmt(p.fy_order_amt)}</td>
+      <td class="num">${p.copy_rows?`<span class="tag t-A">复印${p.copy_rows}</span>`:"<span class='tag t-D'>0</span>"}</td>
+      <td>${esc(mainCat)}</td><td><span class="tag t-B">${esc(p.strategy_tag)}</span></td>
+      <td><button onclick="toggleProf('${p.cust_id}')">展开详情</button></td></tr>
+    <tr id="pd-${p.cust_id}" style="display:none;background:rgba(63,214,230,.05)">
+      <td colspan="9"><div class="grid2">
+        <div><h2 style="font-size:12px;margin-bottom:6px">月度业绩（JD 订单级，元）</h2>${monDetail||'<div class="note">无月度数据</div>'}</div>
+        <div><h2 style="font-size:12px;margin-bottom:6px">采购品类构成（商品行）</h2>${Object.entries(cats).map(([k,v])=>`<div class="row"><div>${esc(k)}</div><div class="num">${v}行</div></div>`).join("")}</div>
+      </div>
+      <div class="grid2" style="margin-top:8px">
+        <div><h2 style="font-size:12px;margin-bottom:6px">高频 SKU TOP</h2>${skuRows||'<div class="note">无明细</div>'}</div>
+        <div><h2 style="font-size:12px;margin-bottom:6px">纸品品牌 / 策略建议</h2>
+          <div class="row"><div>纸品品牌</div><div>${brandTxt}</div></div>
+          <div class="note" style="margin-top:6px">${esc(p.strategy_note)}</div></div>
+      </div></td></tr>`;
+  }).join("");
+  return `<div class="panel" style="border-left:2px solid var(--cyan)"><div class="note">口径：财年起点 2026-04-01，数据来自 G采通后台抓取；JD 金额按订单去重，品类/纸品按商品行。JW 军网渠道主体字段弱，暂按渠道归集、不强行归户。策略标签与建议为内部经营假设，未经客户确认；未授权前不报价、不承诺供货。</div></div>
+  <div class="kpis">
+    ${kpiCard("归户客户",prof.length,"JD 可匹配中台")}
+    ${kpiCard("JD 订单",(s.jd||{}).cnt,"笔 · 订单级")}
+    ${kpiCard("JD 金额",fmt((s.jd||{}).amt),"元，不含红冲")}
+    ${kpiCard("JW 渠道订单",(s.jw||{}).cnt,"笔 · 待归户")}
+    ${kpiCard("JW 渠道金额",fmt((s.jw||{}).amt),"元")}
+    ${kpiCard("纸品采购行",s.paper_rows,"含复印/打印/凭证/绘图")}
+    ${kpiCard(">5天项目",longN,"平台询比单")}
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>财年月度趋势（全渠道订单级）</h2>${monRows}</div>
+    <div class="panel"><h2>品类行分布</h2>${catRows}</div>
+  </div>
+  <div class="panel"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><h2>客户财年画像（${prof.length}，点击展开全年业绩与品类）</h2><input class="search" placeholder="搜索编码 / 名称" oninput="filterProf37(this.value)"></div>
+  <div class="scroll"><table id="prof37Table"><thead><tr><th>编码</th><th>名称</th><th>地区</th><th>订单</th><th>金额</th><th>复印纸行</th><th>主导品类</th><th>策略标签</th><th>详情</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function toggleProf(cid){const tr=document.getElementById("pd-"+cid);if(tr)tr.style.display=tr.style.display==="none"?"":"none"}
+function filterProf37(q){q=q.toLowerCase();document.querySelectorAll("#prof37Table tbody tr:not([id^=pd-])").forEach(tr=>{tr.style.display=tr.innerText.toLowerCase().includes(q)?"":"none"})}
+
+function viewV37Inquiry(d){
+  const list=d.v37_inquiry||[], mat=d.v37_match||[];
+  let rows=list;
+  if(inqFilter==="long")rows=list.filter(x=>x.days_left!==null&&x.days_left>5);
+  if(inqFilter==="paper")rows=list.filter(x=>x.paper_flag===1);
+  const nameMap={};(d.customers||[]).forEach(c=>nameMap[c.cust_id]=c.name);
+  const tRows=rows.map(t=>`<tr>
+    <td>${esc(t.no)}</td><td>${esc(t.name)}</td><td>${esc(t.buyer)}</td><td>${esc(t.province||"—")}</td>
+    <td><span class="tag ${catCls[t.cat_key]||"t-D"}">${esc(t.cat_key)}</span></td>
+    <td class="num">${t.budget?Number(t.budget).toFixed(0):"—"}</td><td>${esc(t.deadline)}</td>
+    <td class="num">${t.days_left===null?"—":(t.days_left+"天")}</td>
+    <td>${t.paper_flag?`<span class="tag t-A">纸品</span>`:"—"}</td><td>${esc(t.contact)} ${esc(t.phone)}</td></tr>`).join("");
+  const mRows=mat.map(m=>`<tr>
+    <td>${esc(m.match_id)}</td><td>${esc(m.inq_id)}</td>
+    <td>${m.cust_id?esc(m.cust_id)+" "+esc(nameMap[m.cust_id]||""):"—"}</td>
+    <td><span class="tag ${lvlCls[m.match_level]||"t-D"}">${esc(m.match_level)}</span></td>
+    <td>${esc(m.reason)}</td><td>${esc(m.note)}</td><td class="${stCls(m.status)}">${esc(m.status)}</td></tr>`).join("");
+  const longN=list.filter(x=>x.days_left!==null&&x.days_left>5).length;
+  const paperN=list.filter(x=>x.paper_flag===1).length;
+  return `<div class="panel" style="border-left:2px solid var(--red)"><div class="note"><b>合规与口径：</b>本轮未获 P-04 公开检索授权，仅覆盖平台内进行中询比单；匹配等级 M1/M2/M3/M0 <b>不代表真实需求、客户授权或可投标</b>，未授权前不接触客户、不报价、不投标。截止 >5 天按剩余天数 &gt;5（基准日 2026-11-29）。</div></div>
+  <div class="kpis">
+    ${kpiCard("进行中询比单",list.length,"平台内")}
+    ${kpiCard("截止>5天",longN,"工程物资/其他为主")}
+    ${kpiCard("纸品办公项目",paperN,"本轮 0 条")}
+    ${kpiCard("匹配记录",mat.length,"含阻断留痕")}
+  </div>
+  <div class="tabs">
+    <button class="${inqFilter==="all"?"on":""}" onclick="setInqFilter('all')">全部 ${list.length}</button>
+    <button class="${inqFilter==="long"?"on":""}" onclick="setInqFilter('long')">>5天 ${longN}</button>
+    <button class="${inqFilter==="paper"?"on":""}" onclick="setInqFilter('paper')">纸品 ${paperN}</button>
+  </div>
+  <div class="panel"><h2>询比项目清单（${rows.length}）</h2><div class="scroll"><table><thead><tr><th>编号</th><th>项目名称</th><th>采购单位</th><th>地区</th><th>品类</th><th>预算</th><th>截止时间</th><th>剩余</th><th>纸品</th><th>联系</th></tr></thead><tbody>${tRows}</tbody></table></div></div>
+  <div class="panel"><h2>项目-客户匹配记录（${mat.length}）</h2><div class="scroll"><table><thead><tr><th>匹配ID</th><th>项目</th><th>客户</th><th>等级</th><th>匹配依据</th><th>备注</th><th>状态</th></tr></thead><tbody>${mRows}</tbody></table></div></div>`;
+}
+
+function reloadData(manual){
+  const s=document.createElement("script");
+  s.src="data/data.js?t="+Date.now();
+  s.onload=()=>{DATA=window.SNAPSHOT||DATA;DASH=DATA.dash||DASH;render();if(manual)flash("已刷新到最新中台数据");};
+  s.onerror=()=>flash("data.js 加载失败，请确认脚本已由数据层导出");
+  document.head.appendChild(s);
+}
+function flash(msg){const n=document.createElement("div");n.className="note";n.textContent=msg;$("view").prepend(n);setTimeout(()=>n.remove(),2600)}
+(function initMotion(){
+  const btn=$("motionBtn");if(!btn||!window.NexusCore)return;
+  const labels={full:"完整",low:"精简",off:"关闭"};
+  const sync=()=>{btn.textContent="动效："+(labels[window.NexusCore.getMode()]||"完整");};
+  btn.onclick=()=>{const order=["full","low","off"];const m=window.NexusCore.getMode();const next=order[(order.indexOf(m)+1)%order.length];window.NexusCore.setMode(next);sync();};
+  sync();
+})();
+render();
+setInterval(()=>reloadData(false),30000);
+
+/* ===== 财年月线 · 月详情弹窗 ===== */
+function openMonthModal(period){
+  const mon=(DATA.fy_monthly||[]).find(m=>m.period===period);
+  if(!mon)return;
+  $("mmTitle").textContent=`${period} · 财年月度业绩`;
+  const kpis=[
+    {lab:"成交金额",num:fmtY(mon.amt),sub:"元 · 后台下单口径"},
+    {lab:"订单笔数",num:mon.cnt,sub:"笔"},
+    {lab:"已完成",num:mon.finished_cnt,sub:fmtY(mon.finished_amt)+" 元"},
+    {lab:"在途",num:mon.intransit_cnt,sub:fmtY(mon.intransit_amt)+" 元"},
+    {lab:"已取消",num:mon.canceled_cnt,sub:fmtY(mon.canceled_amt)+" 元"}
+  ].map(k=>`<div class="mkpi"><div class="lab">${k.lab}</div><div class="num">${k.num}</div><div class="sub">${k.sub}</div></div>`).join("");
+  $("mmKpis").innerHTML=kpis;
+  const rows=(DATA.fy_month_customers||{})[period]||[];
+  if(!rows.length){
+    $("mmBody").innerHTML='<div class="note">该月暂无订单客户明细（待后台订单明细回填）。</div>';
+  }else{
+    const tr=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td class="num">${fmtY(r.amt)}</td><td class="num">${r.cnt}</td><td>${r.repurchase==null?"—":r.repurchase}</td><td>${esc(r.main_products||"—")}</td><td>${r.risk_tags?`<span class="tag">${esc(r.risk_tags)}</span>`:"—"}</td></tr>`).join("");
+    $("mmBody").innerHTML=`<div class="scroll" style="max-height:380px"><table><thead><tr><th>#</th><th>客户</th><th>金额(元)</th><th>笔数</th><th>复购</th><th>主营</th><th>风险标签</th></tr></thead><tbody>${tr}</tbody></table></div>`;
+  }
+  $("mmNote").textContent="口径：月度金额/笔数来自 G采通后台实取订单级口径；客户排行来自 v37 订单明细按客户聚合，与后台口径并列、不相加相减。成本/毛利/库存未授权接入。";
+  $("monthModal").classList.add("show");
+}
+function closeMonthModal(){$("monthModal").classList.remove("show");}
+window.__onPickMonth=openMonthModal;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMonthModal();});
+
+
+
+
+
+
+</script>
+<div class="modal-mask" id="monthModal" onclick="if(event.target===this)closeMonthModal()">
+  <div class="modal">
+    <div class="modal-head"><h2 id="mmTitle"></h2><button class="modal-close" onclick="closeMonthModal()">关闭</button></div>
+    <div class="modal-kpis" id="mmKpis"></div>
+    <div id="mmBody"></div>
+    <div class="note" id="mmNote"></div>
+  </div>
+</div>
+</body>
+</html>

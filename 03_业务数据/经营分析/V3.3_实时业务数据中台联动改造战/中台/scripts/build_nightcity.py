@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""把中台真实数据（只读 ops.db + 现有 snapshot.json）转换为 nightcity-os 数据契约的
+snapshot.json / fy.json，再调用 build.py 注入单文件看板。
+口径纪律：
+- 只读数据库，不写业务表；成本/毛利/库存保持空态；不展示标讯联系人/电话。
+- 红冲（负金额）单独统计，不计入正向；未覆盖月份不填 0、不造客户。
+- 两套口径（v37 去重整单 / orders 交易明细 / backend 后台实取）并列，不相加。
+"""
+import json, os, re, sqlite3, subprocess, sys
+from collections import Counter, defaultdict
+
+ROOT = r'D:\makeleagreatagain\03_业务数据\经营分析\V3.3_实时业务数据中台联动改造战\中台'
+DB = ROOT + r'\data\ops.db'
+SNAP = ROOT + r'\data\snapshot.json'
+NC = ROOT + r'\nightcity'
+DATA = NC + r'\data'
+os.makedirs(DATA, exist_ok=True)
+
+snap = json.load(open(SNAP, encoding='utf-8'))
+con = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
+con.row_factory = sqlite3.Row
+
+# ---------- 只读取数：orders 负金额（红冲）按月、品类笔数 ----------
+neg_by_period = defaultdict(lambda: {"amt": 0.0, "rows": 0})
+cat_cnt = Counter()
+for r in con.execute("SELECT period, product_l1, amt FROM orders"):
+    p = r["period"] or "未知"
+    if r["amt"] is not None and r["amt"] < 0:
+        neg_by_period[p]["amt"] += r["amt"]
+        neg_by_period[p]["rows"] += 1
+    cat_cnt[r["product_l1"] or "未知"] += 1
+
+# v37_orders 按 客户+月 取首末日期（去重 order_code）
+first_last = {}
+seen = set()
+for r in con.execute("SELECT order_code, customer_name, period, order_date FROM v37_orders"):
+    oc = r["order_code"]
+    if oc in seen:
+        continue
+    seen.add(oc)
+    name = r["customer_name"] or "未署名客户"
+    p = r["period"] or "未知"
+    d = r["order_date"] or ""
+    k = (name, p)
+    if k not in first_last:
+        first_last[k] = [d, d]
+    else:
+        if d and d < first_last[k][0]:
+            first_last[k][0] = d
+        if d and d > first_last[k][1]:
+            first_last[k][1] = d
+con.close()
+
+# ---------- 客户：分层 / 省份 ----------
+prof_by_id = {p["cust_id"]: p for p in snap["customer_profile"]}
+cust = []
+tier = Counter()
+for c in snap["customers"]:
+    t = c["tier"] or "D"
+    tier[t] += 1
+    prof = prof_by_id.get(c["cust_id"], {})
+    cust.append({
+        "n": c["name"],
+        "t": t,
+        "a": round(c["amt_wan"] or 0, 2),
+        "o": c["orders"] or 0,
+        "p": prof.get("province") or "未知",
+        "r": c["risk_level"] or "低",
+    })
+
+# ---------- 渠道 / 产品线 ----------
+channel = [{"name": ch["name"], "cnt": ch["cnt"], "amt": round(ch["amt"], 2)}
+           for ch in snap["dash"]["channel"]]
+category = [{"name": cat["name"], "amt": round(cat["amt"], 2),
+             "cnt": cat_cnt.get(cat["name"], 0)}
+            for cat in snap["dash"]["category"]]
+
+# ---------- 标讯 feed（剥离联系人/电话） ----------
+feed = []
+prov_cnt = Counter()
+inq_cat = Counter()
+for q in snap["v37_inquiry"]:
+    prov = q.get("province") or "未知"
+    cat = q.get("cat_key") or "其他"
+    feed.append({
+        "n": q.get("name") or "未命名标讯",
+        "b": q.get("buyer") or "未知采购单位",
+        "p": prov,
+        "bg": round(q.get("budget") or 0, 2),
+        "dl": q.get("days_left") if q.get("days_left") is not None else 0,
+        "c": cat,
+        "t": (q.get("pub") or "")[5:16],
+    })
+    prov_cnt[prov] += 1
+    inq_cat[cat] += 1
+inq_prov = [[p, n] for p, n in prov_cnt.most_common(10)]
+inq_cat_list = [{"name": k, "value": v} for k, v in inq_cat.most_common()]
+
+# ---------- 匹配等级 / 商机 ----------
+match_cnt = Counter(m["match_level"] for m in snap["v37_match"])
+match = [{"name": k, "value": v} for k, v in sorted(match_cnt.items())]
+opp_cnt = Counter(o["stage"] or "线索" for o in snap["opportunities"])
+opp = [{"name": k, "value": v} for k, v in opp_cnt.most_common()]
+
+# ---------- 七岗任务：状态归一 ----------
+STATUS_MAP = {
+    "已完成": "已完成",
+    "进行中": "进行中",
+    "跟踪中": "进行中",
+    "阻断": "阻断-待授权",
+    "阻断-待授权": "阻断-待授权",
+}
+roles = defaultdict(Counter)
+for t in snap["tasks"]:
+    role = (t["role"] or "未知").split("/")[0]
+    st = STATUS_MAP.get(t["status"], "待启动")
+    roles[role][st] += 1
+roles_out = {r: dict(c) for r, c in sorted(roles.items())}
+
+# ---------- 告警 / 台账日志 ----------
+alerts = [{"id": a["alert_id"], "t": a["type"], "o": a["owner"], "s": a["status"]}
+          for a in snap["alerts"]]
+log = []
+for a in sorted(snap["audit_log"], key=lambda x: x["log_id"], reverse=True)[:120]:
+    log.append({
+        "id": str(a["log_id"]),
+        "tb": a["table_name"],
+        "ch": a["change_type"],
+        "t": (a.get("after_summary") or a.get("before_summary") or "")[:60],
+    })
+
+k = snap["dash"]["kpi"]
+D = {
+    "meta": {
+        "generated_at": snap["meta"]["generated_at"],
+        "data_version": snap["meta"]["data_version"],
+        "source": snap["meta"]["source"],
+        "deploy": snap["meta"]["deploy"],
+    },
+    "gen": snap["meta"]["generated_at"],
+    "kpi": {
+        "valid_amt": k["valid_amt"], "valid_cnt": k["valid_cnt"],
+        "cust_cnt": k["cust_cnt"], "aov": k["aov"],
+        "repurchase_cust": k["repurchase_cust"],
+        "approval_pending": k["approval_pending"],
+        "check_pending": k["check_pending"], "alert_open": k["alert_open"],
+        "opp_cnt": k["opp_cnt"], "card_cnt": k["card_cnt"],
+    },
+    "monthly": snap["dash"]["monthly"],
+    "backend": snap["backend"],
+    "channel": channel,
+    "category": category,
+    "tier": [{"name": t, "value": n} for t, n in sorted(tier.items())],
+    "cust": cust,
+    "v37m": snap["v37_summary"]["monthly"],
+    "v37cats": snap["v37_summary"]["cats"],
+    "jd": snap["v37_summary"]["jd"],
+    "jw": snap["v37_summary"]["jw"],
+    "feed": feed,
+    "inq_n": len(feed),
+    "inq_prov": inq_prov,
+    "inq_cat": inq_cat_list,
+    "match": match,
+    "opp": opp,
+    "roles": roles_out,
+    "alerts": alerts,
+    "log": log,
+}
+
+# ---------- fy.json：财年 12 个月（4月→次年3月） ----------
+FY_PERIODS = []
+for i in range(12):
+    m = 4 + i; yy = 2026
+    if m > 12:
+        m -= 12; yy += 1
+    FY_PERIODS.append(f"{yy}-{m:02d}")
+LABEL = {p: f"{int(p[5:7])}月" for p in FY_PERIODS}
+
+mc = snap["fy_month_customers"]
+PROD_RE = re.compile(r"^(.+?)\s+([\d.]+)\s*$")
+
+def parse_products(main_products):
+    """'G采通 111.12、后保物资 5.68'（万元）→ [[品类, 元], ...]"""
+    out = []
+    if not main_products:
+        return out
+    for part in str(main_products).split("、"):
+        part = part.strip()
+        m = PROD_RE.match(part)
+        if m:
+            out.append([m.group(1).strip(), round(float(m.group(2)) * 10000, 2)])
+    return out
+
+months = []
+fy_positive = 0.0
+fy_negative = 0.0
+fy_neg_rows = 0
+fy_cust_names = set()
+
+for p in FY_PERIODS:
+    rows_c = mc.get(p)
+    if not rows_c:
+        months.append({"key": p, "label": LABEL[p], "status": "uncovered",
+                       "positive": 0, "customerCount": 0, "negRows": 0,
+                       "negative": 0, "products": [], "customers": []})
+        continue
+    customers = []
+    prod_agg = defaultdict(float)
+    positive = 0.0
+    for g in rows_c:
+        v = round(g["amt"], 2)
+        positive += v
+        fy_cust_names.add(g["name"])
+        pr = parse_products(g.get("main_products"))
+        for label, val in pr:
+            prod_agg[label] += val
+        fl = first_last.get((g["name"], p), ["", ""])
+        customers.append({
+            "n": g["name"], "v": v, "rows": g["cnt"],
+            "first": fl[0], "last": fl[1], "pr": pr,
+        })
+    customers.sort(key=lambda x: -x["v"])
+    products = [{"label": k, "value": round(v, 2)} for k, v in
+                sorted(prod_agg.items(), key=lambda kv: -kv[1])]
+    neg = neg_by_period.get(p, {"amt": 0.0, "rows": 0})
+    fy_positive += positive
+    fy_negative += neg["amt"]
+    fy_neg_rows += neg["rows"]
+    months.append({
+        "key": p, "label": LABEL[p], "status": "data",
+        "positive": round(positive, 2), "customerCount": len(customers),
+        "negRows": neg["rows"], "negative": round(neg["amt"], 2),
+        "products": products, "customers": customers,
+    })
+
+FY = {
+    "fiscalYear": "FY26",
+    "sourceCutoff": "2026-12-02",
+    "positive": round(fy_positive, 2),
+    "negative": round(fy_negative, 2),
+    "net": round(fy_positive + fy_negative, 2),
+    "negativeRows": fy_neg_rows,
+    "customerCount": len(fy_cust_names),
+    "months": months,
+}
+
+json.dump(D, open(DATA + r"\snapshot.json", "w", encoding="utf-8"),
+          ensure_ascii=False, indent=1)
+json.dump(FY, open(DATA + r"\fy.json", "w", encoding="utf-8"),
+          ensure_ascii=False, indent=1)
+
+print("D: cust", len(D["cust"]), "feed", len(D["feed"]), "roles", len(D["roles"]),
+      "alerts", len(D["alerts"]), "log", len(D["log"]))
+print("FY: positive", FY["positive"], "negative", FY["negative"],
+      "net", FY["net"], "negRows", FY["negativeRows"], "cust", FY["customerCount"])
+for m in months:
+    print(" ", m["key"], m["status"], m["positive"], m["customerCount"],
+          "neg", m["negative"], m["negRows"])
+
+# ---------- 调 build.py 注入单文件 ----------
+r = subprocess.run([sys.executable, "build.py",
+                     "--snap", "data/snapshot.json",
+                     "--fy", "data/fy.json",
+                     "--out", "dist/index.html"],
+                    cwd=NC, capture_output=True, text=True, encoding="utf-8")
+print(r.stdout.strip())
+if r.returncode != 0:
+    print(r.stderr)
+    sys.exit(1)
+
+# ---------- 同步为中台默认首页（/ 入口）；旧版留存 legacy.html ----------
+import shutil
+shutil.copyfile(NC + r"\dist\index.html", ROOT + r"\index.html")
+print("default index.html synced <- nightcity/dist/index.html")

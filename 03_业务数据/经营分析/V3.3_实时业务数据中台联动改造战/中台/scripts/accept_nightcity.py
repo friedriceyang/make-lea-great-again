@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""nightcity 新看板无头验收：10 标签切换 + 月份节点弹窗 + 省份点击；收集 console 报错、横向滚动。"""
+import io, sys, os, json
+from playwright.sync_api import sync_playwright
+
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+URL = 'http://127.0.0.1:8899/nightcity/dist/index.html'
+SHOT = r'D:\makeleagreatagain\03_业务数据\经营分析\V3.3_实时业务数据中台联动改造战\中台\nightcity\verify'
+os.makedirs(SHOT, exist_ok=True)
+
+TABS = [['ov', '经营总览'], ['perf', '业绩视图'], ['cust', '客户视图'], ['bid', '投标项目'],
+        ['opp', '商机视图'], ['agent', 'Agent监控'], ['risk', '风险与决策'], ['goods', '商品情报'],
+        ['main', '主营分析'], ['match', '标讯匹配']]
+
+errors, warnings, page_errors = [], [], []
+report = []
+
+CHROME = r'C:\Users\LEA\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe'
+with sync_playwright() as p:
+    br = p.chromium.launch(headless=True, executable_path=CHROME)
+    pg = br.new_page(viewport={'width': 1440, 'height': 900})
+    pg.on('console', lambda m: (errors.append(m.text) if m.type == 'error'
+           else warnings.append(m.text) if m.type == 'warning' else None))
+    pg.on('pageerror', lambda e: page_errors.append(str(e)))
+    pg.goto(URL, wait_until='networkidle')
+    pg.wait_for_timeout(800)
+
+    for key, label in TABS:
+        pg.click(f'.tab[data-k="{key}"]')
+        pg.wait_for_timeout(350)
+        sw = pg.evaluate('document.documentElement.scrollWidth')
+        iw = pg.evaluate('window.innerWidth')
+        text_len = pg.evaluate('document.getElementById("view").innerText.length')
+        rows = pg.eval_on_selector_all('#view table tr', 'els=>els.length')
+        report.append({'tab': key, 'label': label, 'scrollWidth': sw, 'innerWidth': iw,
+                        'hscroll': sw > iw, 'text': text_len, 'table_rows': rows})
+        pg.screenshot(path=os.path.join(SHOT, f'{key}.png'))
+
+    # 月份节点弹窗（回总览页）
+    pg.click('.tab[data-k="ov"]')
+    pg.wait_for_timeout(500)
+    nodes = pg.eval_on_selector_all('.node', 'els=>els.length')
+    report.append({'stage_nodes': nodes})
+    if nodes:
+        pg.click('.node.data >> nth=0')
+        pg.wait_for_timeout(300)
+        mdl_open = pg.evaluate("document.getElementById('mdl').classList.contains('open')")
+        mtitle = pg.text_content('#mT')
+        mrows = pg.eval_on_selector_all('#mB table tr', 'e=>e.length')
+        report.append({'modal_open': mdl_open, 'modal_title': mtitle, 'modal_rows': mrows})
+        pg.screenshot(path=os.path.join(SHOT, 'month_modal.png'))
+        pg.click('#mX')
+        pg.wait_for_timeout(200)
+
+    # 省份点击：找有成交的 path，JS 派发 click（避免被 svg 容器拦截命中）
+    clicked = pg.evaluate("""()=>{const ps=[...document.querySelectorAll('#msvg path[data-n]')];const hit=ps.find(p=>p.getAttribute('fill')!=='#1a1a26');if(hit){hit.dispatchEvent(new MouseEvent('click',{bubbles:true}));return hit.dataset.n}return null}""")
+    pg.wait_for_timeout(300)
+    side = pg.text_content('#mside') if clicked else ''
+    report.append({'province_clicked': clicked, 'side_text_len': len(side or '')})
+    pg.screenshot(path=os.path.join(SHOT, 'province.png'))
+
+    # 390 窄屏复测总览
+    br2 = p.chromium.launch(headless=True, executable_path=CHROME)
+    pg2 = br2.new_page(viewport={'width': 390, 'height': 844})
+    errs2 = []
+    pg2.on('pageerror', lambda e: errs2.append(str(e)))
+    pg2.goto(URL, wait_until='networkidle')
+    pg2.wait_for_timeout(600)
+    sw2 = pg2.evaluate('document.documentElement.scrollWidth')
+    report.append({'mobile390': {'scrollWidth': sw2, 'hscroll': sw2 > 390, 'pageerrors': errs2}})
+    pg2.screenshot(path=os.path.join(SHOT, 'mobile390.png'))
+    br2.close()
+    br.close()
+
+print(json.dumps(report, ensure_ascii=False, indent=1))
+print('\nconsole errors:', len(errors))
+for e in errors: print('  E:', e[:200])
+print('pageerrors:', len(page_errors))
+for e in page_errors: print('  PE:', e[:200])
+print('warnings:', len(warnings))
+for w in warnings[:5]: print('  W:', w[:160])

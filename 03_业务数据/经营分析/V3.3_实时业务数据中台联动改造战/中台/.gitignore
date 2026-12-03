@@ -1,0 +1,27 @@
+# ---- 浏览器 profile / 缓存 / 临时 ----
+_v36prof0/
+.tmp/
+.workbuddy/
+Thumbs.db
+.DS_Store
+*.log
+
+# ---- 历史备份（不入库，本地留存） ----
+backup/
+*.bak
+*.bak_*
+
+# ---- 数据库与数据库备份（业务库不纳入版本控制，单独备份） ----
+data/*.db
+data/*.db.*
+
+# ---- 历史截图 / 验收截图 ----
+data/*.png
+nightcity/verify/
+reports/fy_lines_v1/
+
+# ---- 旧版遗留数据脚本 ----
+data/data.js
+
+# ---- 可复跑生成的头像素材（见 scripts/make_avatar.py） ----
+nightcity/data/avatar.b64

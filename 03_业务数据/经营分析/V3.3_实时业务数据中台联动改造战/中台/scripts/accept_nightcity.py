@@ -117,6 +117,12 @@ with sync_playwright() as p:
     opp_filtered = pg.eval_on_selector_all('#otab tr', 'els=>els.length')
     report.append({'opp_rows': opp_rows, 'opp_filtered': opp_filtered})
 
+    # 主营品类体系：明细表行数
+    pg.click('.tab[data-k="main"]')
+    pg.wait_for_timeout(300)
+    cat_rows = pg.eval_on_selector_all('.view table tbody tr', 'els=>els.length')
+    report.append({'cat_rows': cat_rows})
+
     # 390 窄屏复测总览
     br2 = p.chromium.launch(headless=True, executable_path=CHROME)
     pg2 = br2.new_page(viewport={'width': 390, 'height': 844})

@@ -65,6 +65,33 @@ concentration = {
     "total_amt": round(_tot_dedup, 2),
     "top5_pct": round(sum(ranked[:5]) / _tot_dedup * 100, 1) if _tot_dedup else 0,
 }
+
+# ---------- 主营品类：统计 / 方向映射 / 月度趋势（品类粒度；无 SKU/品牌/价格/库存来源） ----------
+cat_stats = [{
+    "l1": r["l1"], "l2": r["l2"],
+    "amt": round(r["amt"] or 0, 2),
+    "order_cnt": r["order_cnt"] or 0, "cust_cnt": r["cust_cnt"] or 0,
+    "repeat_cust_cnt": r["repeat_cust_cnt"] or 0,
+    "amt_share": round((r["amt_share"] or 0) * 100, 1),
+    "order_share": round((r["order_share"] or 0) * 100, 1),
+    "cust_coverage": round((r["cust_coverage"] or 0) * 100, 1),
+    "completeness": r["completeness"] or "", "caliber": r["caliber"] or "",
+} for r in con.execute("SELECT * FROM product_stats ORDER BY amt DESC")]
+cat_dict = [{
+    "l1": r["l1"], "l2": r["l2"],
+    "biz": r["biz_direction"] or "", "basis": r["mapping_basis"] or "",
+    "conf": r["confidence"] or "", "note": r["note"] or "",
+} for r in con.execute("SELECT * FROM category_dict")]
+cat_month = [{
+    "period": r["period"], "l1": r["l1"], "l2": r["l2"],
+    "amt": round(r["amt"] or 0, 2), "order_cnt": r["order_cnt"] or 0,
+} for r in con.execute("SELECT * FROM category_month ORDER BY period, amt DESC")]
+_dict_by_key = {(d["l1"], d["l2"]): d for d in cat_dict}
+for s in cat_stats:
+    d = _dict_by_key.get((s["l1"], s["l2"]), {})
+    s["biz"] = d.get("biz", "")
+    s["conf"] = d.get("conf", "")
+
 con.close()
 
 # ---------- 客户：分层 / 省份 / 档案六板块字段（台账口径，待主体核验） ----------
@@ -238,6 +265,9 @@ D = {
     "match": match,
     "opp": opp,
     "opp_list": opp_list,
+    "cat_stats": cat_stats,
+    "cat_dict": cat_dict,
+    "cat_month": cat_month,
     "roles": roles_out,
     "alerts": alerts,
     "approvals": approvals,

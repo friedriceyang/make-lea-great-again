@@ -223,7 +223,9 @@ P.main=()=>{const cats=['G采通','后保物资','B采通'],cc=['#00f0ff','#fcee
  const sh=D.category[0].amt/D.category.reduce((a,c)=>a+c.amt,0)*100;
  return {h:`<div class="grid g3">${kpi('G采通占比',sh.toFixed(1),'%','快照口径 · 主营核心')+kpi('产品线',D.category.length,'条','G / B / 后保 / 行业 …','c')+kpi('渠道',D.channel.length,'个','委托订单 / B店 / EAS','pp')}</div>
  <div class="grid g21">${panel('财年各月产品线结构','交易明细口径 · 万元',s+`<div class="lg">${['G采通','后保物资','B采通','其他'].map((l,j)=>`<span><i style="background:${cc[j]||'#8a5cff'}"></i>${l}</span>`).join('')}</div>`)}
- ${panel('产品线占比','快照口径',donut(D.category.map((c,k)=>({l:c.name,v:c.amt/1e4,c:PAL[k%6]})),{u:'万元',c:(D.category.reduce((a,c)=>a+c.amt,0)/1e4).toFixed(0)}),'pp')}</div>`}};
+ ${panel('产品线占比','快照口径',donut(D.category.map((c,k)=>({l:c.name,v:c.amt/1e4,c:PAL[k%6]})),{u:'万元',c:(D.category.reduce((a,c)=>a+c.amt,0)/1e4).toFixed(0)}),'pp')}
+ <div class="note"><b>口径：</b>品类金额为正向订单金额（不含红冲冲抵），非利润；无成本数据不计毛利。仅品类级统计，商品名 / SKU / 规格 / 品牌 / 数量 / 价格 / 库存 / 供货周期 / 供应商暂无来源，留空待商品主数据补全；方向映射置信度多为「低」，未核实前不作为供货承诺。</div>
+ ${panel('品类体系明细','共 '+D.cat_stats.length+' 类 · 按金额排序',table([['品类'],['方向映射'],['金额（万）','r'],['笔数','r'],['客户','r'],['复购','r'],['覆盖率','r'],['置信度'],['定位']],D.cat_stats.map(s=>{const tag=s.amt_share>=20?'核心':s.amt_share>=5?'主力':'观察';return `<tr><td><b>${esc(s.l1)}</b> / ${esc(s.l2)}</td><td>${esc(s.biz)||'—'}</td><td class="r">${(s.amt/1e4).toFixed(1)}</td><td class="r">${s.order_cnt}</td><td class="r">${s.cust_cnt}</td><td class="r">${s.repeat_cust_cnt}</td><td class="r">${s.cust_coverage}%</td><td><span class="tag" style="color:${s.conf==='中'?'var(--g)':'var(--dim)'}">${esc(s.conf)||'—'}</span></td><td><span class="tag ${tag==='核心'?'tg-b':tag==='主力'?'tg-g':'tg-r'}">${tag}</span></td></tr>`})))}</div>`}};
 P.match=()=>{const mc={M1:'#fcee0a',M2:'#00f0ff',M3:'#8a5cff'};return {h:feedTick()+`<div class="grid g3">${panel('匹配等级','标讯 × 客户能力',donut(D.match.map(x=>({l:x.name,v:x.value,c:mc[x.name]})),{u:'MATCHED'}),'c')}
  ${panel('标讯品类','全部 '+D.inq_n+' 条',donut(D.inq_cat.map((x,k)=>({l:x.name,v:x.value,c:PAL[k+2]})),{u:'INQUIRIES'}),'m')}
  ${panel('省份 TOP10','标讯数',hbars(D.inq_prov.map(p=>({l:p[0],v:p[1],c:'#ff2a6d'}))))}</div>

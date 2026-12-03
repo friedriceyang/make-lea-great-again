@@ -26,6 +26,9 @@
 | log | [{id,tb,ch,t}] | 台账变更日志 |
 | jd / jw | {cnt,amt} | 京东慧采 / 军网汇总 |
 | v37cats | {品类:订单数} | 商品大类 |
+| cat_stats | [{l1,l2,amt,order_cnt,cust_cnt,repeat_cust_cnt,amt_share,order_share,cust_coverage,completeness,caliber,biz,conf}] | 品类体系明细：金额/笔数/客户数/复购客户/金额·笔数·客户覆盖率/方向映射/映射置信度。金额为正向订单金额（不含红冲冲抵），非利润；仅品类粒度，无 SKU/品牌/价格/库存/供货周期/供应商来源。 |
+| cat_dict | [{l1,l2,biz,basis,conf,note}] | 品类→业务方向映射字典：依据、置信度、备注。置信度多为低，未核实前不作为供货承诺。 |
+| cat_month | [{period,l1,l2,amt,order_cnt}] | 分品类月度金额与笔数（仅覆盖有记录月份）。 |
 
 ## data/fy.json（财年交易明细，页面里叫 `FY`）
 顶层：fiscalYear, sourceCutoff, positive, negative, net, negativeRows, customerCount（金额单位元）。

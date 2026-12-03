@@ -17,6 +17,7 @@
 | feed | [{n,b,p,bg,dl,c,t}] | 标讯：项目名、采购单位、省份、预算(元)、剩余天数、品类、时间。**不要放联系人/电话** |
 | inq_n / inq_prov / inq_cat | int / [[省,数]] / [{name,value}] | 标讯总数、省份TOP10、品类 |
 | match | [{name:"M1",value}] | 标讯匹配等级 |
+| match_reason | [{inq,level,status,geo,cat,hist,reason,note,src,at}] | 匹配可解释明细：标讯/等级/状态/地域·品类·历史采购三维度/理由/备注/来源/时间。本批全 M0（19 不匹配、1 阻断）；隔离测试 tender_matches 不计真实经营。 |
 | opp | [{name:"线索",value}] | 商机池阶段计数 |
 | opp_list | [{id,cust,demand,budget,risk,owner,next,src,date,verify,approval}] | 商机线索明细：需求/预算/风险/负责人/下一步/来源/日期/核验状态/审批状态。无证据链接 URL 不造数；线索均待验证、未进入审批流程。 |
 | roles | {岗位名:{状态:数}} | 状态取 已完成/进行中/待启动/阻断-待授权 |

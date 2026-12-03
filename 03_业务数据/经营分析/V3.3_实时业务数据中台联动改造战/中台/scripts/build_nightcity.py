@@ -176,6 +176,14 @@ opp_list = [{
     "approval": o.get("approval_status", ""),
 } for o in snap["opportunities"]]
 
+match_reason = [{
+    "inq": m.get("inq_id", ""), "level": m.get("match_level", ""),
+    "status": m.get("status", ""), "geo": m.get("dim_geo", ""),
+    "cat": m.get("dim_category", ""), "hist": m.get("dim_history", ""),
+    "reason": m.get("reason", ""), "note": m.get("note", ""),
+    "src": m.get("source", ""), "at": (m.get("matched_at") or "")[:16],
+} for m in snap["v37_match"]]
+
 # ---------- 七岗任务：状态归一 ----------
 STATUS_MAP = {
     "已完成": "已完成",
@@ -263,6 +271,7 @@ D = {
     "inq_prov": inq_prov,
     "inq_cat": inq_cat_list,
     "match": match,
+    "match_reason": match_reason,
     "opp": opp,
     "opp_list": opp_list,
     "cat_stats": cat_stats,

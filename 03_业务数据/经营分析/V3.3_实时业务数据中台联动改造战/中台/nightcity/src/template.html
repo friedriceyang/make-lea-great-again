@@ -229,7 +229,9 @@ P.main=()=>{const cats=['G采通','后保物资','B采通'],cc=['#00f0ff','#fcee
 P.match=()=>{const mc={M1:'#fcee0a',M2:'#00f0ff',M3:'#8a5cff'};return {h:feedTick()+`<div class="grid g3">${panel('匹配等级','标讯 × 客户能力',donut(D.match.map(x=>({l:x.name,v:x.value,c:mc[x.name]})),{u:'MATCHED'}),'c')}
  ${panel('标讯品类','全部 '+D.inq_n+' 条',donut(D.inq_cat.map((x,k)=>({l:x.name,v:x.value,c:PAL[k+2]})),{u:'INQUIRIES'}),'m')}
  ${panel('省份 TOP10','标讯数',hbars(D.inq_prov.map(p=>({l:p[0],v:p[1],c:'#ff2a6d'}))))}</div>
- ${panel('最新匹配池','预算 TOP 12 · 最新标讯',table([['项目'],['省份'],['预算（元）','r'],['剩余','r']],D.feed.slice().sort((a,b)=>b.bg-a.bg).slice(0,12).map(x=>`<tr><td title="${esc(x.n)}">${esc(x.n)}</td><td>${esc(x.p)}</td><td class="r">${n0(Math.round(x.bg))}</td><td class="r"><span class="tag ${dlTag(x.dl)}">${x.dl} 天</span></td></tr>`)))}`}};
+ ${panel('最新匹配池','预算 TOP 12 · 最新标讯',table([['项目'],['省份'],['预算（元）','r'],['剩余','r']],D.feed.slice().sort((a,b)=>b.bg-a.bg).slice(0,12).map(x=>`<tr><td title="${esc(x.n)}">${esc(x.n)}</td><td>${esc(x.p)}</td><td class="r">${n0(Math.round(x.bg))}</td><td class="r"><span class="tag ${dlTag(x.dl)}">${x.dl} 天</span></td></tr>`)))}
+ ${panel('匹配理由明细','共 '+D.match_reason.length+' 条 · 地域/品类/历史三维度可解释',`<div id="mreason">${table([['标讯'],['地域'],['品类'],['历史采购'],['等级'],['状态'],['匹配理由'],['备注']],D.match_reason.map(m=>`<tr><td>${esc(m.inq).slice(5)}</td><td>${esc(m.geo)||'—'}</td><td>${esc(m.cat)||'—'}</td><td>${esc(m.hist)||'—'}</td><td><span class="tag">${esc(m.level)}</span></td><td><span class="tag ${m.status==='阻断'?'tg-o':'tg-r'}">${esc(m.status)}</span></td><td title="${esc(m.reason)}">${esc(m.reason).slice(0,30)}</td><td title="${esc(m.note)}">${esc(m.note).slice(0,24)}</td></tr>`))}</div>`)}
+ <div class="note"><b>口径：</b>本批为平台询比单与现有客户能力的内部匹配结论；不匹配 / 阻断项不纳入投标候选。隔离测试标讯（tender_matches 全 is_test=1）不计入真实经营；外部公开标讯检索受 P-04 授权阻断，待授权后补充。理由与维度来自订单与名称推断，未核实前不代表真实需求、授权或可投标。</div>`}};
 
 /* ---- 能量晶体 ---- */
 const TH=[1e6,3e6,5e6,8e6],LN=['侦察','班组','连队','营部','军团'],LV=a=>a<TH[0]?1:a<TH[1]?2:a<TH[2]?3:a<TH[3]?4:5,FM=FY.months,MAXP=Math.max(...FM.map(m=>m.positive||0),1),PEAK=fyData.reduce((a,b)=>b.positive>a.positive?b:a,fyData[0]);

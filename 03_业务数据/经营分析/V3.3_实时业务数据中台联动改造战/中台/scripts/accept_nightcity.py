@@ -123,6 +123,12 @@ with sync_playwright() as p:
     cat_rows = pg.eval_on_selector_all('.view table tbody tr', 'els=>els.length')
     report.append({'cat_rows': cat_rows})
 
+    # 标讯匹配理由明细：行数与状态标签
+    pg.click('.tab[data-k="match"]')
+    pg.wait_for_timeout(300)
+    reason_rows = pg.eval_on_selector_all('#mreason tbody tr', 'els=>els.length')
+    report.append({'match_reason_rows': reason_rows})
+
     # 390 窄屏复测总览
     br2 = p.chromium.launch(headless=True, executable_path=CHROME)
     pg2 = br2.new_page(viewport={'width': 390, 'height': 844})

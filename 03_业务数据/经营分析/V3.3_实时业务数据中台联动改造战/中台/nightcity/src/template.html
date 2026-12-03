@@ -70,6 +70,7 @@ td{padding:7px 10px;border-bottom:1px solid #1b1b29;white-space:nowrap;max-width
 .alert{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #262638}.alert .id{font:700 18px var(--hd);color:var(--m)}.alert .o{font:11px var(--mono);color:var(--dim);margin-top:2px}
 .rk{border:1px solid var(--line);border-left:3px solid var(--m);padding:10px 12px;margin-bottom:10px;background:rgba(10,10,18,.4)}.rk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.rk-head .id{font:700 15px var(--hd);color:var(--m)}.rk-head .at{margin-left:auto;font:11px var(--mono);color:var(--dim)}.rk .tt{font-weight:700;font-size:13px;margin:3px 0}.rk .dd{font-size:12px;color:#c8c8d8;margin:4px 0}.rk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:6px}.rk-grid .f{font:11px var(--mono)}.rk-grid .f b{color:var(--dim);font-weight:400;margin-right:5px}.rk-grid .f span{color:#c8c8d8}.rk .rul{margin-top:6px;font-size:11px var(--mono);color:var(--o);border-top:1px dashed #262638;padding-top:6px}.rk.appr{border-left-color:var(--c)}.rk.appr .rk-head .id{color:var(--c)}
 .fun{display:flex;flex-direction:column;gap:6px;align-items:center}.fun div{height:54px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:16px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,22px 100%);color:#000}.fun small{font:12px var(--mono);font-weight:400}
+.al{display:flex;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px dashed #20202f}.al .at{flex:0 0 78px;color:var(--dim);font:11px var(--mono)}.al .t{color:#c8c8d8}.al.dim{color:var(--dim)}.al-wrap{margin-top:8px;max-height:180px;overflow:auto}
 .mchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .mchips button{background:#0a0a12;border:1px solid var(--line);padding:3px 12px;font:12px var(--mono);color:var(--dim)}.mchips button.on{border-color:var(--y);color:var(--y)}
 .mwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:14px}@media(max-width:860px){.mwrap{grid-template-columns:1fr}}
@@ -184,12 +185,21 @@ P.opp=()=>{const m=Object.fromEntries(D.match.map(x=>[x.name,x.value])),mt=D.mat
  return {h:`<div class="grid g3">${kpi('公开标讯',D.inq_n,'条','已入库')+kpi('已匹配',mt,'条','M1 '+m.M1+' · M2 '+m.M2+' · M3 '+m.M3,'c')+kpi('线索',lead,'条','商机池','m')}</div>
  <div class="grid g2">${panel('商机漏斗','数据库口径 · 未接入赢单 / 金额预测',`<div class="fun">${[['公开标讯',D.inq_n,'#8a5cff','100%'],['已匹配',mt,'#00f0ff',Math.max(34,mt/D.inq_n*100+34)+'%'],['线索',lead,'#fcee0a',Math.max(26,lead/D.inq_n*100+26)+'%']].map(([l,v,c,w])=>`<div style="background:${c};width:${w}">${l}<small>${v}</small></div>`).join('')}</div><div class="note"><b>转化：</b>标讯→匹配 ${(mt/D.inq_n*100).toFixed(1)}% · 匹配→线索 ${(lead/mt*100).toFixed(1)}%。赢单 / 预计金额尚未接入，不做估算。</div>`,'c')}
  ${panel('预算规模 TOP10 省份','最新 '+D.feed.length+' 条标讯合计 · 万元',hbars(top.map(([p,v])=>({l:p,v,t:wan(v),c:'#fcee0a'}))))}</div>`}};
-P.agent=()=>{const SC={'已完成':'#39ff88','进行中':'#00f0ff','待启动':'#fcee0a','阻断-待授权':'#ff2a6d'};const roles=Object.entries(D.roles);
+P.agent=()=>{const SC={'已完成':'#39ff88','进行中':'#00f0ff','待启动':'#fcee0a','阻断-待授权':'#ff2a6d'};
+ const ORDER=['00杨炒饭','01杨炒面','02杨炒粉','03杨炒饼','04杨炒蛋','05杨炒锅','06杨炒勺'];
+ const roles=Object.entries(D.roles);
  let tot=0,done=0;roles.forEach(([,s])=>Object.entries(s).forEach(([k,v])=>{tot+=v;if(k==='已完成')done+=v}));
- const lg=D.log.map(x=>`<div class="lr"><b>${esc(x.id)}</b><span>${esc(x.tb)}</span><span>${esc(x.ch)}</span><span>${esc(x.t)}</span></div>`).join('');
- return {h:`<div class="grid g4">${kpi('军团成员',roles.length,'岗','七岗在线')+kpi('任务完成',done+' / '+tot,'','完成率 '+(done/tot*100).toFixed(0)+'%','g')+kpi('阻断',roles.filter(([,s])=>s['阻断-待授权']).length,'岗','待授权','m')+kpi('变更日志',D.log.length,'条','台账 / 任务表','c')}</div>
- <div class="grid g4">${roles.map(([n,s])=>{const t=Object.values(s).reduce((a,b)=>a+b,0);return `<section class="p ${s['阻断-待授权']?'m':'c'}"><div class="role"><h4>${esc(n)}</h4><div class="seg">${Object.entries(s).map(([k,v])=>`<i style="width:${v/t*100}%;background:${SC[k]||'#888'};box-shadow:0 0 8px ${SC[k]||'#888'}"></i>`).join('')}</div><div class="lg">${Object.entries(s).map(([k,v])=>`<span><i style="background:${SC[k]||'#888'}"></i>${k} ${v}</span>`).join('')}</div></div></section>`}).join('')}</div>
- ${panel('台账变更日志','悬停暂停',`<div class="sc"><div class="in" style="--d:${Math.max(40,D.log.length*1.6)}s">${lg}${lg}</div></div>`,'pp')}`}};
+ const cards=ORDER.map(n=>{
+   const s=D.roles[n]||{};
+   const act=D.agent_activity[n]||{logs:[]};
+   const logs=act.logs.map(l=>`<div class="al"><span class="at">${(l.at||'').slice(5,16)}</span><span class="t">${esc(l.task)}</span></div>`).join('');
+   const noLog=act.logs.length===0?'<div class="al dim">今日无审计记录</div>':'';
+   const st=Object.entries(s).map(([k,v])=>`<i style="width:${v/(Object.values(s).reduce((a,b)=>a+b,0)||1)*100}%;background:${SC[k]||'#888'}"></i>`).join('');
+   return `<section class="p c"><div class="role"><h4>${esc(n)}</h4><div class="seg">${st}</div><div class="al-wrap">${logs}${noLog}</div></div></section>`;
+ }).join('');
+ return {h:`<div class="grid g4">${kpi('军团成员',ORDER.length,'岗','按岗位归档')+kpi('台账已完成',done+' / '+tot,'','任务台账口径','g')+kpi('阻断待授权',roles.filter(([,s])=>s['阻断-待授权']).length,'岗','待权限/授权','m')+kpi('有留痕岗位',Object.keys(D.agent_activity).length,'岗','审计日志','pp')}</div>
+ <div class="grid g2">${cards}</div>
+ <div class="note"><b>口径说明：</b>本页记录来自审计日志与任务台账；研究/准备类记录不计为销售成果；系统无实时执行心跳，不显示在线状态，今日无记录的岗位不代表未工作。</div>`}};
 P.risk=()=>{const rc={};D.cust.forEach(c=>{const k=/高/.test(c.r)?'高':/中/.test(c.r)?'中':'低';rc[k]=(rc[k]||0)+1});const hi=D.cust.filter(c=>/高/.test(c.r)).sort((a,b)=>b.a-a.a).slice(0,12);
  const stCl=s=>/完成|通过|闭环/.test(s)?'tg-g':/已提交|待权限|待开通|待申请/.test(s)?'tg-o':'tg-r';
  const apr=D.approvals.map(p=>`<div class="rk appr"><div class="rk-head"><span class="id">${esc(p.id)}</span><span class="tag ${stCl(p.s)}">${esc(p.s)}</span></div><div class="tt">${esc(p.obj)}</div><div class="dd">${esc(p.act)}</div><div class="rk-grid"><div class="f"><b>审批人</b><span>${esc(p.apr)||'—'}</span></div><div class="f"><b>来源</b><span>${esc(p.src)||'—'}</span></div><div class="f"><b>前置条件</b><span>${esc(p.period)||'—'}</span></div><div class="f"><b>回执</b><span>${esc(p.receipt)||'—'}</span></div></div></div>`).join('');

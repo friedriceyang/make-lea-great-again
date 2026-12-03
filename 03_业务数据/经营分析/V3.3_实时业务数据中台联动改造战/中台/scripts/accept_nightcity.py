@@ -98,6 +98,16 @@ with sync_playwright() as p:
     report.append({'risk_cards': rk_total, 'risk_approvals': rk_appr, 'risk_alerts': rk_alert})
     pg.screenshot(path=os.path.join(SHOT, 'risk.png'))
 
+    # Agent 监控：七岗卡片 + 工作记录行渲染
+    pg.click('.tab[data-k="agent"]')
+    pg.wait_for_timeout(300)
+    agent_cards = pg.eval_on_selector_all('#view .role', 'els=>els.length')
+    agent_logs = pg.eval_on_selector_all('#view .al:not(.dim)', 'els=>els.length')
+    online_lamp = pg.evaluate("document.body.innerText.includes('七岗在线')")
+    report.append({'agent_cards': agent_cards, 'agent_log_rows': agent_logs,
+                    'fake_online_label': online_lamp})
+    pg.screenshot(path=os.path.join(SHOT, 'agent.png'))
+
     # 390 窄屏复测总览
     br2 = p.chromium.launch(headless=True, executable_path=CHROME)
     pg2 = br2.new_page(viewport={'width': 390, 'height': 844})

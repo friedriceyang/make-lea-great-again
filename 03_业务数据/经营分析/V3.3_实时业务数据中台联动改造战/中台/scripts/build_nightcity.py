@@ -178,6 +178,23 @@ for a in sorted(snap["audit_log"], key=lambda x: x["log_id"], reverse=True)[:120
         "t": (a.get("after_summary") or a.get("before_summary") or "")[:60],
     })
 
+# 各岗审计工作记录：按岗位去重任务、保留最近时间（真实操作记录，非在线心跳）
+agent_logs = defaultdict(list)
+for a in snap["audit_log"]:
+    role = (a.get("role") or "未知").split("/")[0]
+    agent_logs[role].append({"task": a.get("task", ""), "at": a.get("changed_at", ""),
+                             "type": a.get("change_type", "")})
+agent_activity = {}
+for role, logs in agent_logs.items():
+    seen = {}
+    for l in logs:
+        t = l["task"]
+        if not t:
+            continue
+        if t not in seen or l["at"] > seen[t]["at"]:
+            seen[t] = l
+    agent_activity[role] = {"logs": sorted(seen.values(), key=lambda x: x["at"], reverse=True)[:8]}
+
 k = snap["dash"]["kpi"]
 D = {
     "meta": {
@@ -215,6 +232,7 @@ D = {
     "roles": roles_out,
     "alerts": alerts,
     "approvals": approvals,
+    "agent_activity": agent_activity,
     "log": log,
 }
 

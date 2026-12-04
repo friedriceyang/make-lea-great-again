@@ -18,8 +18,30 @@ DATA = NC + r'\data'
 os.makedirs(DATA, exist_ok=True)
 
 snap = json.load(open(SNAP, encoding='utf-8'))
+STRAT = ROOT + r'\data\customer_strategy_20261203.json'
+ROSTER = ROOT + r'\data\customer_roster_20261203.json'
+strategy = json.load(open(STRAT, encoding='utf-8'))
+strat_by_name = {n: v for n, v in strategy.get('customers', {}).items()}
+roster_doc = json.load(open(ROSTER, encoding='utf-8'))
+roster_by_name = {x['name']: x for x in roster_doc.get('customers', [])}
+# 第二轮标讯采集清单 + 最终客户匹配台账（只读 JSON，不入库、不回写 ops.db）
+COLLECT = ROOT + r'\data\inquiry_collect_20261203.json'
+MATCHDOC = ROOT + r'\data\cust_inq_match_20261203.json'
+collect = json.load(open(COLLECT, encoding='utf-8'))
+matchdoc = json.load(open(MATCHDOC, encoding='utf-8'))
 con = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
 con.row_factory = sqlite3.Row
+
+# 策略 / 复盘对象字段归一：缺项给空串，不写联系人/电话，不改业务表
+STRAT_KEYS = ('track', 'entry', 'next', 'basis', 'evidence')
+REV_KEYS = ('stability', 'repurchase', 'risk', 'advice', 'basis', 'evidence')
+
+def _pack_strat(rec):
+    rec = rec or {}
+    s = rec.get('strategy', {}) or {}
+    r = rec.get('review', {}) or {}
+    return ({k: (s.get(k) or '') for k in STRAT_KEYS},
+            {k: (r.get(k) or '') for k in REV_KEYS})
 
 # ---------- 只读取数：orders 负金额（红冲）按月、品类笔数 ----------
 neg_by_period = defaultdict(lambda: {"amt": 0.0, "rows": 0})
@@ -99,14 +121,20 @@ prof_by_id = {p["cust_id"]: p for p in snap["customer_profile"]}
 struct_by_id = {x["cust_id"]: x for x in snap["customer_structure"]}
 cust = []
 tier = Counter()
+known_names = set()
 for c in snap["customers"]:
+    known_names.add(c["name"])
     t = c["tier"] or "D"
-    tier[t] += 1
+    rec = strat_by_name.get(c["name"])
+    grade = (rec or {}).get("grade") or t
+    tier[grade] += 1
     prof = prof_by_id.get(c["cust_id"], {})
     st = struct_by_id.get(c["cust_id"], {})
+    strat, rev = _pack_strat(rec)
+    rost = roster_by_name.get(c["name"], {})
     cust.append({
         "n": c["name"],
-        "t": t,
+        "t": grade,
         "a": round(c["amt_wan"] or 0, 2),
         "o": c["orders"] or 0,
         "p": prof.get("province") or "未知",
@@ -132,6 +160,48 @@ for c in snap["customers"]:
         "ec": st.get("expand_candidate") or "",
         # 风险标签
         "rt": c.get("risk_tags") or "",
+        # 底册状态 / 策略 / 复盘（只读研究产物，不回写业务表）
+        "rs": rost.get("roster_status") or "已有台账",
+        "strat": strat,
+        "rev": rev,
+    })
+
+# ---------- 19 户非台账（3 薄样本 + 16 空态）：按底册补齐，grade=待评定 ----------
+for name, rost in roster_by_name.items():
+    if rost.get("in_db") or name in known_names:
+        continue
+    rec = strat_by_name.get(name)
+    grade = (rec or {}).get("grade") or "待评定"
+    tier[grade] += 1
+    v37 = rost.get("v37") or {}
+    strat, rev = _pack_strat(rec)
+    cust.append({
+        "n": name,
+        "t": grade,
+        "a": round(rost.get("amt_wan") or 0, 2),
+        "o": rost.get("orders") or 0,
+        "p": rost.get("province") or "",
+        "r": rost.get("risk_level") or "",
+        "city": rost.get("city") or "",
+        "ind": rost.get("industry") or "",
+        "kw": rost.get("keywords") or "",
+        "ev": rost.get("evidence_level") or "",
+        "vs": rost.get("verify_status") or "",
+        "m": rost.get("months") or 0,
+        "rp": rost.get("repurchase") or 0,
+        "ld": v37.get("last_date") or "",
+        "ctg": rost.get("categories") or 0,
+        "mp": rost.get("main_products") or "",
+        "t1": rost.get("top_l1") or "",
+        "t2": rost.get("top_l2") or "",
+        "rl2": rost.get("repeat_l2") or "",
+        "cb": rost.get("combo") or "",
+        "st": rost.get("struct_type") or "",
+        "ec": rost.get("expand_candidate") or "",
+        "rt": rost.get("risk_tags") or "",
+        "rs": rost.get("roster_status") or "",
+        "strat": strat,
+        "rev": rev,
     })
 
 # ---------- FY 成交客户地域兜底：台账已核验优先，名称地名推断兜底（待主体核验） ----------
@@ -197,26 +267,103 @@ category = [{"name": cat["name"], "amt": round(cat["amt"], 2),
              "cnt": cat_cnt.get(cat["name"], 0)}
             for cat in snap["dash"]["category"]]
 
-# ---------- 标讯 feed（剥离联系人/电话） ----------
+# ---------- 标讯 feed（第二轮采集清单：库内 170 + 联网核验 10 = 180；剥离联系人/电话） ----------
+from datetime import datetime
+BASELINE = datetime(2026, 12, 3)
+
+def _days_left(deadline):
+    if not deadline:
+        return None
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+        try:
+            return (datetime.strptime(deadline[:19], fmt) - BASELINE).days
+        except ValueError:
+            continue
+    return None
+
 feed = []
 prov_cnt = Counter()
 inq_cat = Counter()
-for q in snap["v37_inquiry"]:
+
+def _push_inquiry(q, mark):
     prov = q.get("province") or "未知"
     cat = q.get("cat_key") or "其他"
+    dl = q.get("days_left")
+    if dl is None:
+        dl = _days_left(q.get("deadline"))
     feed.append({
         "n": q.get("name") or "未命名标讯",
         "b": q.get("buyer") or "未知采购单位",
         "p": prov,
         "bg": round(q.get("budget") or 0, 2),
-        "dl": q.get("days_left") if q.get("days_left") is not None else 0,
+        "dl": dl if dl is not None else 0,
         "c": cat,
         "t": (q.get("pub") or "")[5:16],
+        "dl_raw": q.get("deadline") or "",
+        "dl_type": q.get("deadline_type") or "",
+        "src": mark,  # 库内 / 联网核验
     })
     prov_cnt[prov] += 1
     inq_cat[cat] += 1
+
+for q in collect.get("existing_filtered", []):
+    _push_inquiry(q, "库内")
+for q in collect.get("web_collected", []):
+    _push_inquiry(q, "联网核验")
+# excluded_zhongtie 571 剔除不进看板；web_leads 11 为线索层，不计入商机/标讯 KPI
 inq_prov = [[p, n] for p, n in prov_cnt.most_common(10)]
 inq_cat_list = [{"name": k, "value": v} for k, v in inq_cat.most_common()]
+
+# ---------- 第二轮客户匹配：按户分组（仅 items 非空）+ 口径台账 ----------
+inq_match_groups = []
+_m1 = _m2 = 0
+for cname, rec in matchdoc.get("matches", {}).items():
+    items = rec.get("items") or []
+    if not items:
+        continue
+    grp_items = []
+    for it in items[:5]:  # 每组 ≤5 条
+        lvl = it.get("level") or ""
+        if lvl == "M1":
+            _m1 += 1
+        elif lvl == "M2":
+            _m2 += 1
+        strat = it.get("strategy") or {}
+        grp_items.append({
+            "inq_id": it.get("inq_id") or "",
+            "title": it.get("title") or "",
+            "buyer": it.get("buyer") or "",
+            "province": it.get("province") or "",
+            "cat": it.get("cat_key") or "",
+            "budget": round(it.get("budget") or 0, 2),
+            "deadline": it.get("deadline") or "",
+            "deadline_type": it.get("deadline_type") or "",
+            "level": lvl,
+            "reason": it.get("reason") or "",
+            "evidence": it.get("evidence") or "",
+            "next": strat.get("next") or "",
+        })
+    inq_match_groups.append({
+        "name": cname,
+        "grade": rec.get("grade") or "",
+        "state": rec.get("match_state") or "",
+        "items": grp_items,
+    })
+
+_mcal = matchdoc.get("caliber", {})
+inq_caliber = {
+    "public": len(feed),
+    "existing": len(collect.get("existing_filtered", [])),
+    "web": len(collect.get("web_collected", [])),
+    "leads": len(collect.get("web_leads", [])),
+    "matched_items": sum(len(g["items"]) for g in inq_match_groups),
+    "matched_customers": len(inq_match_groups),
+    "m1": _m1,
+    "m2": _m2,
+    "residual_tiejian": _mcal.get("residual_tiejian", 83),
+    "alternative_filtered": _mcal.get("alternative_filtered", 87),
+    "note": "公开标讯=过滤后库内170+联网已核验10；线索层11不计入；与台账/v37/后台三套业绩口径不相加",
+}
 
 # ---------- 匹配等级 / 商机 ----------
 match_cnt = Counter(m["match_level"] for m in snap["v37_match"])
@@ -301,6 +448,7 @@ D = {
         "data_version": snap["meta"]["data_version"],
         "source": snap["meta"]["source"],
         "deploy": snap["meta"]["deploy"],
+        "open_items": strategy.get("meta", {}).get("open_items", []),
     },
     "gen": snap["meta"]["generated_at"],
     "kpi": {
@@ -324,9 +472,12 @@ D = {
     "jd": snap["v37_summary"]["jd"],
     "jw": snap["v37_summary"]["jw"],
     "feed": feed,
+    "frontier": (lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else [])(DATA + r'\frontier.json'),
     "inq_n": len(feed),
     "inq_prov": inq_prov,
     "inq_cat": inq_cat_list,
+    "inq_match_groups": inq_match_groups,
+    "inq_caliber": inq_caliber,
     "match": match,
     "match_reason": match_reason,
     "opp": opp,
@@ -425,6 +576,7 @@ json.dump(FY, open(DATA + r"\fy.json", "w", encoding="utf-8"),
 
 print("D: cust", len(D["cust"]), "feed", len(D["feed"]), "roles", len(D["roles"]),
       "alerts", len(D["alerts"]), "log", len(D["log"]))
+print("D.tier:", dict(tier))
 print("FY: positive", FY["positive"], "negative", FY["negative"],
       "net", FY["net"], "negRows", FY["negativeRows"], "cust", FY["customerCount"])
 for m in months:

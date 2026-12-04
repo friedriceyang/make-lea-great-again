@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_at": "2026-12-03 08:41:06",
-  "data_version": "V3.3-2026-12-03",
+  "generated_at": "2026-12-04 10:18:46",
+  "data_version": "V3.3-2026-12-04",
   "source": "V3.1/V3.2 真实明细迁入 SQLite；原始订单只读；成本/毛利/库存未授权接入保持空态",
   "deploy": "本地单用户中台；SQLite 为唯一可信数据源，snapshot.json 为只读展示导出"
  },
@@ -4293,6 +4293,18 @@
  ],
  "audit_log": [
   {
+   "log_id": 479,
+   "record_id": "RPT-SCAN-20261204-01",
+   "table_name": "analysis_reports",
+   "change_type": "INSERT",
+   "before_summary": "无12-04晨间扫描登记",
+   "after_summary": "登记2026-12-04晨间扫描：只读巡检计数与基线一致；任务P0/P1/P2/P3/阻断分级；BI两张快照归档；派生G-1~G-4数据治理待办；未改原始订单",
+   "role": "00杨炒饭",
+   "task": "2026-12-04 晨间主动经营扫描",
+   "changed_at": "2026-12-04 08:40:00",
+   "basis": "只读ops.db；事实分层；未授权不外联报价投标；继承既有卡不重复建卡"
+  },
+  {
    "log_id": 478,
    "record_id": "RPT-SCAN-20261203-01",
    "table_name": "analysis_reports",
@@ -6671,18 +6683,6 @@
   {
    "log_id": 280,
    "record_id": "TM-TEST-016",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:44",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 279,
-   "record_id": "TM-TEST-015",
    "table_name": "tender_matches",
    "change_type": "REVIEW",
    "before_summary": "{'match_level': 'M2'}",
@@ -30684,29 +30684,14 @@
   ],
   "channels": [
    {
-    "name": "JW军网",
+    "name": "军网",
     "cnt": 631,
     "amt": 6857358.2
    },
    {
-    "name": "JD京东",
+    "name": "京东慧采",
     "cnt": 1402,
     "amt": 5455687.26
-   },
-   {
-    "name": "合计·杨帆补齐20261202",
-    "cnt": 539,
-    "amt": 3337155.01
-   },
-   {
-    "name": "JD京东·杨帆补齐20261202",
-    "cnt": 368,
-    "amt": 1872192.85
-   },
-   {
-    "name": "JW军网·杨帆补齐20261202",
-    "cnt": 171,
-    "amt": 1464962.16
    }
   ],
   "basis": "G采通后台实取订单级口径（2026-04-01 至今，2026-12-02 重算）；与台账全渠道口径并列，不相加不相减"

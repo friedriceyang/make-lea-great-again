@@ -40,8 +40,12 @@ if (Test-PortListening -P $Port) {
 }
 
 # 2) Start local static server as a hidden background process.
-Write-Host "Starting middle platform  dir=$RootDir  port=$Port"
-Start-Process python -ArgumentList @(
+# Prefer the standalone Python install by absolute path, so the service does
+# not depend on the Doubao sandbox runtime PATH and is not reaped with it.
+$PyExe = 'C:\Program Files\Python312\python.exe'
+if (-not (Test-Path -LiteralPath $PyExe)) { $PyExe = 'python' }
+Write-Host "Starting middle platform  dir=$RootDir  port=$Port  py=$PyExe"
+Start-Process $PyExe -ArgumentList @(
     '-m', 'http.server', $Port,
     '--bind', $Bind,
     '--directory', $RootDir

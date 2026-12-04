@@ -11,7 +11,7 @@ os.makedirs(SHOT, exist_ok=True)
 
 TABS = [['ov', '经营总览'], ['perf', '业绩视图'], ['cust', '客户视图'],
         ['opp', '商机视图'], ['agent', 'Agent监控'], ['risk', '风险与决策'], ['goods', '商品情报'],
-        ['main', '主营分析'], ['match', '标讯匹配']]
+        ['main', '主营分析']]
 
 errors, warnings, page_errors = [], [], []
 report = []
@@ -53,21 +53,84 @@ with sync_playwright() as p:
         pg.click('#mX')
         pg.wait_for_timeout(200)
 
-    # 客户档案弹窗：清单首行点击 → 六板块渲染
+    # 客户档案弹窗：清单首行点击 → 板块渲染（首行按金额降序，应为 A 类台账户）
     pg.click('.tab[data-k="cust"]')
     pg.wait_for_timeout(300)
     cust_rows = pg.eval_on_selector_all('#ctab .cust-row', 'els=>els.length')
-    report.append({'cust_rows': cust_rows})
+    tier_opts = pg.eval_on_selector_all('#ct option', 'els=>els.map(e=>e.value)')
+    report.append({'cust_rows': cust_rows, 'tier_options': tier_opts,
+                   'has_pending_option': '待评定' in tier_opts})
     if cust_rows:
         pg.click('#ctab .cust-row >> nth=0')
         pg.wait_for_timeout(200)
         cmdl_open = pg.evaluate("document.getElementById('custMdl').classList.contains('open')")
         ctitle = pg.text_content('#cT')
         blks = pg.eval_on_selector_all('#cB .blk', 'e=>e.length')
-        report.append({'cust_modal_open': cmdl_open, 'cust_title': ctitle, 'cust_blks': blks})
+        cbody = pg.text_content('#cB') or ''
+        cbody_html = pg.eval_on_selector_all('#cB', 'e=>e[0].innerHTML')
+        placeholder_leak = [x for x in ('undefined', 'null', 'NaN', '[object Object]')
+                             if x in (cbody_html[0] if cbody_html else '')]
+        report.append({'cust_modal_open': cmdl_open, 'cust_title': ctitle, 'cust_blks': blks,
+                       'has_strategy_track': '策略轨道' in cbody,
+                       'has_review_block': '复盘结论' in cbody,
+                       'placeholder_leak': placeholder_leak})
         pg.screenshot(path=os.path.join(SHOT, 'cust_modal.png'))
         pg.click('#cX')
         pg.wait_for_timeout(150)
+
+    # 待评定空态户：筛选「待评定」→ 首行抽屉渲染校验
+    pg.select_option('#ct', '待评定')
+    pg.wait_for_timeout(200)
+    pending_rows = pg.eval_on_selector_all('#ctab .cust-row', 'els=>els.length')
+    report.append({'pending_rows': pending_rows})
+    if pending_rows:
+        pending_name = pg.eval_on_selector_all('#ctab .cust-row', 'els=>els[0].dataset.n')
+        report.append({'pending_name': pending_name})
+        pg.click('#ctab .cust-row >> nth=0')
+        pg.wait_for_timeout(200)
+        ptitle = pg.text_content('#cT')
+        pbody = pg.text_content('#cB') or ''
+        pblks = pg.eval_on_selector_all('#cB .blk', 'e=>e.length')
+        pbody_html = pg.eval_on_selector_all('#cB', 'e=>e[0].innerHTML')
+        p_leak = [x for x in ('undefined', 'null', 'NaN', '[object Object]')
+                  if x in (pbody_html[0] if pbody_html else '')]
+        report.append({'pending_modal_open': pg.evaluate(
+            "document.getElementById('custMdl').classList.contains('open')"),
+            'pending_title': ptitle, 'pending_blks': pblks,
+            'pending_empty_copy': '无成交记录，不评级不推断需求' in pbody,
+            'pending_has_review': '复盘结论' in pbody,
+            'pending_placeholder_leak': p_leak})
+        pg.screenshot(path=os.path.join(SHOT, 'cust_pending.png'))
+        pg.click('#cX')
+        pg.wait_for_timeout(150)
+        pg.select_option('#ct', '')
+        pg.wait_for_timeout(200)
+
+    # A 类台账户抽查：筛选 A → 首行抽屉策略/复盘板块渲染校验
+    pg.select_option('#ct', 'A')
+    pg.wait_for_timeout(200)
+    a_rows = pg.eval_on_selector_all('#ctab .cust-row', 'els=>els.length')
+    report.append({'a_rows': a_rows})
+    if a_rows:
+        a_name = pg.eval_on_selector_all('#ctab .cust-row', 'els=>els[0].dataset.n')
+        pg.click('#ctab .cust-row >> nth=0')
+        pg.wait_for_timeout(200)
+        atitle = pg.text_content('#cT')
+        abody = pg.text_content('#cB') or ''
+        ablks = pg.eval_on_selector_all('#cB .blk', 'e=>e.length')
+        abody_html = pg.eval_on_selector_all('#cB', 'e=>e[0].innerHTML')
+        a_leak = [x for x in ('undefined', 'null', 'NaN', '[object Object]')
+                  if x in (abody_html[0] if abody_html else '')]
+        report.append({'a_cust_name': a_name, 'a_cust_title': atitle, 'a_blks': ablks,
+                        'a_has_track': '策略轨道' in abody, 'a_has_entry': '切入点' in abody,
+                        'a_has_review': '复盘结论' in abody,
+                        'a_has_stability': '成交稳定性' in abody,
+                        'a_placeholder_leak': a_leak})
+        pg.screenshot(path=os.path.join(SHOT, 'cust_a.png'))
+        pg.click('#cX')
+        pg.wait_for_timeout(150)
+        pg.select_option('#ct', '')
+        pg.wait_for_timeout(200)
 
     # 省份点击：先回总览页等地图渲染，再找有成交的 path，JS 派发 click（避免被 svg 容器拦截命中）
     pg.click('.tab[data-k="ov"]')
@@ -131,8 +194,8 @@ with sync_playwright() as p:
     cat_rows = pg.eval_on_selector_all('.view table tbody tr', 'els=>els.length')
     report.append({'cat_rows': cat_rows})
 
-    # 标讯匹配理由明细：行数与状态标签
-    pg.click('.tab[data-k="match"]')
+    # 匹配理由明细：已并入商机视图，检查行数与状态标签
+    pg.click('.tab[data-k="opp"]')
     pg.wait_for_timeout(300)
     reason_rows = pg.eval_on_selector_all('#mreason tbody tr', 'els=>els.length')
     report.append({'match_reason_rows': reason_rows})
@@ -157,9 +220,35 @@ with sync_playwright() as p:
     br.close()
 
 print(json.dumps(report, ensure_ascii=False, indent=1))
-print('\nconsole errors:', len(errors))
+
+# ---- 验收结论汇总（不强行改写脚本：未过项如实标 FAIL） ----
+tab_reports = [r for r in report if 'hscroll' in r]
+hscroll_tabs = [r['tab'] for r in tab_reports if r['hscroll']]
+cust_rows = next((r.get('cust_rows') for r in report if 'cust_rows' in r), None)
+checks = {
+    'pageerrors=0': len(page_errors) == 0,
+    'warnings=0': len(warnings) == 0,
+    'no_hscroll': not hscroll_tabs,
+    'cust_rows=96': cust_rows == 96,
+    'pending_option': any(r.get('has_pending_option') for r in report),
+    'modal_strategy+review': any(r.get('has_strategy_track') and r.get('has_review_block')
+                                 for r in report),
+    'pending_empty_copy': any(r.get('pending_empty_copy') for r in report),
+    'a_cust_strategy_review': any(r.get('a_has_track') and r.get('a_has_review')
+                                  for r in report),
+    'no_placeholder_leak': not any(r.get('placeholder_leak') or r.get('pending_placeholder_leak')
+                                   or r.get('a_placeholder_leak') for r in report),
+}
+print('\n===== ACCEPT SUMMARY =====')
+for k, ok in checks.items():
+    print(('PASS' if ok else 'FAIL'), k)
+if hscroll_tabs:
+    print('  hscroll tabs:', hscroll_tabs)
+print('console errors:', len(errors))
 for e in errors: print('  E:', e[:200])
 print('pageerrors:', len(page_errors))
 for e in page_errors: print('  PE:', e[:200])
 print('warnings:', len(warnings))
 for w in warnings[:5]: print('  W:', w[:160])
+if not all(checks.values()):
+    sys.exit(2)

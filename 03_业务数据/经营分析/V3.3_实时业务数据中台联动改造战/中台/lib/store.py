@@ -425,7 +425,18 @@ class Store:
                 for f in ("finished", "intransit", "canceled"):
                     t[f + "_cnt"] += r[f + "_cnt"] or 0; t[f + "_amt"] += r[f + "_amt"] or 0
             else:
-                ch = be_chan.setdefault(r["source"], {"cnt": 0, "amt": 0.0})
+                s = r["source"] or ""
+                # 合计类行、20261202 补齐行不进渠道拆分：补齐是否并入总额待核实（挂账），
+                # 渠道合计须与后台总额对平，不得混入未核实批次。
+                if "合计" in s or "补齐" in s:
+                    continue
+                if s.startswith("JD"):
+                    key = "京东慧采"
+                elif s.startswith("JW"):
+                    key = "军网"
+                else:
+                    key = s
+                ch = be_chan.setdefault(key, {"cnt": 0, "amt": 0.0})
                 ch["cnt"] += r["order_cnt"] or 0; ch["amt"] += r["amt"] or 0
         bt = backend["total"]
         bt["amt"] = round(bt["amt"], 2)

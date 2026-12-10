@@ -613,12 +613,21 @@ def _dump_json(path):
     return json.dumps(json.load(open(path, encoding="utf-8")),
                       ensure_ascii=False, separators=_SEP)
 
+def _script_json(path):
+    """给 <script type="application/json"> 用的原文：不额外转义引号（体积不变），
+    仅把 </ 写成 <\\/ 防止提前闭合 script 标签（JSON 里 \\/ 合法，解析后仍是 /）。
+    含 <!-- 或 ]]> 的数据会破坏 script 数据块语义，直接中断构建，避免静默出错。"""
+    txt = _dump_json(path)
+    for bad in ("<!--", "]]>"):
+        assert bad not in txt, "数据含 %r，无法安全内联到 script 块" % bad
+    return txt.replace("</", "<\\/")
+
 tpl = open(NC + r"\src\template.html", encoding="utf-8").read()
 for _k in ("__D__", "__FY__", "__MAP__"):
     assert _k in tpl, "模板缺少占位符 " + _k
-tpl = (tpl.replace("__D__", _dump_json(DATA + r"\snapshot.json"))
-          .replace("__FY__", _dump_json(DATA + r"\fy.json"))
-          .replace("__MAP__", _dump_json(NC + r"\src\china-map.json")))
+tpl = (tpl.replace("__D__", _script_json(DATA + r"\snapshot.json"))
+          .replace("__FY__", _script_json(DATA + r"\fy.json"))
+          .replace("__MAP__", _script_json(NC + r"\src\china-map.json")))
 os.makedirs(NC + r"\dist", exist_ok=True)
 open(NC + r"\dist\index.html", "w", encoding="utf-8").write(tpl)
 
@@ -627,3 +636,15 @@ import shutil
 shutil.copyfile(NC + r"\dist\index.html", ROOT + r"\index.html")
 print("built dist/index.html", len(tpl), "bytes")
 print("default index.html synced <- nightcity/dist/index.html")
+
+# ---------- 同步刷新 gzip 预压缩产物，供 serve.py 直接发送 ----------
+import gzip as _gz
+for _p in (NC + r"\dist\index.html", ROOT + r"\index.html"):
+    try:
+        _raw = open(_p, "rb").read()
+        _body = _gz.compress(_raw, 9)
+        with open(_p + ".gz", "wb") as _f:
+            _f.write(_body)
+        print("gzip", _p, len(_raw), "->", len(_body), "bytes")
+    except Exception as _e:
+        print("gzip skipped:", _p, _e)

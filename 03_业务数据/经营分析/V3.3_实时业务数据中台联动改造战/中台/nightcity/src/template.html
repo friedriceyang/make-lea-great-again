@@ -145,8 +145,13 @@ td{padding:7px 10px;border-bottom:1px solid #1b1b29;white-space:nowrap;max-width
 <div class="mdl" id="newsMdl"><div class="box"><div class="hd"><div style="flex:1"><h3 id="nT"></h3><small id="nS"></small></div><button id="nX">关闭 ✕</button></div><div class="bd" id="nB"></div></div></div>
 <div class="foot"><span>口径：历史累计快照，非实时订单；动效仅为演示，不改动任何数值</span><span>成本 / 毛利 / 库存未接入，保持空态</span><span>净额已扣除红冲调整</span><span>不展示标讯联系人与电话</span><span>← → 切换页面</span></div>
 </div>
+<script type="application/json" id="ncD">__D__</script>
+<script type="application/json" id="ncFY">__FY__</script>
+<script type="application/json" id="ncMAP">__MAP__</script>
 <script>
-const D=__D__,FY=__FY__,MAP=__MAP__;
+/* 数据走 JSON.parse（原生解析器），比把 70 万字符写成对象字面量交给 JS 解析器快数倍；
+   浏览器对 type=application/json 的 script 只做原文存储，不参与 JS 语法分析。 */
+const D=JSON.parse(document.getElementById('ncD').textContent),FY=JSON.parse(document.getElementById('ncFY').textContent),MAP=JSON.parse(document.getElementById('ncMAP').textContent);
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wan=v=>(v/1e4).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+'万';
 const n0=v=>Number(v).toLocaleString('zh-CN');

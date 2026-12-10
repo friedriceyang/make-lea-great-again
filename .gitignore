@@ -23,6 +23,9 @@ reports/fy_lines_v1/
 # ---- 可复跑生成的头像素材 ----
 nightcity/data/avatar.b64
 
+# ---- 预压缩旁路产物（构建/port serve.py 自动生成，不入库） ----
+*.gz
+
 # ---- 旧版遗留数据脚本 ----
 data/data.js
 

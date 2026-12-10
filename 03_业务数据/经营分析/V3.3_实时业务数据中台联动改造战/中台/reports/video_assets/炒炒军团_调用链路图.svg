@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00f0ff"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="760" fill="#06060b"/>
+
+  <!-- 标题 -->
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#e9e9f2" letter-spacing="1">任务调用链路 · 从一句话任务到台账留痕</text>
+  <text x="40" y="74" font-size="13" fill="#7d7d95">指挥官统筹调度  ·  专业岗分工执行  ·  五关闸门审核  ·  回填中台留痕</text>
+
+  <!-- 第一行 5 步 -->
+  <!-- ① -->
+  <rect x="40" y="110" width="200" height="130" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="56" y="126" width="28" height="28" rx="6" fill="#8a5cff"/>
+  <text x="70" y="146" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="94" y="137" font-size="13.5" font-weight="700" fill="#e9e9f2">一句话任务</text>
+  <text x="56" y="186" font-size="11.5" fill="#c9c9da">用户输入销售任务</text>
+  <text x="56" y="206" font-size="11.5" fill="#7d7d95">明确目标 / 品类 / 区域</text>
+
+  <!-- ② -->
+  <rect x="270" y="110" width="200" height="130" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="286" y="126" width="28" height="28" rx="6" fill="#00f0ff"/>
+  <text x="300" y="146" font-size="14" font-weight="700" fill="#0a0a12" text-anchor="middle">2</text>
+  <text x="324" y="137" font-size="13.5" font-weight="700" fill="#e9e9f2">00 接任务</text>
+  <text x="286" y="186" font-size="11.5" fill="#c9c9da">判断任务类型</text>
+  <text x="286" y="206" font-size="11.5" fill="#7d7d95">获客 / 研究 / 策略 / 交付</text>
+
+  <!-- ③ -->
+  <rect x="500" y="110" width="200" height="130" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="516" y="126" width="28" height="28" rx="6" fill="#39ff88"/>
+  <text x="530" y="146" font-size="14" font-weight="700" fill="#0a0a12" text-anchor="middle">3</text>
+  <text x="554" y="137" font-size="13.5" font-weight="700" fill="#e9e9f2">拆任务卡</text>
+  <text x="516" y="180" font-size="11.5" fill="#c9c9da">责任岗 · 输入 · 动作</text>
+  <text x="516" y="200" font-size="11.5" fill="#c9c9da">产出 · 验收 · 信息状态</text>
+
+  <!-- ④ -->
+  <rect x="730" y="110" width="200" height="130" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="746" y="126" width="28" height="28" rx="6" fill="#fcee0a"/>
+  <text x="760" y="146" font-size="14" font-weight="700" fill="#0a0a12" text-anchor="middle">4</text>
+  <text x="784" y="137" font-size="13.5" font-weight="700" fill="#e9e9f2">派活调度</text>
+  <text x="746" y="180" font-size="11.5" fill="#c9c9da">无依赖并行下发</text>
+  <text x="746" y="200" font-size="11.5" fill="#c9c9da">串行：研究→策略→交付</text>
+
+  <!-- ⑤ -->
+  <rect x="960" y="110" width="200" height="130" rx="12" fill="#0a0a12" stroke="#ff2a6d" stroke-width="1.5"/>
+  <rect x="976" y="126" width="28" height="28" rx="6" fill="#ff2a6d"/>
+  <text x="990" y="146" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="1014" y="137" font-size="13.5" font-weight="700" fill="#e9e9f2">五关审核闸门</text>
+  <text x="976" y="180" font-size="11.5" fill="#c9c9da">来源 · 编造 · 三态</text>
+  <text x="976" y="200" font-size="11.5" fill="#c9c9da">合规 · 授权</text>
+
+  <!-- 第一行箭头 -->
+  <line x1="240" y1="175" x2="268" y2="175" stroke="#00f0ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="470" y1="175" x2="498" y2="175" stroke="#00f0ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="700" y1="175" x2="728" y2="175" stroke="#00f0ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="930" y1="175" x2="958" y2="175" stroke="#00f0ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 折返竖线 -->
+  <line x1="1060" y1="240" x2="1060" y2="300" stroke="#262638" stroke-width="1.5"/>
+
+  <!-- 第二行 4 步（蛇形，从右到左） -->
+  <!-- ⑥ -->
+  <rect x="960" y="300" width="200" height="130" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="976" y="316" width="28" height="28" rx="6" fill="#ff7a2f"/>
+  <text x="990" y="336" font-size="14" font-weight="700" fill="#0a0a12" text-anchor="middle">6</text>
+  <text x="1014" y="327" font-size="13.5" font-weight="700" fill="#e9e9f2">05 回填业务库</text>
+  <text x="976" y="376" font-size="11.5" fill="#c9c9da">ops.db 台账回填</text>
+  <text x="976" y="396" font-size="11.5" fill="#7d7d95">口径登记 · 先备份</text>
+
+  <!-- ⑦ -->
+  <rect x="730" y="300" width="200" height="130" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="746" y="316" width="28" height="28" rx="6" fill="#00f0ff"/>
+  <text x="760" y="336" font-size="14" font-weight="700" fill="#0a0a12" text-anchor="middle">7</text>
+  <text x="784" y="327" font-size="13.5" font-weight="700" fill="#e9e9f2">重建三连</text>
+  <text x="746" y="376" font-size="11.5" fill="#c9c9da">导出快照 · 构建大屏</text>
+  <text x="746" y="396" font-size="11.5" fill="#c9c9da">静态校验残留与泄露</text>
+
+  <!-- ⑧ -->
+  <rect x="500" y="300" width="200" height="130" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="516" y="316" width="28" height="28" rx="6" fill="#39ff88"/>
+  <text x="530" y="336" font-size="14" font-weight="700" fill="#0a0a12" text-anchor="middle">8</text>
+  <text x="554" y="327" font-size="13.5" font-weight="700" fill="#e9e9f2">实读验收</text>
+  <text x="516" y="376" font-size="11.5" fill="#c9c9da">浏览器核对页面数字</text>
+  <text x="516" y="396" font-size="11.5" fill="#7d7d95">与回填数据一致</text>
+
+  <!-- ⑨ -->
+  <rect x="270" y="300" width="200" height="130" rx="12" fill="#0a0a12" stroke="#8a5cff" stroke-width="1.5"/>
+  <rect x="286" y="316" width="28" height="28" rx="6" fill="#8a5cff"/>
+  <text x="300" y="336" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+  <text x="324" y="327" font-size="13.5" font-weight="700" fill="#e9e9f2">汇总交付留痕</text>
+  <text x="286" y="376" font-size="11.5" fill="#c9c9da">审计日志归档</text>
+  <text x="286" y="396" font-size="11.5" fill="#7d7d95">不记虚构成果</text>
+
+  <!-- 第二行箭头（向左） -->
+  <line x1="958" y1="365" x2="932" y2="365" stroke="#00f0ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="728" y1="365" x2="702" y2="365" stroke="#00f0ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="498" y1="365" x2="472" y2="365" stroke="#00f0ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 授权闸门条 -->
+  <rect x="40" y="478" width="1120" height="64" rx="12" fill="#0a0a12" stroke="#ff2a6d" stroke-width="1.5"/>
+  <text x="64" y="506" font-size="14" font-weight="700" fill="#ff2a6d">授权闸门</text>
+  <text x="64" y="528" font-size="12" fill="#c9c9da">报价 / 折扣承诺 / 合同条款 / 库存修改 / 对外发送（微信 · 邮件 · 飞书）须先取得授权；未授权只出建议稿，不替客户下单、不改库存。</text>
+
+  <!-- 数据闭环条 -->
+  <rect x="40" y="566" width="1120" height="64" rx="12" fill="#0a0a12" stroke="#8a5cff" stroke-width="1.5"/>
+  <text x="64" y="594" font-size="14" font-weight="700" fill="#8a5cff">数据闭环</text>
+  <text x="64" y="616" font-size="12" fill="#c9c9da">备份业务库 → 05 回填台账 → 重建三连 → 浏览器实读验收 → 汇总发布；未过验收不对外称「已更新」，内部任务完成率不等同销售成功率。</text>
+
+  <text x="40" y="680" font-size="11" fill="#7d7d95">备注：研究 / 准备阶段记录不计为成交；线索层不计入商机数；测试与隔离标讯不计入真实经营；成本、毛利、库存空态不估算。</text>
+</svg>

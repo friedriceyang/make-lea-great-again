@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect x="0" y="0" width="1200" height="780" fill="#06060b"/>
+
+  <!-- 标题 -->
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#e9e9f2" letter-spacing="1">炒炒军团 · 七岗多 Agent 编制架构</text>
+  <text x="40" y="74" font-size="13" fill="#7d7d95">1 指挥岗统筹  ·  6 专业岗分工  ·  1 数据中台兜底</text>
+
+  <!-- 顶层：指挥岗 -->
+  <rect x="420" y="104" width="360" height="116" rx="14" fill="#0a0a12" stroke="#fcee0a" stroke-width="1.5"/>
+  <rect x="436" y="122" width="30" height="30" rx="6" fill="#fcee0a"/>
+  <text x="451" y="143" font-size="15" font-weight="700" fill="#0a0a12" text-anchor="middle">00</text>
+  <text x="478" y="132" font-size="16" font-weight="700" fill="#e9e9f2">杨炒饭 · 销售作战指挥官</text>
+  <text x="478" y="156" font-size="12" fill="#7d7d95">统筹七岗，不包办 01–06 专业工作</text>
+  <text x="436" y="190" font-size="12.5" fill="#00f0ff">接任务 → 拆任务卡 → 派活 → 审核 → 汇总</text>
+
+  <!-- 主干连线：指挥岗到六岗 -->
+  <line x1="600" y1="220" x2="600" y2="246" stroke="#262638" stroke-width="1.5"/>
+  <line x1="126.5" y1="246" x2="1071.5" y2="246" stroke="#262638" stroke-width="1.5"/>
+  <line x1="126.5" y1="246" x2="126.5" y2="252" stroke="#262638" stroke-width="1.5"/>
+  <line x1="315.5" y1="246" x2="315.5" y2="252" stroke="#262638" stroke-width="1.5"/>
+  <line x1="504.5" y1="246" x2="504.5" y2="252" stroke="#262638" stroke-width="1.5"/>
+  <line x1="693.5" y1="246" x2="693.5" y2="252" stroke="#262638" stroke-width="1.5"/>
+  <line x1="882.5" y1="246" x2="882.5" y2="252" stroke="#262638" stroke-width="1.5"/>
+  <line x1="1071.5" y1="246" x2="1071.5" y2="252" stroke="#262638" stroke-width="1.5"/>
+
+  <!-- 六岗卡片 -->
+  <!-- 01 青 -->
+  <rect x="40" y="252" width="173" height="256" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="54" y="266" width="30" height="30" rx="6" fill="#00f0ff"/>
+  <text x="69" y="287" font-size="15" font-weight="700" fill="#0a0a12" text-anchor="middle">01</text>
+  <text x="94" y="278" font-size="13.5" font-weight="700" fill="#e9e9f2">杨炒面</text>
+  <text x="94" y="296" font-size="11.5" fill="#7d7d95">商机获客专员</text>
+  <line x1="54" y1="314" x2="199" y2="314" stroke="#262638" stroke-width="1"/>
+  <text x="54" y="336" font-size="12" fill="#c9c9da">公开标讯与线索检索</text>
+  <text x="54" y="356" font-size="12" fill="#c9c9da">核源去重 · 清单分级</text>
+  <text x="54" y="404" font-size="10.5" fill="#7d7d95">挂载工具</text>
+  <text x="54" y="424" font-size="11" fill="#00f0ff">公开平台检索</text>
+  <text x="54" y="442" font-size="11" fill="#00f0ff">通用搜索</text>
+
+  <!-- 02 紫 -->
+  <rect x="229" y="252" width="173" height="256" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="243" y="266" width="30" height="30" rx="6" fill="#8a5cff"/>
+  <text x="258" y="287" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+  <text x="283" y="278" font-size="13.5" font-weight="700" fill="#e9e9f2">杨炒粉</text>
+  <text x="283" y="296" font-size="11.5" fill="#7d7d95">客户研究员</text>
+  <line x1="243" y1="314" x2="388" y2="314" stroke="#262638" stroke-width="1"/>
+  <text x="243" y="336" font-size="12" fill="#c9c9da">背景与采购历史</text>
+  <text x="243" y="356" font-size="12" fill="#c9c9da">需求推断 · 价值定级</text>
+  <text x="243" y="404" font-size="10.5" fill="#7d7d95">挂载工具</text>
+  <text x="243" y="424" font-size="11" fill="#00f0ff">年报官网公告</text>
+  <text x="243" y="442" font-size="11" fill="#00f0ff">企业检索</text>
+
+  <!-- 03 绿 -->
+  <rect x="418" y="252" width="173" height="256" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="432" y="266" width="30" height="30" rx="6" fill="#39ff88"/>
+  <text x="447" y="287" font-size="15" font-weight="700" fill="#0a0a12" text-anchor="middle">03</text>
+  <text x="472" y="278" font-size="13.5" font-weight="700" fill="#e9e9f2">杨炒饼</text>
+  <text x="472" y="296" font-size="11.5" fill="#7d7d95">销售策略师</text>
+  <line x1="432" y1="314" x2="577" y2="314" stroke="#262638" stroke-width="1"/>
+  <text x="432" y="336" font-size="12" fill="#c9c9da">切入点 · 路径话术</text>
+  <text x="432" y="356" font-size="12" fill="#c9c9da">跟进节奏设计</text>
+  <text x="432" y="404" font-size="10.5" fill="#7d7d95">挂载工具</text>
+  <text x="432" y="424" font-size="11" fill="#00f0ff">研究结论</text>
+  <text x="432" y="442" font-size="11" fill="#00f0ff">3查纸品</text>
+
+  <!-- 04 黄 -->
+  <rect x="607" y="252" width="173" height="256" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="621" y="266" width="30" height="30" rx="6" fill="#fcee0a"/>
+  <text x="636" y="287" font-size="15" font-weight="700" fill="#0a0a12" text-anchor="middle">04</text>
+  <text x="661" y="278" font-size="13.5" font-weight="700" fill="#e9e9f2">杨炒蛋</text>
+  <text x="661" y="296" font-size="11.5" fill="#7d7d95">订单交付专员</text>
+  <line x1="621" y1="314" x2="766" y2="314" stroke="#262638" stroke-width="1"/>
+  <text x="621" y="336" font-size="12" fill="#c9c9da">SKU 库存授权核查</text>
+  <text x="621" y="356" font-size="12" fill="#c9c9da">履约进度 · 风险</text>
+  <text x="621" y="404" font-size="10.5" fill="#7d7d95">挂载工具</text>
+  <text x="621" y="424" font-size="11" fill="#00f0ff">1查商品 · 2查借用</text>
+  <text x="621" y="442" font-size="11" fill="#00f0ff">3查纸品 · BI 看板</text>
+
+  <!-- 05 橙 -->
+  <rect x="796" y="252" width="173" height="256" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="810" y="266" width="30" height="30" rx="6" fill="#ff7a2f"/>
+  <text x="825" y="287" font-size="15" font-weight="700" fill="#0a0a12" text-anchor="middle">05</text>
+  <text x="845" y="278" font-size="13.5" font-weight="700" fill="#e9e9f2">杨炒锅</text>
+  <text x="845" y="296" font-size="11.5" fill="#7d7d95">数据台账专员</text>
+  <line x1="810" y1="314" x2="955" y2="314" stroke="#262638" stroke-width="1"/>
+  <text x="810" y="336" font-size="12" fill="#c9c9da">复算勾稽 · 口径登记</text>
+  <text x="810" y="356" font-size="12" fill="#c9c9da">问题清单 · 回填归档</text>
+  <text x="810" y="404" font-size="10.5" fill="#7d7d95">挂载工具</text>
+  <text x="810" y="424" font-size="11" fill="#00f0ff">4查bi 快照</text>
+  <text x="810" y="442" font-size="11" fill="#00f0ff">订单台账导出</text>
+
+  <!-- 06 品红 -->
+  <rect x="985" y="252" width="173" height="256" rx="12" fill="#0a0a12" stroke="#262638" stroke-width="1"/>
+  <rect x="999" y="266" width="30" height="30" rx="6" fill="#ff2a6d"/>
+  <text x="1014" y="287" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">06</text>
+  <text x="1039" y="278" font-size="13.5" font-weight="700" fill="#e9e9f2">杨炒勺</text>
+  <text x="1039" y="296" font-size="11.5" fill="#7d7d95">销售复盘专员</text>
+  <line x1="999" y1="314" x2="1144" y2="314" stroke="#262638" stroke-width="1"/>
+  <text x="999" y="336" font-size="12" fill="#c9c9da">复盘预测 · 分层滚动</text>
+  <text x="999" y="356" font-size="12" fill="#c9c9da">经验沉淀迭代</text>
+  <text x="999" y="404" font-size="10.5" fill="#7d7d95">挂载工具</text>
+  <text x="999" y="424" font-size="11" fill="#00f0ff">台账复算</text>
+  <text x="999" y="442" font-size="11" fill="#00f0ff">复盘底稿</text>
+
+  <!-- 六岗到中台连线 -->
+  <line x1="126.5" y1="508" x2="126.5" y2="534" stroke="#262638" stroke-width="1.5"/>
+  <line x1="315.5" y1="508" x2="315.5" y2="534" stroke="#262638" stroke-width="1.5"/>
+  <line x1="504.5" y1="508" x2="504.5" y2="534" stroke="#262638" stroke-width="1.5"/>
+  <line x1="693.5" y1="508" x2="693.5" y2="534" stroke="#262638" stroke-width="1.5"/>
+  <line x1="882.5" y1="508" x2="882.5" y2="534" stroke="#262638" stroke-width="1.5"/>
+  <line x1="1071.5" y1="508" x2="1071.5" y2="534" stroke="#262638" stroke-width="1.5"/>
+  <line x1="126.5" y1="534" x2="1071.5" y2="534" stroke="#262638" stroke-width="1.5"/>
+
+  <!-- 数据中台条 -->
+  <rect x="40" y="540" width="1120" height="150" rx="14" fill="#0a0a12" stroke="#8a5cff" stroke-width="1.5"/>
+  <text x="64" y="574" font-size="15" font-weight="700" fill="#e9e9f2">夜之城数据中台 · 业务库 ops.db（唯一可信数据源，只读）</text>
+  <text x="64" y="598" font-size="12" fill="#c9c9da">台账复算勾稽 · 口径登记 · 数据质量问题清单 · 回填归档 · 审计留痕</text>
+
+  <rect x="64" y="620" width="200" height="44" rx="8" fill="#0d0d16" stroke="#262638" stroke-width="1"/>
+  <text x="164" y="647" font-size="11.5" fill="#00f0ff" text-anchor="middle">snapshot.json 经营快照</text>
+  <rect x="284" y="620" width="200" height="44" rx="8" fill="#0d0d16" stroke="#262638" stroke-width="1"/>
+  <text x="384" y="647" font-size="11.5" fill="#00f0ff" text-anchor="middle">fy.json 财年晶体</text>
+  <rect x="504" y="620" width="200" height="44" rx="8" fill="#0d0d16" stroke="#262638" stroke-width="1"/>
+  <text x="604" y="647" font-size="11.5" fill="#00f0ff" text-anchor="middle">frontier.json 前沿资讯</text>
+  <rect x="724" y="620" width="200" height="44" rx="8" fill="#0d0d16" stroke="#262638" stroke-width="1"/>
+  <text x="824" y="647" font-size="11.5" fill="#00f0ff" text-anchor="middle">innov.json GitHub 趋势</text>
+  <rect x="944" y="620" width="200" height="44" rx="8" fill="#0d0d16" stroke="#262638" stroke-width="1"/>
+  <text x="1044" y="647" font-size="11.5" fill="#00f0ff" text-anchor="middle">xtrends.json X 热帖(待接入)</text>
+
+  <text x="40" y="724" font-size="11" fill="#7d7d95">口径：两套数据口径并列、不相加不相减；空态不估算；未授权不外联、不报价、不承诺交期。</text>
+</svg>

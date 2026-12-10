@@ -245,7 +245,7 @@ const newsFeed=()=>{const items=D.frontier||[];if(!items.length){return '<div cl
 const rows=items.map((x,i)=>{const cc=(NEWS_CAT[x.cat]||['资讯','c-pp'])[1];const cl=(NEWS_CAT[x.cat]||['资讯','c-pp'])[0];return `<div class="ni" data-ni="${i}"><div class="tt">${esc(x.title)}</div><div class="meta"><span class="cat ${cc}">${cl}</span><span class="src">${esc(x.source||'未知来源')}</span><span>${esc(x.time||'')}</span></div></div>`}).join('');
 return `<div class="news">${rows}</div>`};
 const riskTag=r=>/高/.test(r)?'tg-r':/中/.test(r)?'tg-o':'tg-g';
-const dlTag=d=>d<=3?'tg-r':d<=7?'tg-a':'tg-b';
+const dlTag=d=>d<0?'tg-d':d<=3?'tg-r':d<=7?'tg-a':'tg-b';
 /* ---- pages ---- */
 const P={};
 P.ov=()=>({h:`<div class="grid g4">${kpi('成交总额',(B.total.amt/1e4).toFixed(2),'万','后台实取重算 · FY 累计','','perf')+kpi('订单总数',n0(B.total.cnt),'单','完成 '+n0(B.total.finished_cnt)+' · 在途 '+n0(B.total.intransit_cnt),'c','perf')+kpi('成交客户',K.cust_cnt,'户','台账客户 · 复购 '+K.repurchase_cust,'g','cust')+kpi('前5客户集中度',D.concentration.top5_pct.toFixed(1),'%','v37 去重整单口径 · '+D.concentration.named+' 户','pp','cust')}</div>
@@ -314,11 +314,11 @@ P.opp=()=>{const cal=D.inq_caliber||{public:D.inq_n,existing:0,web:0,leads:0,mat
  ${panel('匹配等级','标讯 × 客户能力',donut(D.match.map(x=>({l:x.name,v:x.value,c:mc[x.name]})),{u:'MATCHED'}),'c')}
  ${panel('标讯品类',D.inq_n+' 条过滤后公开标讯',donut(D.inq_cat.map((x,k)=>({l:x.name,v:x.value,c:PAL[k+2]})),{u:'INQUIRIES'}),'m')}</div>
  <div class="grid g2">${panel('预算规模 TOP10 省份',D.inq_n+' 条过滤后公开标讯 · 预算合计 · 万元',hbars(top.map(([p,v])=>({l:p,v,t:wan(v),c:'#fcee0a'}))))}
- ${panel('最新匹配池 · 预算 TOP12','过滤后公开标讯 · 预算降序',table([['项目'],['省份'],['预算（元）','r'],['剩余','r']],feedTop.map(x=>`<tr><td title="${esc(x.n)}">${esc(x.n)}</td><td>${esc(x.p)}</td><td class="r">${n0(Math.round(x.bg))}</td><td class="r"><span class="tag ${dlTag(x.dl)}">${x.dl} 天</span></td></tr>`)))}</div>
+ ${panel('最新匹配池 · 预算 TOP12','过滤后公开标讯 · 预算降序',table([['项目'],['省份'],['预算（元）','r'],['剩余','r']],feedTop.map(x=>`<tr><td title="${esc(x.n)}">${esc(x.n)}</td><td>${esc(x.p)}</td><td class="r">${n0(Math.round(x.bg))}</td><td class="r"><span class="tag ${dlTag(x.dl)}">${x.dl<0?'已过期':(x.dl_raw&&x.dl_raw.includes('待核'))?'待核':x.dl+' 天'}</span></td></tr>`)))}</div>
  ${panel('按客户分组 Top5 匹配标讯',CG.length+' 户 · '+cal.matched_items+' 条 · M1 '+cal.m1+' / M2 '+cal.m2,grpBody,'pp')}
  ${panel('匹配理由明细','共 '+D.match_reason.length+' 条 · 旧版 v37 匹配记录 · 地域/品类/历史三维度可解释',`<div id="mreason">${table([['标讯'],['地域'],['品类'],['历史采购'],['等级'],['状态'],['匹配理由'],['备注']],reasonRows)}</div>`)}
  ${panel('商机线索清单','共 '+D.opp_list.length+' 条 · 既有商机池口径 · 均待验证 · 未进入审批流程',`<div class="ctl"><input id="oq" placeholder="搜索需求 / 客户编码…"></div><div id="otab"></div>`)}
- <div class="note"><b>口径：</b>本页合并「商机视图」与「标讯匹配」。公开标讯=过滤后库内 170+联网已核验 10；线索层 11 条为联网线索，不计入商机数。本批为平台询比单与现有客户能力的内部匹配结论，不匹配 / 阻断项不纳入投标候选；隔离测试标讯（tender_matches 全 is_test=1）不计入真实经营。理由与维度来自订单与名称推断，未核实前不代表真实需求、授权或可投标；未授权不外联、不报价、不承诺供货 / 价格 / 交期。</div>`,
+ <div class="note"><b>口径：</b>本页合并「商机视图」与「标讯匹配」。公开标讯=库内 ${cal.existing}（有效 ${cal.existing_valid??0} / 已过期 ${cal.existing_expired??0}）+ 联网核验 ${cal.web}（过期 ${cal.web_expired??0}）；线索层 ${cal.leads} 条为联网线索，不计入商机数。本批为平台询比单与现有客户能力的内部匹配结论，不匹配 / 阻断项不纳入投标候选；隔离测试标讯（tender_matches 全 is_test=1）不计入真实经营。理由与维度来自订单与名称推断，未核实前不代表真实需求、授权或可投标；未授权不外联、不报价、不承诺供货 / 价格 / 交期。</div>`,
  i:()=>{const f=()=>{const q=$('#oq').value.trim();const r=D.opp_list.filter(o=>!q||(o.demand+o.cust+o.src).includes(q));
   $('#otab').innerHTML=table([['需求'],['预算'],['风险'],['负责人'],['下一步'],['来源'],['日期']],r.map(o=>`<tr><td title="${esc(o.demand)}">${esc(o.demand).slice(0,42)}</td><td>${esc(o.budget)}</td><td><span class="tag tg-r">${esc(o.risk).slice(0,12)}</span></td><td>${esc(o.owner)}</td><td>${esc(o.next).slice(0,24)}</td><td>${esc(o.src)}</td><td>${esc(o.date)}</td></tr>`));};
  $('#oq').oninput=f;f()}}};

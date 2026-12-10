@@ -7,7 +7,7 @@ snapshot.json / fy.json，再调用 build.py 注入单文件看板。
 - 净额=正向+红冲；红冲金额不在页面单独上图（数据层保留 negative 仅用于计算净额）；未覆盖月份不填 0、不造客户。
 - 两套口径（v37 去重整单 / orders 交易明细 / backend 后台实取）并列，不相加。
 """
-import json, os, re, sqlite3, subprocess, sys
+import json, os, re, glob, sqlite3, subprocess, sys
 from collections import Counter, defaultdict
 
 ROOT = r'D:\makeleagreatagain\03_业务数据\经营分析\V3.3_实时业务数据中台联动改造战\中台'
@@ -24,9 +24,17 @@ strategy = json.load(open(STRAT, encoding='utf-8'))
 strat_by_name = {n: v for n, v in strategy.get('customers', {}).items()}
 roster_doc = json.load(open(ROSTER, encoding='utf-8'))
 roster_by_name = {x['name']: x for x in roster_doc.get('customers', [])}
-# 第二轮标讯采集清单 + 最终客户匹配台账（只读 JSON，不入库、不回写 ops.db）
-COLLECT = ROOT + r'\data\inquiry_collect_20261203.json'
-MATCHDOC = ROOT + r'\data\cust_inq_match_20261203.json'
+
+def _latest_ledger(prefix, fallback):
+    """自动取 data 目录下最新 prefix_YYYYMMDD.json（排除 draft）；无新版回退兜底。"""
+    fs = [f for f in glob.glob(ROOT + r'\data\\' + prefix + r'_*.json')
+          if 'draft' not in os.path.basename(f)]
+    fs.sort()
+    return fs[-1] if fs else fallback
+
+# 商机采集清单 + 客户匹配台账（只读 JSON，不入库、不回写 ops.db）；随每日刷新自动滚动
+COLLECT = _latest_ledger('inquiry_collect', ROOT + r'\data\inquiry_collect_20261203.json')
+MATCHDOC = _latest_ledger('cust_inq_match', ROOT + r'\data\cust_inq_match_20261203.json')
 collect = json.load(open(COLLECT, encoding='utf-8'))
 matchdoc = json.load(open(MATCHDOC, encoding='utf-8'))
 con = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
@@ -269,7 +277,11 @@ category = [{"name": cat["name"], "amt": round(cat["amt"], 2),
 
 # ---------- 标讯 feed（第二轮采集清单：库内 170 + 联网核验 10 = 180；剥离联系人/电话） ----------
 from datetime import datetime
-BASELINE = datetime(2026, 12, 3)
+_meta_bd = (collect.get('meta') or {}).get('baseline_date')
+try:
+    BASELINE = datetime.strptime(_meta_bd[:10], '%Y-%m-%d') if _meta_bd else datetime.now()
+except ValueError:
+    BASELINE = datetime.now()
 
 def _days_left(deadline):
     if not deadline:
@@ -302,6 +314,7 @@ def _push_inquiry(q, mark):
         "dl_raw": q.get("deadline") or "",
         "dl_type": q.get("deadline_type") or "",
         "src": mark,  # 库内 / 联网核验
+        "expired": bool(q.get("expired")),
     })
     prov_cnt[prov] += 1
     inq_cat[cat] += 1
@@ -351,10 +364,19 @@ for cname, rec in matchdoc.get("matches", {}).items():
     })
 
 _mcal = matchdoc.get("caliber", {})
+_ev = collect.get("existing_valid", [q for q in collect.get("existing_filtered", []) if not q.get("expired")])
+_ee = collect.get("existing_expired", [q for q in collect.get("existing_filtered", []) if q.get("expired")])
+_wv = collect.get("web_collected", [])
+_we = collect.get("web_expired", [])
 inq_caliber = {
     "public": len(feed),
     "existing": len(collect.get("existing_filtered", [])),
-    "web": len(collect.get("web_collected", [])),
+    "existing_valid": len(_ev),
+    "existing_expired": len(_ee),
+    "web": len(_wv),
+    "web_expired": len(_we),
+    "valid_total": len(_ev) + len(_wv),
+    "expired_total": len(_ee) + len(_we),
     "leads": len(collect.get("web_leads", [])),
     "matched_items": sum(len(g["items"]) for g in inq_match_groups),
     "matched_customers": len(inq_match_groups),
@@ -362,7 +384,7 @@ inq_caliber = {
     "m2": _m2,
     "residual_tiejian": _mcal.get("residual_tiejian", 83),
     "alternative_filtered": _mcal.get("alternative_filtered", 87),
-    "note": "公开标讯=过滤后库内170+联网已核验10；线索层11不计入；与台账/v37/后台三套业绩口径不相加",
+    "note": "公开标讯=库内存量+联网已核验；过期标讯按 expired 标记单列，线索层不计入；与台账/v37/后台三套业绩口径不相加",
 }
 
 # ---------- 匹配等级 / 商机 ----------

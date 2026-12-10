@@ -1,0 +1,151 @@
+{
+  "total": 181.704,
+  "segments": [
+    {
+      "mp3": "S1.mp3",
+      "clips": [
+        {
+          "file": "frame_s1.png",
+          "start": 0,
+          "end": 12.768,
+          "duration": 12.768
+        }
+      ]
+    },
+    {
+      "mp3": "S2.mp3",
+      "clips": [
+        {
+          "file": "p1_ov.png",
+          "start": 12.768,
+          "end": 24.984,
+          "duration": 12.216000000000001
+        }
+      ]
+    },
+    {
+      "mp3": "S3.mp3",
+      "clips": [
+        {
+          "file": "arch.png",
+          "start": 24.984,
+          "end": 54.792,
+          "duration": 29.808
+        }
+      ]
+    },
+    {
+      "mp3": "S4.mp3",
+      "clips": [
+        {
+          "file": "arch.png",
+          "start": 54.792,
+          "end": 65.736,
+          "duration": 10.944000000000003
+        }
+      ]
+    },
+    {
+      "mp3": "S5.mp3",
+      "clips": [
+        {
+          "file": "flow.png",
+          "start": 65.736,
+          "end": 87.264,
+          "duration": 21.52799999999999
+        }
+      ]
+    },
+    {
+      "mp3": "S6.mp3",
+      "clips": [
+        {
+          "file": "p1_ov.png",
+          "start": 87.264,
+          "end": 100.751,
+          "duration": 13.487000000000009
+        },
+        {
+          "file": "p2_perf.png",
+          "start": 100.751,
+          "end": 104.261,
+          "duration": 3.509999999999991
+        },
+        {
+          "file": "p3_main.png",
+          "start": 104.261,
+          "end": 106.848,
+          "duration": 2.5870000000000033
+        }
+      ]
+    },
+    {
+      "mp3": "S7.mp3",
+      "clips": [
+        {
+          "file": "p4_opp.png",
+          "start": 106.848,
+          "end": 135.024,
+          "duration": 28.176000000000002
+        }
+      ]
+    },
+    {
+      "mp3": "S8.mp3",
+      "clips": [
+        {
+          "file": "p5_goods.png",
+          "start": 135.024,
+          "end": 139.573,
+          "duration": 4.549000000000007
+        },
+        {
+          "file": "p6_cust.png",
+          "start": 139.573,
+          "end": 142.666,
+          "duration": 3.0929999999999893
+        },
+        {
+          "file": "p6b_cust_modal.png",
+          "start": 142.666,
+          "end": 148.488,
+          "duration": 5.822000000000003
+        }
+      ]
+    },
+    {
+      "mp3": "S9.mp3",
+      "clips": [
+        {
+          "file": "p7_risk.png",
+          "start": 148.488,
+          "end": 153.892,
+          "duration": 5.403999999999996
+        },
+        {
+          "file": "p8_agent.png",
+          "start": 153.892,
+          "end": 160.69,
+          "duration": 6.798000000000002
+        },
+        {
+          "file": "p9_innov.png",
+          "start": 160.69,
+          "end": 165.048,
+          "duration": 4.358000000000004
+        }
+      ]
+    },
+    {
+      "mp3": "S10.mp3",
+      "clips": [
+        {
+          "file": "frame_s8.png",
+          "start": 165.048,
+          "end": 181.704,
+          "duration": 16.656000000000006
+        }
+      ]
+    }
+  ]
+}

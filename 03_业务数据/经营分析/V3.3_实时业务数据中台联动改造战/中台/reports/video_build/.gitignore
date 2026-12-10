@@ -9,6 +9,26 @@
 
 audio/
 clips/
+std/
 verify/
 verify_py/
 frames/
+
+# 浏览器无头实例缓存
+cdp_profile/
+cdp_profile2/
+cdp_profile3/
+chrome_profile/
+cp_p*/
+
+# 拼接中间清单
+*_list.txt
+video_concat.mp4
+audio_concat.wav
+voice.m4a
+video_silent.mp4
+gap.mp4
+
+# 作废的旧八段管线（音频未落盘，已被 build_mp3.mjs 取代）
+build.mjs
+gen_sub.mjs

@@ -593,10 +593,11 @@ FY = {
     "months": months,
 }
 
+_SEP = (",", ":")
 json.dump(D, open(DATA + r"\snapshot.json", "w", encoding="utf-8"),
-          ensure_ascii=False, indent=1)
+          ensure_ascii=False, separators=_SEP)
 json.dump(FY, open(DATA + r"\fy.json", "w", encoding="utf-8"),
-          ensure_ascii=False, indent=1)
+          ensure_ascii=False, separators=_SEP)
 
 print("D: cust", len(D["cust"]), "feed", len(D["feed"]), "roles", len(D["roles"]),
       "alerts", len(D["alerts"]), "log", len(D["log"]))
@@ -607,18 +608,22 @@ for m in months:
     print(" ", m["key"], m["status"], m["positive"], m["customerCount"],
           "neg", m["negative"], m["negRows"])
 
-# ---------- 调 build.py 注入单文件 ----------
-r = subprocess.run([sys.executable, "build.py",
-                     "--snap", "data/snapshot.json",
-                     "--fy", "data/fy.json",
-                     "--out", "dist/index.html"],
-                    cwd=NC, capture_output=True, text=True, encoding="utf-8")
-print(r.stdout.strip())
-if r.returncode != 0:
-    print(r.stderr)
-    sys.exit(1)
+# ---------- 内联注入单文件（替代 subprocess 二次起 Python，少一次进程冷启动） ----------
+def _dump_json(path):
+    return json.dumps(json.load(open(path, encoding="utf-8")),
+                      ensure_ascii=False, separators=_SEP)
+
+tpl = open(NC + r"\src\template.html", encoding="utf-8").read()
+for _k in ("__D__", "__FY__", "__MAP__"):
+    assert _k in tpl, "模板缺少占位符 " + _k
+tpl = (tpl.replace("__D__", _dump_json(DATA + r"\snapshot.json"))
+          .replace("__FY__", _dump_json(DATA + r"\fy.json"))
+          .replace("__MAP__", _dump_json(NC + r"\src\china-map.json")))
+os.makedirs(NC + r"\dist", exist_ok=True)
+open(NC + r"\dist\index.html", "w", encoding="utf-8").write(tpl)
 
 # ---------- 同步为中台默认首页（/ 入口）；旧版留存 legacy.html ----------
 import shutil
 shutil.copyfile(NC + r"\dist\index.html", ROOT + r"\index.html")
+print("built dist/index.html", len(tpl), "bytes")
 print("default index.html synced <- nightcity/dist/index.html")

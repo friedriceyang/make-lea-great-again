@@ -593,12 +593,14 @@ class Store:
             "fy_monthly": fy_monthly, "fy_month_customers": fy_month_customers,
         }
         os.makedirs(os.path.dirname(SNAPSHOT_PATH), exist_ok=True)
+        # 中间快照用紧凑序列化（去缩进空白），减小体积、加快下游解析；展示口径不变
+        _sep = (",", ":")
         with open(SNAPSHOT_PATH, "w", encoding="utf-8") as fp:
-            json.dump(snapshot, fp, ensure_ascii=False, indent=1)
-        # file:// 下 script 标签可本地加载，避免 fetch 受限；data.js 为只读展示导出
+            json.dump(snapshot, fp, ensure_ascii=False, separators=_sep)
+        # file:// 下 script 标签可本地加载，避免 fetch 受限；data.js 为只读展示导出（legacy.html 仍依赖，保留）
         js_path = os.path.join(BASE, "data", "data.js")
         with open(js_path, "w", encoding="utf-8") as fp:
-            fp.write("window.SNAPSHOT = " + json.dumps(snapshot, ensure_ascii=False) + ";\n")
+            fp.write("window.SNAPSHOT = " + json.dumps(snapshot, ensure_ascii=False, separators=_sep) + ";\n")
         return snapshot
 
 if __name__ == "__main__":

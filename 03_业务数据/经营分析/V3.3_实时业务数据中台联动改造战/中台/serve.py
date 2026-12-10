@@ -38,8 +38,18 @@ PREPRESS_FILES = [
 ]
 
 
-def gzip_to_file(src, level=9):
-    """把 src 压缩写入 src + '.gz'；返回 (原大小, 压缩大小)。"""
+def gzip_to_file(src, level=9, force=True):
+    """把 src 压缩写入 src + '.gz'；返回 (原大小, 压缩大小)，跳过时返回 (0, 0)。
+
+    force=False 时，若 .gz 严格新于原文件则跳过（同秒一律重压，宁可多压不可发旧数据）。
+    """
+    dst = src + ".gz"
+    if not force and os.path.isfile(dst):
+        try:
+            if os.path.getmtime(dst) > os.path.getmtime(src):
+                return 0, 0
+        except OSError:
+            pass
     with open(src, "rb") as f:
         raw = f.read()
     body = gzip.compress(raw, level)
@@ -48,7 +58,7 @@ def gzip_to_file(src, level=9):
     return len(raw), len(body)
 
 
-def prepress(root, verbose=True):
+def prepress(root, verbose=True, force=False):
     total_raw = total_gz = 0
     for rel in PREPRESS_FILES:
         src = os.path.join(root, rel.replace("/", os.sep))
@@ -57,7 +67,11 @@ def prepress(root, verbose=True):
                 print("  skip (missing):", rel)
             continue
         try:
-            raw, gz = gzip_to_file(src)
+            raw, gz = gzip_to_file(src, force=force)
+            if raw == 0 and gz == 0:
+                if verbose:
+                    print("  skip (fresh):  " + rel)
+                continue
             total_raw += raw
             total_gz += gz
             if verbose:
@@ -154,7 +168,7 @@ def main():
         prepress(root)
         return
 
-    # 启动前确保 .gz 是最新的（原文件更新过就重压，否则跳过）
+    # 启动前确保 .gz 是最新的（原文件更新过就重压，未变则跳过，启动不再全量重压）
     prepress(root, verbose=False)
 
     handler = partial(GzipStaticHandler, directory=root)

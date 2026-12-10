@@ -638,13 +638,29 @@ print("built dist/index.html", len(tpl), "bytes")
 print("default index.html synced <- nightcity/dist/index.html")
 
 # ---------- 同步刷新 gzip 预压缩产物，供 serve.py 直接发送 ----------
-import gzip as _gz
-for _p in (NC + r"\dist\index.html", ROOT + r"\index.html"):
-    try:
-        _raw = open(_p, "rb").read()
-        _body = _gz.compress(_raw, 9)
-        with open(_p + ".gz", "wb") as _f:
-            _f.write(_body)
-        print("gzip", _p, len(_raw), "->", len(_body), "bytes")
-    except Exception as _e:
-        print("gzip skipped:", _p, _e)
+# 统一走 serve.py 的 prepress()（覆盖整张白名单），否则重建后快照 .gz 仍是旧的，
+# serve.py 的「.gz 过期即回退」会把快照退回未压缩传输，白丢压缩收益。
+_gz_done = False
+try:
+    import sys as _sys
+    if ROOT not in _sys.path:
+        _sys.path.insert(0, ROOT)
+    import serve as _serve
+    _raw_total, _gz_total = _serve.prepress(ROOT, verbose=False)
+    _gz_done = True
+    print("gzip prepress via serve.py: %d -> %d bytes (%.1f%%)"
+          % (_raw_total, _gz_total, (_gz_total / _raw_total * 100) if _raw_total else 0))
+except Exception as _e:
+    print("serve.prepress unavailable:", _e)
+
+if not _gz_done:
+    import gzip as _gz
+    for _p in (NC + r"\dist\index.html", ROOT + r"\index.html"):
+        try:
+            _raw = open(_p, "rb").read()
+            _body = _gz.compress(_raw, 9)
+            with open(_p + ".gz", "wb") as _f:
+                _f.write(_body)
+            print("gzip", _p, len(_raw), "->", len(_body), "bytes")
+        except Exception as _e2:
+            print("gzip skipped:", _p, _e2)

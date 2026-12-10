@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_at": "2026-12-09 17:32:33",
-  "data_version": "V3.3-2026-12-09",
+  "generated_at": "2026-12-10 17:27:13",
+  "data_version": "V3.3-2026-12-10",
   "source": "V3.1/V3.2 真实明细迁入 SQLite；原始订单只读；成本/毛利/库存未授权接入保持空态",
   "deploy": "本地单用户中台；SQLite 为唯一可信数据源，snapshot.json 为只读展示导出"
  },
@@ -4293,6 +4293,18 @@
  ],
  "audit_log": [
   {
+   "log_id": 500,
+   "record_id": "RPT-BRIEF-20261210-01",
+   "table_name": "backend_monthly+v37_orders",
+   "change_type": "INSERT/UPDATE",
+   "before_summary": "12月台账 150单/915037.36；完成71单/342110.55；在途78单/572716.81；取消1单/210.00",
+   "after_summary": "12月台账 168单/982309.54；完成85单/393297.45；在途81单/588454.09；取消2单/558.00；较上批 18单/67272.18",
+   "role": "05杨炒锅",
+   "task": "工作日经营简报-12月双源回填",
+   "changed_at": "2026-12-10 17:26:58",
+   "basis": "G采通后台 salespersonId=110 实取；JW salespersonId=110 可核而展示名为空；12-10 进行中非终值；订单归属无法确认者不按项目名推定"
+  },
+  {
    "log_id": 499,
    "record_id": "RPT-BRIEF-20261209-01",
    "table_name": "backend_monthly+v37_orders",
@@ -6671,18 +6683,6 @@
   {
    "log_id": 301,
    "record_id": "TM-TEST-037",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:47",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 300,
-   "record_id": "TM-TEST-036",
    "table_name": "tender_matches",
    "change_type": "REVIEW",
    "before_summary": "{'match_level': 'M2'}",
@@ -30027,12 +30027,12 @@
  ],
  "v37_summary": {
   "jd": {
-   "cnt": 1401,
-   "amt": 5810753.58
+   "cnt": 1409,
+   "amt": 5843765.08
   },
   "jw": {
-   "cnt": 669,
-   "amt": 7205600.41
+   "cnt": 679,
+   "amt": 7239861.09
   },
   "paper_rows": 45,
   "monthly": [
@@ -30078,20 +30078,18 @@
    },
    {
     "period": "2026-12",
-    "amt": 915037.36,
-    "cnt": 150
+    "amt": 982309.54,
+    "cnt": 168
    }
   ],
   "cats": {
-   "居家": 924,
+   "居家": 881,
    "3C数码": 457,
-   "工业品": 330,
-   "户外": 199,
+   "工业品": 320,
+   "户外": 180,
    "消费品": 16,
-   "军网渠道": 694,
-   "3C": 33,
-   "工业品共建": 1,
-   "其他": 1
+   "军网渠道": 651,
+   "未知": 168
   }
  },
  "dash": {
@@ -30575,14 +30573,14 @@
  },
  "backend": {
   "total": {
-   "cnt": 2171,
-   "amt": 13177127.25,
-   "finished_cnt": 1963,
-   "finished_amt": 10962010.55,
-   "intransit_cnt": 191,
-   "intransit_amt": 1077616.81,
-   "canceled_cnt": 17,
-   "canceled_amt": 1137510.0
+   "cnt": 2189,
+   "amt": 13244399.43,
+   "finished_cnt": 1977,
+   "finished_amt": 11013197.45,
+   "intransit_cnt": 194,
+   "intransit_amt": 1093354.09,
+   "canceled_cnt": 18,
+   "canceled_amt": 1137858.0
   },
   "monthly": [
    {
@@ -30683,27 +30681,27 @@
    },
    {
     "period": "2026-12",
-    "cnt": 150,
-    "amt": 915037.36,
-    "finished_cnt": 71,
-    "finished_amt": 342110.55,
-    "intransit_cnt": 78,
-    "intransit_amt": 572716.81,
-    "canceled_cnt": 1,
-    "canceled_amt": 210.0,
+    "cnt": 168,
+    "amt": 982309.54,
+    "finished_cnt": 85,
+    "finished_amt": 393297.45,
+    "intransit_cnt": 81,
+    "intransit_amt": 588454.09,
+    "canceled_cnt": 2,
+    "canceled_amt": 558.0,
     "src": "v37_live"
    }
   ],
   "channels": [
    {
     "name": "军网",
-    "cnt": 671,
-    "amt": 7221911.02
+    "cnt": 681,
+    "amt": 7256171.7
    },
    {
     "name": "京东慧采",
-    "cnt": 1500,
-    "amt": 5955216.23
+    "cnt": 1508,
+    "amt": 5988227.73
    }
   ],
   "basis": "G采通后台实取订单级口径（2026-04-01 至今，历史月为 2026-12-02 重算批次）；当月行按 V3.7 台账 order_code 去重日更，非月末值；与台账全渠道口径并列，不相加不相减"
@@ -30816,14 +30814,14 @@
   {
    "period": "2026-12",
    "has_data": true,
-   "cnt": 150,
-   "amt": 915037.36,
-   "finished_cnt": 71,
-   "finished_amt": 342110.55,
-   "intransit_cnt": 78,
-   "intransit_amt": 572716.81,
-   "canceled_cnt": 1,
-   "canceled_amt": 210.0,
+   "cnt": 168,
+   "amt": 982309.54,
+   "finished_cnt": 85,
+   "finished_amt": 393297.45,
+   "intransit_cnt": 81,
+   "intransit_amt": 588454.09,
+   "canceled_cnt": 2,
+   "canceled_amt": 558.0,
    "src": "v37_live"
   },
   {
@@ -32066,17 +32064,17 @@
   ],
   "2026-12": [
    {
-    "name": "京东用户",
-    "amt": 529622.4,
-    "cnt": 107,
+    "name": "姜飞",
+    "amt": 91716.8,
+    "cnt": 14,
     "repurchase": null,
     "main_products": "",
     "risk_tags": ""
    },
    {
     "name": "龙翔投资控股集团有限公司",
-    "amt": 74810.0,
-    "cnt": 1,
+    "amt": 83705.0,
+    "cnt": 4,
     "repurchase": null,
     "main_products": "",
     "risk_tags": ""
@@ -32106,6 +32104,54 @@
     "risk_tags": ""
    },
    {
+    "name": "丛志洵",
+    "amt": 53667.6,
+    "cnt": 4,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "王泽睿",
+    "amt": 48290.0,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "徐先生",
+    "amt": 43922.1,
+    "cnt": 6,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "雷雨港",
+    "amt": 36624.0,
+    "cnt": 3,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "京东用户",
+    "amt": 35400.0,
+    "cnt": 4,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "杜先生",
+    "amt": 33519.07,
+    "cnt": 7,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
     "name": "周先生",
     "amt": 28750.3,
     "cnt": 3,
@@ -32114,9 +32160,49 @@
     "risk_tags": ""
    },
    {
-    "name": "杜先生",
-    "amt": 22590.07,
-    "cnt": 6,
+    "name": "孙亚东",
+    "amt": 27766.37,
+    "cnt": 13,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "钟翰贤",
+    "amt": 26180.0,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "闭宏昌",
+    "amt": 20990.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "王煜",
+    "amt": 20300.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "郝建波",
+    "amt": 20146.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "刘明雨",
+    "amt": 17581.6,
+    "cnt": 3,
     "repurchase": null,
     "main_products": "",
     "risk_tags": ""
@@ -32130,6 +32216,22 @@
     "risk_tags": ""
    },
    {
+    "name": "李佳泽",
+    "amt": 14368.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "许先生",
+    "amt": 12600.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
     "name": "蔡先生",
     "amt": 12315.0,
     "cnt": 3,
@@ -32138,9 +32240,57 @@
     "risk_tags": ""
    },
    {
+    "name": "郭先生",
+    "amt": 10633.4,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "梁争光",
+    "amt": 9890.0,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "邹先生",
+    "amt": 9889.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
     "name": "赵子锋",
     "amt": 8800.0,
     "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "张明",
+    "amt": 8496.0,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "张志宇",
+    "amt": 8403.5,
+    "cnt": 4,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "江小明",
+    "amt": 8396.73,
+    "cnt": 11,
     "repurchase": null,
     "main_products": "",
     "risk_tags": ""
@@ -32170,8 +32320,56 @@
     "risk_tags": ""
    },
    {
+    "name": "刘海涛",
+    "amt": 5544.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "马中天",
+    "amt": 5222.5,
+    "cnt": 4,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "王泽琪",
+    "amt": 5111.2,
+    "cnt": 9,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "吕晶亮",
+    "amt": 4218.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
     "name": "杨先生",
     "amt": 3625.1,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "刘博",
+    "amt": 3600.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "邹宝宝",
+    "amt": 3356.0,
     "cnt": 2,
     "repurchase": null,
     "main_products": "",
@@ -32186,8 +32384,64 @@
     "risk_tags": ""
    },
    {
+    "name": "黄世杰",
+    "amt": 3330.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "刘家銮",
+    "amt": 2804.0,
+    "cnt": 3,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "朱旭宏",
+    "amt": 2800.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "胡欣",
+    "amt": 2700.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "郭靖",
+    "amt": 2109.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "程志鹏",
+    "amt": 2109.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
     "name": "小宝",
     "amt": 2016.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "曾祥良",
+    "amt": 1709.9,
     "cnt": 1,
     "repurchase": null,
     "main_products": "",
@@ -32210,6 +32464,38 @@
     "risk_tags": ""
    },
    {
+    "name": "吕微",
+    "amt": 1400.0,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "李金梅",
+    "amt": 1160.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "陈晶杰",
+    "amt": 979.1,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "刘伟",
+    "amt": 913.5,
+    "cnt": 3,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
     "name": "屈钰翔",
     "amt": 860.0,
     "cnt": 1,
@@ -32226,8 +32512,24 @@
     "risk_tags": ""
    },
    {
+    "name": "默先生",
+    "amt": 768.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
     "name": "邢先生",
     "amt": 514.6,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "张延松",
+    "amt": 495.0,
     "cnt": 1,
     "repurchase": null,
     "main_products": "",
@@ -32242,8 +32544,40 @@
     "risk_tags": ""
    },
    {
-    "name": "张丽静",
-    "amt": 440.0,
+    "name": "张亮",
+    "amt": 432.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "保障处",
+    "amt": 400.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "王先生",
+    "amt": 348.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "刘宇洋",
+    "amt": 301.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "邢伯平",
+    "amt": 272.0,
     "cnt": 1,
     "repurchase": null,
     "main_products": "",
@@ -32258,8 +32592,8 @@
     "risk_tags": ""
    },
    {
-    "name": "吕微",
-    "amt": 210.0,
+    "name": "徐博",
+    "amt": 200.94,
     "cnt": 1,
     "repurchase": null,
     "main_products": "",
@@ -32290,8 +32624,24 @@
     "risk_tags": ""
    },
    {
-    "name": "徐先生",
-    "amt": 84.0,
+    "name": "叶思雨",
+    "amt": 110.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "杨彩月",
+    "amt": 85.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "王女士",
+    "amt": 65.34,
     "cnt": 1,
     "repurchase": null,
     "main_products": "",

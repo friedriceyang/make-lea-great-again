@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_at": "2026-12-09 17:32:33",
-  "data_version": "V3.3-2026-12-09",
+  "generated_at": "2026-12-10 17:27:13",
+  "data_version": "V3.3-2026-12-10",
   "source": "V3.1/V3.2 真实明细迁入 SQLite；原始订单只读；成本/毛利/库存未授权接入保持空态",
   "deploy": "本地单用户中台；SQLite 为唯一可信数据源，snapshot.json 为只读展示导出",
   "open_items": [
@@ -111,7 +111,7 @@
    }
   ]
  },
- "gen": "2026-12-09 17:32:33",
+ "gen": "2026-12-10 17:27:13",
  "kpi": {
   "valid_amt": 7028251.08,
   "valid_cnt": 2207,
@@ -156,14 +156,14 @@
  ],
  "backend": {
   "total": {
-   "cnt": 2171,
-   "amt": 13177127.25,
-   "finished_cnt": 1963,
-   "finished_amt": 10962010.55,
-   "intransit_cnt": 191,
-   "intransit_amt": 1077616.81,
-   "canceled_cnt": 17,
-   "canceled_amt": 1137510.0
+   "cnt": 2189,
+   "amt": 13244399.43,
+   "finished_cnt": 1977,
+   "finished_amt": 11013197.45,
+   "intransit_cnt": 194,
+   "intransit_amt": 1093354.09,
+   "canceled_cnt": 18,
+   "canceled_amt": 1137858.0
   },
   "monthly": [
    {
@@ -264,27 +264,27 @@
    },
    {
     "period": "2026-12",
-    "cnt": 150,
-    "amt": 915037.36,
-    "finished_cnt": 71,
-    "finished_amt": 342110.55,
-    "intransit_cnt": 78,
-    "intransit_amt": 572716.81,
-    "canceled_cnt": 1,
-    "canceled_amt": 210.0,
+    "cnt": 168,
+    "amt": 982309.54,
+    "finished_cnt": 85,
+    "finished_amt": 393297.45,
+    "intransit_cnt": 81,
+    "intransit_amt": 588454.09,
+    "canceled_cnt": 2,
+    "canceled_amt": 558.0,
     "src": "v37_live"
    }
   ],
   "channels": [
    {
     "name": "军网",
-    "cnt": 671,
-    "amt": 7221911.02
+    "cnt": 681,
+    "amt": 7256171.7
    },
    {
     "name": "京东慧采",
-    "cnt": 1500,
-    "amt": 5955216.23
+    "cnt": 1508,
+    "amt": 5988227.73
    }
   ],
   "basis": "G采通后台实取订单级口径（2026-04-01 至今，历史月为 2026-12-02 重算批次）；当月行按 V3.7 台账 order_code 去重日更，非月末值；与台账全渠道口径并列，不相加不相减"
@@ -4501,9 +4501,9 @@
   }
  },
  "concentration": {
-  "named": 83,
-  "total_amt": 13022932.9,
-  "top5_pct": 27.6
+  "named": 127,
+  "total_amt": 13090205.08,
+  "top5_pct": 25.4
  },
  "v37m": [
   {
@@ -4548,28 +4548,26 @@
   },
   {
    "period": "2026-12",
-   "amt": 915037.36,
-   "cnt": 150
+   "amt": 982309.54,
+   "cnt": 168
   }
  ],
  "v37cats": {
-  "居家": 924,
+  "居家": 881,
   "3C数码": 457,
-  "工业品": 330,
-  "户外": 199,
+  "工业品": 320,
+  "户外": 180,
   "消费品": 16,
-  "军网渠道": 694,
-  "3C": 33,
-  "工业品共建": 1,
-  "其他": 1
+  "军网渠道": 651,
+  "未知": 168
  },
  "jd": {
-  "cnt": 1401,
-  "amt": 5810753.58
+  "cnt": 1409,
+  "amt": 5843765.08
  },
  "jw": {
-  "cnt": 669,
-  "amt": 7205600.41
+  "cnt": 679,
+  "amt": 7239861.09
  },
  "feed": [
   {
@@ -9566,7 +9564,7 @@
    "logs": [
     {
      "task": "工作日经营简报-12月双源回填",
-     "at": "2026-12-09 17:31:10",
+     "at": "2026-12-10 17:26:58",
      "type": "INSERT/UPDATE"
     },
     {
@@ -9832,6 +9830,12 @@
   }
  },
  "log": [
+  {
+   "id": "500",
+   "tb": "backend_monthly+v37_orders",
+   "ch": "INSERT/UPDATE",
+   "t": "12月台账 168单/982309.54；完成85单/393297.45；在途81单/588454.09；取消2单/55"
+  },
   {
    "id": "499",
    "tb": "backend_monthly+v37_orders",
@@ -10545,12 +10549,6 @@
    "tb": "action_pool",
    "ch": "INSERT",
    "t": "{'pool_id': 'POOL-V36-009', 'cust_id': 'B2480-SCQ119', 'opp_"
-  },
-  {
-   "id": "380",
-   "tb": "action_pool",
-   "ch": "INSERT",
-   "t": "{'pool_id': 'POOL-V36-008', 'cust_id': 'B4015-SDB585', 'opp_"
   }
  ]
 }

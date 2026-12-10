@@ -1,0 +1,14 @@
+# 视频媒体、配音与截图中间产物不入库（可由脚本复跑生成）
+*.mp4
+*.m4a
+*.mp3
+*.wav
+*.jpg
+*.jpeg
+*.png
+
+audio/
+clips/
+verify/
+verify_py/
+frames/

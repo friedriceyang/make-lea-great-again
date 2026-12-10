@@ -419,11 +419,8 @@ class Store:
                     "amt": round(r["amt"] or 0, 2),
                     "finished_cnt": r["finished_cnt"] or 0, "finished_amt": round(r["finished_amt"] or 0, 2),
                     "intransit_cnt": r["intransit_cnt"] or 0, "intransit_amt": round(r["intransit_amt"] or 0, 2),
-                    "canceled_cnt": r["canceled_cnt"] or 0, "canceled_amt": round(r["canceled_amt"] or 0, 2)})
-                t = backend["total"]
-                t["cnt"] += r["order_cnt"] or 0; t["amt"] += r["amt"] or 0
-                for f in ("finished", "intransit", "canceled"):
-                    t[f + "_cnt"] += r[f + "_cnt"] or 0; t[f + "_amt"] += r[f + "_amt"] or 0
+                    "canceled_cnt": r["canceled_cnt"] or 0, "canceled_amt": round(r["canceled_amt"] or 0, 2),
+                    "src": "batch"})
             else:
                 s = r["source"] or ""
                 # 合计类行、20261202 补齐行不进渠道拆分：补齐是否并入总额待核实（挂账），
@@ -438,13 +435,48 @@ class Store:
                     key = s
                 ch = be_chan.setdefault(key, {"cnt": 0, "amt": 0.0})
                 ch["cnt"] += r["order_cnt"] or 0; ch["amt"] += r["amt"] or 0
+        # ---------- 当月行改由 V3.7 台账日更 ----------
+        # 根因：backend_monthly 是一次性批次表，当月只有「合计」（12-02 快照）一行，
+        # 之后的新批次写成「合计·xxx批次」，永远不等于「合计」→ 当月柱永远停在快照值。
+        # 处理：历史月沿用批次值，**当月（monthly 里最大 period）改由 v37_orders 按 order_code
+        # 去重聚合**，与晶体月线、V3.7 月度同一来源，保证同页两个 12 月数字一致。
+        if backend["monthly"]:
+            cur = max(m["period"] for m in backend["monthly"])
+            q = self.conn.execute(
+                "SELECT COUNT(DISTINCT order_code) c, COALESCE(SUM(amount),0) a "
+                "FROM v37_orders WHERE period=?", (cur,)).fetchone()
+            if q and q["c"]:
+                st = self.conn.execute(
+                    "SELECT "
+                    " SUM(CASE WHEN status IN ('完成','已完成') THEN 1 ELSE 0 END) fc,"
+                    " SUM(CASE WHEN status IN ('完成','已完成') THEN COALESCE(amount,0) ELSE 0 END) fa,"
+                    " SUM(CASE WHEN status='已取消' THEN 1 ELSE 0 END) cc,"
+                    " SUM(CASE WHEN status='已取消' THEN COALESCE(amount,0) ELSE 0 END) ca "
+                    "FROM v37_orders WHERE period=?", (cur,)).fetchone()
+                fc, fa = (st["fc"] or 0), (st["fa"] or 0.0)
+                cc, ca = (st["cc"] or 0), (st["ca"] or 0.0)
+                cnt, amt = q["c"], round(q["a"], 2)
+                for m in backend["monthly"]:
+                    if m["period"] == cur:
+                        m.update({"cnt": cnt, "amt": amt,
+                                  "finished_cnt": fc, "finished_amt": round(fa, 2),
+                                  "canceled_cnt": cc, "canceled_amt": round(ca, 2),
+                                  # 余下未发货/待发货/待收货/进行中/未标注统一计入在途，三项与总额对平
+                                  "intransit_cnt": cnt - fc - cc,
+                                  "intransit_amt": round(amt - fa - ca, 2),
+                                  "src": "v37_live"})
+                        break
         bt = backend["total"]
+        for m in backend["monthly"]:
+            bt["cnt"] += m["cnt"]; bt["amt"] += m["amt"]
+            for f in ("finished", "intransit", "canceled"):
+                bt[f + "_cnt"] += m[f + "_cnt"]; bt[f + "_amt"] += m[f + "_amt"]
         bt["amt"] = round(bt["amt"], 2)
         for f in ("finished", "intransit", "canceled"):
             bt[f + "_amt"] = round(bt[f + "_amt"], 2)
         backend["channels"] = [{"name": k, "cnt": v["cnt"], "amt": round(v["amt"], 2)}
                                for k, v in sorted(be_chan.items(), key=lambda kv: -kv[1]["amt"])]
-        backend["basis"] = "G采通后台实取订单级口径（2026-04-01 至今，2026-12-02 重算）；与台账全渠道口径并列，不相加不相减"
+        backend["basis"] = "G采通后台实取订单级口径（2026-04-01 至今，历史月为 2026-12-02 重算批次）；当月行按 V3.7 台账 order_code 去重日更，非月末值；与台账全渠道口径并列，不相加不相减"
 
         # ---------- 财年（4月-次年3月）月度序列 + 月度客户排行，供晶体月线 ----------
         fy_periods = []

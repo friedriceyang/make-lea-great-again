@@ -1,0 +1,227 @@
+{
+ "fetched_at": "2026-12-04 15:58:03",
+ "source": "github-trending-daily",
+ "note": "GitHub 公开仓库元数据；今日新增=Trending 当日榜新增 star；不代表采购推荐或我方立场。",
+ "items": [
+  {
+   "repo": "elementalsouls/Claude-BugHunter",
+   "url": "https://github.com/elementalsouls/Claude-BugHunter",
+   "desc": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+   "lang": "Python",
+   "stars": 34819,
+   "forks": 3405,
+   "today": 1422,
+   "created_at": "",
+   "desc_zh": "面向漏洞挖掘与外部红队工作的 Claude Code 技能包：含 85 个技能、16 条斜杠命令，精选 24 类核心漏洞的 681 个已披露报告模式，并附带企业身份与基础设施攻击矩阵。"
+  },
+  {
+   "repo": "obra/superpowers",
+   "url": "https://github.com/obra/superpowers",
+   "desc": "An agentic skills framework & software development methodology that works.",
+   "lang": "Shell",
+   "stars": 332465,
+   "forks": 29763,
+   "today": 904,
+   "created_at": "",
+   "desc_zh": "一套可落地的智能体技能框架与软件开发方法论。"
+  },
+  {
+   "repo": "HKUDS/CLI-Anything",
+   "url": "https://github.com/HKUDS/CLI-Anything",
+   "desc": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+   "lang": "Python",
+   "stars": 70735,
+   "forks": 6641,
+   "today": 585,
+   "created_at": "",
+   "desc_zh": "「CLI-Anything：让所有软件原生适配智能体」——CLI 枢纽：https://clianything.cc/"
+  },
+  {
+   "repo": "jingyaogong/minimind",
+   "url": "https://github.com/jingyaogong/minimind",
+   "desc": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+   "lang": "Python",
+   "stars": 75447,
+   "forks": 10008,
+   "today": 513,
+   "created_at": "",
+   "desc_zh": "🧠 两小时从零训练出你自己的 64M 大语言模型。"
+  },
+  {
+   "repo": "cursor/plugins",
+   "url": "https://github.com/cursor/plugins",
+   "desc": "Cursor plugin specification and official plugins",
+   "lang": "TypeScript",
+   "stars": 21468,
+   "forks": 2554,
+   "today": 290,
+   "created_at": "",
+   "desc_zh": "Cursor 插件规范与官方插件集合。"
+  },
+  {
+   "repo": "firecrawl/firecrawl",
+   "url": "https://github.com/firecrawl/firecrawl",
+   "desc": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+   "lang": "TypeScript",
+   "stars": 216517,
+   "forks": 11566,
+   "today": 966,
+   "created_at": "",
+   "desc_zh": "Firecrawl 是让智能体更聪明的知识基础设施：把智能体接入网络，并接入 Alexandria 全量资料库。"
+  },
+  {
+   "repo": "nginx/nginx",
+   "url": "https://github.com/nginx/nginx",
+   "desc": "The official NGINX Open Source repository.",
+   "lang": "C",
+   "stars": 34398,
+   "forks": 8707,
+   "today": 119,
+   "created_at": "",
+   "desc_zh": "NGINX 官方开源仓库。"
+  },
+  {
+   "repo": "openvinotoolkit/openvino",
+   "url": "https://github.com/openvinotoolkit/openvino",
+   "desc": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+   "lang": "C++",
+   "stars": 13788,
+   "forks": 4069,
+   "today": 126,
+   "created_at": "",
+   "desc_zh": "OpenVINO™ 用于优化和部署 AI 推理的开源工具包。"
+  },
+  {
+   "repo": "cathrynlavery/diagram-design",
+   "url": "https://github.com/cathrynlavery/diagram-design",
+   "desc": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+   "lang": "HTML",
+   "stars": 78826,
+   "forks": 5496,
+   "today": 759,
+   "created_at": "",
+   "desc_zh": "面向 Claude Code、Codex、GitHub Copilot、Cursor 等编程助手的图解设计库：54 种图表类型，自包含 HTML+SVG，无阴影、不依赖 Mermaid。"
+  },
+  {
+   "repo": "mvanhorn/last30days-skill",
+   "url": "https://github.com/mvanhorn/last30days-skill",
+   "desc": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+   "lang": "Python",
+   "stars": 80416,
+   "forks": 7427,
+   "today": 689,
+   "created_at": "",
+   "desc_zh": "头部级智能体社交搜索技能：可跨 Reddit、X、YouTube、TikTok、HN、Polymarket 等 15+ 来源调研任意话题。"
+  },
+  {
+   "repo": "google-labs-code/stitch-skills",
+   "url": "https://github.com/google-labs-code/stitch-skills",
+   "desc": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+   "lang": "TypeScript",
+   "stars": 16287,
+   "forks": 1860,
+   "today": 490,
+   "created_at": "",
+   "desc_zh": "配合 Stitch MCP 服务端使用的智能体技能库；每个技能遵循 Agent Skills 开放标准，兼容 Antigravity、Gemini CLI、Claude Code、Cursor 等编程智能体。"
+  },
+  {
+   "repo": "mjmirza/app-store-compliance",
+   "url": "https://github.com/mjmirza/app-store-compliance",
+   "desc": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+   "lang": "Shell",
+   "stars": 11069,
+   "forks": 907,
+   "today": 402,
+   "created_at": "",
+   "desc_zh": "规避 App Store 与 Google Play 常见驳回：公开手册与提交前自检，含 128 个已记录驳回模式及修复、隐私清单与数据安全检查、117 项合规时限（欧盟 AI 法案、DSA、COPPA、年龄法规等），并配套 AI 编程智能体技能。"
+  },
+  {
+   "repo": "Tracer-Cloud/opensre",
+   "url": "https://github.com/Tracer-Cloud/opensre",
+   "desc": "The open-source agent for CI/CD reliability.",
+   "lang": "Python",
+   "stars": 18118,
+   "forks": 2446,
+   "today": 365,
+   "created_at": "",
+   "desc_zh": "面向 CI/CD 可靠性的开源智能体。"
+  },
+  {
+   "repo": "toeverything/AFFiNE",
+   "url": "https://github.com/toeverything/AFFiNE",
+   "desc": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+   "lang": "TypeScript",
+   "stars": 82264,
+   "forks": 6192,
+   "today": 446,
+   "created_at": "",
+   "desc_zh": "不止于 Notion 和 Miro：AFFiNE 是新一代知识库，把规划、整理与创作融为一体；隐私优先、开源、可定制、开箱即用。"
+  },
+  {
+   "repo": "XiaoYouChR/Ghost-Downloader-3",
+   "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+   "desc": "The only downloader you need. 下载器的集大成者。",
+   "lang": "Python",
+   "stars": 24502,
+   "forks": 1746,
+   "today": 833,
+   "created_at": "",
+   "desc_zh": "集大成的全能下载器。"
+  },
+  {
+   "repo": "zhouxiaoka/autoclip",
+   "url": "https://github.com/zhouxiaoka/autoclip",
+   "desc": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+   "lang": "Python",
+   "stars": 21812,
+   "forks": 3021,
+   "today": 694,
+   "created_at": "",
+   "desc_zh": "AutoClip｜开源的 OpusClip 替代品：本地优先的 AI 切片工具与 MCP 服务端，零订阅。一个链接一键出片——把播客、访谈、课程等长视频自动剪成短视频，自动生成字幕、封面与发布文案，适配抖音、小红书、TikTok、Reels、YouTube Shorts。"
+  },
+  {
+   "repo": "Ebony-Vinyl/dsh-our-free-model",
+   "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model",
+   "desc": "在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的前沿模型——完全免费，不限量。 All you do is install this plugin in dsh: no login, no sign-up, no API key — the frontier models are just there, DeepSeek V4.1 Flash and Kimi K3 among them. Completely free, with no usage cap.",
+   "lang": "JavaScript",
+   "stars": 93887,
+   "forks": 2673,
+   "today": 0,
+   "created_at": "2026-09-24",
+   "desc_zh": "在 dsh 中安装此插件即可使用，无需登录、注册或填写 API Key，可调用 DeepSeek V4.1 Flash、Kimi K3 等前沿模型，完全免费、不限量。"
+  },
+  {
+   "repo": "storytold/photocraft",
+   "url": "https://github.com/storytold/photocraft",
+   "desc": "PhotoCraft: An open-source photo editor written from scratch in pure Rust",
+   "lang": "Rust",
+   "stars": 82905,
+   "forks": 14523,
+   "today": 0,
+   "created_at": "2026-09-30",
+   "desc_zh": "PhotoCraft：用纯 Rust 从零编写的开源图片编辑器。"
+  },
+  {
+   "repo": "eternity4719/HowToLiveBetter",
+   "url": "https://github.com/eternity4719/HowToLiveBetter",
+   "desc": "高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
+   "lang": "HTML",
+   "stars": 78430,
+   "forks": 6944,
+   "today": 0,
+   "created_at": "2026-09-07",
+   "desc_zh": "高性价比人生指南：长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与平台合规、出国与技能；每条标注成本、收益、证据等级与原始出处，仅引用期刊论文与官方文件。"
+  },
+  {
+   "repo": "Gathin23/cleanyourtv",
+   "url": "https://github.com/Gathin23/cleanyourtv",
+   "desc": "Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.",
+   "lang": "Python",
+   "stars": 62838,
+   "forks": 8338,
+   "today": 0,
+   "created_at": "2026-10-17",
+   "desc_zh": "通过 Wi-Fi 为任意安卓/Google TV 精简预装应用，打造 Apple TV 风格桌面。"
+  }
+ ]
+}

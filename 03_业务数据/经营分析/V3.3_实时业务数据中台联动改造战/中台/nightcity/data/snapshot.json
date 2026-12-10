@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_at": "2026-12-04 10:18:46",
-  "data_version": "V3.3-2026-12-04",
+  "generated_at": "2026-12-09 17:32:33",
+  "data_version": "V3.3-2026-12-09",
   "source": "V3.1/V3.2 真实明细迁入 SQLite；原始订单只读；成本/毛利/库存未授权接入保持空态",
   "deploy": "本地单用户中台；SQLite 为唯一可信数据源，snapshot.json 为只读展示导出",
   "open_items": [
@@ -111,7 +111,7 @@
    }
   ]
  },
- "gen": "2026-12-04 10:18:46",
+ "gen": "2026-12-09 17:32:33",
  "kpi": {
   "valid_amt": 7028251.08,
   "valid_cnt": 2207,
@@ -156,14 +156,14 @@
  ],
  "backend": {
   "total": {
-   "cnt": 2033,
-   "amt": 12313045.46,
-   "finished_cnt": 1894,
-   "finished_amt": 10637500.0,
-   "intransit_cnt": 123,
-   "intransit_amt": 538300.0,
-   "canceled_cnt": 16,
-   "canceled_amt": 1137300.0
+   "cnt": 2171,
+   "amt": 13177127.25,
+   "finished_cnt": 1963,
+   "finished_amt": 10962010.55,
+   "intransit_cnt": 191,
+   "intransit_amt": 1077616.81,
+   "canceled_cnt": 17,
+   "canceled_amt": 1137510.0
   },
   "monthly": [
    {
@@ -175,7 +175,8 @@
     "intransit_cnt": 0,
     "intransit_amt": 0,
     "canceled_cnt": 1,
-    "canceled_amt": 5500.0
+    "canceled_amt": 5500.0,
+    "src": "batch"
    },
    {
     "period": "2026-05",
@@ -186,7 +187,8 @@
     "intransit_cnt": 0,
     "intransit_amt": 0,
     "canceled_cnt": 2,
-    "canceled_amt": 8800.0
+    "canceled_amt": 8800.0,
+    "src": "batch"
    },
    {
     "period": "2026-06",
@@ -197,7 +199,8 @@
     "intransit_cnt": 1,
     "intransit_amt": 47500.0,
     "canceled_cnt": 3,
-    "canceled_amt": 923600.0
+    "canceled_amt": 923600.0,
+    "src": "batch"
    },
    {
     "period": "2026-07",
@@ -208,7 +211,8 @@
     "intransit_cnt": 0,
     "intransit_amt": 0,
     "canceled_cnt": 0,
-    "canceled_amt": 0
+    "canceled_amt": 0,
+    "src": "batch"
    },
    {
     "period": "2026-08",
@@ -219,7 +223,8 @@
     "intransit_cnt": 0,
     "intransit_amt": 0,
     "canceled_cnt": 1,
-    "canceled_amt": 1100.0
+    "canceled_amt": 1100.0,
+    "src": "batch"
    },
    {
     "period": "2026-09",
@@ -230,7 +235,8 @@
     "intransit_cnt": 13,
     "intransit_amt": 37200.0,
     "canceled_cnt": 3,
-    "canceled_amt": 97700.0
+    "canceled_amt": 97700.0,
+    "src": "batch"
    },
    {
     "period": "2026-10",
@@ -241,7 +247,8 @@
     "intransit_cnt": 4,
     "intransit_amt": 18900.0,
     "canceled_cnt": 4,
-    "canceled_amt": 4000.0
+    "canceled_amt": 4000.0,
+    "src": "batch"
    },
    {
     "period": "2026-11",
@@ -252,33 +259,35 @@
     "intransit_cnt": 95,
     "intransit_amt": 401300.0,
     "canceled_cnt": 2,
-    "canceled_amt": 96600.0
+    "canceled_amt": 96600.0,
+    "src": "batch"
    },
    {
     "period": "2026-12",
-    "cnt": 12,
-    "amt": 50955.57,
-    "finished_cnt": 2,
-    "finished_amt": 17600.0,
-    "intransit_cnt": 10,
-    "intransit_amt": 33400.0,
-    "canceled_cnt": 0,
-    "canceled_amt": 0
+    "cnt": 150,
+    "amt": 915037.36,
+    "finished_cnt": 71,
+    "finished_amt": 342110.55,
+    "intransit_cnt": 78,
+    "intransit_amt": 572716.81,
+    "canceled_cnt": 1,
+    "canceled_amt": 210.0,
+    "src": "v37_live"
    }
   ],
   "channels": [
    {
     "name": "军网",
-    "cnt": 631,
-    "amt": 6857358.2
+    "cnt": 671,
+    "amt": 7221911.02
    },
    {
     "name": "京东慧采",
-    "cnt": 1402,
-    "amt": 5455687.26
+    "cnt": 1500,
+    "amt": 5955216.23
    }
   ],
-  "basis": "G采通后台实取订单级口径（2026-04-01 至今，2026-12-02 重算）；与台账全渠道口径并列，不相加不相减"
+  "basis": "G采通后台实取订单级口径（2026-04-01 至今，历史月为 2026-12-02 重算批次）；当月行按 V3.7 台账 order_code 去重日更，非月末值；与台账全渠道口径并列，不相加不相减"
  },
  "channel": [
   {
@@ -4485,12 +4494,16 @@
   "青岛晓宗商贸有限公司": {
    "p": "山东",
    "basis": "名称地名推断·待核验"
+  },
+  "长春亚泰热力有限责任公司": {
+   "p": "吉林",
+   "basis": "名称地名推断·待核验"
   }
  },
  "concentration": {
-  "named": 53,
-  "total_amt": 12259350.5,
-  "top5_pct": 27.4
+  "named": 83,
+  "total_amt": 13022932.9,
+  "top5_pct": 27.6
  },
  "v37m": [
   {
@@ -4535,25 +4548,28 @@
   },
   {
    "period": "2026-12",
-   "amt": 151454.96,
-   "cnt": 20
+   "amt": 915037.36,
+   "cnt": 150
   }
  ],
  "v37cats": {
-  "居家": 884,
-  "3C数码": 459,
-  "工业品": 322,
-  "户外": 186,
+  "居家": 924,
+  "3C数码": 457,
+  "工业品": 330,
+  "户外": 199,
   "消费品": 16,
-  "军网渠道": 658
+  "军网渠道": 694,
+  "3C": 33,
+  "工业品共建": 1,
+  "其他": 1
  },
  "jd": {
-  "cnt": 1307,
-  "amt": 5329107.21
+  "cnt": 1401,
+  "amt": 5810753.58
  },
  "jw": {
-  "cnt": 633,
-  "amt": 6923664.38
+  "cnt": 669,
+  "amt": 7205600.41
  },
  "feed": [
   {
@@ -7133,6 +7149,240 @@
    "content": "Enterprise AI Model\n收录主流大模型，按能力分类与上下文长度筛选，助力企业选型\n亮源新创 · 2026年12月3日\nTether AI Research · 2026年12月3日\nVisionPsy2-490M是Tether AI Research（Tether Data, S.A. de C.V.）与QVAC生态于2026年12月3日发布的超小尺寸端侧视觉语言模型，参数约4.9亿，由Qwen3.5-0.8B经剪枝与蒸馏得到。技术原理官方采用“2-Sign Test”渐进式深度剪枝（24层→20→18→16）、仅压缩MLP中间通道的宽度剪枝、结构性词表手术（剔除中日韩、阿拉伯、天城文、韩文等非拉丁token），再用logit与隐状态蒸馏分阶段恢复能力；视觉编码器仍为Qwen3.5原生ViT。官方标称上下文长度131,072 tokens，模型卡未给出最大输出长度。官方自报评测厂商在26项内部评测中报告归一化均分60.98，称在同级小模型中25项第一，并在手机端实测iPhone 17首token延迟0.17秒、峰值内存约776MiB（512×512、4-bit GGUF）；这些数据均为官方自报、未见独立复现。与VisionPsy2-850M的区别及使用限制该版本因词表手术仅保留拉丁/ASCII/表情与特殊token，官方明确建议非拉丁多语言场景改用VisionPsy2-850M。权重以Apache 2.0开放，提供safetensors与GGUF，可运行于Transformers、vLLM、llama.cpp与QVAC SDK。官方将用途限定为研究与教育探索。\n小米 · 2026年12月2日\n亚马逊 · 2026年12月2日\nAmazon Ergo 是亚马逊云科技（AWS）在 2026 re:Invent 全球大会推出的首款自研开放权重前沿模型，由 Amazon Frontier Model Research 研发，面向软件工程与智能体（Agentic）工作流。AWS 中国官方新闻稿以“北京2026年12月2日”发布（美国当地时间为12月1日，系同一场发布会的时区差异）。技术原理采用混合专家（MoE）Transformer 架构，总参数量 1.1 万亿（1.1T），每 token 激活约 550 亿（55B）参数；每层 256 个路由专家中激活 8 个，另有 1 个共享专家。上下文窗口为 1,048,576 token（1M），最大输出 131,072 token（128K，此为最大输出而非上下文长度）。本版本仅支持文本输入/输出，不能读取图片、截图或图表；采用固定推理强度，始终进行推理。发展历程官方称用 11 个月从零搭建支撑 Ergo 的预训练与后训练基础设施，预训练有效算力利用率达 96%。亚马逊表示 Ergo 是其开放权重模型的起步之"
   }
  ],
+ "innov": {
+  "fetched_at": "2026-12-04 15:58:03",
+  "source": "github-trending-daily",
+  "note": "GitHub 公开仓库元数据；今日新增=Trending 当日榜新增 star；不代表采购推荐或我方立场。",
+  "items": [
+   {
+    "repo": "elementalsouls/Claude-BugHunter",
+    "url": "https://github.com/elementalsouls/Claude-BugHunter",
+    "desc": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+    "lang": "Python",
+    "stars": 34819,
+    "forks": 3405,
+    "today": 1422,
+    "created_at": "",
+    "desc_zh": "面向漏洞挖掘与外部红队工作的 Claude Code 技能包：含 85 个技能、16 条斜杠命令，精选 24 类核心漏洞的 681 个已披露报告模式，并附带企业身份与基础设施攻击矩阵。"
+   },
+   {
+    "repo": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "desc": "An agentic skills framework & software development methodology that works.",
+    "lang": "Shell",
+    "stars": 332465,
+    "forks": 29763,
+    "today": 904,
+    "created_at": "",
+    "desc_zh": "一套可落地的智能体技能框架与软件开发方法论。"
+   },
+   {
+    "repo": "HKUDS/CLI-Anything",
+    "url": "https://github.com/HKUDS/CLI-Anything",
+    "desc": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+    "lang": "Python",
+    "stars": 70735,
+    "forks": 6641,
+    "today": 585,
+    "created_at": "",
+    "desc_zh": "「CLI-Anything：让所有软件原生适配智能体」——CLI 枢纽：https://clianything.cc/"
+   },
+   {
+    "repo": "jingyaogong/minimind",
+    "url": "https://github.com/jingyaogong/minimind",
+    "desc": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+    "lang": "Python",
+    "stars": 75447,
+    "forks": 10008,
+    "today": 513,
+    "created_at": "",
+    "desc_zh": "🧠 两小时从零训练出你自己的 64M 大语言模型。"
+   },
+   {
+    "repo": "cursor/plugins",
+    "url": "https://github.com/cursor/plugins",
+    "desc": "Cursor plugin specification and official plugins",
+    "lang": "TypeScript",
+    "stars": 21468,
+    "forks": 2554,
+    "today": 290,
+    "created_at": "",
+    "desc_zh": "Cursor 插件规范与官方插件集合。"
+   },
+   {
+    "repo": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "desc": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "lang": "TypeScript",
+    "stars": 216517,
+    "forks": 11566,
+    "today": 966,
+    "created_at": "",
+    "desc_zh": "Firecrawl 是让智能体更聪明的知识基础设施：把智能体接入网络，并接入 Alexandria 全量资料库。"
+   },
+   {
+    "repo": "nginx/nginx",
+    "url": "https://github.com/nginx/nginx",
+    "desc": "The official NGINX Open Source repository.",
+    "lang": "C",
+    "stars": 34398,
+    "forks": 8707,
+    "today": 119,
+    "created_at": "",
+    "desc_zh": "NGINX 官方开源仓库。"
+   },
+   {
+    "repo": "openvinotoolkit/openvino",
+    "url": "https://github.com/openvinotoolkit/openvino",
+    "desc": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+    "lang": "C++",
+    "stars": 13788,
+    "forks": 4069,
+    "today": 126,
+    "created_at": "",
+    "desc_zh": "OpenVINO™ 用于优化和部署 AI 推理的开源工具包。"
+   },
+   {
+    "repo": "cathrynlavery/diagram-design",
+    "url": "https://github.com/cathrynlavery/diagram-design",
+    "desc": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+    "lang": "HTML",
+    "stars": 78826,
+    "forks": 5496,
+    "today": 759,
+    "created_at": "",
+    "desc_zh": "面向 Claude Code、Codex、GitHub Copilot、Cursor 等编程助手的图解设计库：54 种图表类型，自包含 HTML+SVG，无阴影、不依赖 Mermaid。"
+   },
+   {
+    "repo": "mvanhorn/last30days-skill",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "desc": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+    "lang": "Python",
+    "stars": 80416,
+    "forks": 7427,
+    "today": 689,
+    "created_at": "",
+    "desc_zh": "头部级智能体社交搜索技能：可跨 Reddit、X、YouTube、TikTok、HN、Polymarket 等 15+ 来源调研任意话题。"
+   },
+   {
+    "repo": "google-labs-code/stitch-skills",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "desc": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+    "lang": "TypeScript",
+    "stars": 16287,
+    "forks": 1860,
+    "today": 490,
+    "created_at": "",
+    "desc_zh": "配合 Stitch MCP 服务端使用的智能体技能库；每个技能遵循 Agent Skills 开放标准，兼容 Antigravity、Gemini CLI、Claude Code、Cursor 等编程智能体。"
+   },
+   {
+    "repo": "mjmirza/app-store-compliance",
+    "url": "https://github.com/mjmirza/app-store-compliance",
+    "desc": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+    "lang": "Shell",
+    "stars": 11069,
+    "forks": 907,
+    "today": 402,
+    "created_at": "",
+    "desc_zh": "规避 App Store 与 Google Play 常见驳回：公开手册与提交前自检，含 128 个已记录驳回模式及修复、隐私清单与数据安全检查、117 项合规时限（欧盟 AI 法案、DSA、COPPA、年龄法规等），并配套 AI 编程智能体技能。"
+   },
+   {
+    "repo": "Tracer-Cloud/opensre",
+    "url": "https://github.com/Tracer-Cloud/opensre",
+    "desc": "The open-source agent for CI/CD reliability.",
+    "lang": "Python",
+    "stars": 18118,
+    "forks": 2446,
+    "today": 365,
+    "created_at": "",
+    "desc_zh": "面向 CI/CD 可靠性的开源智能体。"
+   },
+   {
+    "repo": "toeverything/AFFiNE",
+    "url": "https://github.com/toeverything/AFFiNE",
+    "desc": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+    "lang": "TypeScript",
+    "stars": 82264,
+    "forks": 6192,
+    "today": 446,
+    "created_at": "",
+    "desc_zh": "不止于 Notion 和 Miro：AFFiNE 是新一代知识库，把规划、整理与创作融为一体；隐私优先、开源、可定制、开箱即用。"
+   },
+   {
+    "repo": "XiaoYouChR/Ghost-Downloader-3",
+    "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+    "desc": "The only downloader you need. 下载器的集大成者。",
+    "lang": "Python",
+    "stars": 24502,
+    "forks": 1746,
+    "today": 833,
+    "created_at": "",
+    "desc_zh": "集大成的全能下载器。"
+   },
+   {
+    "repo": "zhouxiaoka/autoclip",
+    "url": "https://github.com/zhouxiaoka/autoclip",
+    "desc": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+    "lang": "Python",
+    "stars": 21812,
+    "forks": 3021,
+    "today": 694,
+    "created_at": "",
+    "desc_zh": "AutoClip｜开源的 OpusClip 替代品：本地优先的 AI 切片工具与 MCP 服务端，零订阅。一个链接一键出片——把播客、访谈、课程等长视频自动剪成短视频，自动生成字幕、封面与发布文案，适配抖音、小红书、TikTok、Reels、YouTube Shorts。"
+   },
+   {
+    "repo": "Ebony-Vinyl/dsh-our-free-model",
+    "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model",
+    "desc": "在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的前沿模型——完全免费，不限量。 All you do is install this plugin in dsh: no login, no sign-up, no API key — the frontier models are just there, DeepSeek V4.1 Flash and Kimi K3 among them. Completely free, with no usage cap.",
+    "lang": "JavaScript",
+    "stars": 93887,
+    "forks": 2673,
+    "today": 0,
+    "created_at": "2026-09-24",
+    "desc_zh": "在 dsh 中安装此插件即可使用，无需登录、注册或填写 API Key，可调用 DeepSeek V4.1 Flash、Kimi K3 等前沿模型，完全免费、不限量。"
+   },
+   {
+    "repo": "storytold/photocraft",
+    "url": "https://github.com/storytold/photocraft",
+    "desc": "PhotoCraft: An open-source photo editor written from scratch in pure Rust",
+    "lang": "Rust",
+    "stars": 82905,
+    "forks": 14523,
+    "today": 0,
+    "created_at": "2026-09-30",
+    "desc_zh": "PhotoCraft：用纯 Rust 从零编写的开源图片编辑器。"
+   },
+   {
+    "repo": "eternity4719/HowToLiveBetter",
+    "url": "https://github.com/eternity4719/HowToLiveBetter",
+    "desc": "高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
+    "lang": "HTML",
+    "stars": 78430,
+    "forks": 6944,
+    "today": 0,
+    "created_at": "2026-09-07",
+    "desc_zh": "高性价比人生指南：长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与平台合规、出国与技能；每条标注成本、收益、证据等级与原始出处，仅引用期刊论文与官方文件。"
+   },
+   {
+    "repo": "Gathin23/cleanyourtv",
+    "url": "https://github.com/Gathin23/cleanyourtv",
+    "desc": "Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.",
+    "lang": "Python",
+    "stars": 62838,
+    "forks": 8338,
+    "today": 0,
+    "created_at": "2026-10-17",
+    "desc_zh": "通过 Wi-Fi 为任意安卓/Google TV 精简预装应用，打造 Apple TV 风格桌面。"
+   }
+  ]
+ },
+ "xtrends": {
+  "fetched_at": "",
+  "source": "x-twitter-trends",
+  "note": "X(Twitter) 热帖采集阻断：官方 web/API 需登录态 auth_token cookie 或开发者付费 API key，本机无凭据；第三方 Nitter 舰队 2026-10 已随项目下线公告整体失效；RSSHub 公共实例 X 趋势路由 503 关闭。待授权凭据接入后回填前 20 条，当前无数据，不代表 X 无热门内容。",
+  "items": [],
+  "last_error": "HTTPError('404 Client Error: Not Found for url: https://google.com/404')"
+ },
  "inq_n": 180,
  "inq_prov": [
   [
@@ -9066,125 +9316,13 @@
   }
  ],
  "agent_activity": {
-  "00杨炒饭": {
-   "logs": [
-    {
-     "task": "2026-12-04 晨间主动经营扫描",
-     "at": "2026-12-04 08:40:00",
-     "type": "INSERT"
-    },
-    {
-     "task": "2026-12-03 晨间主动经营扫描",
-     "at": "2026-12-03 08:42:00",
-     "type": "INSERT"
-    },
-    {
-     "task": "工作日经营简报汇总发布",
-     "at": "2026-12-02 17:10:00",
-     "type": "INSERT"
-    },
-    {
-     "task": "中台补数20261202",
-     "at": "2026-12-02 16:33:36",
-     "type": "IMPORT"
-    },
-    {
-     "task": "4月至今后台订单重算与中台回填",
-     "at": "2026-12-02 10:10:00",
-     "type": "INSERT"
-    },
-    {
-     "task": "2026-12-02 晨间主动经营扫描与任务分级",
-     "at": "2026-12-02 08:40:00",
-     "type": "INSERT"
-    },
-    {
-     "task": "11月剩余业绩补齐与全月口径汇报",
-     "at": "2026-12-01 17:40:00",
-     "type": "INSERT"
-    },
-    {
-     "task": "工作日晨间主动经营扫描",
-     "at": "2026-12-01 08:36:33",
-     "type": "INSERT"
-    }
-   ]
-  },
-  "01杨炒面": {
-   "logs": [
-    {
-     "task": "FY26 高价值品类补扫",
-     "at": "2026-11-30 11:10:29",
-     "type": "INSERT"
-    },
-    {
-     "task": "FY26 线索核验",
-     "at": "2026-11-30 11:10:29",
-     "type": "UPDATE"
-    },
-    {
-     "task": "FY26 标讯线索核验前置",
-     "at": "2026-11-30 11:03:14",
-     "type": "INSERT"
-    },
-    {
-     "task": "V7B 公开标讯复核",
-     "at": "2026-11-30 08:35:17",
-     "type": "REVIEW"
-    },
-    {
-     "task": "V4 台账回填",
-     "at": "2026-11-29 13:50:00",
-     "type": "INSERT"
-    },
-    {
-     "task": "V2 台账登记",
-     "at": "2026-11-29 13:10:00",
-     "type": "INSERT"
-    },
-    {
-     "task": "V3.7A 终验回填",
-     "at": "2026-11-29 11:05:18",
-     "type": "UPDATE"
-    },
-    {
-     "task": "V3.7A指挥舱UI改造战",
-     "at": "2026-11-29 10:44:57",
-     "type": "INSERT"
-    }
-   ]
-  },
-  "06杨炒勺": {
-   "logs": [
-    {
-     "task": "FY26 12月预测与销售策略作战报告",
-     "at": "2026-11-30 11:03:14",
-     "type": "INSERT"
-    },
-    {
-     "task": "V3.7A 终验回填",
-     "at": "2026-11-29 11:05:17",
-     "type": "UPDATE"
-    },
-    {
-     "task": "V3.7A指挥舱UI改造战",
-     "at": "2026-11-29 10:44:56",
-     "type": "INSERT"
-    },
-    {
-     "task": "真实数据复盘、缺口风险识别与军团进化建议",
-     "at": "2026-11-29 10:03:12",
-     "type": "INSERT"
-    },
-    {
-     "task": "V3.6销售机会转化与真实标讯匹配验证战",
-     "at": "2026-11-29 09:08:16",
-     "type": "INSERT"
-    }
-   ]
-  },
   "05杨炒锅": {
    "logs": [
+    {
+     "task": "工作日经营简报-12月双源回填",
+     "at": "2026-12-09 17:31:10",
+     "type": "INSERT/UPDATE"
+    },
     {
      "task": "V5 台账回填",
      "at": "2026-11-29 14:10:00",
@@ -9219,11 +9357,123 @@
      "task": "订单清洗入库、月度聚合与台账复算",
      "at": "2026-11-29 10:03:12",
      "type": "INSERT"
+    }
+   ]
+  },
+  "00杨炒饭": {
+   "logs": [
+    {
+     "task": "工作日经营简报汇总发布",
+     "at": "2026-12-04 17:30:00",
+     "type": "INSERT"
     },
     {
-     "task": "V3.7 财年订单画像入库",
-     "at": "2026-11-29 09:45:47",
-     "type": "IMPORT"
+     "task": "创新项目 GitHub 描述中文化 + X 热帖通道探测与占位",
+     "at": "2026-12-04 17:08:03",
+     "type": "feature_add"
+    },
+    {
+     "task": "修复晶体圆心错位与底部月份标签重叠",
+     "at": "2026-12-04 16:41:57",
+     "type": "ui_layout_fix"
+    },
+    {
+     "task": "修复总览晶体引擎底部卡片压叠与大数字块内部贴死",
+     "at": "2026-12-04 16:35:13",
+     "type": "ui_layout_fix"
+    },
+    {
+     "task": "创新项目子页面 + GitHub 高速上升项目每日采集",
+     "at": "2026-12-04 16:05:05",
+     "type": "feature_add"
+    },
+    {
+     "task": "全局字体放大一号",
+     "at": "2026-12-04 15:02:59",
+     "type": "ui_font_scale"
+    },
+    {
+     "task": "头部置顶效果（sticky）",
+     "at": "2026-12-04 14:55:11",
+     "type": "ui_sticky"
+    },
+    {
+     "task": "前沿资讯详情改造为摘要+全文版",
+     "at": "2026-12-04 14:33:53",
+     "type": "UI-UPDATE"
+    }
+   ]
+  },
+  "01杨炒面": {
+   "logs": [
+    {
+     "task": "采集一波前沿资讯回填看板",
+     "at": "2026-12-04 14:15:03",
+     "type": "COLLECT"
+    },
+    {
+     "task": "FY26 高价值品类补扫",
+     "at": "2026-11-30 11:10:29",
+     "type": "INSERT"
+    },
+    {
+     "task": "FY26 线索核验",
+     "at": "2026-11-30 11:10:29",
+     "type": "UPDATE"
+    },
+    {
+     "task": "FY26 标讯线索核验前置",
+     "at": "2026-11-30 11:03:14",
+     "type": "INSERT"
+    },
+    {
+     "task": "V7B 公开标讯复核",
+     "at": "2026-11-30 08:35:17",
+     "type": "REVIEW"
+    },
+    {
+     "task": "V4 台账回填",
+     "at": "2026-11-29 13:50:00",
+     "type": "INSERT"
+    },
+    {
+     "task": "V2 台账登记",
+     "at": "2026-11-29 13:10:00",
+     "type": "INSERT"
+    },
+    {
+     "task": "V3.7A 终验回填",
+     "at": "2026-11-29 11:05:18",
+     "type": "UPDATE"
+    }
+   ]
+  },
+  "06杨炒勺": {
+   "logs": [
+    {
+     "task": "FY26 12月预测与销售策略作战报告",
+     "at": "2026-11-30 11:03:14",
+     "type": "INSERT"
+    },
+    {
+     "task": "V3.7A 终验回填",
+     "at": "2026-11-29 11:05:17",
+     "type": "UPDATE"
+    },
+    {
+     "task": "V3.7A指挥舱UI改造战",
+     "at": "2026-11-29 10:44:56",
+     "type": "INSERT"
+    },
+    {
+     "task": "真实数据复盘、缺口风险识别与军团进化建议",
+     "at": "2026-11-29 10:03:12",
+     "type": "INSERT"
+    },
+    {
+     "task": "V3.6销售机会转化与真实标讯匹配验证战",
+     "at": "2026-11-29 09:08:16",
+     "type": "INSERT"
     }
    ]
   },
@@ -9336,6 +9586,126 @@
   }
  },
  "log": [
+  {
+   "id": "499",
+   "tb": "backend_monthly+v37_orders",
+   "ch": "INSERT/UPDATE",
+   "t": "12月台账 150单/915037.36；完成71单/342110.55；在途78单/572716.81；取消1单/21"
+  },
+  {
+   "id": "498",
+   "tb": "backend_monthly+v37_orders",
+   "ch": "INSERT/UPDATE",
+   "t": "12月全量：JW 34单/280,824.73 + JD 97单/417,965.00 = 131单/698,789.7"
+  },
+  {
+   "id": "497",
+   "tb": "analysis_reports",
+   "ch": "INSERT",
+   "t": "登记2026-12-04工作日经营简报（十栏目+岗位明细+BI快照+T-R1~R5+底座隔离部署与X阻断）"
+  },
+  {
+   "id": "496",
+   "tb": "front_end+innov",
+   "ch": "feature_add",
+   "t": "①GitHub 描述中文化：采集脚本 scripts/fetch_innov.py 增 ZH 译校字典与 desc_zh"
+  },
+  {
+   "id": "495",
+   "tb": "front_end",
+   "ch": "ui_layout_fix",
+   "t": "根因为 JS 用 getBoundingClientRect 取 zoom 1.07 后的视觉尺寸当 CSS 像素回写定"
+  },
+  {
+   "id": "494",
+   "tb": "front_end",
+   "ch": "ui_layout_fix",
+   "t": "收紧节点环半径约束 rNode（底部预留加大并扣除卡片半高，适配 zoom 1.07 后视觉高度与 CSS 占位双口径）"
+  },
+  {
+   "id": "493",
+   "tb": "front_end+innov",
+   "ch": "feature_add",
+   "t": "新增第 9 子页面「创新项目」(innov)：KPI 概览(上榜项目/覆盖语言/今日新增Star/采集来源)+双列项目卡"
+  },
+  {
+   "id": "492",
+   "tb": "front_end",
+   "ch": "ui_font_scale",
+   "t": "容器 .wrap 加 zoom:1.07（整体字号放大一号，约 14→15px），max-width 收至 1450px"
+  },
+  {
+   "id": "491",
+   "tb": "front_end",
+   "ch": "ui_sticky",
+   "t": "顶部整条（.top 标题状态区 + nav.tabs 标签导航）包入 .site-head，position:stick"
+  },
+  {
+   "id": "490",
+   "tb": "nightcity-frontier",
+   "ch": "UI-UPDATE",
+   "t": "详情改为三段式：标题/分类/出处/时间 → 摘要 → 可滚动正文区（content 字段，限高 52vh 内部滚动）→ "
+  },
+  {
+   "id": "489",
+   "tb": "nightcity-frontier",
+   "ch": "COLLECT",
+   "t": "01杨炒面联网采集六类公开资讯共 46 条（军事8/政策8/科技10/影视7/游戏7/AI6），按 title/cat/"
+  },
+  {
+   "id": "488",
+   "tb": "nightcity-template",
+   "ch": "UI-UPDATE",
+   "t": "1) 删除顶部跑马灯公告条及其二次合并注入；2) 删除『待核告警』KPI 卡片，KPI 行保留成交总额/订单总数/成交客"
+  },
+  {
+   "id": "487",
+   "tb": "bid-radar-base-20261201",
+   "ch": "DEPLOY",
+   "t": "按方案A隔离部署 12-01 通用底座到 D:\\MLGA\\bid-radar-base-20261201：三批补丁(11"
+  },
+  {
+   "id": "486",
+   "tb": "bid-radar/scripts/tender_core",
+   "ch": "INSPECT",
+   "t": "底座更新包_20261201 只读核查：①安装器更新.py 仅认原始「通用内核/」布局，技能已重排为 scripts/t"
+  },
+  {
+   "id": "485",
+   "tb": "nightcity/src/template.html",
+   "ch": "UPDATE",
+   "t": "全局隐藏滚动条外观（scrollbar-width:none + ::-webkit-scrollbar 宽高0），保留"
+  },
+  {
+   "id": "484",
+   "tb": "nightcity/src/template.html",
+   "ch": "UPDATE",
+   "t": "叠加赛博朋克夜景 bg-cyber.jpg（center/cover fixed）+ 74% 暗色压暗遮罩；卡片深底与文"
+  },
+  {
+   "id": "483",
+   "tb": "nightcity/src/template.html",
+   "ch": "UPDATE",
+   "t": "标签顺序调整为：经营总览→业绩视图→主营分析→商机视图→商品情报→客户视图→风险与决策→Agent监控；编号自动重排；无"
+  },
+  {
+   "id": "482",
+   "tb": "nightcity/src/template.html",
+   "ch": "UPDATE",
+   "t": "移除顶部旧版指挥舱入口链接（legacy.html 文件留存未删）；无头验收 legacy 链接 0、0 报错无横滚"
+  },
+  {
+   "id": "481",
+   "tb": "nightcity/src/template.html",
+   "ch": "UPDATE",
+   "t": "来源提示卡改为固定屏幕右下角（right/bottom 16px），移除 mousemove 跟随逻辑；悬停显示、移出隐"
+  },
+  {
+   "id": "480",
+   "tb": "analysis_reports",
+   "ch": "INSERT",
+   "t": "登记看板模块来源标注改造：49 卡片接入岗名/数据源映射，悬停 tooltip；口径同源核对通过；无头验收 0 报错无横"
+  },
   {
    "id": "479",
    "tb": "analysis_reports",
@@ -9935,126 +10305,6 @@
    "tb": "action_pool",
    "ch": "INSERT",
    "t": "{'pool_id': 'POOL-V36-008', 'cust_id': 'B4015-SDB585', 'opp_"
-  },
-  {
-   "id": "379",
-   "tb": "action_pool",
-   "ch": "INSERT",
-   "t": "{'pool_id': 'POOL-V36-007', 'cust_id': 'B3933-GDA624', 'opp_"
-  },
-  {
-   "id": "378",
-   "tb": "action_pool",
-   "ch": "INSERT",
-   "t": "{'pool_id': 'POOL-V36-006', 'cust_id': 'B4053-HNA467', 'opp_"
-  },
-  {
-   "id": "377",
-   "tb": "action_pool",
-   "ch": "INSERT",
-   "t": "{'pool_id': 'POOL-V36-005', 'cust_id': 'B3703-HLA462', 'opp_"
-  },
-  {
-   "id": "376",
-   "tb": "action_pool",
-   "ch": "INSERT",
-   "t": "{'pool_id': 'POOL-V36-004', 'cust_id': 'B3606-AHL479', 'opp_"
-  },
-  {
-   "id": "375",
-   "tb": "action_pool",
-   "ch": "INSERT",
-   "t": "{'pool_id': 'POOL-V36-003', 'cust_id': 'B0037-HLA001', 'opp_"
-  },
-  {
-   "id": "374",
-   "tb": "action_pool",
-   "ch": "INSERT",
-   "t": "{'pool_id': 'POOL-V36-002', 'cust_id': 'B1089-JSB035', 'opp_"
-  },
-  {
-   "id": "373",
-   "tb": "action_pool",
-   "ch": "INSERT",
-   "t": "{'pool_id': 'POOL-V36-001', 'cust_id': 'B3797-YNA570', 'opp_"
-  },
-  {
-   "id": "372",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M3'}"
-  },
-  {
-   "id": "371",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
-  },
-  {
-   "id": "370",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
-  },
-  {
-   "id": "369",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M3'}"
-  },
-  {
-   "id": "368",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M3'}"
-  },
-  {
-   "id": "367",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
-  },
-  {
-   "id": "366",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
-  },
-  {
-   "id": "365",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
-  },
-  {
-   "id": "364",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
-  },
-  {
-   "id": "363",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
-  },
-  {
-   "id": "362",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
-  },
-  {
-   "id": "361",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
-  },
-  {
-   "id": "360",
-   "tb": "tender_matches",
-   "ch": "REVIEW",
-   "t": "{'review_level': 'M2'}"
   }
  ]
 }

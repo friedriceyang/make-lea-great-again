@@ -473,6 +473,8 @@ D = {
     "jw": snap["v37_summary"]["jw"],
     "feed": feed,
     "frontier": (lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else [])(DATA + r'\frontier.json'),
+    "innov": (lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {"fetched_at": "", "source": "", "items": []})(DATA + r'\innov.json'),
+    "xtrends": (lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {"fetched_at": "", "source": "", "note": "", "items": []})(DATA + r'\xtrends.json'),
     "inq_n": len(feed),
     "inq_prov": inq_prov,
     "inq_cat": inq_cat_list,

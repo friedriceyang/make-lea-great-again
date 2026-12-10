@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_at": "2026-12-04 10:18:46",
-  "data_version": "V3.3-2026-12-04",
+  "generated_at": "2026-12-09 17:32:33",
+  "data_version": "V3.3-2026-12-09",
   "source": "V3.1/V3.2 真实明细迁入 SQLite；原始订单只读；成本/毛利/库存未授权接入保持空态",
   "deploy": "本地单用户中台；SQLite 为唯一可信数据源，snapshot.json 为只读展示导出"
  },
@@ -4293,6 +4293,246 @@
  ],
  "audit_log": [
   {
+   "log_id": 499,
+   "record_id": "RPT-BRIEF-20261209-01",
+   "table_name": "backend_monthly+v37_orders",
+   "change_type": "INSERT/UPDATE",
+   "before_summary": "12月台账 131单/698789.73；完成68单/305486.55；在途62单/393093.18；取消1单/210.00",
+   "after_summary": "12月台账 150单/915037.36；完成71单/342110.55；在途78单/572716.81；取消1单/210.00；新增19单/216247.63（12-08晚到14单+12-09 5单）",
+   "role": "05杨炒锅",
+   "task": "工作日经营简报-12月双源回填",
+   "changed_at": "2026-12-09 17:31:10",
+   "basis": "G采通后台 salespersonId=110 实取；JW salespersonId=110 可核而展示名为空；JD pageSize=200 偶发空页已改100；12-08晚到14笔据此纠正；12-09进行中非终值"
+  },
+  {
+   "log_id": 498,
+   "record_id": "RPT-BRIEF-20261208-01",
+   "table_name": "backend_monthly+v37_orders",
+   "change_type": "INSERT/UPDATE",
+   "before_summary": "12月台账原为分批挂账：JD 48单/238,734 + 12-02批次20单/151,454.96，JW 12月未计入",
+   "after_summary": "12月全量：JW 34单/280,824.73 + JD 97单/417,965.00 = 131单/698,789.73；v37 去重131行，旧批次行转归档不再计入",
+   "role": "05杨炒锅",
+   "task": "工作日经营简报-12月双源回填",
+   "changed_at": "2026-12-08 17:41:37",
+   "basis": "G采通后台 salespersonId=110 实取；JW展示业务员名为空但订单salespersonId=110可核；12-08 进行中非终值"
+  },
+  {
+   "log_id": 497,
+   "record_id": "RPT-BRIEF-20261204-01",
+   "table_name": "analysis_reports",
+   "change_type": "INSERT",
+   "before_summary": "无12-04简报登记",
+   "after_summary": "登记2026-12-04工作日经营简报（十栏目+岗位明细+BI快照+T-R1~R5+底座隔离部署与X阻断）",
+   "role": "00杨炒饭",
+   "task": "工作日经营简报汇总发布",
+   "changed_at": "2026-12-04 17:30:00",
+   "basis": "只读ops.db巡检；既有台账回填，未改原始订单；BI为内部只读截图"
+  },
+  {
+   "log_id": 496,
+   "record_id": null,
+   "table_name": "front_end+innov",
+   "change_type": "feature_add",
+   "before_summary": "创新项目页 20 条 GitHub 仓库描述为英文；X(Twitter) 热帖板块尚未接入",
+   "after_summary": "①GitHub 描述中文化：采集脚本 scripts/fetch_innov.py 增 ZH 译校字典与 desc_zh 字段，20 条全部回填中文，前端卡片中文主行+英文原文小字副行，未命中条目回退英文；②X 热帖通道探测：官方 web/API 需登录 auth_token cookie 或开发者付费 API key（本机无凭据），第三方 Nitter 舰队 2026-10 随公告整体下线，RSSHub 公共实例 X 趋势路由 503 关闭，浏览器通道 HTTP 错误码，当前环境无法免登采集；已落地占位脚本 scripts/fetch_xtrends.py、数据 nightcity/data/xtrends.json(空 items+阻断说明)、前端「X 热门帖」空态板块，待授权凭据后回填前 20，不编造热帖。无头验收：20 卡片、无横滚、console 0 报错、dist 与根 index MD5 一致",
+   "role": "00杨炒饭/01杨炒面",
+   "task": "创新项目 GitHub 描述中文化 + X 热帖通道探测与占位",
+   "changed_at": "2026-12-04 17:08:03",
+   "basis": "采集脚本 scripts/fetch_innov.py(ZH 字典/desc_zh)、scripts/fetch_xtrends.py；数据 nightcity/data/innov.json、xtrends.json；模板 nightcity/src/template.html P.innov 卡片与 X 板块；build_nightcity.py D 字典并入 xtrends；验收截图 verify/innov_zh.png、innov_x.png、innov_x_bottom.png"
+  },
+  {
+   "log_id": 495,
+   "record_id": null,
+   "table_name": "front_end",
+   "change_type": "ui_layout_fix",
+   "before_summary": "总览晶体引擎：中心晶体相对放射环圆心偏右下（水平偏约56px/垂直偏约26px），12月线与标签整体错位；底部11/10/9月三张卡片水平+垂直交叠压字",
+   "after_summary": "根因为 JS 用 getBoundingClientRect 取 zoom 1.07 后的视觉尺寸当 CSS 像素回写定位，被二次放大偏移；改用 stage.clientWidth/clientHeight 的 CSS 布局口径重算圆心与半径，晶体与环圆心对齐(757.3/348.8)；节点环半径约束按 CSS 口径重设(底部预留150+半高31)，卡片宽度 118→104px，底部三卡水平错开留缝约12.8px不再压字；宽屏12卡片/无横滚/console 0 报错，窄屏网格分支0报错，dist 与根 index MD5 一致",
+   "role": "00杨炒饭",
+   "task": "修复晶体圆心错位与底部月份标签重叠",
+   "changed_at": "2026-12-04 16:41:57",
+   "basis": "模板 nightcity/src/template.html initStage() layout() 尺寸口径与 rNode 约束、.node 宽度；备份 .bak_晶体错位标签重叠修缮20261204.html；验收截图 verify/core_align_overview.png"
+  },
+  {
+   "log_id": 494,
+   "record_id": null,
+   "table_name": "front_end",
+   "change_type": "ui_layout_fix",
+   "before_summary": "总览晶体舞台底部：10/11/9月节点卡片下沉压入大数字块上沿（10月侵入约38px）；大数字/净额行/LV条内部 margin 全0、行高1，贴死拥挤",
+   "after_summary": "收紧节点环半径约束 rNode（底部预留加大并扣除卡片半高，适配 zoom 1.07 后视觉高度与 CSS 占位双口径），底部卡片退到大数字块上方留缝约11px；.big 内部等级行/大数字/净额行补 5-7px 垂直间距，数字行高 1→1.05；无头验收卡片不再压块、内部间距打开、无横向滚动、console 0 报错、dist 与根 index MD5 一致；窄屏(480px)网格分支 0 报错",
+   "role": "00杨炒饭",
+   "task": "修复总览晶体引擎底部卡片压叠与大数字块内部贴死",
+   "changed_at": "2026-12-04 16:35:13",
+   "basis": "模板 nightcity/src/template.html .big/.lv CSS 与 initStage() layout() 的 rNode 约束；备份 .bak_底部晶体挤压修复20261204.html；验收截图 verify/big_fix_overview.png"
+  },
+  {
+   "log_id": 493,
+   "record_id": null,
+   "table_name": "front_end+innov",
+   "change_type": "feature_add",
+   "before_summary": "数据中台 8 个子页面：总览/业绩/主营/商机/商品/客户/风险/Agent监控",
+   "after_summary": "新增第 9 子页面「创新项目」(innov)：KPI 概览(上榜项目/覆盖语言/今日新增Star/采集来源)+双列项目卡片(排名/仓库链接/语言/描述/星标/分叉/今日增量)；01杨炒面采集脚本 scripts/fetch_innov.py 抓 GitHub Trending 今日榜，不足 20 条用近期高星 Search API 去重补齐，写入 nightcity/data/innov.json；快照脚本并入 innov 字段；无头验收 9 标签、20 卡片、20 外链、无横滚、console 0 报错",
+   "role": "00杨炒饭/01杨炒面",
+   "task": "创新项目子页面 + GitHub 高速上升项目每日采集",
+   "changed_at": "2026-12-04 16:05:05",
+   "basis": "模板 nightcity/src/template.html 注册 P.innov 与 TABS 第9项；build_nightcity.py D 字典并入 innov；采集脚本 scripts/fetch_innov.py；数据 nightcity/data/innov.json(20条,16条带今日增量)；验收截图 verify/innov_page.png"
+  },
+  {
+   "log_id": 492,
+   "record_id": null,
+   "table_name": "front_end",
+   "change_type": "ui_font_scale",
+   "before_summary": "看板整体字号为基础 14px 体系",
+   "after_summary": "容器 .wrap 加 zoom:1.07（整体字号放大一号，约 14→15px），max-width 收至 1450px 防横向溢出；总览/商机/客户视图无头验收均无横向滚动、console 0 报错，弹窗与页脚同属 .wrap 一并放大",
+   "role": "00杨炒饭",
+   "task": "全局字体放大一号",
+   "changed_at": "2026-12-04 15:02:59",
+   "basis": "模板 nightcity/src/template.html .wrap 规则；备份 .bak_字号放大20261204.html；重建后 dist 与根 index MD5 一致；截图 verify/font_zoom_overview.png、font_商机.png、font_客户.png"
+  },
+  {
+   "log_id": 491,
+   "record_id": null,
+   "table_name": "front_end",
+   "change_type": "ui_sticky",
+   "before_summary": "顶部标题/状态区与标签导航随页面滚动离开视口",
+   "after_summary": "顶部整条（.top 标题状态区 + nav.tabs 标签导航）包入 .site-head，position:sticky;top:0;z-index:30，滚动时固定视口顶端；无头验收滚动后 head_top=0、标签栏可见、console 0 报错",
+   "role": "00杨炒饭",
+   "task": "头部置顶效果（sticky）",
+   "changed_at": "2026-12-04 14:55:11",
+   "basis": "模板 nightcity/src/template.html 新增 .site-head sticky 容器与样式；重建 build_nightcity.py 后 dist 与根 index MD5 一致；验收截图 verify/sticky_scrolled.png"
+  },
+  {
+   "log_id": 490,
+   "record_id": "RPT-FRONTIER-20261204-02",
+   "table_name": "nightcity-frontier",
+   "change_type": "UI-UPDATE",
+   "before_summary": "资讯详情弹窗仅展示一句摘要加原文链接，无正文全文。",
+   "after_summary": "详情改为三段式：标题/分类/出处/时间 → 摘要 → 可滚动正文区（content 字段，限高 52vh 内部滚动）→ 原文链接。静态站点已批量抽取段落正文回填 18 条；JS 渲染站与栏目页暂未取到正文，详情显示兜底提示并保留外链跳转。",
+   "role": "00杨炒饭",
+   "task": "前沿资讯详情改造为摘要+全文版",
+   "changed_at": "2026-12-04 14:33:53",
+   "basis": "模板 openNews 渲染与 .news-body/.news-summary/.news-empty-body 样式落地；正文经去脚本/样式/导航与版权反馈类尾巴清洗，纯文本按段落转义。无头验收：46 条列表、有正文条目正文区正常、空条目兜底提示正常、console 零报错、无横向滚动。"
+  },
+  {
+   "log_id": 489,
+   "record_id": "RPT-FRONTIER-20261204-01",
+   "table_name": "nightcity-frontier",
+   "change_type": "COLLECT",
+   "before_summary": "前沿资讯模块为空态兜底，D.frontier 无条目。",
+   "after_summary": "01杨炒面联网采集六类公开资讯共 46 条（军事8/政策8/科技10/影视7/游戏7/AI6），按 title/cat/source/url/time/summary 写入 nightcity/data/frontier.json，重建看板后列表缓慢上滚、滚轮可滑，点击条目弹详情并可跳转原文。",
+   "role": "01杨炒面",
+   "task": "采集一波前沿资讯回填看板",
+   "changed_at": "2026-12-04 14:15:03",
+   "basis": "来源均为公开站点（央视/人民网/央广网/中国政府网/中科院/国家航天局/环球网/澎湃/游民星空/智源社区等），逐条保留出处与原文链接；未收录内部资料，未做政治倾向性评论；聚合站条目已标注。目标 100 条为后续逐步补充量，本轮不凑数。"
+  },
+  {
+   "log_id": 488,
+   "record_id": "RPT-OV-FRONTIER-20261204",
+   "table_name": "nightcity-template",
+   "change_type": "UI-UPDATE",
+   "before_summary": "经营总览顶部保留红色跑马灯公告条(feedTick)；KPI 行含『待核告警 9 项』卡片；月度销售额右侧为客户分层环形图。",
+   "after_summary": "1) 删除顶部跑马灯公告条及其二次合并注入；2) 删除『待核告警』KPI 卡片，KPI 行保留成交总额/订单总数/成交客户/前5客户集中度；3) 月度销售额右侧新增『前沿资讯』模块：预留 D.frontier 数组(字段 title/cat/source/url/time/summary)，军事/政策/科技/影视/游戏/AI 六分类配色；自动缓慢上滚，鼠标滚轮可滑动(滚轮后 2.5s 内暂停自动滚动)；点击条目弹出详情，标注分类/出处/时间/摘要并可跳转原文；空态兜底提示待 01杨炒面 联网回填。客户分层环形图下移至第三行 g3。快照加工脚本预留 data/frontier.json 读取并入点，无文件时为空列表。",
+   "role": "00杨炒饭",
+   "task": "总览页删跑马灯/告警卡 + 新增前沿资讯模块",
+   "changed_at": "2026-12-04 13:25:28",
+   "basis": "模板源 nightcity/src/template.html；构建脚本 scripts/build_nightcity.py。无头验收：console 0 报错、无横向滚动；冒烟 3 条联调验证弹窗/出处/原文链接 href 正常后已删除临时数据，快照恢复空态。资讯内容待炒面联网抓取回填，本轮未虚构新闻条目。"
+  },
+  {
+   "log_id": 487,
+   "record_id": "RPT-BID-BASE-20261201-01",
+   "table_name": "bid-radar-base-20261201",
+   "change_type": "DEPLOY",
+   "before_summary": "现有线上 bid-radar tender_core 50 文件三处副本一致；底座更新包_20261201 尚未安装。",
+   "after_summary": "按方案A隔离部署 12-01 通用底座到 D:\\MLGA\\bid-radar-base-20261201：三批补丁(1113/1120/1127)按最新批次归并 38 文件；另补更新包不随包的通用基础层 15 个(instcfg/httpkit/buyername/catjudge/catdir/catgate/deliver/industryjudge/nonproc/qualtokens/regioncfg/rostercfg + region/industry/roster 空模板)。静态复核 py37/json6/sh1 全部通过；import 冒烟 33/36 成功，3 个(deliver/regioncfg/screen_new)报缺实例地域配置，属 init_workspace 初始化后生成项，非代码断链；srctag 为可选导入自动降级。现有线上技能未改动、未生成 .bak、未带入实例数据与历史产物。后续待办：建全国盘测试实例→跑全链路四类产物→迁入静态标准档→评估 LEA 定制迁移→实测通过再决定切换。",
+   "role": "00杨炒饭",
+   "task": "方案A隔离部署12-01通用底座",
+   "changed_at": "2026-12-04 11:52:00",
+   "basis": "补丁按同路径取最新批次版本；基础层仅借用现有线通用件，不含 LEA 产品/客户/地域定制；部署说明见新底座目录 部署说明.md。"
+  },
+  {
+   "log_id": 486,
+   "record_id": "RPT-BID-UPG-20261204-01",
+   "table_name": "bid-radar/scripts/tender_core",
+   "change_type": "INSPECT",
+   "before_summary": "炒面(01杨炒面)搜标底座：tender_core 50 个文件，.user_skills / D:\\MLGA\\extracted_package / .tmp\\MLGA_pack 三处副本 md5 一致。",
+   "after_summary": "底座更新包_20261201 只读核查：①安装器更新.py 仅认原始「通用内核/」布局，技能已重排为 scripts/tender_core/，版本指纹命中 53-56%（低于 60% 识别线），安装器会拒绝安装；②1127 批可覆盖 6 个同名内核、7 个新增脚本，但新增脚本 import 现有缺失的 bidtype.py 等模块；③现有 41 个定制脚本（lea_review/perf_merge/tagging/scheduler 等）补丁不含；④references 文档为融合全国盘与 LEA 口径的技能改写版，与补丁通用原版不同，直接覆盖会冲掉定制。结论：版本基线不同，未改动任何文件、未生成 .bak，待用户确认升级方式（隔离重装新底座再迁移定制 / 仅回灌能力点 / 维持现状）。",
+   "role": "00杨炒饭",
+   "task": "炒面搜标底座更新包核查与升级评估",
+   "changed_at": "2026-12-04 11:30:00",
+   "basis": "只读比对 md5 与接口符号；未跑安装器、未覆盖脚本/文档/模板、未动实例数据与历史产物。阻断：缺 bidtype 依赖、定制脚本不在补丁内、文档覆盖会损定制。"
+  },
+  {
+   "log_id": 485,
+   "record_id": "RPT-UI-SCR-20261204-01",
+   "table_name": "nightcity/src/template.html",
+   "change_type": "UPDATE",
+   "before_summary": "页面右侧及表格/列表容器存在可见原生滚动条（body 纵向、.tabs/.tw/.al-wrap 横向纵向）",
+   "after_summary": "全局隐藏滚动条外观（scrollbar-width:none + ::-webkit-scrollbar 宽高0），保留滚动能力；各标签页 0 报错、无横向滚动；客户页长列表仍可滚动但无可见条",
+   "role": "00杨炒饭",
+   "task": "隐藏中台看板页面与容器滚动条",
+   "changed_at": "2026-12-04 11:04:00",
+   "basis": "纯前端样式调整；未改业务表、聚合口径与页面交互逻辑；滚轮/拖动滚动不受影响"
+  },
+  {
+   "log_id": 484,
+   "record_id": "RPT-UI-BG-20261204-01",
+   "table_name": "nightcity/src/template.html",
+   "change_type": "UPDATE",
+   "before_summary": "body 背景仅多层 radial-gradient 暗色渐变，无背景图",
+   "after_summary": "叠加赛博朋克夜景 bg-cyber.jpg（center/cover fixed）+ 74% 暗色压暗遮罩；卡片深底与文字不受遮挡；验收图片 200、0 报错、无横滚",
+   "role": "00杨炒饭",
+   "task": "看板整页背景图设置与压暗",
+   "changed_at": "2026-12-04 10:47:01",
+   "basis": "纯前端背景层调整；未改业务表、聚合口径与页面函数；图片经 http.server 静态目录引用"
+  },
+  {
+   "log_id": 483,
+   "record_id": "RPT-UI-SRC-20261204-01",
+   "table_name": "nightcity/src/template.html",
+   "change_type": "UPDATE",
+   "before_summary": "标签顺序：总览/业绩/客户/商机/Agent/风险/商品/主营",
+   "after_summary": "标签顺序调整为：经营总览→业绩视图→主营分析→商机视图→商品情报→客户视图→风险与决策→Agent监控；编号自动重排；无头验收顺序正确、0 报错无横滚",
+   "role": "00杨炒饭",
+   "task": "调整中台子页面标签排列顺序",
+   "changed_at": "2026-12-04 10:40:00",
+   "basis": "前端模板调整；未改业务表与聚合口径；标签键位与页面函数对应关系不变"
+  },
+  {
+   "log_id": 482,
+   "record_id": "RPT-UI-SRC-20261204-01",
+   "table_name": "nightcity/src/template.html",
+   "change_type": "UPDATE",
+   "before_summary": "顶部保留「旧版指挥舱 ↗」legacy.html 入口",
+   "after_summary": "移除顶部旧版指挥舱入口链接（legacy.html 文件留存未删）；无头验收 legacy 链接 0、0 报错无横滚",
+   "role": "00杨炒饭",
+   "task": "移除看板旧版指挥舱入口",
+   "changed_at": "2026-12-04 10:38:00",
+   "basis": "前端模板调整；未改业务表与聚合口径；旧版文件仅移除页面入口"
+  },
+  {
+   "log_id": 481,
+   "record_id": "RPT-UI-SRC-20261204-01",
+   "table_name": "nightcity/src/template.html",
+   "change_type": "UPDATE",
+   "before_summary": "来源提示卡跟随鼠标定位",
+   "after_summary": "来源提示卡改为固定屏幕右下角（right/bottom 16px），移除 mousemove 跟随逻辑；悬停显示、移出隐藏；无头验收贴右下、0 报错无横滚",
+   "role": "00杨炒饭",
+   "task": "看板来源提示卡定位改为右下角固定",
+   "changed_at": "2026-12-04 10:35:00",
+   "basis": "前端模板调整；未改业务表与聚合口径；三套口径并列不相加"
+  },
+  {
+   "log_id": 480,
+   "record_id": "RPT-UI-SRC-20261204-01",
+   "table_name": "analysis_reports",
+   "change_type": "INSERT",
+   "before_summary": "无模块来源标注改造登记",
+   "after_summary": "登记看板模块来源标注改造：49 卡片接入岗名/数据源映射，悬停 tooltip；口径同源核对通过；无头验收 0 报错无横滚；未改业务表与聚合口径",
+   "role": "00杨炒饭",
+   "task": "看板模块数据来源标注与口径统一复核",
+   "changed_at": "2026-12-04 10:20:00",
+   "basis": "只读ops.db；前端模板改造；三套口径并列不相加；未授权不外联报价投标"
+  },
+  {
    "log_id": 479,
    "record_id": "RPT-SCAN-20261204-01",
    "table_name": "analysis_reports",
@@ -6450,246 +6690,6 @@
    "role": "05杨炒锅",
    "task": "V3.6战线四匹配引擎校准",
    "changed_at": "2026-11-29 09:06:47",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 299,
-   "record_id": "TM-TEST-035",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:47",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 298,
-   "record_id": "TM-TEST-034",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:47",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 297,
-   "record_id": "TM-TEST-033",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:47",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 296,
-   "record_id": "TM-TEST-032",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:47",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 295,
-   "record_id": "TM-TEST-031",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:46",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 294,
-   "record_id": "TM-TEST-030",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M1'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:46",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 293,
-   "record_id": "TM-TEST-029",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:46",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 292,
-   "record_id": "TM-TEST-028",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:46",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 291,
-   "record_id": "TM-TEST-027",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:46",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 290,
-   "record_id": "TM-TEST-026",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:46",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 289,
-   "record_id": "TM-TEST-025",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:46",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 288,
-   "record_id": "TM-TEST-024",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M3'}",
-   "after_summary": "{'review_level': 'M3'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:45",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 287,
-   "record_id": "TM-TEST-023",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:45",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 286,
-   "record_id": "TM-TEST-022",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:45",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 285,
-   "record_id": "TM-TEST-021",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M3'}",
-   "after_summary": "{'review_level': 'M3'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:45",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 284,
-   "record_id": "TM-TEST-020",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:45",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 283,
-   "record_id": "TM-TEST-019",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:44",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 282,
-   "record_id": "TM-TEST-018",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:44",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 281,
-   "record_id": "TM-TEST-017",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:44",
-   "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
-  },
-  {
-   "log_id": 280,
-   "record_id": "TM-TEST-016",
-   "table_name": "tender_matches",
-   "change_type": "REVIEW",
-   "before_summary": "{'match_level': 'M2'}",
-   "after_summary": "{'review_level': 'M2'}",
-   "role": "05杨炒锅",
-   "task": "V3.6战线四匹配引擎校准",
-   "changed_at": "2026-11-29 09:06:44",
    "basis": "按v1.1规则复核；初版等级 match_level 保留可追溯"
   }
  ],
@@ -30027,12 +30027,12 @@
  ],
  "v37_summary": {
   "jd": {
-   "cnt": 1307,
-   "amt": 5329107.21
+   "cnt": 1401,
+   "amt": 5810753.58
   },
   "jw": {
-   "cnt": 633,
-   "amt": 6923664.38
+   "cnt": 669,
+   "amt": 7205600.41
   },
   "paper_rows": 45,
   "monthly": [
@@ -30078,17 +30078,20 @@
    },
    {
     "period": "2026-12",
-    "amt": 151454.96,
-    "cnt": 20
+    "amt": 915037.36,
+    "cnt": 150
    }
   ],
   "cats": {
-   "居家": 884,
-   "3C数码": 459,
-   "工业品": 322,
-   "户外": 186,
+   "居家": 924,
+   "3C数码": 457,
+   "工业品": 330,
+   "户外": 199,
    "消费品": 16,
-   "军网渠道": 658
+   "军网渠道": 694,
+   "3C": 33,
+   "工业品共建": 1,
+   "其他": 1
   }
  },
  "dash": {
@@ -30572,14 +30575,14 @@
  },
  "backend": {
   "total": {
-   "cnt": 2033,
-   "amt": 12313045.46,
-   "finished_cnt": 1894,
-   "finished_amt": 10637500.0,
-   "intransit_cnt": 123,
-   "intransit_amt": 538300.0,
-   "canceled_cnt": 16,
-   "canceled_amt": 1137300.0
+   "cnt": 2171,
+   "amt": 13177127.25,
+   "finished_cnt": 1963,
+   "finished_amt": 10962010.55,
+   "intransit_cnt": 191,
+   "intransit_amt": 1077616.81,
+   "canceled_cnt": 17,
+   "canceled_amt": 1137510.0
   },
   "monthly": [
    {
@@ -30591,7 +30594,8 @@
     "intransit_cnt": 0,
     "intransit_amt": 0,
     "canceled_cnt": 1,
-    "canceled_amt": 5500.0
+    "canceled_amt": 5500.0,
+    "src": "batch"
    },
    {
     "period": "2026-05",
@@ -30602,7 +30606,8 @@
     "intransit_cnt": 0,
     "intransit_amt": 0,
     "canceled_cnt": 2,
-    "canceled_amt": 8800.0
+    "canceled_amt": 8800.0,
+    "src": "batch"
    },
    {
     "period": "2026-06",
@@ -30613,7 +30618,8 @@
     "intransit_cnt": 1,
     "intransit_amt": 47500.0,
     "canceled_cnt": 3,
-    "canceled_amt": 923600.0
+    "canceled_amt": 923600.0,
+    "src": "batch"
    },
    {
     "period": "2026-07",
@@ -30624,7 +30630,8 @@
     "intransit_cnt": 0,
     "intransit_amt": 0,
     "canceled_cnt": 0,
-    "canceled_amt": 0
+    "canceled_amt": 0,
+    "src": "batch"
    },
    {
     "period": "2026-08",
@@ -30635,7 +30642,8 @@
     "intransit_cnt": 0,
     "intransit_amt": 0,
     "canceled_cnt": 1,
-    "canceled_amt": 1100.0
+    "canceled_amt": 1100.0,
+    "src": "batch"
    },
    {
     "period": "2026-09",
@@ -30646,7 +30654,8 @@
     "intransit_cnt": 13,
     "intransit_amt": 37200.0,
     "canceled_cnt": 3,
-    "canceled_amt": 97700.0
+    "canceled_amt": 97700.0,
+    "src": "batch"
    },
    {
     "period": "2026-10",
@@ -30657,7 +30666,8 @@
     "intransit_cnt": 4,
     "intransit_amt": 18900.0,
     "canceled_cnt": 4,
-    "canceled_amt": 4000.0
+    "canceled_amt": 4000.0,
+    "src": "batch"
    },
    {
     "period": "2026-11",
@@ -30668,33 +30678,35 @@
     "intransit_cnt": 95,
     "intransit_amt": 401300.0,
     "canceled_cnt": 2,
-    "canceled_amt": 96600.0
+    "canceled_amt": 96600.0,
+    "src": "batch"
    },
    {
     "period": "2026-12",
-    "cnt": 12,
-    "amt": 50955.57,
-    "finished_cnt": 2,
-    "finished_amt": 17600.0,
-    "intransit_cnt": 10,
-    "intransit_amt": 33400.0,
-    "canceled_cnt": 0,
-    "canceled_amt": 0
+    "cnt": 150,
+    "amt": 915037.36,
+    "finished_cnt": 71,
+    "finished_amt": 342110.55,
+    "intransit_cnt": 78,
+    "intransit_amt": 572716.81,
+    "canceled_cnt": 1,
+    "canceled_amt": 210.0,
+    "src": "v37_live"
    }
   ],
   "channels": [
    {
     "name": "军网",
-    "cnt": 631,
-    "amt": 6857358.2
+    "cnt": 671,
+    "amt": 7221911.02
    },
    {
     "name": "京东慧采",
-    "cnt": 1402,
-    "amt": 5455687.26
+    "cnt": 1500,
+    "amt": 5955216.23
    }
   ],
-  "basis": "G采通后台实取订单级口径（2026-04-01 至今，2026-12-02 重算）；与台账全渠道口径并列，不相加不相减"
+  "basis": "G采通后台实取订单级口径（2026-04-01 至今，历史月为 2026-12-02 重算批次）；当月行按 V3.7 台账 order_code 去重日更，非月末值；与台账全渠道口径并列，不相加不相减"
  },
  "fy_monthly": [
   {
@@ -30707,7 +30719,8 @@
    "intransit_cnt": 0,
    "intransit_amt": 0,
    "canceled_cnt": 1,
-   "canceled_amt": 5500.0
+   "canceled_amt": 5500.0,
+   "src": "batch"
   },
   {
    "period": "2026-05",
@@ -30719,7 +30732,8 @@
    "intransit_cnt": 0,
    "intransit_amt": 0,
    "canceled_cnt": 2,
-   "canceled_amt": 8800.0
+   "canceled_amt": 8800.0,
+   "src": "batch"
   },
   {
    "period": "2026-06",
@@ -30731,7 +30745,8 @@
    "intransit_cnt": 1,
    "intransit_amt": 47500.0,
    "canceled_cnt": 3,
-   "canceled_amt": 923600.0
+   "canceled_amt": 923600.0,
+   "src": "batch"
   },
   {
    "period": "2026-07",
@@ -30743,7 +30758,8 @@
    "intransit_cnt": 0,
    "intransit_amt": 0,
    "canceled_cnt": 0,
-   "canceled_amt": 0
+   "canceled_amt": 0,
+   "src": "batch"
   },
   {
    "period": "2026-08",
@@ -30755,7 +30771,8 @@
    "intransit_cnt": 0,
    "intransit_amt": 0,
    "canceled_cnt": 1,
-   "canceled_amt": 1100.0
+   "canceled_amt": 1100.0,
+   "src": "batch"
   },
   {
    "period": "2026-09",
@@ -30767,7 +30784,8 @@
    "intransit_cnt": 13,
    "intransit_amt": 37200.0,
    "canceled_cnt": 3,
-   "canceled_amt": 97700.0
+   "canceled_amt": 97700.0,
+   "src": "batch"
   },
   {
    "period": "2026-10",
@@ -30779,7 +30797,8 @@
    "intransit_cnt": 4,
    "intransit_amt": 18900.0,
    "canceled_cnt": 4,
-   "canceled_amt": 4000.0
+   "canceled_amt": 4000.0,
+   "src": "batch"
   },
   {
    "period": "2026-11",
@@ -30791,19 +30810,21 @@
    "intransit_cnt": 95,
    "intransit_amt": 401300.0,
    "canceled_cnt": 2,
-   "canceled_amt": 96600.0
+   "canceled_amt": 96600.0,
+   "src": "batch"
   },
   {
    "period": "2026-12",
    "has_data": true,
-   "cnt": 12,
-   "amt": 50955.57,
-   "finished_cnt": 2,
-   "finished_amt": 17600.0,
-   "intransit_cnt": 10,
-   "intransit_amt": 33400.0,
-   "canceled_cnt": 0,
-   "canceled_amt": 0
+   "cnt": 150,
+   "amt": 915037.36,
+   "finished_cnt": 71,
+   "finished_amt": 342110.55,
+   "intransit_cnt": 78,
+   "intransit_amt": 572716.81,
+   "canceled_cnt": 1,
+   "canceled_amt": 210.0,
+   "src": "v37_live"
   },
   {
    "period": "2027-01",
@@ -32045,64 +32066,240 @@
   ],
   "2026-12": [
    {
-    "name": "天章长春分公司",
-    "amt": 81335.18,
-    "cnt": 2,
+    "name": "京东用户",
+    "amt": 529622.4,
+    "cnt": 107,
     "repurchase": null,
     "main_products": "",
     "risk_tags": ""
    },
    {
-    "name": "哈尔滨天章纸品经销有限公司",
-    "amt": 35163.2,
-    "cnt": 5,
-    "repurchase": null,
-    "main_products": "",
-    "risk_tags": ""
-   },
-   {
-    "name": "哈市分公司经理",
-    "amt": 21967.35,
-    "cnt": 4,
-    "repurchase": null,
-    "main_products": "",
-    "risk_tags": ""
-   },
-   {
-    "name": "博思创伟(黑龙江)商贸有限责任公司",
-    "amt": 9889.0,
+    "name": "龙翔投资控股集团有限公司",
+    "amt": 74810.0,
     "cnt": 1,
     "repurchase": null,
     "main_products": "",
     "risk_tags": ""
    },
    {
-    "name": "宿州市畅栎信息科技有限公司",
-    "amt": 1643.73,
-    "cnt": 4,
-    "repurchase": 18,
-    "main_products": "G采通 7.95、后保物资 2.45",
-    "risk_tags": "无"
-   },
-   {
-    "name": "舟山永捷贸易有限公司",
-    "amt": 979.1,
-    "cnt": 2,
-    "repurchase": 56,
-    "main_products": "G采通 23.67",
-    "risk_tags": "红冲/退款、品类集中"
-   },
-   {
-    "name": "宁波臻庆信息技术有限公司",
-    "amt": 301.0,
+    "name": "长春亚泰热力有限责任公司",
+    "amt": 72535.18,
     "cnt": 1,
-    "repurchase": 14,
-    "main_products": "G采通 1.83",
-    "risk_tags": "品类集中"
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
    },
    {
-    "name": "天章沈阳分公司",
+    "name": "俞先生",
+    "amt": 61282.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "张先生",
+    "amt": 54439.5,
+    "cnt": 4,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "周先生",
+    "amt": 28750.3,
+    "cnt": 3,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "杜先生",
+    "amt": 22590.07,
+    "cnt": 6,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "刘先生",
+    "amt": 14583.0,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "蔡先生",
+    "amt": 12315.0,
+    "cnt": 3,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "赵子锋",
+    "amt": 8800.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "黄先生",
+    "amt": 6960.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "宋先生",
+    "amt": 6541.8,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "庄先生",
+    "amt": 5690.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "杨先生",
+    "amt": 3625.1,
+    "cnt": 2,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "江先生",
+    "amt": 3332.53,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "小宝",
+    "amt": 2016.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "闭先生",
+    "amt": 1476.58,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "李先生",
+    "amt": 1463.7,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "屈钰翔",
+    "amt": 860.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "成先生",
+    "amt": 840.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "邢先生",
+    "amt": 514.6,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "曹先生",
+    "amt": 476.6,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "张丽静",
+    "amt": 440.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "田先生",
+    "amt": 220.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "吕微",
+    "amt": 210.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "樊先生",
+    "amt": 192.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "宁先生",
+    "amt": 177.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "车女士",
     "amt": 176.4,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "徐先生",
+    "amt": 84.0,
+    "cnt": 1,
+    "repurchase": null,
+    "main_products": "",
+    "risk_tags": ""
+   },
+   {
+    "name": "李超",
+    "amt": 13.6,
     "cnt": 1,
     "repurchase": null,
     "main_products": "",

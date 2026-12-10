@@ -1,0 +1,7 @@
+{
+ "fetched_at": "",
+ "source": "x-twitter-trends",
+ "note": "X(Twitter) 热帖采集阻断：官方 web/API 需登录态 auth_token cookie 或开发者付费 API key，本机无凭据；第三方 Nitter 舰队 2026-10 已随项目下线公告整体失效；RSSHub 公共实例 X 趋势路由 503 关闭。待授权凭据接入后回填前 20 条，当前无数据，不代表 X 无热门内容。",
+ "items": [],
+ "last_error": "HTTPError('404 Client Error: Not Found for url: https://google.com/404')"
+}

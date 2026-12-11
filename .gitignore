@@ -20,6 +20,9 @@ backup/
 nightcity/verify/
 reports/fy_lines_v1/
 
+# ---- README 配图例外（供首页展示的看板截图放行入库） ----
+!00_总控中心/看板截图/*.png
+
 # ---- 可复跑生成的头像素材 ----
 nightcity/data/avatar.b64
 

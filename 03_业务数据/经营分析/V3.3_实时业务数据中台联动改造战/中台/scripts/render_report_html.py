@@ -181,6 +181,8 @@ def parse_md(text: str) -> str:
 # ---------- 元信息 ----------
 
 def detect_kind(name: str):
+    if "炒面日报" in name:
+        return "shaimian", "炒面·热点与标讯", "#39ff88"
     if "晨间扫描" in name:
         return "morning", "晨间扫描", "#fcee0a"
     if "日报" in name:

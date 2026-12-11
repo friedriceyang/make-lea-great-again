@@ -33,3 +33,16 @@ data/data.js
 *.xlsx
 *.xlsx.json
 *.xls
+
+# ---- 技能包本机私有配置 / 登录态（模板 *.example.json 仍随包入库） ----
+**/config.json
+**/account.json
+**/.session.json
+**/.bi_state.json
+
+# ---- 技能包运行产物目录 ----
+**/output/
+
+# ---- Python 缓存 ----
+__pycache__/
+*.pyc

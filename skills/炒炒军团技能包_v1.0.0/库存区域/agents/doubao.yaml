@@ -1,0 +1,7 @@
+interface:
+  display_name: "库存区域"
+  short_description: "京东店铺后台SKU加库存与限售区域批量维护"
+  default_prompt: "使用 库存区域 帮我给指定店铺的SKU加库存/限制售卖区域"
+
+policy:
+  allow_implicit_invocation: true

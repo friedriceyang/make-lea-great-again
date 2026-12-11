@@ -1,0 +1,8 @@
+{
+  "site": "https://g3-manage.tlwok.com",
+  "login_path": "/#/admin/Login",
+  "order_path": "/#/admin/orderManage/sale-order",
+  "username": "你的后台登录名",
+  "password": "你的后台密码",
+  "note": "首次使用：把本文件复制为 account.json 并填入你自己的账号密码。account.json 为本地私有配置，仅限本机技能使用；不要随报告、截图或对外消息带出密码。"
+}

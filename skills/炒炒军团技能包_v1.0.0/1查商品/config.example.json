@@ -1,0 +1,19 @@
+{
+  "accounts": {
+    "customer": {
+      "user": "商品库账号",
+      "pwd": "密码"
+    },
+    "manage": {
+      "user": "你的账号",
+      "pwd": "你的密码"
+    }
+  },
+  "font_path": "C:/Windows/Fonts/msyh.ttc",
+  "my_name": "你的名字",
+  "shop_priority": [],
+  "shops": {
+    "map": {},
+    "org_word": {}
+  }
+}

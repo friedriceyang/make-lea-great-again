@@ -1,0 +1,10 @@
+{
+  "my_name": "你的名字",
+  "accounts": { "manage": { "user": "G采通账号", "pwd": "密码" } },
+  "font_path": "C:/Windows/Fonts/msyh.ttc",
+  "shop_priority": [],
+  "shops": {
+    "map": {},
+    "org_word": {}
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root{
+    --ink:#1a1c1f; --sub:#5c636b; --line:#e3e6ea; --bg:#f4f6f8;
+    --brand:#0b7a4b; --brand-2:#0a6a41;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:20px 16px 40px; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei UI","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .head h1{font-size:20px;line-height:1.3;margin:0}
+  .head .meta{font-size:12px;color:var(--sub);white-space:nowrap}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .tabs{display:flex;border-bottom:1px solid var(--line);background:#fbfcfd}
+  .tab{
+    flex:1;padding:11px 10px;border:0;background:transparent;font-size:14px;color:var(--sub);
+    cursor:pointer;font-family:inherit;border-bottom:2px solid transparent;
+  }
+  .tab.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600;background:#fff}
+  .tab small{display:block;font-size:11px;color:var(--sub);font-weight:400;margin-top:2px}
+  textarea{
+    display:block;width:100%;min-height:420px;padding:16px 18px;border:0;resize:vertical;
+    font-family:"Cascadia Mono",Consolas,"Courier New",monospace;
+    font-size:13.5px;line-height:1.75;color:var(--ink);background:#fff;
+    white-space:pre-wrap;outline:none;
+  }
+  .bar{display:flex;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:#fbfcfd;flex-wrap:wrap}
+  .btn{
+    flex:1;min-width:180px;padding:13px 18px;border:0;border-radius:10px;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--brand);
+    transition:background .15s,transform .05s;
+  }
+  .btn:hover{background:var(--brand-2)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{
+    flex:0 0 auto;min-width:auto;background:#fff;color:var(--sub);
+    border:1px solid var(--line);font-weight:500;font-size:13px;padding:11px 14px;
+  }
+  .tip{font-size:12px;color:var(--sub);padding:0 16px 14px;line-height:1.7}
+  #toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:520px){
+    .head h1{font-size:18px}
+    textarea{min-height:360px;font-size:13px}
+    .btn{min-width:100%;flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>{{TITLE}}</h1>
+    <div class="meta">{{META}}</div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab on" data-mode="client">客户版
+        <small>只留对外价格与链接，可直接发客户</small>
+      </button>
+      <button class="tab" data-mode="inner">内部版
+        <small>含控价、毛利、标准库核对，仅供内部</small>
+      </button>
+    </div>
+    <textarea id="txt" spellcheck="false"></textarea>
+    <div class="bar">
+      <button class="btn" id="copy">一键复制并发送</button>
+      <button class="btn ghost" id="reset">还原文本</button>
+    </div>
+    <div class="tip">文本框可直接改字、改价，复制的就是当前看到的内容。切回「客户版」会恢复默认文本。</div>
+  </div>
+</div>
+<div id="toast">已复制，可直接粘贴发送</div>
+
+<script>
+const TEXTS = {
+  client: {{CLIENT_JSON}},
+  inner: {{INNER_JSON}}
+};
+
+const txt = document.getElementById('txt');
+const toast = document.getElementById('toast');
+let mode = 'client';
+
+function load(m){
+  mode = m;
+  txt.value = TEXTS[m];
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.mode === m));
+}
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+async function copyText(){
+  const val = txt.value;
+  try{
+    if (navigator.clipboard && window.isSecureContext !== false){
+      await navigator.clipboard.writeText(val);
+    } else { throw new Error('no clipboard api'); }
+  }catch(e){
+    txt.removeAttribute('readonly');
+    txt.focus();
+    txt.select();
+    try{
+      const ok = document.execCommand('copy');
+      if(!ok) throw new Error('execCommand failed');
+    }catch(err){
+      showToast('自动复制被浏览器拦截，已全选，请按 Ctrl+C');
+      return;
+    }
+  }
+  txt.setSelectionRange(0,0);
+  showToast('已复制，可直接粘贴发送');
+}
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => load(t.dataset.mode));
+});
+document.getElementById('copy').addEventListener('click', copyText);
+document.getElementById('reset').addEventListener('click', () => {
+  load(mode);
+  showToast('已还原为默认文本');
+});
+
+load('client');
+</script>
+</body>
+</html>

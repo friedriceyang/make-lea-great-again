@@ -1,0 +1,7 @@
+interface:
+  display_name: "军网京东订单"
+  short_description: "按业务员/订单号/服务商导出G采通军网与京东订单及服务商账号"
+  default_prompt: "使用 $<军网京东订单> 帮我导出某业务员当天的军网和京东订单及服务商账号"
+
+policy:
+  allow_implicit_invocation: true

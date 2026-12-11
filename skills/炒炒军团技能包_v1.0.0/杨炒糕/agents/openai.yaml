@@ -1,0 +1,8 @@
+interface:
+  display_name: "杨炒糕来了"
+  short_description: "向指定群发消息，也能原样转发对话"
+  default_prompt: "使用 杨炒糕 帮我把这段内容发到群里"
+
+policy:
+  allow_implicit_invocation: true
+

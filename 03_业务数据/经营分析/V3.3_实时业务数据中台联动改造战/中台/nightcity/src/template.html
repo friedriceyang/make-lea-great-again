@@ -174,7 +174,6 @@ const SRC={
   '月度销售额':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 月度销售额/订单量'},
   '客户分层':{r:'02杨炒粉',s:'customers + 策略台账 · A/B/C/D/待评定'},
   '前沿资讯':{r:'01杨炒面',s:'全网公开资讯检索 · 军事/政策/科技/影视/游戏/AI · 出处与原文链接随条目标注'},
-  '渠道金额':{r:'05杨炒锅',s:'orders 本地交易明细 · 渠道拆分（正向金额）'},
   '产品线金额':{r:'05杨炒锅',s:'orders 本地交易明细 · 品类拆分（正向金额）'},
   '标讯省份 TOP10':{r:'01杨炒面',s:'v37_inquiry/采集清单 · 过滤后公开标讯'},
   /* 业绩视图 */
@@ -256,8 +255,7 @@ const P={};
 P.ov=()=>({h:`<div class="grid g4">${kpi('成交总额',(B.total.amt/1e4).toFixed(2),'万','后台实取重算 · FY 累计','','perf')+kpi('订单总数',n0(B.total.cnt),'单','完成 '+n0(B.total.finished_cnt)+' · 在途 '+n0(B.total.intransit_cnt),'c','perf')+kpi('成交客户',K.cust_cnt,'户','台账客户 · 复购 '+K.repurchase_cust,'g','cust')+kpi('前5客户集中度',D.concentration.top5_pct.toFixed(1),'%','v37 去重整单口径 · '+D.concentration.named+' 户','pp','cust')}</div>
 <div class="grid g21">${panel('月度销售额','后台实取口径 · 万元（04–11月为后台批次；当月按 V3.7 台账日更，非月末值）',vbars(B.monthly.map(m=>({l:m.period.slice(5)+'月',v:m.amt/1e4,l2:m.cnt,c:m.src==='v37_live'?'#39ff88':'#00f0ff'})),{f:v=>v.toFixed(0),line:1})+'<div class="lg"><span><i style="background:#00f0ff"></i>历史月（后台批次）</span><span><i style="background:#39ff88"></i>当月（台账日更）</span><span><i style="background:#ff2a6d"></i>订单量（单）</span></div>')}
 ${panel('前沿资讯','01杨炒面 · 全网公开资讯',newsFeed(),'pp')}</div>
-<div class="grid g3">${panel('渠道金额','本地交易明细 · 万元',hbars(D.channel.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt),c:PAL[k]}))),'c')}
-${panel('产品线金额','本地交易明细 · 万元',hbars(D.category.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt),c:PAL[k%6]}))))}
+<div class="grid g3">${panel('产品线金额','本地交易明细 · 万元',hbars(D.category.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt),c:PAL[k%6]}))))}
 ${panel('标讯省份 TOP10',D.inq_n+' 条过滤后公开标讯',hbars(D.inq_prov.map(p=>({l:p[0],v:p[1],c:'#ff2a6d'}))),'m')}
 ${panel('客户分层','A/B/C/D/待评定',donut(D.tier.map(t=>({l:tierLabel(t.name),v:t.value,c:TC_COLOR(t.name)})),{u:'CUSTOMERS'}),'pp')}</div>`});
 P.perf=()=>{const v=B.monthly,mom=v.map((m,k)=>k?(m.amt/v[k-1].amt-1)*100:null);

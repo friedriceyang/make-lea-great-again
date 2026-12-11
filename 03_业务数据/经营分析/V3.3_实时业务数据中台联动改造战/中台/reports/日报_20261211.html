@@ -75,7 +75,7 @@ footer b{color:var(--acc);font-weight:400}
     <div class="logo">炒</div>
     <div class="ttl">
       <h1>炒炒军团 · 工作日经营简报 · 2026-12-11（周五）</h1>
-      <div class="meta">2026-12-11 ｜ 生成时间 2026-12-11 17:19:53 ｜ 数据源：中台只读台账</div>
+      <div class="meta">2026-12-11 ｜ 生成时间 2026-12-11 17:20:42 ｜ 数据源：中台只读台账</div>
     </div>
     <div class="badge">晚间简报</div>
   </div>
@@ -115,7 +115,7 @@ footer b{color:var(--acc);font-weight:400}
 <h3>九、数据质量与风险</h3>
 <ol><li><strong>晚到补录</strong>：12-10 由截止值 12 单 / 46,236.34 补到 19 单 / 64,140.02；差额为后续同步，不是昨日计算错误，但「截止时点值」不能当终值。</li><li><strong>金额修订</strong>：17 笔历史单金额下调合计 -648.70（JD 实付与下单额差异），已按最新值覆盖，净增计算已扣除。</li><li><strong>JD 口径</strong>：JD 取第 1 页倒序覆盖 12 月全部 127 单；JD <code>state=80</code> 沿用「进行中」映射（与历次一致），未擅自改判完成。</li><li><strong>字段归属</strong>：JW 展示名 <code>salesperson</code> 仍有 null，但 <code>salespersonId=110</code> 可核；JD <code>jdBuyerName</code> 全空，取收货人名，重名/机构名（如「保障处」）存在聚合偏差。</li><li><strong>客户户数</strong>：台账客户 77、v37 署名去重 136、12 月 82；均为不同统计对象，不合并对外。</li><li><strong>BI 时点</strong>：SPL05 17:10:28、SA00 08:00:19，两版时点不同；SPL05 首轮空表、组织维度异常，引用须带更新时间并注明异常。</li></ol>
 <h3>十、中台与归档</h3>
-<ul><li>看板：http://127.0.0.1:8899/ ｜ http://192.168.35.84:8899/</li><li>归档：<code>中台\reports\日报_20261211.md</code></li><li>取数：<code>中台\data\g3_pull_20261211.json</code>（188 行，pulledAt 2026-12-11 17:08:27）</li><li>回填：<code>中台\scripts\backfill_20261211.py</code>、<code>data\ops.db</code>、<code>data\ops.db.bak_v13</code></li><li>重建：<code>data\snapshot.json</code>、<code>data\data.js</code>、<code>nightcity\data\fy.json</code>、<code>nightcity\dist\index.html</code>、默认首页 <code>index.html</code></li><li>验收：<code>中台\verify\accept_20261211_overview.png</code></li><li>BI：<code>D:\MLGA\4查BI\output\BI_业务员数据看板_20261211_1715_标注.png</code>、<code>BI_销售事业部看板(当月)_20261211_1711_标注.png</code>（内部只读，不外发）</li><li>发布：<strong>已推送</strong>。17:19:29 经「杨炒糕」发到企业微信群「旧群一堆，又添新群」，1 段 2,058 字节，附中台两 URL 与归档路径；群名按 <code>sessions list</code> 的 <code>chat_name</code> 精确匹配，未绕过 CLI、未编造回执。</li></ul>
+<ul><li>看板：http://127.0.0.1:8899/ ｜ http://192.168.35.84:8899/</li><li>归档：<code>中台\reports\日报_20261211.md</code></li><li>取数：<code>中台\data\g3_pull_20261211.json</code>（188 行，pulledAt 2026-12-11 17:08:27）</li><li>回填：<code>中台\scripts\backfill_20261211.py</code>、<code>data\ops.db</code>、<code>data\ops.db.bak_v13</code></li><li>重建：<code>data\snapshot.json</code>、<code>data\data.js</code>、<code>nightcity\data\fy.json</code>、<code>nightcity\dist\index.html</code>、默认首页 <code>index.html</code></li><li>验收：<code>中台\verify\accept_20261211_overview.png</code></li><li>BI：<code>D:\MLGA\4查BI\output\BI_业务员数据看板_20261211_1715_标注.png</code>、<code>BI_销售事业部看板(当月)_20261211_1711_标注.png</code>（内部只读，不外发）</li><li>发布：<strong>已推送</strong>。17:19:29 经「杨炒糕」发到企业微信群「旧群一堆，又添新群」，1 段 2,058 字节，附中台两 URL 与归档路径；群名按 <code>sessions list</code> 的 <code>chat_name</code> 精确匹配，未绕过 CLI、未编造回执。</li><li>Git：commit <code>225f952</code> 已推送 origin/main（走代理 10808，<code>git status -sb</code> 显示与 origin/main 齐平，无领先/落后）；ops.db、bak_v13、BI 与 verify 截图按 .gitignore 不入库。</li></ul>
 </article>
 <footer>
   <span>归档：<b>日报_20261211.md</b></span>

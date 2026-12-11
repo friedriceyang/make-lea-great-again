@@ -5,7 +5,7 @@
 
 ## 项目介绍视频
 
-<video src="https://github.com/user-attachments/assets/2e79d46a-e7fa-4003-a9b8-cb9bf1a08f0d" controls preload="metadata" style="max-width:100%;border-radius:10px;"></video>
+<video src="https://github.com/user-attachments/assets/2f43228e-eb07-4694-b4f2-a856e8cea72d" controls preload="metadata" style="max-width:100%;border-radius:10px;"></video>
 
 > 七岗编制、任务调用链路与夜城中台九页看板一览，旁白与中文字幕全程同步。
 > 备份下载：[仓库内成片 mp4](03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/video_build/炒炒军团_参赛介绍视频_20261210.mp4)

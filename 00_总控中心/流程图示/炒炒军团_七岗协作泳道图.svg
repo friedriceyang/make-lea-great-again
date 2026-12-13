@@ -56,7 +56,7 @@
 
     <rect x="32" y="240" width="3" height="44" rx="1.5" fill="#38bdf8"/>
     <text x="44" y="260" font-size="13" font-weight="700" fill="#7dd3fc">01 杨炒面</text>
-    <text x="44" y="278" font-size="9.5" fill="#8fb3c9">商机获客专员</text>
+    <text x="44" y="278" font-size="9.5" fill="#8fb3c9">商机获客队员</text>
 
     <rect x="32" y="328" width="3" height="44" rx="1.5" fill="#a78bfa"/>
     <text x="44" y="348" font-size="13" font-weight="700" fill="#c4b5fd">02 杨炒粉</text>
@@ -68,15 +68,15 @@
 
     <rect x="32" y="504" width="3" height="44" rx="1.5" fill="#fb923c"/>
     <text x="44" y="524" font-size="13" font-weight="700" fill="#fdba74">04 杨炒蛋</text>
-    <text x="44" y="542" font-size="9.5" fill="#c4a893">订单交付专员</text>
+    <text x="44" y="542" font-size="9.5" fill="#c4a893">订单交付队员</text>
 
     <rect x="32" y="592" width="3" height="44" rx="1.5" fill="#60a5fa"/>
     <text x="44" y="612" font-size="13" font-weight="700" fill="#93c5fd">05 杨炒锅</text>
-    <text x="44" y="630" font-size="9.5" fill="#93aec9">数据台账专员</text>
+    <text x="44" y="630" font-size="9.5" fill="#93aec9">数据台账队员</text>
 
     <rect x="32" y="680" width="3" height="44" rx="1.5" fill="#f472b6"/>
     <text x="44" y="700" font-size="13" font-weight="700" fill="#f9a8d4">06 杨炒勺</text>
-    <text x="44" y="718" font-size="9.5" fill="#c29bb0">销售复盘专员</text>
+    <text x="44" y="718" font-size="9.5" fill="#c29bb0">销售复盘队员</text>
   </g>
 
   <!-- 00 -->

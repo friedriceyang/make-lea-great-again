@@ -60,11 +60,11 @@
 
     <rect x="32" y="328" width="3" height="44" rx="1.5" fill="#a78bfa"/>
     <text x="44" y="348" font-size="13" font-weight="700" fill="#c4b5fd">02 杨炒粉</text>
-    <text x="44" y="366" font-size="9.5" fill="#a8a0c4">客户研究员</text>
+    <text x="44" y="366" font-size="9.5" fill="#a8a0c4">客户研究队员</text>
 
     <rect x="32" y="416" width="3" height="44" rx="1.5" fill="#34d399"/>
     <text x="44" y="436" font-size="13" font-weight="700" fill="#6ee7b7">03 杨炒饼</text>
-    <text x="44" y="454" font-size="9.5" fill="#8fbfa9">销售策略师</text>
+    <text x="44" y="454" font-size="9.5" fill="#8fbfa9">销售策略队员</text>
 
     <rect x="32" y="504" width="3" height="44" rx="1.5" fill="#fb923c"/>
     <text x="44" y="524" font-size="13" font-weight="700" fill="#fdba74">04 杨炒蛋</text>

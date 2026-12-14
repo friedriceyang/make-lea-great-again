@@ -655,39 +655,66 @@ else:
     STALE_HTML = ""
 
 # ---------- 口径注册表：每个数字标出能否相加（can_sum=false 即禁止参与任何合计） ----------
-# v37 行金额一律从库内视图取（快照 monthly 为去重聚合，两者不可混用）
+# 2026-12-14 05 核实结论（见 reports/口径核实_20261214.md）：
+#   v37_orders 全表 sum(amount) = 20,944,677.96 是【重复计数】——
+#   一单多 SKU 时，整单金额被重复写到每一行（2671 单 SKU 行 amount 完全相同）。
+#   正确整单额 = 按 order_code 去重 = 13,226,741.77，与 FY 正向聚合完全一致（差 0.00）。
+#   差额 7,717,936.19 全部来自 585 个重复行的重复累加，不是口径未打通、不是客户缺失。
+_DEDUP_AMT = round(sum(m.get("amt") or 0 for m in snap["v37_summary"]["monthly"]), 2)
 try:
     _con2 = sqlite3.connect(DB, timeout=10)
     _v37_row_amt = round(_con2.execute('select row_amt from v_src_v37_rows').fetchone()[0], 2)
+    _amb = _con2.execute("""select count(*), round(sum(s)-sum(f),2) from (
+        select order_code, count(distinct amount) d, sum(amount) s, (select amount from v37_orders v2
+          where v2.order_code=v1.order_code limit 1) f
+        from v37_orders v1 group by order_code having count(distinct amount)>1)""").fetchone()
     _con2.close()
 except Exception:
-    _v37_row_amt = round(sum(m.get("amt") or 0 for m in snap["v37_summary"]["monthly"]), 2)
+    _v37_row_amt, _amb = _DEDUP_AMT, (0, 0)
+
 D["metrics"] = [
     {"id": "fy_net", "label": "FY 净额", "value": FY["net"], "unit": "元",
-     "can_sum": False, "as_of": "2026-12-14", "source": "v37_orders（净额=正向+红冲）",
+     "can_sum": False, "as_of": "2026-12-14", "source": "v37_orders 去重整单 + orders 红冲",
      "definition": "正向合计 + 红冲负向合计；负向行计入、不剔除；红冲 14 笔"},
-    {"id": "v37_row_amt", "label": "v37 行金额", "value": _v37_row_amt, "unit": "元",
-     "can_sum": False, "as_of": "2026-12-14", "source": "v37_orders",
-     "definition": "一单多 SKU 拆行的行金额，非去重订单额，不可与订单数相乘"},
+    {"id": "orders_dedup_amt", "label": "v37 去重整单额（唯一正确的订单金额口径）",
+     "value": _DEDUP_AMT, "unit": "元", "can_sum": False, "as_of": "2026-12-14",
+     "source": "v37_orders GROUP BY order_code",
+     "definition": "按 order_code 去重的整单金额，与 FY 正向聚合一致；对外引用业绩用这个"},
+    {"id": "v37_row_amt", "label": "v37 全表行金额（重复计数，仅审计）",
+     "value": _v37_row_amt, "unit": "元", "can_sum": False, "redundant": True,
+     "as_of": "2026-12-14", "source": "v_src_v37_rows（全表 sum）",
+     "definition": "一单多 SKU 时整单金额被重复写到每行，全表求和会重复累加；"
+                   "比去重整单额多 %s，禁止当业绩、禁止与任何数字相加"
+                   % (round(_v37_row_amt - _DEDUP_AMT, 2))},
     {"id": "backend_amt", "label": "后台实取金额", "value": snap["backend"]["total"]["amt"],
      "unit": "元", "can_sum": False, "as_of": "2026-12-14", "source": "backend_monthly",
-     "definition": "后台订单口径（含取消/在途），与 v37 行金额口径不同源"},
+     "definition": "后台订单口径（含取消/在途），与 v37 去重整单额差 160,773.26（差 101 单，待核）"},
     {"id": "backend_cnt", "label": "后台订单数", "value": snap["backend"]["total"]["cnt"],
      "unit": "单", "can_sum": False, "as_of": "2026-12-14", "source": "backend_monthly",
-     "definition": "后台订单数，与 v37 去重整单数不同口径"},
+     "definition": "后台订单数，与 v37 去重整单数（2108）差 101 单，待核"},
 ]
 D["metrics_policy"] = {"allow_sum": [], "note": "登记在此的 id 才允许参与合计；不在名单一律禁止相加"}
 
-# 口径分叉必须显式登记（不许让两个正向数静默并存）
-_gap = round(abs(_v37_row_amt - FY["positive"]), 2)
+# 口径分叉必须显式登记（与去重整单额比，比全表行金额才是有意义的对照）
+_gap = round(abs(_DEDUP_AMT - FY["positive"]), 2)
 if _gap > 0.01:
     D["metrics"].append({
-        "id": "fy_net_gap", "label": "v37 行金额与 FY 正向之差",
+        "id": "fy_net_gap", "label": "去重整单额与 FY 正向之差",
         "value": _gap, "unit": "元", "can_sum": False, "open": True,
-        "as_of": "2026-12-14", "source": "v_src_v37_rows − snapshot.fy_month_customers",
-        "definition": "两处正向口径未打通：v37 全量行金额 %s vs FY 正向聚合 %s；"
-                      "候选解释（中铁 571 剔除 / paper 45 行 / 客户缺失）待 05 逐条核，"
-                      "核实前禁止把两者当同一个数" % (_v37_row_amt, FY["positive"]),
+        "as_of": "2026-12-14", "source": "v37_orders GROUP BY order_code − snapshot.fy_month_customers",
+        "definition": "去重整单额 %s vs FY 正向聚合 %s，差 %s，待 05 逐条核"
+                      % (_DEDUP_AMT, FY["positive"], _gap),
+    })
+
+# 22 单拆行金额不一致：GROUP BY 取任意行，存在 614,236.92 的不确定区间，必须显式登记
+if _amb and _amb[0]:
+    D["metrics"].append({
+        "id": "dedup_ambiguous", "label": "拆行金额不一致的订单（待核）",
+        "value": int(_amb[0]), "unit": "单", "can_sum": False, "open": True,
+        "as_of": "2026-12-14", "source": "v37_orders GROUP BY order_code HAVING count(distinct amount)>1",
+        "definition": "这 %d 单同一 order_code 下金额不同且 SKU 为空，疑似重复导入或分次记录；"
+                      "当前按任意一行取值，行求和与首行差 %s 元，逐单核实前不并入任何汇总"
+                      % (int(_amb[0]), _amb[1]),
     })
 
 json.dump(D, open(DATA + r"\snapshot.json", "w", encoding="utf-8"),

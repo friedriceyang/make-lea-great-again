@@ -70,24 +70,37 @@ policy = D.get('metrics_policy', {})
 ok('G4 无授权合计项', not policy.get('allow_sum'), 'allow_sum 非空：%s' % policy.get('allow_sum'))
 ok('G4 KPI 无复合数字', 'composite' not in D.get('kpi', {}), 'KPI 出现未登记 composite')
 
-# 与库直算比对 + 口径分叉登记（v37 行金额与 FY 正向聚合不打通时，必须显式写明差额）
+# 与库直算比对 + 口径分叉登记（2026-12-14 已核清：全表行金额是重复计数，去重整单额才是业绩）
 try:
     import sqlite3
     con = sqlite3.connect(DB, timeout=10)
     row_amt = con.execute('select row_amt from v_src_v37_rows').fetchone()[0]
     neg = con.execute('select negative from v_src_orders_neg').fetchone()[0]
+    dedup = con.execute('select round(sum(a),2) from (select amount a from v37_orders '
+                        'group by order_code)').fetchone()[0]
     con.close()
-    gap = abs(round(row_amt - FY['positive'], 2))
+
+    # G4-1 去重整单额必须与 FY 正向完全一致（差 >0.01 必须登记 fy_net_gap）
+    gap = abs(round(dedup - FY['positive'], 2))
+    gap_m = [m for m in metrics if m['id'] == 'fy_net_gap']
     if gap > 0.01:
-        gap_m = [m for m in metrics if m['id'] == 'fy_net_gap']
-        ok('G4 已知差额已登记', bool(gap_m),
-           'v37 行金额与 FY 正向差 %s，metrics 未登记 fy_net_gap' % gap)
-        if gap_m:
-            ok('G4 差额标待核', gap_m[0].get('open') is True and gap_m[0].get('can_sum') is False,
-               'fy_net_gap 未标 open/can_sum=false')
+        ok('G4 口径分叉已登记', bool(gap_m),
+           '去重整单额与 FY 正向差 %s，metrics 未登记 fy_net_gap' % gap)
     else:
-        ok('G4 差额已归零', not any(m['id'] == 'fy_net_gap' for m in metrics),
-           '差额为 0 却仍登记 fy_net_gap')
+        ok('G4 去重整单额与 FY 正向一致', not gap_m,
+           '差为 0 却仍登记 fy_net_gap')
+
+    # G4-2 全表行金额必须标为重复计数，且必须与去重额并存展示（防止有人拿去做业绩）
+    row_m = [m for m in metrics if m['id'] == 'v37_row_amt']
+    dedup_m = [m for m in metrics if m['id'] == 'orders_dedup_amt']
+    ok('G4 全表行金额标重复计数', bool(row_m) and row_m[0].get('redundant') is True,
+       'v37_row_amt 未标 redundant=true')
+    ok('G4 去重整单额已登记', bool(dedup_m) and abs(dedup_m[0]['value'] - dedup) < 0.01,
+       'orders_dedup_amt 缺失或与库不符')
+    ok('G4 重复差额可复算',
+       bool(row_m) and abs((row_amt - dedup) - 7717936.19) < 0.01,
+       '行金额-去重额 = %s，与核实的 7,717,936.19 不符' % round(row_amt - dedup, 2))
+
     ok('G4 红冲来源可追溯', abs((neg or 0) - FY['negative']) < 0.01,
        '视图红冲 %s vs 页面 %s' % (neg, FY['negative']))
 except Exception as e:

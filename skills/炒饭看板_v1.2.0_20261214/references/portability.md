@@ -22,21 +22,44 @@ Python 只用标准库（`sqlite3`/`json`/`urllib`/`socket`），无第三方包
 
 ## 二、换机器部署步骤
 
-```powershell
-# ① 拷贝：整个中台目录搬走（含 backup 可不带，夜城 verify 截图可不带）
-#    推荐排除：backup\、*.gz、nightcity\verify\、reports 下的大视频
+**推荐：一条命令**
 
+```powershell
+powershell -ExecutionPolicy Bypass -File <skill>\scripts\deploy.ps1 -Source "<中台包.zip|目录>" -Root "<新中台根>"
+```
+
+它把下面 ①–④ 全做了，并在第 2 步强制校验 `ops.db`（缺就 FAIL，不产出半套环境）。
+
+**手工三步**
+
+```powershell
+# ① 拷贝：整个中台目录搬走（backup、*.gz、nightcity\verify、reports 大视频可不带）
 # ② 指路：三选一，优先级递减
 $env:MLGA_ROOT = "<新中台根>"                  # 临时（当前会话/进程）
 [Environment]::SetEnvironmentVariable("MLGA_ROOT","<新中台根>","User")   # 持久
 # 或写 <skill>\.mlga_root（单行文本，autostart install 会自动写）
-
 # ③ 自检
 python <skill>\scripts\doctor.py
-
 # ④ 装机自启
 powershell -ExecutionPolicy Bypass -File <skill>\scripts\autostart.ps1 -Action install -Root "<新中台根>"
 ```
+
+### 公开仓库的边界（决定"一键"能到什么程度）
+
+远程仓库是公开的，`ops.db`（77 户客户、订单金额）与含收货电话的台账**不能入库**。
+所以跨机器部署天然是两件东西：
+
+```
+代码/脚本/模板  ← GitHub clone（skills\炒饭看板_* + 中台 scripts/lib/nightcity）
+数据/数据库     ← 中台部署包（pack_kit.ps1 生成，内网/U盘/私有仓库传递）
+        ↓ 合到一步
+deploy.ps1 -Source <中台包> -Root <新根>
+```
+
+不给数据、只给代码时：`deploy.ps1` 在第 2 步 FAIL 并给出处置；
+`doctor.py` 也会 FAIL「中台根」，不会显示成"部署成功"。
+
+## 三、三步分别出了问题时怎么修
 
 自检全 PASS 再交付。典型 FAIL 与处置：
 
@@ -47,7 +70,7 @@ powershell -ExecutionPolicy Bypass -File <skill>\scripts\autostart.ps1 -Action i
 | ops.db 可读 | 文件被占用或损坏 | 关掉其他进程；用 `ops.db.bak_vN` 恢复 |
 | Python 版本 | 低于 3.8 | 装 3.10+，或 `--python` 指新解释器 |
 
-## 三、换 agent 平台
+## 四、换 agent 平台
 
 - SKILL.md 是纯 frontmatter + Markdown，任何能读 Skill 的平台都能加载。
 - 脚本是标准 Python 3.8+ 与 PowerShell，不调用豆包专有接口。
@@ -56,7 +79,7 @@ powershell -ExecutionPolicy Bypass -File <skill>\scripts\autostart.ps1 -Action i
   `autostart` ≈ crontab `@reboot` 或 systemd user service。
 - **平台无关的纪律仍生效**：四道闸、隐私剥离、Git 黑白名单、数据分级标注。换平台不等于放宽。
 
-## 四、开机自启机制（Windows，免管理员）
+## 五、开机自启机制（Windows，免管理员）
 
 - `autostart.ps1 -Action install` 在
   `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\MLGA_中台看板.lnk` 放一个快捷方式，
@@ -75,18 +98,24 @@ autostart.ps1 -Action uninstall    # 卸
 
 退出码：`0` 已装且在跑；`2` 未装；`3` 已装但服务没起来。
 
-## 五、跨机器实测记录（2026-12-14）
+## 六、跨机器实测记录（2026-12-14）
 
-把中台整份复制到 `D:\MLGA\_portability_test\中台`（484 MB / 4004 文件，含历史截图），模拟新机：
+**A. 整目录复制（484 MB / 4004 文件，含历史截图）到 `D:\MLGA\_portability_test\中台`：**
 
 1. `doctor.py --root <副本>` → 全部 PASS（26 张表、audit_log 末条 12-11 17:10:07、v37 最大单日 12-11）。
 2. `dashboard_refresh.py --root <副本> --stage all` → 导快照 77/62/54/9/9、构建 499,824 字、四道闸通过、feed 191、FY 净额 13,103,370.29 对平。
 3. `serve_launch.ps1 -Root <副本> -Port 8898` → HTTP 200、754,612 B。
 4. `MLGA_ROOT` 指向副本时不传 `--root` 也能正确解析；传错误路径会明确列出缺失文件并退出 1。
 
-测试副本与 8898 服务已清理；正式 8899 保持运行。
+**B. 部署包一键部署（`pack_kit.ps1` 出包 7.3 MB / 170 条目 → `deploy.ps1 -Source <zip>`）：**
 
-## 六、已知限制
+- 解压后自动把包内一层「中台」拍平，`炒饭看板` 与 `部署说明.txt` 移到同级；
+- `ops.db` 2.3 MB 校验 PASS → doctor 全 PASS → `serve_launch` 在 8897 返回 HTTP 200；
+- 全流程 **15.5 秒**，退出码 0。
+
+两套测试副本与 8897/8898 服务均已清理；正式 8899 保持 200。
+
+## 七、已知限制
 
 - 中台脚本内仍有历史一次性脚本（`backfill_2026xxxx.py`、`probe_*.py`、`accept_nightcity.py` 等）带绝对路径，属归档用途，不参与日常流水线；如要复用需自行改路径。
 - `serve.py` 的 `.gz` 预压缩产物与源文件时间戳绑定；换机后首次构建会自动重打。

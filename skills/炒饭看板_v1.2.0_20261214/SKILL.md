@@ -64,6 +64,36 @@ powershell -ExecutionPolicy Bypass -File <skill>\scripts\autostart.ps1 -Action s
 
 `dashboard_refresh.py` 不启动服务、不提交 Git；这两步另按下面流程执行并留痕。
 
+## 一键部署（推荐给其他智能体/其他机器）
+
+```powershell
+# ① 中台包已在本地（内网/U盘/私有仓库）→ 一步装完复制+自检+自启+起服务
+powershell -ExecutionPolicy Bypass -File <skill>\scripts\deploy.ps1 -Source "<中台包.zip|目录>" -Root "<目标路径>"
+
+# ② 中台已在本地，只装环境与自启
+powershell -ExecutionPolicy Bypass -File <skill>\scripts\deploy.ps1 -Root "<中台根>"
+
+# ③ 只体检不动手
+powershell -ExecutionPolicy Bypass -File <skill>\scripts\deploy.ps1 -Root "<中台根>" -DryRun
+
+# 打私有分发中台包（含 ops.db，禁止上传公开仓库）
+powershell -ExecutionPolicy Bypass -File <skill>\scripts\pack_kit.ps1
+```
+
+`deploy.ps1` 自己会做六步：准备目录（含解压后自动拍平嵌套）→ 校验 `ops.db`（缺则直接判失败，不出半套环境）→ `doctor.py` → `autostart.ps1 install` → `serve_launch.ps1` → HTTP 200 校验。可加 `-NoAutostart` / `-NoService` / `-Force` / `-Port`。
+
+**公开仓库能给什么、不能给什么**（重要）：
+
+| 内容 | 公开仓库（GitHub） | 必须单独搬运 |
+|---|---|---|
+| skill 本体（SKILL.md + 6 类脚本） | ✅ 已入库 | — |
+| 中台代码（scripts/lib/serve.py/模板/dist） | ✅ 已入库 | — |
+| `data/ops.db`（客户 77、订单、金额） | ❌ 不入库 | 私有包 / 内网 / U 盘 / 私有仓库 |
+| 含收货电话的台账与 csv | ❌ 不入库 | 同上 |
+| 个人版日报与热点 json | ❌ 不入库 | 仅本人 |
+
+所以「其他智能体一键部署」的正确分工是：**代码从 GitHub 拉，数据用私有包传**。`deploy.ps1 -Source <私有包>` 把两者合到一步；若只给代码不给 ops.db，脚本会在第 2 步明确 FAIL 并说明原因，不会假装部署成功。
+
 ## 路径解析（换机器 / 换目录的关键）
 
 中台根与解释器都不写死，按优先级解析，先命中先用：

@@ -1,0 +1,65 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="rect" topLeftX="0" topLeftY="0" width="960" height="10">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="76" width="600" height="32">
+      <content textType="body" fontSize="16" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>内部汇报 · 新同事上手培训</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="136" width="800" height="170">
+      <content textType="title" fontSize="56" color="rgb(26,58,120)" bold="true" lineSpacing="multiple:1.25" fontFamily="微软雅黑"><p>九个 skill，从哪里来，<br/>能帮你干什么</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="316" width="780" height="40">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" fontFamily="微软雅黑"><p>从订单交付主业，到六个业务工具、通用办公与数据研究</p></content>
+    </shape>
+
+    <line startX="80" startY="378" endX="880" endY="378">
+      <border color="rgb(222,228,238)" width="2"/>
+    </line>
+
+    <shape type="rect" topLeftX="80" topLeftY="404" width="160" height="46" presetHandlers="6">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="416" width="160" height="30">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>主业七步</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="252" topLeftY="404" width="160" height="46" presetHandlers="6">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="252" topLeftY="416" width="160" height="30">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>六个业务工具</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="424" topLeftY="404" width="160" height="46" presetHandlers="6">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="424" topLeftY="416" width="160" height="30">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>通用办公能力</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="596" topLeftY="404" width="160" height="46" presetHandlers="6">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="596" topLeftY="416" width="160" height="30">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>数据与研究</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="480" width="700" height="30">
+      <content textType="body" fontSize="15" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>2026.12 ｜ 依据本部门背景材料整理，材料未覆盖处标注待补充</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这份材料两用：向上汇报这套能力建设是怎么来的，向下给新同事当上手手册。</p>
+      <p>统一按五段讲：为什么建、怎么建、建成什么样、好用在哪儿、还能往哪走。</p>
+      <p>尺度先说明：只讲材料里写清楚的东西，没写的标待补充，不编数字。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,87 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="820" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>上手路径：一周，从看懂到能做</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="78" width="820" height="26">
+      <content textType="body" fontSize="15" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>先把三句话记住，再按顺序练，别一上来就摸写后台的工具</p></content>
+    </shape>
+
+    <!-- citation: [2][4] -->
+    <shape type="rect" topLeftX="80" topLeftY="122" width="400" height="104" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="138" width="352" height="26">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>一、先查再答</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="170" width="352" height="44">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>查不到就写待确认，不拿推测凑答案；有链接不等于有货。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="240" width="400" height="104" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="256" width="352" height="26">
+      <content textType="body" fontSize="17" color="rgb(180,90,20)" bold="true" fontFamily="微软雅黑"><p>二、时限比感觉硬</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="288" width="352" height="44">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>接单 24 小时、发货 48 小时、妥投 7 个工作日、验收 15 日历天，超时系统自动过。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="358" width="400" height="104" presetHandlers="5">
+      <fill><fillColor color="rgb(226,243,233)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="374" width="352" height="26">
+      <content textType="body" fontSize="17" color="rgb(40,110,80)" bold="true" fontFamily="微软雅黑"><p>三、写与承诺都要当次授权</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="406" width="352" height="44">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>授权不继承，上一次同意不算这一次；写操作先确认三要素。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="118" width="420" height="26">
+      <content textType="body" fontSize="15" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>七天练习顺序</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="152" width="80" height="26">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>第 1-2 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="608" topLeftY="152" width="332" height="60">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>读七步，拿一张真实订单走完，产出七段式报告与风险清单</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="222" width="80" height="26">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>第 3-4 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="608" topLeftY="222" width="332" height="60">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>练四支查询类工具：查商品、查借用、查纸品、军网京东订单，各跑三次</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="292" width="80" height="26">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>第 5 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="608" topLeftY="292" width="332" height="60">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>学看板截图与黄框标注；库存区域只看流程，不动手</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="362" width="80" height="26">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>第 2 周</p></content>
+    </shape>
+    <shape type="text" topLeftX="608" topLeftY="362" width="332" height="60">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>跟一单完整交付，写一份复盘：哪里差点超时、哪步最费时间</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="486" width="860" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>练习用的订单、数据均限内部；具体带教人与考核口径待补充</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>收尾页只办一件事：告诉新人第一步踩哪，不要一上来就碰写后台的工具。</p>
+      <p>左三句是底线，右四步是节奏，两边对着看就行。</p>
+      <p>带教人和考核标准材料里没有，标待补充，不编。</p>
+    </content>
+  </note>
+</slide>

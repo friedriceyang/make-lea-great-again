@@ -1,0 +1,60 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="820" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>D 数据与研究：把"我觉得"换成有据可查</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="78" width="820" height="26">
+      <content textType="body" fontSize="15" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>经营数据分析与异常归因 · 行业研究 · 多材料证据比对（材料与标准逐项核对齐缺）· 可视化图表</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="112" width="410" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="130" width="370" height="26">
+      <content textType="body" fontSize="15" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>04 对业务的便利性</p></content>
+    </shape>
+    <!-- citation: [12] -->
+    <shape type="text" topLeftX="104" topLeftY="162" width="370" height="112">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>异动不再靠感觉，先核口径再算；材料齐缺逐项列清，补什么一目了然；结论与证据分开写，汇报时经得起追问。节省时间待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="312" width="410" height="26">
+      <content textType="body" fontSize="15" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>05 可拓展空间</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="344" width="410" height="170">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.75" verticalAlign="top" fontFamily="微软雅黑"><p>· 与看板联动，自动生成月度复盘初稿<br/>· 把齐缺清单固化成投标前检查表<br/>· 沉淀行业口径库，前提是数据来源稳定可追溯</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="122" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>01 创建背景</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="152" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>被问"这个月为什么掉"，过去要自己拉数拼表再猜原因；投标验收要逐条对照标准核材料，人工比对易漏项；行业判断常靠零散截图，查不到出处。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="252" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>02 创建过程</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="282" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>把分析拆成取数、核口径、找异动、归因四步；证据比对改为按清单逐项核齐缺；图表与结论分开呈现，不许用图代替结论。试运行待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="382" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>03 实现过程</p></content>
+    </shape>
+    <!-- citation: [12][2] -->
+    <shape type="text" topLeftX="520" topLeftY="412" width="400" height="110">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>输入多份表格、报告或图片材料，输出异动清单、归因结论、齐缺对照表与可视化图表；每条判断都标来源与口径。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这一节和其他节的区别是它不只算数，还要交代证据从哪来。</p>
+      <p>四步里最容易跳过的是核口径，跳过就会得出漂亮但错的结论。</p>
+      <p>齐缺对照表在实际投标里最有用，缺什么直接列出来，不用凭记忆补材料。</p>
+    </content>
+  </note>
+</slide>

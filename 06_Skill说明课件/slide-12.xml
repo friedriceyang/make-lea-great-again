@@ -1,0 +1,65 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="820" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>安全边界：四条不，比会用什么更重要</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="78" width="820" height="26">
+      <content textType="body" fontSize="15" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>能力越强，越要先知道哪一步不能自己迈过去</p></content>
+    </shape>
+
+    <!-- citation: [13] -->
+    <shape type="rect" topLeftX="80" topLeftY="120" width="420" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(255,227,227)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="106" topLeftY="138" width="370" height="28">
+      <content textType="body" fontSize="17" color="rgb(160,40,40)" bold="true" fontFamily="微软雅黑"><p>不编：库存 / 供应商承诺 / 物流状态</p></content>
+    </shape>
+    <shape type="text" topLeftX="106" topLeftY="176" width="368" height="104">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>没核到的就写"待确认"，不拿推测填表。查商品有链接不等于有货，库存要另核；物流状态只引平台显示，不自己描述。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="520" topLeftY="120" width="420" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(255,227,227)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="546" topLeftY="138" width="370" height="28">
+      <content textType="body" fontSize="17" color="rgb(160,40,40)" bold="true" fontFamily="微软雅黑"><p>不改：库存数量 / 限售区域</p></content>
+    </shape>
+    <shape type="text" topLeftX="546" topLeftY="176" width="368" height="104">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>库存区域是唯一会写后台的工具，用前必须确认店铺、SKU、数量或区域三要素，并取得当次授权；没有授权就只出方案不动手。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="308" width="420" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="106" topLeftY="326" width="370" height="28">
+      <content textType="body" fontSize="17" color="rgb(180,90,20)" bold="true" fontFamily="微软雅黑"><p>不承诺：交期 / 价格 / 供货量</p></content>
+    </shape>
+    <shape type="text" topLeftX="106" topLeftY="364" width="368" height="104">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>对外只说平台规则与已确认口径：48 小时发货、3~6 个自然日送达、偏远 6 日；价格以军网价格体系表为准，不口头许价。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="520" topLeftY="308" width="420" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="546" topLeftY="326" width="370" height="28">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>授权只对当次有效</p></content>
+    </shape>
+    <shape type="text" topLeftX="546" topLeftY="364" width="368" height="104">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>上一次同意，不等于这一次可以做。每次写操作、每次对外报价，都要重新确认授权范围与当次口径，事后再留执行记录。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="500" width="860" height="26">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>为什么守得这么紧：交付一旦完成即触发付款义务，机关事业单位 30 日内、最长 60 日，承诺说错一句，后面都是账</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这一页不用讲技巧，只讲边界。四条不记住，前面九个 skill 用得越熟越危险。</p>
+      <p>红色两块是硬红线，橙色是不对外承诺，蓝色是授权时效。</p>
+      <p>底部那句把风险和钱挂上钩：交付就触发付款义务，话不能说满。</p>
+    </content>
+  </note>
+</slide>

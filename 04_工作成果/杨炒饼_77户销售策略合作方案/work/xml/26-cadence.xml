@@ -1,0 +1,129 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="28" width="700" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" letterSpacing="0.5" wrap="false"><p>03 跟进节奏</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="50" width="848" height="38">
+    <content textType="body" fontSize="26" color="rgba(28,36,32,1)" bold="true" letterSpacing="0.2" wrap="false"><p>T+3清门禁，T+7触达56户，T+30全库入台账</p></content>
+  </shape>
+  <line startX="56" startY="96" endX="904" endY="96">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="rect" topLeftX="56" topLeftY="112" width="848" height="32">
+    <fill><fillColor color="rgba(233,243,238,1)"/></fill>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="118" width="64" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>节点</p></content>
+  </shape>
+  <shape type="text" topLeftX="128" topLeftY="118" width="196" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>客户侧动作</p></content>
+  </shape>
+  <shape type="text" topLeftX="332" topLeftY="118" width="214" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>内部动作</p></content>
+  </shape>
+  <shape type="text" topLeftX="554" topLeftY="118" width="210" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>做完的判据</p></content>
+  </shape>
+  <shape type="text" topLeftX="772" topLeftY="118" width="132" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>覆盖户数</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="152" width="64" height="24">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>T+3</p></content>
+  </shape>
+  <shape type="text" topLeftX="128" topLeftY="152" width="196" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>不对外联系，只做内部复核</p></content>
+  </shape>
+  <shape type="text" topLeftX="332" topLeftY="152" width="214" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>核红冲、零业绩、低可信三项证据，逐户定性</p></content>
+  </shape>
+  <shape type="text" topLeftX="554" topLeftY="152" width="210" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>每户一句结论，写明可否对外</p></content>
+  </shape>
+  <shape type="text" topLeftX="772" topLeftY="152" width="132" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>21户<br/>A5·B2·D14</p></content>
+  </shape>
+  <line startX="56" startY="216" endX="904" endY="216">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="226" width="64" height="24">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>T+7</p></content>
+  </shape>
+  <shape type="text" topLeftX="128" topLeftY="226" width="196" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>首轮触达，只问立项、时间、预算三件事</p></content>
+  </shape>
+  <shape type="text" topLeftX="332" topLeftY="226" width="214" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>调历史品类与补货节奏，备好每户提问单</p></content>
+  </shape>
+  <shape type="text" topLeftX="554" topLeftY="226" width="210" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>每户留下至少一条可记录信息</p></content>
+  </shape>
+  <shape type="text" topLeftX="772" topLeftY="226" width="132" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>56户<br/>A8·B16·C23·D9</p></content>
+  </shape>
+  <line startX="56" startY="290" endX="904" endY="290">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="300" width="64" height="24">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>T+14</p></content>
+  </shape>
+  <shape type="text" topLeftX="128" topLeftY="300" width="196" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>A层约业务回顾，B层补需求细节</p></content>
+  </shape>
+  <shape type="text" topLeftX="332" topLeftY="300" width="214" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>汇总采购结构，出候选品类清单</p></content>
+  </shape>
+  <shape type="text" topLeftX="554" topLeftY="300" width="210" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>A层有回顾议题，B层有候选品类</p></content>
+  </shape>
+  <shape type="text" topLeftX="772" topLeftY="300" width="132" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>A8户<br/>B16户</p></content>
+  </shape>
+  <line startX="56" startY="364" endX="904" endY="364">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="374" width="64" height="24">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>T+30</p></content>
+  </shape>
+  <shape type="text" topLeftX="128" topLeftY="374" width="196" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>P2按复购周期轻触达，不催单不压单</p></content>
+  </shape>
+  <shape type="text" topLeftX="332" topLeftY="374" width="214" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>复核通过的21户转常态，其余留档观察</p></content>
+  </shape>
+  <shape type="text" topLeftX="554" topLeftY="374" width="210" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>77户状态全部入台账，写清下一步</p></content>
+  </shape>
+  <shape type="text" topLeftX="772" topLeftY="374" width="132" height="62">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>46户<br/>+21户转常态</p></content>
+  </shape>
+  <line startX="56" startY="438" endX="904" endY="438">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="450" width="848" height="24">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>节奏纪律：任一节点没拿到判据，就停在本节点补证据，不跳节点、不用口头意向替代判据</p></content>
+  </shape>
+
+  <!-- citation: [82][87] -->
+  <shape type="text" topLeftX="56" topLeftY="494" width="700" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" wrap="false"><p>来源：P1/P2分层口径见参考资料[82]，21户门禁构成见[87]；分层户数按 card_pages 门禁字段计数；节奏为内部准备态安排，涉价涉期须报价需业务核价与授权</p></content>
+  </shape>
+  <shape type="text" topLeftX="824" topLeftY="494" width="80" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" textAlign="right" wrap="false"><p>26 / 29</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<p>这张表是全稿的执行时间轴，四个节点各有判据，判据不到就不往下走。</p>
+<p>T+3只做内部复核：21户门禁户，A层5户、B层2户、D层14户，复核完每户写一句能不能对外。</p>
+<p>T+7开始触达56户，只问三件事：有没有立项、什么时间、预算怎么走；不问价格，不带报价单。</p>
+<p>T+14是分层收口：A层8户约业务回顾，B层16户出候选品类；T+30把77户全部写进台账。</p>
+<p>整个节奏都是内部准备态，任何涉及价格和交期的话，都要先业务核价并拿到授权。</p>
+</content>
+</note>
+</slide>

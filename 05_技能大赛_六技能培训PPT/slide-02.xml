@@ -1,0 +1,57 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="70" width="800" height="60">
+      <content textType="title" fontSize="38" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>新人第一周，都会撞上这三堵墙</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="140" width="800" height="34">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>不是你不努力，是活儿本来就该交给工具</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="206" width="120" height="60">
+      <content textType="body" fontSize="40" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>01</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="268" width="240" height="44">
+      <content textType="body" fontSize="24" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>找货靠猜</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="316" width="240" height="130">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>客户问有没有货，你在搜索框里换了三种说法，最后发过去一个不相干的链接。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="373" topLeftY="206" width="120" height="60">
+      <content textType="body" fontSize="40" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>02</p></content>
+    </shape>
+    <shape type="text" topLeftX="373" topLeftY="268" width="240" height="44">
+      <content textType="body" fontSize="24" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>归属靠喊</p></content>
+    </shape>
+    <shape type="text" topLeftX="373" topLeftY="316" width="240" height="130">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>货找到了，一看不归自己，群里挨个喊：这谁的 SKU？半小时过去了。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="666" topLeftY="206" width="120" height="60">
+      <content textType="body" fontSize="40" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>03</p></content>
+    </shape>
+    <shape type="text" topLeftX="666" topLeftY="268" width="240" height="44">
+      <content textType="body" fontSize="24" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>改数靠命</p></content>
+    </shape>
+    <shape type="text" topLeftX="666" topLeftY="316" width="240" height="130">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>库存、价格、区域随手一改，第二天后台报警，你成了自己最不想当的那个人。</p></content>
+    </shape>
+
+    <line startX="80" startY="446" endX="880" endY="446">
+      <border color="rgb(222,228,238)" width="2"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="462" width="800" height="44">
+      <content textType="body" fontSize="22" color="rgb(52,64,84)" fontFamily="微软雅黑"><p>这六个技能，干的就是把玄学变成流程这件事</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>先说三个大家都遇到过的场面，看看有没有代入感。</p>
+      <p>找货靠猜、归属靠喊、改数靠命，这三件事每天在群里重演。</p>
+      <p>问题不在人，在于这些活本来就该让固定的工具去干，人才去做判断。</p>
+    </content>
+  </note>
+</slide>

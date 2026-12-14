@@ -1,0 +1,75 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>案例一：两个已经在内部跑过的客户分层</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="800" height="26">
+      <content textType="body" fontSize="15" color="rgb(99,106,113)" fontFamily="微软雅黑"><p>以下均为内部研究与清单准备，未对外联系、未报价；成交与反馈以授权后的实际记录为准。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="164" width="380" height="286" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="184" width="332" height="22">
+      <content textType="body" fontSize="13" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>案例① · 任务 T-01</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="210" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>头部 17 户复购加固</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="250" width="332" height="120">
+      <content textType="body" fontSize="13" color="rgb(31,34,38)" lineSpacing="multiple:1.7" fontFamily="微软雅黑">
+        <ul>
+          <li><p>筛出 A/B 档客户，按末次成交拆为活跃头部 14 户、已沉默头部 3 户</p></li>
+          <li><p>逐户梳理采购节奏、品类缺口与跟进优先级，形成内部加固清单</p></li>
+          <li><p>回访要点待授权后再形成对外动作</p></li>
+        </ul>
+      </content>
+    </shape>
+    <shape type="rect" topLeftX="104" topLeftY="378" width="332" height="50" presetHandlers="8">
+      <fill><fillColor color="rgb(255,255,255)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="118" topLeftY="386" width="304" height="36">
+      <content textType="caption" fontSize="12" color="rgb(74,90,110)" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>台账举例：长春RDC 110.62 万/109 笔；长沙舜辰 101.89 万/36 笔；宁波臻庆 96.77 万/33 笔</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="500" topLeftY="164" width="380" height="286" presetHandlers="12">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+      <border color="rgb(204,213,225)" width="1"/>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="184" width="332" height="22">
+      <content textType="body" fontSize="13" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>案例② · 任务 T-04</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="210" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>29 户沉默客户分层激活</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="250" width="332" height="120">
+      <content textType="body" fontSize="13" color="rgb(31,34,38)" lineSpacing="multiple:1.7" fontFamily="微软雅黑">
+        <ul>
+          <li><p>末次成交 ≤2026-08 的客户，按体量与采购次数分三档处置</p></li>
+          <li><p>优先复盘 8 户 · 观察 6 户 · 暂不投入 15 户</p></li>
+          <li><p>有体量先复盘中断原因；小额单次入观察池；零额单次保留台账</p></li>
+        </ul>
+      </content>
+    </shape>
+    <shape type="rect" topLeftX="524" topLeftY="378" width="332" height="50" presetHandlers="8">
+      <fill><fillColor color="rgb(255,255,255)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="538" topLeftY="386" width="304" height="36">
+      <content textType="caption" fontSize="12" color="rgb(74,90,110)" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>边界：是否激活、何时联系，须单独授权后再定，不主动外联。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="466" width="800" height="20">
+      <content textType="caption" fontSize="12" color="rgb(99,106,113)" textAlign="center" fontFamily="微软雅黑"><p>两例都停在内部研究与清单准备阶段：未对外联系、未报价，也不据此认定成交或客户满意度。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲两个真实跑过的客户分层案例。T-01 把头部 17 户按活跃度拆成加固优先和转背景核实两类；T-04 把 29 户沉默客户分成优先复盘、观察、暂不投入三档。</p>
+      <p>必须强调：这两个案例产出的都是内部清单和研判，没有打电话、没有报价；后续要不要联系客户，要等单独授权。</p>
+    </content>
+  </note>
+</slide>

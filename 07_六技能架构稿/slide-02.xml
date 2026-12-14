@@ -1,0 +1,67 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="860" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>把"能不能供、报多少、发没发、到没到"一次讲清</p></content>
+    </shape>
+
+    <!-- citation: [1][2] -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="860" height="60">
+      <content textType="body" fontSize="21" color="rgb(26,58,120)" bold="true" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑"><p>六个技能的价值不在查得快，而在把一次下单的风险，提前算在开口之前。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="176" width="270" height="4">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="190" width="270" height="28">
+      <content textType="body" fontSize="18" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>一 · 先判能不能供</p></content>
+    </shape>
+    <!-- citation: [7][8] -->
+    <shape type="text" topLeftX="80" topLeftY="226" width="270" height="150">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>查商品出备选与替代款，查借用定归属与可直接供。<br/>客户的"换个款"和"这货归谁"，在同一轮里回答完。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="375" topLeftY="176" width="270" height="4">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="375" topLeftY="190" width="270" height="28">
+      <content textType="body" fontSize="18" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>二 · 再算报多少、够不够</p></content>
+    </shape>
+    <!-- citation: [9][10] -->
+    <shape type="text" topLeftX="375" topLeftY="226" width="270" height="150">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>查纸品把军网价、控价与各档报价一次对平，库存区域把库存与限售区域铺到位。<br/>报价之前先知道底线在哪。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="670" topLeftY="176" width="270" height="4">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="670" topLeftY="190" width="270" height="28">
+      <content textType="body" fontSize="18" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>三 · 最后盯到没到</p></content>
+    </shape>
+    <!-- citation: [11][12] -->
+    <shape type="text" topLeftX="670" topLeftY="226" width="270" height="150">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>查BI看图上的进度，军网京东订单查原单与承办服务商。<br/>被追问时，不给回忆，给依据。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="396" width="860" height="86" presetHandlers="5">
+      <fill><fillColor color="rgb(246,248,252)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="410" width="812" height="60">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>闭环：客户一句需求进来，出去的是带价格依据、带归属结论、带责任人与时限的交付动作。六个技能共用一套判定基线——平台硬性时限与授权边界。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="500" width="860" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>六个技能的调用量、覆盖客户数与收益数据：待补充</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：三列各配一个环节图标，列间加箭头，底部一条收口横带写闭环。</p>
+      <p>这一页给结论：六个技能不是六次查询，是把风险前移。</p>
+      <p>顺序就是业务发生的顺序，先判能不能供，再算价与货，最后盯进度。</p>
+      <p>底部那句是整份稿的基线，后面每一页都能回到这里。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,90 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="50" width="820" height="50">
+      <content textType="title" fontSize="32" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>技能四 库存区域：唯一能真改后台的那把刀</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="100" width="800" height="34">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>它不查东西，它改东西：加库存、限售卖区域。刀快，但别自己挥</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="156" width="186" height="96" presetHandlers="10">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="96" topLeftY="168" width="156" height="30">
+      <content textType="body" fontSize="18" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>第一步</p></content>
+    </shape>
+    <shape type="text" topLeftX="96" topLeftY="198" width="160" height="42">
+      <content textType="body" fontSize="20" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>给清单</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="284" topLeftY="156" width="186" height="96" presetHandlers="10">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="300" topLeftY="168" width="156" height="30">
+      <content textType="body" fontSize="18" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>第二步</p></content>
+    </shape>
+    <shape type="text" topLeftX="300" topLeftY="198" width="160" height="42">
+      <content textType="body" fontSize="20" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>逐批授权</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="488" topLeftY="156" width="186" height="96" presetHandlers="10">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="504" topLeftY="168" width="156" height="30">
+      <content textType="body" fontSize="18" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>第三步</p></content>
+    </shape>
+    <shape type="text" topLeftX="504" topLeftY="198" width="160" height="42">
+      <content textType="body" fontSize="20" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>执行</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="692" topLeftY="156" width="188" height="96" presetHandlers="10">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="708" topLeftY="168" width="156" height="30">
+      <content textType="body" fontSize="18" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>第四步</p></content>
+    </shape>
+    <shape type="text" topLeftX="708" topLeftY="198" width="160" height="42">
+      <content textType="body" fontSize="20" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>回读核验</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="284" width="380" height="40">
+      <content textType="body" fontSize="22" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>动手前，这三件事我会盯死</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="328" width="380" height="120">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑">
+        <ul>
+          <li><p>一批最多 20 个 SKU，多了分次</p></li>
+          <li><p>一个店铺一个沙盒，绝不混着改</p></li>
+          <li><p>下柜的商品跳过，不硬上库存</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="500" topLeftY="284" width="380" height="40">
+      <content textType="body" fontSize="22" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>这三件事，谁要求我都不做</p></content>
+    </shape>
+    <shape type="text" topLeftX="500" topLeftY="328" width="380" height="120">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑">
+        <ul>
+          <li><p>没有明确授权就动手</p></li>
+          <li><p>替你登账号、填验证码</p></li>
+          <li><p>改完不核对就说改好了</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="462" width="800" height="40">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>一句实话：前面五个技能最多算白干，这一个改错，第二天报警的是你。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这是六个技能里唯一会真动后台的，所以流程必须走完四步：给清单、逐批授权、执行、回读核验。</p>
+      <p>左边三条是我会主动盯的约束，右边三条是我拒绝做的事，尤其是代填验证码，这属于账号安全，必须你本人操作。</p>
+      <p>最后一句是这页的重点：其他五个技能查错了顶多白干，这个改错了要担责任。</p>
+    </content>
+  </note>
+</slide>

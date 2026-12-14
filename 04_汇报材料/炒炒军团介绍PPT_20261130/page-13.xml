@@ -1,0 +1,67 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="56" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="72" width="700" height="38">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>下一步可以往这些方向走（规划方向 · 待验证）</p></content>
+    </shape>
+    <shape type="rect" topLeftX="80" topLeftY="120" width="800" height="34" presetHandlers="8">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="126" width="760" height="24">
+      <content textType="body" fontSize="13" color="rgb(74,90,110)" fontFamily="微软雅黑"><p>下面六条是设想中的演进方向，尚未全部落地；是否可行、效果如何，要在后续试点中验证。</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="176" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="15" bold="true" color="rgb(22,40,60)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">01</span> 商机自动入池</p>
+        <p><span fontSize="12" color="rgb(74,90,110)" bold="false">定时扫描公开标讯与采购意向，自动进入线索池待核验。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="353" topLeftY="176" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="15" bold="true" color="rgb(22,40,60)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">02</span> 台账自动核验</p>
+        <p><span fontSize="12" color="rgb(74,90,110)" bold="false">订单、客户、商品口径自动对账，异常项先标注出来。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="626" topLeftY="176" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="15" bold="true" color="rgb(22,40,60)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">03</span> 复购沉默预警</p>
+        <p><span fontSize="12" color="rgb(74,90,110)" bold="false">按成交间隔识别该跟未跟的客户，提前提醒跟进。</span></p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="326" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="15" bold="true" color="rgb(22,40,60)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">04</span> 交叉销售建议</p>
+        <p><span fontSize="12" color="rgb(74,90,110)" bold="false">结合客户历史品类，推荐可连带搭配的商品方向。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="353" topLeftY="326" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="15" bold="true" color="rgb(22,40,60)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">05</span> 动态作战看板</p>
+        <p><span fontSize="12" color="rgb(74,90,110)" bold="false">客户、线索、风险一屏可见，随台账数据同步更新。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="626" topLeftY="326" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="15" bold="true" color="rgb(22,40,60)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">06</span> 经验沉淀进化</p>
+        <p><span fontSize="12" color="rgb(74,90,110)" bold="false">复盘结论沉淀为规则库，下一轮任务自动复用。</span></p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲未来的可行模式，六条方向：自动入池、自动核验、复购预警、交叉销售建议、动态看板、经验进化。</p>
+      <p>必须讲清楚：这些是规划设想，不是已经实现的成效；每条都需要小范围试点、看真实数据和反馈，再决定是否推广。</p>
+    </content>
+  </note>
+</slide>

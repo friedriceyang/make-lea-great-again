@@ -1,0 +1,77 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(244, 246, 248)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(0, 110, 105)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(15, 38, 52)" fontFamily="微软雅黑"><p>七个岗位，各管一段：职责与产出对照</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="760" height="26">
+      <content textType="body" fontSize="15" color="rgb(110, 122, 130)" fontFamily="微软雅黑"><p>每个岗位都有明确的输入、动作和交付物，避免职责交叉、互相甩锅。</p></content>
+    </shape>
+
+    <table topLeftX="80" topLeftY="162" width="800" height="312">
+      <colgroup>
+        <col width="150"/>
+        <col width="150"/>
+        <col width="280"/>
+        <col width="220"/>
+      </colgroup>
+      <tr height="32">
+        <td><fill><fillColor color="rgb(15, 38, 52)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(255,255,255)" textAlign="center" fontFamily="微软雅黑"><p>岗位</p></content></td>
+        <td><fill><fillColor color="rgb(15, 38, 52)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(255,255,255)" textAlign="center" fontFamily="微软雅黑"><p>花名</p></content></td>
+        <td><fill><fillColor color="rgb(15, 38, 52)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(255,255,255)" textAlign="center" fontFamily="微软雅黑"><p>核心职责</p></content></td>
+        <td><fill><fillColor color="rgb(15, 38, 52)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(255,255,255)" textAlign="center" fontFamily="微软雅黑"><p>主要产出</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><content textType="body" fontSize="12" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>00 指挥官</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(74, 90, 102)" textAlign="center" fontFamily="微软雅黑"><p>杨炒饭</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>拆分任务、调度岗位、审核结论、最终决策</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>任务卡、调度记录、闭环结论</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>01 商机获客</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(74, 90, 102)" textAlign="center" fontFamily="微软雅黑"><p>杨炒面</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>扫标讯、询价与采购意向，整理线索并评级</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>商机清单、A/B/C 级评级</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><content textType="body" fontSize="12" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>02 客户研究</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(74, 90, 102)" textAlign="center" fontFamily="微软雅黑"><p>杨炒粉</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>研究单位背景、采购历史，判断需求与客户价值</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>客户画像、价值分层</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>03 销售策略</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(74, 90, 102)" textAlign="center" fontFamily="微软雅黑"><p>杨炒饼</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>判断需求匹配，设计切入路径、跟进节奏与话术</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>开发策略、跟进计划</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><content textType="body" fontSize="12" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>04 订单交付</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(74, 90, 102)" textAlign="center" fontFamily="微软雅黑"><p>杨炒蛋</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>核 SKU、查库存供货、估交期、识别交付风险</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>订单核验、交付风险清单</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>05 数据台账</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(74, 90, 102)" textAlign="center" fontFamily="微软雅黑"><p>杨炒锅</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>维护客户、订单、线索台账，留痕并核验口径</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>统一台账、数据快照</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><content textType="body" fontSize="12" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>06 经营复盘</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(74, 90, 102)" textAlign="center" fontFamily="微软雅黑"><p>杨炒勺</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>分阶段复盘，沉淀经验，识别问题与进化方向</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>复盘报告、规则沉淀</p></content></td>
+      </tr>
+    </table>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这张表把七个岗位摊开给大家看：岗位、花名、核心职责、主要产出一一对应。</p>
+      <p>重点是最后一列产出——每个岗位都必须留下可检查的东西，不能只给一句口头判断。</p>
+    </content>
+  </note>
+</slide>

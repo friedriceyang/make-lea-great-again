@@ -1,0 +1,89 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="52" width="800" height="50">
+      <content textType="title" fontSize="32" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>技能二 2查借用：这货归谁，别再群里喊</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="102" width="800" height="34">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>只看两件事：上新单是谁的；你自己有没有还在有效的借用单</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="158" width="420" height="36">
+      <content textType="body" fontSize="21" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>三条同时成立，才算你有借用</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="200" width="40" height="40">
+      <content textType="body" fontSize="22" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>1</p></content>
+    </shape>
+    <shape type="text" topLeftX="118" topLeftY="200" width="400" height="56">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>方式必须是借用，上新单只用来判归属</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="262" width="40" height="40">
+      <content textType="body" fontSize="22" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>2</p></content>
+    </shape>
+    <shape type="text" topLeftX="118" topLeftY="262" width="400" height="56">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>发起人必须是你本人，别人的单不算你的</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="324" width="40" height="40">
+      <content textType="body" fontSize="22" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>3</p></content>
+    </shape>
+    <shape type="text" topLeftX="118" topLeftY="324" width="400" height="80">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>状态得是待点单、待上架、已提交、已出编码这四种之一</p></content>
+    </shape>
+
+    <line startX="80" startY="416" endX="500" endY="416">
+      <border color="rgb(222,228,238)" width="2"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="430" width="420" height="60">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.45" fontFamily="微软雅黑"><p>已点单、已取消、已驳回、待提交，都不算。JDJY 开头不代表能用。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="540" topLeftY="158" width="340" height="36">
+      <content textType="body" fontSize="21" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>四种结论，四种说法</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="540" topLeftY="202" width="340" height="56" presetHandlers="6">
+      <fill><fillColor color="rgb(226,243,233)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="558" topLeftY="210" width="310" height="40">
+      <content textType="body" fontSize="19" color="rgb(30,110,72)" fontFamily="微软雅黑"><p>绿：归我，直接就能用</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="540" topLeftY="270" width="340" height="56" presetHandlers="6">
+      <fill><fillColor color="rgb(255,244,190)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="558" topLeftY="278" width="310" height="40">
+      <content textType="body" fontSize="19" color="rgb(150,100,10)" fontFamily="微软雅黑"><p>黄：审批中，等企微再说</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="540" topLeftY="338" width="340" height="56" presetHandlers="6">
+      <fill><fillColor color="rgb(255,244,190)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="558" topLeftY="346" width="310" height="40">
+      <content textType="body" fontSize="19" color="rgb(150,100,10)" fontFamily="微软雅黑"><p>黄：没借用，去提申请</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="540" topLeftY="406" width="340" height="56" presetHandlers="6">
+      <fill><fillColor color="rgb(255,227,227)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="558" topLeftY="414" width="310" height="40">
+      <content textType="body" fontSize="19" color="rgb(160,50,50)" fontFamily="微软雅黑"><p>红：只有失效单，等于没有</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="540" topLeftY="470" width="340" height="34">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>最终审批结果，一律以企微为准</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>第二个技能解决的是最尴尬的场面：货找到了，但不是你的。</p>
+      <p>判定只有三条，同时成立才算你有借用，少一条都不能接单。</p>
+      <p>特别注意两种误判：别人报的单不算你的；去年那张 JDJY 单可能早就点单失效了，编号看着一样，状态完全不一样。</p>
+      <p>右边四种结论对应四种话术，黄色和红色千万别对客户说能用。</p>
+    </content>
+  </note>
+</slide>

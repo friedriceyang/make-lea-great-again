@@ -1,0 +1,83 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="58" width="800" height="56">
+      <content textType="title" fontSize="34" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>六个技能其实是一条链：客户开口到订单落地</p></content>
+    </shape>
+
+    <shape type="chevron" topLeftX="80" topLeftY="140" width="128" height="62">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+      <content fontSize="20" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" paddingLeft="18" paddingRight="18" fontFamily="微软雅黑"><p>选品</p></content>
+    </shape>
+    <shape type="chevron" topLeftX="208" topLeftY="140" width="128" height="62">
+      <fill><fillColor color="rgb(38,74,142)"/></fill>
+      <content fontSize="20" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" paddingLeft="18" paddingRight="18" fontFamily="微软雅黑"><p>查归属</p></content>
+    </shape>
+    <shape type="chevron" topLeftX="336" topLeftY="140" width="128" height="62">
+      <fill><fillColor color="rgb(52,92,160)"/></fill>
+      <content fontSize="20" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" paddingLeft="18" paddingRight="18" fontFamily="微软雅黑"><p>报价</p></content>
+    </shape>
+    <shape type="chevron" topLeftX="464" topLeftY="140" width="128" height="62">
+      <fill><fillColor color="rgb(230,126,34)"/></fill>
+      <content fontSize="20" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" paddingLeft="18" paddingRight="18" fontFamily="微软雅黑"><p>上库存</p></content>
+    </shape>
+    <shape type="chevron" topLeftX="592" topLeftY="140" width="128" height="62">
+      <fill><fillColor color="rgb(72,110,170)"/></fill>
+      <content fontSize="20" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" paddingLeft="18" paddingRight="18" fontFamily="微软雅黑"><p>看数据</p></content>
+    </shape>
+    <shape type="chevron" topLeftX="720" topLeftY="140" width="128" height="62">
+      <fill><fillColor color="rgb(92,128,184)"/></fill>
+      <content fontSize="20" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" paddingLeft="18" paddingRight="18" fontFamily="微软雅黑"><p>导订单</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="214" width="128" height="60">
+      <content textType="body" fontSize="18" color="rgb(60,72,90)" textAlign="center" lineSpacing="multiple:1.35" fontFamily="微软雅黑"><p>按词找 SKU</p></content>
+    </shape>
+    <shape type="text" topLeftX="208" topLeftY="214" width="128" height="60">
+      <content textType="body" fontSize="18" color="rgb(60,72,90)" textAlign="center" lineSpacing="multiple:1.35" fontFamily="微软雅黑"><p>这货归谁</p></content>
+    </shape>
+    <shape type="text" topLeftX="336" topLeftY="214" width="128" height="60">
+      <content textType="body" fontSize="18" color="rgb(60,72,90)" textAlign="center" lineSpacing="multiple:1.35" fontFamily="微软雅黑"><p>军网价为准</p></content>
+    </shape>
+    <shape type="text" topLeftX="464" topLeftY="214" width="128" height="60">
+      <content textType="body" fontSize="18" color="rgb(60,72,90)" textAlign="center" lineSpacing="multiple:1.35" fontFamily="微软雅黑"><p>批量改库存</p></content>
+    </shape>
+    <shape type="text" topLeftX="592" topLeftY="214" width="128" height="60">
+      <content textType="body" fontSize="18" color="rgb(60,72,90)" textAlign="center" lineSpacing="multiple:1.35" fontFamily="微软雅黑"><p>看板截图</p></content>
+    </shape>
+    <shape type="text" topLeftX="720" topLeftY="214" width="128" height="60">
+      <content textType="body" fontSize="18" color="rgb(60,72,90)" textAlign="center" lineSpacing="multiple:1.35" fontFamily="微软雅黑"><p>双源合并</p></content>
+    </shape>
+
+    <line startX="80" startY="300" endX="880" endY="300">
+      <border color="rgb(222,228,238)" width="2"/>
+    </line>
+
+    <shape type="text" topLeftX="80" topLeftY="320" width="380" height="44">
+      <content textType="body" fontSize="24" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>五个只读：查了不会出事</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="368" width="360" height="90">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" lineSpacing="multiple:1.45" fontFamily="微软雅黑"><p>1查商品、2查借用、3查纸品、4查BI、军网京东订单，只读不写，随便查、随便按、随便试。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="500" topLeftY="320" width="380" height="44">
+      <content textType="body" fontSize="24" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>一个会写：每批都要授权</p></content>
+    </shape>
+    <shape type="text" topLeftX="500" topLeftY="368" width="380" height="90">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" lineSpacing="multiple:1.45" fontFamily="微软雅黑"><p>库存区域能真动后台：加库存、限售卖区域。改错了，第二天报警的是你。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="466" width="800" height="40">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>记住这一句：六个里五个只读，只有库存区域会真动后台。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这六个不是六个孤立的技巧，是客户从开口到收货要经过的六个环节。</p>
+      <p>先看颜色：深蓝和浅蓝这五段都是只读，查多少次都不会把后台搞坏，新人可以放心练手。</p>
+      <p>橙色那一段是库存区域，唯一会真改后台的技能，权限和授权规则完全不一样，后面单独一页讲。</p>
+    </content>
+  </note>
+</slide>

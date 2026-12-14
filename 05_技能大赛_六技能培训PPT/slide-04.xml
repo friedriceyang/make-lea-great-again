@@ -1,0 +1,63 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="56" width="800" height="50">
+      <content textType="title" fontSize="32" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>技能一 1查商品：别再给客户发淘宝链接</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="106" width="800" height="34">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>它管"有没有这货"，用关键词在京东商品库里捞，不管归属</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="164" width="360" height="40">
+      <content textType="body" fontSize="22" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>你只管说三件事</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="210" width="360" height="150">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑">
+        <ul>
+          <li><p>要什么：劳保手套、点胶、防滑</p></li>
+          <li><p>硬条件：12 双一包、点胶或点珠</p></li>
+          <li><p>价格带：18 到 26 元之间</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <line startX="470" startY="170" endX="470" endY="360">
+      <border color="rgb(222,228,238)" width="2"/>
+    </line>
+
+    <shape type="text" topLeftX="500" topLeftY="164" width="380" height="40">
+      <content textType="body" fontSize="22" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>它还你一张能直接发的表</p></content>
+    </shape>
+    <shape type="text" topLeftX="500" topLeftY="210" width="380" height="150">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑">
+        <ul>
+          <li><p>带缩略图的选品表，一眼看货</p></li>
+          <li><p>挂网价、店铺、品牌到期、归属人</p></li>
+          <li><p>每行一条京东链接，复制就能发</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <line startX="80" startY="372" endX="880" endY="372">
+      <border color="rgb(222,228,238)" width="2"/>
+    </line>
+
+    <shape type="text" topLeftX="80" topLeftY="388" width="800" height="40">
+      <content textType="body" fontSize="21" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>三条铁律，比会查更重要</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="430" width="800" height="80">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.45" fontFamily="微软雅黑">
+        <p>价格是挂网价，不是成交价；有链接不等于有货；颜色只能看主图目测，别替客户拍板。</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>第一个技能最好上手，你只要把客户的话翻译成三类条件：关键词、硬规格、价格带。</p>
+      <p>它返回的是一张带图带链接的表，能直接发给客户，不用你再截图拼一下。</p>
+      <p>但有三条必须记住：报出去的是挂网价不是成交价，有链接不等于有库存，颜色只能看主图目测，别替客户拍板说一模一样。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,115 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>军团是一轮一轮迭代出来的，不是一步到位</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="760" height="26">
+      <content textType="body" fontSize="15" color="rgb(99,106,113)" fontFamily="微软雅黑"><p>先把真实数据接进来，再建中台、分岗位、跑闭环，每一轮都有真实台账支撑。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="160" width="760" height="24">
+      <content textType="body" fontSize="14" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>第一阶段 · 把真实数据接进来（V2.x）</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="190" width="190" height="84" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="13" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">V2.0</span></p>
+        <p><span fontSize="12" color="rgb(74,90,110)">真实数据迁入</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="280" topLeftY="190" width="190" height="84" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="13" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">V2.1</span></p>
+        <p><span fontSize="12" color="rgb(74,90,110)">单源订单接入</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="480" topLeftY="190" width="190" height="84" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="13" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">V2.2</span></p>
+        <p><span fontSize="12" color="rgb(74,90,110)">经营诊断</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="680" topLeftY="190" width="190" height="84" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="13" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">V2.3</span></p>
+        <p><span fontSize="12" color="rgb(74,90,110)">执行闭环</span></p>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="300" width="760" height="24">
+      <content textType="body" fontSize="14" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>第二阶段 · 建中台、分岗位、跑闭环（V3.x）</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="330" width="124" height="100" presetHandlers="10">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+      <border color="rgb(204,213,225)" width="1"/>
+      <content textType="body" fontSize="12" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">V3.1</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">数据底座</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">与七岗分析</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="216" topLeftY="330" width="124" height="100" presetHandlers="10">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+      <border color="rgb(204,213,225)" width="1"/>
+      <content textType="body" fontSize="12" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">V3.3</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">统一数据</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">同步机制</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="352" topLeftY="330" width="124" height="100" presetHandlers="10">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+      <border color="rgb(204,213,225)" width="1"/>
+      <content textType="body" fontSize="12" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">V3.5</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">商品分类</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">与增长洞察</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="488" topLeftY="330" width="124" height="100" presetHandlers="10">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+      <border color="rgb(204,213,225)" width="1"/>
+      <content textType="body" fontSize="12" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">V3.6</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">机会转化</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">候选清单</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="624" topLeftY="330" width="124" height="100" presetHandlers="10">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+      <border color="rgb(204,213,225)" width="1"/>
+      <content textType="body" fontSize="12" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(180,120,45)">V3.7</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">财年订单</span></p>
+        <p><span fontSize="11" color="rgb(74,90,110)">客户画像</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="760" topLeftY="330" width="124" height="100" presetHandlers="10">
+      <fill><fillColor color="rgb(22,40,60)"/></fill>
+      <content textType="body" fontSize="12" bold="true" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p><span color="rgb(230,196,138)">V3.7A</span></p>
+        <p><span fontSize="11" color="rgb(204,213,225)">指挥舱</span></p>
+        <p><span fontSize="11" color="rgb(204,213,225)">可视化升级</span></p>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="452" width="800" height="24">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" textAlign="center" fontFamily="微软雅黑"><p>中间还穿插了客户重排、派单复核、策略校准等迭代，方向始终是同一套：数据先行，规则落地，复盘回填。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲建立过程。军团不是一开始就成型的，V2 阶段先把真实订单和客户数据接进来、做诊断；V3 阶段逐步建数据底座、分岗位、搭中台、跑闭环，最后到指挥舱可视化。</p>
+      <p>要强调的是节奏：每一轮都先读真实数据再定规则，没有先搭一个空架子再找数据填。</p>
+    </content>
+  </note>
+</slide>

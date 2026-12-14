@@ -1,0 +1,85 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="50" width="820" height="50">
+      <content textType="title" fontSize="32" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>技能五 4查BI：别再说"我看看"，直接给图</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="100" width="800" height="34">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>它跑两张看板，自动把要看的那一行框出来，交一张标好的截图</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="160" width="420" height="40">
+      <content textType="body" fontSize="22" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>它会做三件事</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="206" width="420" height="140">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.55" fontFamily="微软雅黑">
+        <ul>
+          <li><p>取业务员看板和事业部当月看板两张</p></li>
+          <li><p>自动黄框：框住你的整行、你所在部门整块</p></li>
+          <li><p>截图时间记进当天简报，谁看都知道是哪版</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="356" width="420" height="40">
+      <content textType="body" fontSize="21" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>它是内部只读，不外发、不据此改数</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="400" width="420" height="60">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.45" fontFamily="微软雅黑"><p>看板是给人看现状的，不是拿来做对外材料，更不能截图当依据去改台账。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="540" topLeftY="160" width="340" height="248" presetHandlers="8">
+      <fill><fillColor color="rgb(255,255,255)"/></fill>
+      <border color="rgb(210,218,232)" width="2"/>
+    </shape>
+    <shape type="rect" topLeftX="540" topLeftY="160" width="340" height="40" presetHandlers="8">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="558" topLeftY="168" width="120" height="30">
+      <content textType="body" fontSize="18" color="rgb(255,255,255)" fontFamily="微软雅黑"><p>业务员</p></content>
+    </shape>
+    <shape type="text" topLeftX="678" topLeftY="168" width="110" height="30">
+      <content textType="body" fontSize="18" color="rgb(255,255,255)" fontFamily="微软雅黑"><p>部门</p></content>
+    </shape>
+    <shape type="text" topLeftX="790" topLeftY="168" width="80" height="30">
+      <content textType="body" fontSize="18" color="rgb(255,255,255)" fontFamily="微软雅黑"><p>当月</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="540" topLeftY="200" width="340" height="52">
+      <fill><fillColor color="rgb(246,248,252)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="558" topLeftY="212" width="120" height="30">
+      <content textType="body" fontSize="18" color="rgb(40,52,72)" fontFamily="微软雅黑"><p>第 1 行</p></content>
+    </shape>
+    <shape type="text" topLeftX="678" topLeftY="212" width="110" height="30">
+      <content textType="body" fontSize="18" color="rgb(40,52,72)" fontFamily="微软雅黑"><p>销售 2 部</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="540" topLeftY="252" width="340" height="52">
+      <fill><fillColor color="rgb(255,250,235)"/></fill>
+      <border color="rgb(230,150,20)" width="3"/>
+    </shape>
+    <shape type="text" topLeftX="558" topLeftY="264" width="120" height="30">
+      <content textType="body" fontSize="18" color="rgb(160,90,10)" bold="true" fontFamily="微软雅黑"><p>我这一行</p></content>
+    </shape>
+    <shape type="text" topLeftX="678" topLeftY="264" width="110" height="30">
+      <content textType="body" fontSize="18" color="rgb(160,90,10)" fontFamily="微软雅黑"><p>销售 2 部</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="540" topLeftY="316" width="340" height="34">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>黄框位置：黄底加橙边这一行</p></content>
+    </shape>
+    <shape type="text" topLeftX="540" topLeftY="350" width="340" height="52">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" lineSpacing="multiple:1.35" fontFamily="微软雅黑"><p>此图为版式示意，不是真实经营数据</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>第五个技能解决"我看看"这个回答。老板要数字，你给一张已经框好位置的截图。</p>
+      <p>它固定跑两张：业务员看板和事业部当月看板，黄框自动标出你这一行和你所在部门。</p>
+      <p>注意右边这张只是版式示意，不是真实数据；真实数字一律以跑出来的截图为准，而且看板属于内部资料，不外发。</p>
+    </content>
+  </note>
+</slide>

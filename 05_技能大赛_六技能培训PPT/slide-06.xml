@@ -1,0 +1,75 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="52" width="820" height="50">
+      <content textType="title" fontSize="32" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>技能三 3查纸品：价报错了，一单白干</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="102" width="800" height="34">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>天章纸品报价只认一个东西：军网价格体系表，别的都不算</p></content>
+    </shape>
+
+    <line startX="98" startY="196" endX="98" endY="392">
+      <border color="rgb(214,222,236)" width="2"/>
+    </line>
+
+    <shape type="ellipse" topLeftX="88" topLeftY="186" width="20" height="20">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="128" topLeftY="170" width="330" height="36">
+      <content textType="body" fontSize="21" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>查：给哪个编码都认</p></content>
+    </shape>
+    <shape type="text" topLeftX="128" topLeftY="208" width="330" height="54">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>型号、军网编码、物料编码、69 码、京东 SKU 都行</p></content>
+    </shape>
+
+    <shape type="ellipse" topLeftX="88" topLeftY="282" width="20" height="20">
+      <fill><fillColor color="rgb(38,74,142)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="128" topLeftY="266" width="330" height="36">
+      <content textType="body" fontSize="21" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>算：按箱数套阶梯</p></content>
+    </shape>
+    <shape type="text" topLeftX="128" topLeftY="304" width="330" height="80">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>5 箱以内代发，超过 5 箱走集采，56 箱、112 箱再往下浮；偏远地区单独一档</p></content>
+    </shape>
+
+    <shape type="ellipse" topLeftX="88" topLeftY="378" width="20" height="20">
+      <fill><fillColor color="rgb(52,92,160)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="128" topLeftY="362" width="330" height="36">
+      <content textType="body" fontSize="21" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>出：两种格式一起给</p></content>
+    </shape>
+    <shape type="text" topLeftX="128" topLeftY="400" width="330" height="54">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>纯文本给客户粘，网页版一键复制，不用你手敲</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="500" topLeftY="168" width="380" height="262" presetHandlers="10">
+      <fill><fillColor color="rgb(246,248,252)"/></fill>
+      <border color="rgb(222,228,238)" width="1"/>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="184" width="340" height="32">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>客户最后看到的，大概长这样</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="218" width="340" height="200">
+      <content textType="body" fontSize="19" color="rgb(40,52,72)" lineSpacing="multiple:1.6" fontFamily="微软雅黑">
+        <p>天章 复印纸 A4 70g 8 包装</p>
+        <p>军网控价 128.00 元</p>
+        <p>1 到 5 箱：代发价</p>
+        <p>6 到 56 箱：集采价</p>
+        <p>西藏、宁夏、青海：不接单</p>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="448" width="800" height="70">
+      <content textType="body" fontSize="20" color="rgb(180,80,20)" lineSpacing="multiple:1.45" fontFamily="微软雅黑"><p>控价是底线不是客户价；控价写着斜杠、待定、限价过低的，一律不许对外报；西藏宁夏青海别接。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>第三个技能关系到钱，所以规矩最硬：一切以军网价格体系表为准。</p>
+      <p>三个动作：给个编码它就去查，按箱数套阶梯价，最后输出纯文本加网页两种格式，客户能直接复制。</p>
+      <p>底部这三条是硬红线，尤其是控价异常的那几行，千万别自己发挥报个数字出去。</p>
+    </content>
+  </note>
+</slide>

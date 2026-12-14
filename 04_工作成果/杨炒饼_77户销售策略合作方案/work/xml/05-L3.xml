@@ -1,0 +1,92 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="28" width="700" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" letterSpacing="0.5" wrap="false"><p>01 全景数据 · 渠道结构</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="50" width="848" height="38">
+    <content textType="body" fontSize="26" color="rgba(28,36,32,1)" bold="true" letterSpacing="0.2" wrap="false"><p>87.1%业绩走G采通单通路，跨品类是唯一可增量</p></content>
+  </shape>
+  <line startX="56" startY="96" endX="904" endY="96">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="108" width="520" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>图1 · 各渠道业绩（万元）</p></content>
+  </shape>
+  <chart width="520" height="316" topLeftX="56" topLeftY="134">
+    <chartPlotArea>
+      <chartPlot type="bar">
+        <chartExtra/>
+        <chartLabels position="outside" value="true" fontSize="14" color="rgba(28,36,32,1)" format="0.00"/>
+      </chartPlot>
+      <chartAxes>
+        <chartAxis type="y" position="left">
+          <chartLabel fontSize="14" color="rgba(28,36,32,1)"/>
+        </chartAxis>
+        <chartAxis type="x">
+          <chartGridLine color="rgba(218,222,227,1)"/>
+          <chartLabel fontSize="14" color="rgba(99,106,113,1)" format="0.00"/>
+        </chartAxis>
+      </chartAxes>
+    </chartPlotArea>
+    <chartData>
+      <dim1>
+        <chartField name="渠道">G采通,B采通,后保物资,行业物资,其他渠道</chartField>
+      </dim1>
+      <dim2>
+        <chartField name="业绩（万元）">601.33,42.79,32.46,8.19,5.75</chartField>
+      </dim2>
+    </chartData>
+    <chartStyle>
+      <chartBackground color="rgba(0,0,0,0)"/>
+      <chartBorder color="rgba(218,222,227,1)" width="0"/>
+      <chartColorTheme>
+        <color value="rgba(30,77,58,1)"/>
+      </chartColorTheme>
+    </chartStyle>
+  </chart>
+
+  <!-- citation: [85] -->
+  <shape type="text" topLeftX="604" topLeftY="134" width="300" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>单通路依赖87.1%</p></content>
+  </shape>
+  <shape type="text" topLeftX="604" topLeftY="160" width="300" height="60">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>G采通601.33万、占87.1%；B采通42.79万、后保物资32.46万构成第二梯队。</p></content>
+  </shape>
+
+  <!-- citation: [85][92] -->
+  <shape type="text" topLeftX="604" topLeftY="232" width="300" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>其他渠道盘子很小</p></content>
+  </shape>
+  <shape type="text" topLeftX="604" topLeftY="258" width="300" height="60">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>行业物资8.19万、其他渠道5.75万，合计占比很低，现有跨渠道盘子有限。</p></content>
+  </shape>
+
+  <!-- citation: [85] -->
+  <shape type="text" topLeftX="604" topLeftY="336" width="300" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>增量先挖跨品类</p></content>
+  </shape>
+  <shape type="text" topLeftX="604" topLeftY="362" width="300" height="60">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>先在G采通存量客户里挖跨品类需求，再验证B采通与后保物资能否承接新增。</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="494" width="700" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" wrap="false"><p>来源：V3.1 客户画像库 / 精准销售策略库 / 客户经营作战清单（77户全量）｜渠道业绩单位：万元｜其他渠道含F+大G采通等｜全部为内部准备态，不对外承诺价格、折扣、交期与供货</p></content>
+  </shape>
+  <shape type="text" topLeftX="824" topLeftY="494" width="80" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" textAlign="right" wrap="false"><p>05 / 29</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<!-- citation: [85] -->
+<p>渠道结构上，G采通601.33万、占87.1%，B采通42.79万、后保物资32.46万，行业物资8.19万。</p>
+<!-- citation: [92] -->
+<p>其他渠道含F+大G采通等合计5.75万、占0.8%，现有跨渠道盘子很小。</p>
+<!-- citation: [85] -->
+<p>业绩高度系于G采通一条通路，所以增量不能靠新开渠道，先在存量客户里挖跨品类采购。</p>
+<!-- citation: [85] -->
+<p>B采通和后保物资作为第二梯队，只在验证到具体需求后再承接新增，不盲目铺渠道。</p>
+</content>
+</note>
+</slide>

@@ -1,0 +1,58 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="860" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>报价与供货组：价格有底线，库存有边界</p></content>
+    </shape>
+
+    <!-- citation: [9] -->
+    <shape type="rect" topLeftX="80" topLeftY="98" width="860" height="2">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="114" width="200" height="30">
+      <content textType="body" fontSize="19" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>查纸品</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="150" width="200" height="60">
+      <content textType="body" fontSize="14" color="rgb(92,128,184)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>报价之前<br/>先知道底线在哪</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="310" topLeftY="114" width="620" height="90">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.75" verticalAlign="top" fontFamily="微软雅黑"><p>· 按型号、名称片段或编码查条目，附编码与采购链接<br/>· 军网价、控价、代发档、集采档一次对齐，不来回翻表<br/>· 报价以纯文本给出，可直接转发客户</p></content>
+    </shape>
+    <shape type="text" topLeftX="310" topLeftY="212" width="620" height="50">
+      <content textType="body" fontSize="14" color="rgb(200,96,20)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>场景：客户问某型号多少钱，先核控价再开口；命中多条时先确认型号箱规，不顺手挑一条发出去。</p></content>
+    </shape>
+
+    <!-- citation: [10][15] -->
+    <shape type="rect" topLeftX="80" topLeftY="296" width="860" height="2">
+      <fill><fillColor color="rgb(230,126,34)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="312" width="200" height="30">
+      <content textType="body" fontSize="19" color="rgb(180,90,20)" bold="true" fontFamily="微软雅黑"><p>库存区域</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="348" width="200" height="60">
+      <content textType="body" fontSize="14" color="rgb(200,96,20)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>唯一会写后台<br/>的唯一一支</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="310" topLeftY="312" width="620" height="90">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.75" verticalAlign="top" fontFamily="微软雅黑"><p>· 按店铺批量加库存，替代逐个手点<br/>· 设限售或不发货区域，规则一次下发<br/>· 执行后回读后台结果，出成功与失败清单</p></content>
+    </shape>
+    <shape type="text" topLeftX="310" topLeftY="410" width="620" height="70">
+      <content textType="body" fontSize="14" color="rgb(200,96,20)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>场景：大促前一批 SKU 铺货、某区域要限售。前提是先给齐三要素——店铺、SKU、数量或区域，并取得当次授权。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="492" width="860" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>一个只读报价，一个可写后台：授权不继承，上一次同意不算这一次</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：两条横带，第一条上边线深蓝、第二条橙色，强调一支只读一支可写。</p>
+      <p>这两支合起来回答"报多少、够不够"，一个管价格底线，一个管货能不能铺到。</p>
+      <p>建议把"三要素 + 当次授权"念两遍，这是唯一会真改后台的地方。</p>
+      <p>场景描述用的是典型场景，未涉及具体客户名与单号。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,60 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="820" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>B2 查借用：这个 SKU 到底归谁、能不能直接供</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="78" width="820" height="26">
+      <content textType="body" fontSize="15" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>SKU 归属、能否直接供、本人借用是否有效｜典型场景：客户发来一串 SKU 编码</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="112" width="410" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="130" width="370" height="26">
+      <content textType="body" fontSize="15" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>04 对业务的便利性</p></content>
+    </shape>
+    <!-- citation: [6] -->
+    <shape type="text" topLeftX="104" topLeftY="162" width="370" height="112">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>一串编码一次判定，不必逐个开后台；能直接供的立刻进备货清单；需借用的提前看到卡在哪一步，避免报完价才发现发不出。节省工时待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="312" width="410" height="26">
+      <content textType="body" fontSize="15" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>05 可拓展空间</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="344" width="410" height="180">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.75" verticalAlign="top" fontFamily="微软雅黑"><p>· 与查商品联动，选完款当场看归属<br/>· 借用到期与失效提醒，前提是借用数据可读<br/>· 把归属结论写进交付报告，形成责任链（只记录，不改后台）</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="122" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>01 创建背景</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="152" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>客户丢来一串十位编码，先要判断这货归谁、能不能直接发。过去要进后台逐个查归属，再翻借用单据，判断错了就是发不出货或白等。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="252" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>02 创建过程</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="282" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>先定三条判定口径（归属人、所属店铺、能否直接供），再定借用有效性的识别方式，最后定批量输入与输出格式。试运行范围待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="382" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>03 实现过程</p></content>
+    </shape>
+    <!-- citation: [6][2] -->
+    <shape type="text" topLeftX="520" topLeftY="412" width="400" height="110">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>输入单个或多个 SKU 编码，批量输出归属明细表与可直接备货清单，同时标出挂网价与本人借用是否有效。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这页把便利性放左边，是为了和上一页错开，别整本翻下来全是一个形状。</p>
+      <p>三句判定口径是重点：归属、店铺、能不能直接供，判断顺序不要反。</p>
+      <p>借用只给资格结论，不等于已经拿到授权，这是安全边界里的原话。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,460 @@
+{
+  "schema_version": "1.0",
+  "source_file": "source.xml",
+  "mode": "summary",
+  "usage_hints": {
+    "content": "沿用同一 --input，用 --mode content 读取页面文字和数据（不含演讲者备注）；默认全稿，可加 --slide-id ID... 选页、--output content.txt 保存。",
+    "raw": "沿用同一 --input，用 --mode raw 读取完整 XML；默认全稿，可加 --slide-id ID... 选页、--output raw.json 保存。XML 在 JSON 的 slides[].raw_xml 中，用于查看详细对象结构、布局和样式属性，以及精确编辑页面。"
+  },
+  "selection": {
+    "slide_numbers": [],
+    "slide_ids": [],
+    "block_ids": [],
+    "raw_xml": false,
+    "output_slide_count": 17
+  },
+  "presentation": {
+    "root": "presentation",
+    "namespace": "https://www.larkoffice.com/sml/2.0",
+    "presentation_id": "OP5rsOlQ7lKIiIdkVrRcfuZlnqg",
+    "revision_id": null,
+    "title": "炒炒军团：AI 多岗销售作战小队",
+    "width": "960",
+    "height": "540",
+    "slide_count": 17,
+    "slide_ids": [
+      "pZZ",
+      "pZE",
+      "pZP",
+      "pZK",
+      "pZN",
+      "pZQ",
+      "pZU",
+      "pZd",
+      "pZx",
+      "pZf",
+      "pZw",
+      "pZq",
+      "pZk",
+      "pZc",
+      "pZC",
+      "pZa",
+      "pZj"
+    ]
+  },
+  "summary": {
+    "blocks": 229,
+    "text_blocks": 163,
+    "images": 0,
+    "shapes": 210,
+    "tables": 2,
+    "charts": 0,
+    "icons": 0,
+    "lines": 17,
+    "undefined": 0,
+    "embeds": 0,
+    "media_usage": null,
+    "warnings": [
+      "页面文字预览有截断；请用 --mode content 读取完整页面内容，编辑对象前再读 raw XML"
+    ]
+  },
+  "slides": [
+    {
+      "index": 1,
+      "slide_id": "pZZ",
+      "counts": {
+        "blocks": 13,
+        "text_blocks": 11,
+        "images": 0,
+        "shapes": 12,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 1,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 12,
+        "line": 1
+      },
+      "text_preview": "炒炒军团 | AI 多岗销售作战小队 | 把个人销售经验，沉淀成一套可复用、可调度、可复盘的作战体系。 | 2026-11 · 内部体系介绍 | 00 统帅 | 01 炒面 | 02 炒粉 | 03 炒饼 | 04 炒蛋 | 05 炒锅 | 06 炒勺",
+      "text_preview_truncated": false,
+      "note_preview": "这是炒炒军团的介绍页。军团是一支由 AI 承担不同销售岗位角色的多岗作战小队，目标是把过去依赖个人经验的销售动作，变成一套可复用、可调度、可复盘的体系。 今天从建立过程、内部机制、可拓展业务、实际作用和未来方向五个部分向大家汇报。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 2,
+      "slide_id": "pZE",
+      "counts": {
+        "blocks": 19,
+        "text_blocks": 14,
+        "images": 0,
+        "shapes": 19,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 19
+      },
+      "text_preview": "传统销售里，常遇到这四个卡点 | 不是不努力，而是经验、节奏和数据没有被系统地攒下来、用起来。 | 01 | 经验在个人脑子里 | 客户喜好、历史报价、跟进节奏都靠记忆，人一走，经验就散了。 | 02 | 跟进靠记忆和手感 | 客户多、线索散，容易漏跟迟跟，谁先谁后常常凭主观判断。 | 03 | 数据分散在多个后台 | 客户、订单、商品、标讯各看一处，缺一张能对得上的统一台账。 | 04 | 复盘慢、凭感觉 | 事后才翻账，问题和机会难以及时识别，经验也难复制到下一次。",
+      "text_preview_truncated": false,
+      "note_preview": "这一页讲背景：我们不是否定销售个人的努力，而是指出传统方式里四个结构性卡点——经验留不住、跟进靠记忆、数据不统一、复盘滞后。 炒炒军团要解决的，正是把这四件事从个人手感变成有规则、有台账、可复盘的流程。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 3,
+      "slide_id": "pZP",
+      "counts": {
+        "blocks": 19,
+        "text_blocks": 10,
+        "images": 0,
+        "shapes": 11,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 8,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 11,
+        "line": 8
+      },
+      "text_preview": "一支 AI 多岗销售作战小队：一个统帅，六个岗位 | 统帅只负责统筹、拆分、调度与审核；六个岗位各管一段，动作全部回到台账与复盘。 | 00 杨炒饭 · 指挥官 统筹 · 拆分 · 调度 · 审核 | 01 炒面 商机获客 把商机找出来 | 02 炒粉 客户研究 把客户摸清楚 | 03 炒饼 销售策略 把打法制定好 | 04 炒蛋 订单交付 把订单接住 | 05 炒锅 数据台账 把数据管好 | 06 炒勺 经营复盘 把经验沉淀 | 岗位不是挂名标签，而是对应一套有输入、有产…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页是军团的组织结构。00 杨炒饭是指挥官，只做统筹、拆分、调度、审核和最终决策，不包办下面六个岗位的专业工作。 下面六个岗位从左到右，对应销售链路的前后段：找商机、摸客户、定打法、保交付、管台账、做复盘。每个岗位都有明确的一句话职责。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 4,
+      "slide_id": "pZK",
+      "counts": {
+        "blocks": 4,
+        "text_blocks": 3,
+        "images": 0,
+        "shapes": 3,
+        "tables": 1,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 3,
+        "table": 1
+      },
+      "text_preview": "七个岗位，各管一段：职责与产出对照 | 每个岗位都有明确的输入、动作和交付物，避免职责交叉、互相甩锅。 | 岗位 花名 核心职责 主要产出 00 指挥官 杨炒饭 拆分任务、调度岗位、审核结论、最终决策 任务卡、调度记录、闭环结论 01 商机获客 杨炒面 扫标讯、询价与采购意向，整理线索并评级 商机清单、A/B/C 级评级 02 客户研究 杨炒粉 研究单位背景、采购历史，判断需求与客户价值 客户画像、价值分层 03 销售策略 杨炒饼 判断需求匹配，设计切入路径、跟进节奏与话术…",
+      "text_preview_truncated": true,
+      "note_preview": "这张表把七个岗位摊开给大家看：岗位、花名、核心职责、主要产出一一对应。 重点是最后一列产出——每个岗位都必须留下可检查的东西，不能只给一句口头判断。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 5,
+      "slide_id": "pZN",
+      "counts": {
+        "blocks": 16,
+        "text_blocks": 15,
+        "images": 0,
+        "shapes": 16,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 16
+      },
+      "text_preview": "军团是一轮一轮迭代出来的，不是一步到位 | 先把真实数据接进来，再建中台、分岗位、跑闭环，每一轮都有真实台账支撑。 | 第一阶段 · 把真实数据接进来（V2.x） | V2.0 真实数据迁入 | V2.1 单源订单接入 | V2.2 经营诊断 | V2.3 执行闭环 | 第二阶段 · 建中台、分岗位、跑闭环（V3.x） | V3.1 数据底座 与七岗分析 | V3.3 统一数据 同步机制 | V3.5 商品分类 与增长洞察 | V3.6 机会转化 候选清单 | V3.7 财…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页讲建立过程。军团不是一开始就成型的，V2 阶段先把真实订单和客户数据接进来、做诊断；V3 阶段逐步建数据底座、分岗位、搭中台、跑闭环，最后到指挥舱可视化。 要强调的是节奏：每一轮都先读真实数据再定规则，没有先搭一个空架子再找数据填。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 6,
+      "slide_id": "pZQ",
+      "counts": {
+        "blocks": 20,
+        "text_blocks": 10,
+        "images": 0,
+        "shapes": 12,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 8,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 12,
+        "line": 8
+      },
+      "text_preview": "一条完整闭环：从找商机到做复盘，再回流下一轮 | 每个动作都带任务卡、证据等级、优先级和下一步，不靠一句感觉推进。 | 01 炒面 找商机 | 02 炒粉 摸客户 | 03 炒饼 定打法 | 04 炒蛋 保交付 | 05 炒锅 管台账 | 06 炒勺 做复盘 | 复盘结论回流，指导下一轮优先跟进与培育 | 任务卡必填：任务 ID、客户/商机 ID、责任岗、目标、证据来源、状态、下一步、责任人、截止日期、风险、阻断原因、完成证据、复盘结论。",
+      "text_preview_truncated": false,
+      "note_preview": "这一页讲内部流程机制。销售链路拆成六段：找商机、摸客户、定打法、保交付、管台账、做复盘，顺序对应六个岗位。 复盘不是终点：结论回流到下一轮，决定哪些客户优先跟、哪些长期培育。底部任务卡字段保证每一步都可追溯、可检查。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 7,
+      "slide_id": "pZU",
+      "counts": {
+        "blocks": 10,
+        "text_blocks": 7,
+        "images": 0,
+        "shapes": 10,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 10
+      },
+      "text_preview": "调度有纪律：只认真实协作，不演戏 | 指挥官不包办专业工作，协作是否真实发生，看调度记录和回执，不看台词写得多像。 | 指挥官怎么调度 | 只做统筹、拆分、调度、整合、审核与最终决策 多岗位任务拆成独立子任务，分派对应岗位 每次任务留调度证据：拆分方案、执行岗位、输入、交付物、独立结果、阻塞项 | 三条硬纪律 | 禁止把几段文字冒充成多个岗位在协作 禁止模拟岗位发言、代写岗位结论 禁止虚构子任务回执；调用失败如实上报失败岗位、原因与平台限制 | 规则的目的：让分工可核查，让…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页讲协作机制的底线。指挥官杨炒饭只做统筹拆分调度审核，不替下面岗位写专业结论。 三条禁止是硬纪律：不拿文字冒充多 Agent 协作，不模拟岗位说话，不编回执；真的调用失败，就如实报告是哪个岗位、什么原因、受什么平台限制。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 8,
+      "slide_id": "pZd",
+      "counts": {
+        "blocks": 8,
+        "text_blocks": 7,
+        "images": 0,
+        "shapes": 8,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 8
+      },
+      "text_preview": "所有判断，都落在四类可核对的台账上 | 复用既有中台与数据库，不另起炉灶；口径先对齐，再做分析和动作建议。 | 客户台账 单位背景、采购历史、价值分层、跟进状态 | 订单台账 成交笔数、金额、红冲、客单价、复购记录 | 商品与品类台账 品类构成、销售排行、采购结构与增长机会 | 行动线索台账 商机池、待办、风险阻断、证据与复盘回填 | 事实分六档留痕：已证实、公开来源、内部历史、合理推断、待验证、未知；不把推断当成结论。",
+      "text_preview_truncated": false,
+      "note_preview": "这一页讲数据底座。军团的判断不是拍脑袋，全部挂在四类台账上：客户、订单、商品品类、行动线索。 底座原则是复用既有中台，不重复建系统；证据分六档，推断和待验证的内容单独标注，避免把假设说成事实。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 9,
+      "slide_id": "pZx",
+      "counts": {
+        "blocks": 26,
+        "text_blocks": 19,
+        "images": 0,
+        "shapes": 26,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 26
+      },
+      "text_preview": "先用一份真实台账，看看军团面对的基本盘 | 1251.88 万元 正向成交额 | 2486 笔 正向成交笔数 | 85 户 成交客户 | 78.8 % 复购客户占比 | 二级品类成交额构成（万元） | 链路 | 1003.06 | 资质授权 | 129.05 | 军需 | 53.87 | 办公 | 52.90 | 代运营 | 9.37 | 撮合 | 3.63 | 口径：销售员=杨帆，RDC 仅保留 2026-09-01 以来；正向（≥0）计入业绩，负向红冲单列。来源：FY2…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页用真实台账说明基本盘：FY26 正向成交 1251.88 万元、2486 笔、85 户，复购客户占比 78.8%。 品类上链路是基本盘，资质授权、军需、办公是另外几块值得关注的方向。这些数字只用于说明现状，不代表同比目标或对外承诺。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 10,
+      "slide_id": "pZf",
+      "counts": {
+        "blocks": 19,
+        "text_blocks": 14,
+        "images": 0,
+        "shapes": 19,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 19
+      },
+      "text_preview": "这套体系给销售工作带来四个实实在在的帮助 | 帮助销售把注意力放在该放的地方，而不是被零散事务牵着走。 | 01 | 守住复购 | 按成交频次和金额把客户分层，优先稳住头部与高价值复购户。 | 02 | 看清结构 | 用品类、集中度、客单价看清盘子结构，知道量在哪、风险在哪。 | 03 | 找出线索 | 从沉默户、品类缺口、公开标讯里筛出待跟进机会，并排好优先级。 | 04 | 提前防风险 | 红冲、同号、供货与交付异常先标注留痕，避免问题事后才暴露。",
+      "text_preview_truncated": false,
+      "note_preview": "这一页讲体系对销售工作的价值，分四块：守复购、看结构、找线索、防风险。 要说明白：这些是机制上的帮助，不等于已经带来的业绩增长；实际成效还要看后续跟进与成交结果，不能把内部准备工作当成销售成功率。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 11,
+      "slide_id": "pZw",
+      "counts": {
+        "blocks": 4,
+        "text_blocks": 3,
+        "images": 0,
+        "shapes": 3,
+        "tables": 1,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 3,
+        "table": 1
+      },
+      "text_preview": "按品类看：哪些是基本盘，哪些还有拓展空间 | 左列为台账现状；右列为基于现状的拓展方向，需结合后续标讯与授权再验证。 | 品类 FY26 现状（台账） 可拓展方向（待验证） 链路 1003.06 万 / 2024 笔 / 56 户 基本盘：稳住头部复购客户，巩固存量合作 资质授权 129.05 万 / 22 笔 / 4 户 高价值定向机会：盯同类资质需求的公开标讯 军需 53.87 万 / 42 笔 / 8 户 窄众高价值：定向匹配相关采购单位与项目 办公 52.90 万…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页把六个品类摊开：左边是台账里的真实现状，右边是我们判断可以拓展的方向。 特别提醒：右列是方向判断，不是已经落地的结论；每个方向能不能做，还要看后续公开标讯、客户授权和实际匹配度。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 12,
+      "slide_id": "pZq",
+      "counts": {
+        "blocks": 11,
+        "text_blocks": 8,
+        "images": 0,
+        "shapes": 11,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 11
+      },
+      "text_preview": "举两个已经跑过的动作，看流程怎么落地 | 这些是内部研究与准备动作；真正对外联系、报价、承诺，都要等单独授权。 | 示例一 · 头部客户复购加固 | 拉取头部客户成交金额与购买频次记录 按金额、复购次数做客户分层 形成复购加固名单与跟进优先级 内部备好跟进建议，等待授权再联系 | 边界：未授权前不主动外联客户、不报价。 | 示例二 · 采购线索核验 | 搜集公开标讯与采购意向线索 核对商品、客户与需求的匹配程度 标注证据等级与 P1/P2/P3 优先级 入行动线索台账，留痕…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页用两个已做过的动作说明流程怎么落地：左边是头部客户复购加固，右边是采购线索核验。 两个示例都停在内部准备和台账留痕阶段；对外联系客户、报价、承诺供货交期，必须经过单独授权，这一点不能省。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 13,
+      "slide_id": "pZk",
+      "counts": {
+        "blocks": 16,
+        "text_blocks": 11,
+        "images": 0,
+        "shapes": 16,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 16
+      },
+      "text_preview": "案例一：两个已经在内部跑过的客户分层 | 以下均为内部研究与清单准备，未对外联系、未报价；成交与反馈以授权后的实际记录为准。 | 案例① · 任务 T-01 | 头部 17 户复购加固 | 筛出 A/B 档客户，按末次成交拆为活跃头部 14 户、已沉默头部 3 户 逐户梳理采购节奏、品类缺口与跟进优先级，形成内部加固清单 回访要点待授权后再形成对外动作 | 台账举例：长春RDC 110.62 万/109 笔；长沙舜辰 101.89 万/36 笔；宁波臻庆 96.77 万/3…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页讲两个真实跑过的客户分层案例。T-01 把头部 17 户按活跃度拆成加固优先和转背景核实两类；T-04 把 29 户沉默客户分成优先复盘、观察、暂不投入三档。 必须强调：这两个案例产出的都是内部清单和研判，没有打电话、没有报价；后续要不要联系客户，要等单独授权。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 14,
+      "slide_id": "pZc",
+      "counts": {
+        "blocks": 14,
+        "text_blocks": 9,
+        "images": 0,
+        "shapes": 14,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 14
+      },
+      "text_preview": "案例二：线索核验与大单背景，先核实再决定动不动 | 核验动作对应 01 找商机、02 摸客户、04 保交付的前置判断环节。 | T-03 · 办公线索核验 | 2 条已过期，排除 3 条截止日待核实，暂不投 1 条年度框架，持续观察 在售 SKU 与供货价核验，因商品主数据未接入而阻断 | T-02 · 大单背景核实 | 驰展 80.96 万、华睿浩天 45.75 万，均为 8 月单笔链路 公开信息显示为投标型小微贸易商，参保人数少 是否一次性项目或流失，待核实 不主动外联…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页讲三类核验动作：办公线索是否还来得及投、两笔大单客户背景是否可靠、高价值品类有没有可做的标讯。 结论里能看到，有些线索被排除、有些挂起待核实、有些因数据没接入而阻断——这正是台账和证据分层在起作用，宁可标待验证，也不把推断说成结论。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 15,
+      "slide_id": "pZC",
+      "counts": {
+        "blocks": 10,
+        "text_blocks": 8,
+        "images": 0,
+        "shapes": 10,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 10
+      },
+      "text_preview": "下一步可以往这些方向走（规划方向 · 待验证） | 下面六条是设想中的演进方向，尚未全部落地；是否可行、效果如何，要在后续试点中验证。 | 01 商机自动入池 定时扫描公开标讯与采购意向，自动进入线索池待核验。 | 02 台账自动核验 订单、客户、商品口径自动对账，异常项先标注出来。 | 03 复购沉默预警 按成交间隔识别该跟未跟的客户，提前提醒跟进。 | 04 交叉销售建议 结合客户历史品类，推荐可连带搭配的商品方向。 | 05 动态作战看板 客户、线索、风险一屏可见，随…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页讲未来的可行模式，六条方向：自动入池、自动核验、复购预警、交叉销售建议、动态看板、经验进化。 必须讲清楚：这些是规划设想，不是已经实现的成效；每条都需要小范围试点、看真实数据和反馈，再决定是否推广。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 16,
+      "slide_id": "pZa",
+      "counts": {
+        "blocks": 10,
+        "text_blocks": 8,
+        "images": 0,
+        "shapes": 10,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 10
+      },
+      "text_preview": "顺着这套体系，还能落地这些业务场景 | 规划方向 · 待验证：以下为基于现有岗位与台账能力设想的场景，需小范围试点、看真实反馈后再推广。 | 01 老客定期体检 按周期自动产出头部、沉默、复购预警名单，销售每周拿到待跟进清单。 | 02 标讯商机流水线 公开标讯 → 品类/资质初筛 → 匹配存量客户 → 入池待核验。 | 03 新客大单背调 自动汇总工商状态、历史成交、风险记录，形成客户背景卡。 | 04 品类连带推荐 按历史采购结构，提示可搭配的办公、资质授权等连带品类。…",
+      "text_preview_truncated": true,
+      "note_preview": "这一页讲可行的业务场景憧憬，六个方向：老客体检、标讯流水线、大单背调、连带推荐、团队复制、风险预警。 和前面的未来技术方向配套：场景是业务上能用在哪，技术方向是靠什么能力实现。所有场景都还没落地，先小范围试点，用真实数据和反馈说话，再决定要不要推广。",
+      "note_preview_truncated": false
+    },
+    {
+      "index": 17,
+      "slide_id": "pZj",
+      "counts": {
+        "blocks": 10,
+        "text_blocks": 6,
+        "images": 0,
+        "shapes": 10,
+        "tables": 0,
+        "charts": 0,
+        "icons": 0,
+        "lines": 0,
+        "undefined": 0,
+        "embeds": 0
+      },
+      "tag_counts": {
+        "shape": 10
+      },
+      "text_preview": "这套做法可以怎么复制，边界在哪里 | 复制到新团队的三步 | 先把客户、订单、商品数据理成统一台账，口径对齐 按岗位拆分动作，每个动作留任务卡与证据等级 小范围试点，复盘回填规则，再逐步推广 | 必须守住的边界 | 事实分层标注：已证实、公开来源、内部历史、推断、待验证、未知 对外联系、报价、承诺供货与交期，须先取得授权 内部准备不等于成交，不虚构反馈与满意度结论 复用既有中台与数据库，不重复建设系统 | 体系的价值：让经验留下来，让动作可检查，让下一次比这一次做得更好。",
+      "text_preview_truncated": false,
+      "note_preview": "最后一页讲两件事：怎么复制，以及不能越过的边界。 复制路径是先理台账、再拆动作、小步试点再推广；边界是事实分层、对外动作先授权、不把准备当成交、复用既有系统。 结束语想表达：这套体系最终不是为了展示 AI，而是把个人经验变成团队可复用的能力。",
+      "note_preview_truncated": false
+    }
+  ],
+  "selected_blocks": []
+}

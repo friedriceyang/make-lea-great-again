@@ -1,0 +1,61 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>举两个已经跑过的动作，看流程怎么落地</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="800" height="26">
+      <content textType="body" fontSize="15" color="rgb(99,106,113)" fontFamily="微软雅黑"><p>这些是内部研究与准备动作；真正对外联系、报价、承诺，都要等单独授权。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="170" width="380" height="292" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="190" width="332" height="28">
+      <content textType="body" fontSize="17" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>示例一 · 头部客户复购加固</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="232" width="332" height="200">
+      <content textType="body" fontSize="14" color="rgb(31,34,38)" lineSpacing="multiple:1.8" fontFamily="微软雅黑">
+        <ol>
+          <li><p>拉取头部客户成交金额与购买频次记录</p></li>
+          <li><p>按金额、复购次数做客户分层</p></li>
+          <li><p>形成复购加固名单与跟进优先级</p></li>
+          <li><p>内部备好跟进建议，等待授权再联系</p></li>
+        </ol>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="418" width="332" height="30">
+      <content textType="caption" fontSize="12" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>边界：未授权前不主动外联客户、不报价。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="500" topLeftY="170" width="380" height="292" presetHandlers="12">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+      <border color="rgb(204,213,225)" width="1"/>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="190" width="332" height="28">
+      <content textType="body" fontSize="17" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>示例二 · 采购线索核验</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="232" width="332" height="200">
+      <content textType="body" fontSize="14" color="rgb(31,34,38)" lineSpacing="multiple:1.8" fontFamily="微软雅黑">
+        <ol>
+          <li><p>搜集公开标讯与采购意向线索</p></li>
+          <li><p>核对商品、客户与需求的匹配程度</p></li>
+          <li><p>标注证据等级与 P1/P2/P3 优先级</p></li>
+          <li><p>入行动线索台账，留痕待跟进</p></li>
+        </ol>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="418" width="332" height="30">
+      <content textType="caption" fontSize="12" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>边界：公开来源与内部历史分开标注，待验证不下结论。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页用两个已做过的动作说明流程怎么落地：左边是头部客户复购加固，右边是采购线索核验。</p>
+      <p>两个示例都停在内部准备和台账留痕阶段；对外联系客户、报价、承诺供货交期，必须经过单独授权，这一点不能省。</p>
+    </content>
+  </note>
+</slide>

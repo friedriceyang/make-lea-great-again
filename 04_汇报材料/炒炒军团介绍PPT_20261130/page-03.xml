@@ -1,0 +1,90 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>一支 AI 多岗销售作战小队：一个统帅，六个岗位</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="760" height="26">
+      <content textType="body" fontSize="15" color="rgb(99,106,113)" fontFamily="微软雅黑"><p>统帅只负责统筹、拆分、调度与审核；六个岗位各管一段，动作全部回到台账与复盘。</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="380" topLeftY="168" width="200" height="72" presetHandlers="12">
+      <fill><fillColor color="rgb(22,40,60)"/></fill>
+      <content textType="body" fontSize="16" bold="true" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.3" fontFamily="微软雅黑">
+        <p>00 杨炒饭 · 指挥官</p>
+        <p><span fontSize="12" color="rgb(204,213,225)">统筹 · 拆分 · 调度 · 审核</span></p>
+      </content>
+    </shape>
+
+    <line startX="480" startY="240" endX="480" endY="278"><border color="rgb(204,213,225)" width="2"/></line>
+    <line startX="140" startY="278" endX="860" endY="278"><border color="rgb(204,213,225)" width="2"/></line>
+    <line startX="140" startY="278" endX="140" endY="300"><border color="rgb(204,213,225)" width="2"/></line>
+    <line startX="284" startY="278" endX="284" endY="300"><border color="rgb(204,213,225)" width="2"/></line>
+    <line startX="428" startY="278" endX="428" endY="300"><border color="rgb(204,213,225)" width="2"/></line>
+    <line startX="572" startY="278" endX="572" endY="300"><border color="rgb(204,213,225)" width="2"/></line>
+    <line startX="716" startY="278" endX="716" endY="300"><border color="rgb(204,213,225)" width="2"/></line>
+    <line startX="860" startY="278" endX="860" endY="300"><border color="rgb(204,213,225)" width="2"/></line>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="300" width="120" height="96" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.35" fontFamily="微软雅黑">
+        <p>01 炒面</p>
+        <p><span fontSize="12" color="rgb(74,90,110)">商机获客</span></p>
+        <p><span fontSize="11" color="rgb(99,106,113)">把商机找出来</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="224" topLeftY="300" width="120" height="96" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.35" fontFamily="微软雅黑">
+        <p>02 炒粉</p>
+        <p><span fontSize="12" color="rgb(74,90,110)">客户研究</span></p>
+        <p><span fontSize="11" color="rgb(99,106,113)">把客户摸清楚</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="368" topLeftY="300" width="120" height="96" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.35" fontFamily="微软雅黑">
+        <p>03 炒饼</p>
+        <p><span fontSize="12" color="rgb(74,90,110)">销售策略</span></p>
+        <p><span fontSize="11" color="rgb(99,106,113)">把打法制定好</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="512" topLeftY="300" width="120" height="96" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.35" fontFamily="微软雅黑">
+        <p>04 炒蛋</p>
+        <p><span fontSize="12" color="rgb(74,90,110)">订单交付</span></p>
+        <p><span fontSize="11" color="rgb(99,106,113)">把订单接住</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="656" topLeftY="300" width="120" height="96" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.35" fontFamily="微软雅黑">
+        <p>05 炒锅</p>
+        <p><span fontSize="12" color="rgb(74,90,110)">数据台账</span></p>
+        <p><span fontSize="11" color="rgb(99,106,113)">把数据管好</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="800" topLeftY="300" width="120" height="96" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.35" fontFamily="微软雅黑">
+        <p>06 炒勺</p>
+        <p><span fontSize="12" color="rgb(74,90,110)">经营复盘</span></p>
+        <p><span fontSize="11" color="rgb(99,106,113)">把经验沉淀</span></p>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="430" width="800" height="30">
+      <content textType="body" fontSize="15" color="rgb(74,90,110)" textAlign="center" fontFamily="微软雅黑"><p>岗位不是挂名标签，而是对应一套有输入、有产出、有证据留痕的工作规则。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页是军团的组织结构。00 杨炒饭是指挥官，只做统筹、拆分、调度、审核和最终决策，不包办下面六个岗位的专业工作。</p>
+      <p>下面六个岗位从左到右，对应销售链路的前后段：找商机、摸客户、定打法、保交付、管台账、做复盘。每个岗位都有明确的一句话职责。</p>
+    </content>
+  </note>
+</slide>

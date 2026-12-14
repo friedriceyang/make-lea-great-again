@@ -1,0 +1,80 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(244, 246, 248)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(0, 110, 105)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="760" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(15, 38, 52)" fontFamily="微软雅黑"><p>案例二：线索核验与大单背景，先核实再决定动不动</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="800" height="26">
+      <content textType="body" fontSize="15" color="rgb(110, 122, 130)" fontFamily="微软雅黑"><p>核验动作对应 01 找商机、02 摸客户、04 保交付的前置判断环节。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="166" width="240" height="248" presetHandlers="12">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="184" width="200" height="22">
+      <content textType="body" fontSize="13" bold="true" color="rgb(0, 110, 105)" fontFamily="微软雅黑"><p>T-03 · 办公线索核验</p></content>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="216" width="200" height="180">
+      <content textType="body" fontSize="13" color="rgb(19, 42, 59)" lineSpacing="multiple:1.7" fontFamily="微软雅黑">
+        <ul>
+          <li><p>2 条已过期，排除</p></li>
+          <li><p>3 条截止日待核实，暂不投</p></li>
+          <li><p>1 条年度框架，持续观察</p></li>
+          <li><p>在售 SKU 与供货价核验，因商品主数据未接入而阻断</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="360" topLeftY="166" width="240" height="248" presetHandlers="12">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+    </shape>
+    <shape type="text" topLeftX="380" topLeftY="184" width="200" height="22">
+      <content textType="body" fontSize="13" bold="true" color="rgb(0, 110, 105)" fontFamily="微软雅黑"><p>T-02 · 大单背景核实</p></content>
+    </shape>
+    <shape type="text" topLeftX="380" topLeftY="216" width="200" height="180">
+      <content textType="body" fontSize="13" color="rgb(19, 42, 59)" lineSpacing="multiple:1.7" fontFamily="微软雅黑">
+        <ul>
+          <li><p>驰展 80.96 万、华睿浩天 45.75 万，均为 8 月单笔链路</p></li>
+          <li><p>公开信息显示为投标型小微贸易商，参保人数少</p></li>
+          <li><p>是否一次性项目或流失，待核实</p></li>
+          <li><p>不主动外联、不报价、不承诺供货</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="640" topLeftY="166" width="240" height="248" presetHandlers="12">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+    </shape>
+    <shape type="text" topLeftX="660" topLeftY="184" width="200" height="22">
+      <content textType="body" fontSize="13" bold="true" color="rgb(0, 110, 105)" fontFamily="微软雅黑"><p>T-05 · 标讯补扫</p></content>
+    </shape>
+    <shape type="text" topLeftX="660" topLeftY="216" width="200" height="180">
+      <content textType="body" fontSize="13" color="rgb(19, 42, 59)" lineSpacing="multiple:1.7" fontFamily="微软雅黑">
+        <ul>
+          <li><p>链路/军需公开标讯 L1–L5 列入待资质核验观察</p></li>
+          <li><p>本轮未发现资质可直接承接的高匹配新标讯</p></li>
+          <li><p>需先核通信资源、投标资质与同类中标记录</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="430" width="800" height="44" presetHandlers="10">
+      <fill><fillColor color="rgb(244, 246, 248)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="440" width="752" height="24">
+      <content textType="body" fontSize="13" color="rgb(74, 90, 102)" fontFamily="微软雅黑"><p>边界：以上为公开来源与内部台账的内部研判；历史购买不等于当前需求，未经合同/交付记录证实前不下定性结论。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲三类核验动作：办公线索是否还来得及投、两笔大单客户背景是否可靠、高价值品类有没有可做的标讯。</p>
+      <p>结论里能看到，有些线索被排除、有些挂起待核实、有些因数据没接入而阻断——这正是台账和证据分层在起作用，宁可标待验证，也不把推断说成结论。</p>
+    </content>
+  </note>
+</slide>

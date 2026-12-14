@@ -1,0 +1,57 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>调度有纪律：只认真实协作，不演戏</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="760" height="26">
+      <content textType="body" fontSize="15" color="rgb(99,106,113)" fontFamily="微软雅黑"><p>指挥官不包办专业工作，协作是否真实发生，看调度记录和回执，不看台词写得多像。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="172" width="380" height="262" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="192" width="332" height="28">
+      <content textType="body" fontSize="17" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>指挥官怎么调度</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="232" width="332" height="190">
+      <content textType="body" fontSize="14" color="rgb(31,34,38)" lineSpacing="multiple:1.7" fontFamily="微软雅黑">
+        <ul>
+          <li><p>只做统筹、拆分、调度、整合、审核与最终决策</p></li>
+          <li><p>多岗位任务拆成独立子任务，分派对应岗位</p></li>
+          <li><p>每次任务留调度证据：拆分方案、执行岗位、输入、交付物、独立结果、阻塞项</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="500" topLeftY="172" width="380" height="262" presetHandlers="12">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+      <border color="rgb(204,213,225)" width="1"/>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="192" width="332" height="28">
+      <content textType="body" fontSize="17" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>三条硬纪律</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="232" width="332" height="190">
+      <content textType="body" fontSize="14" color="rgb(31,34,38)" lineSpacing="multiple:1.7" fontFamily="微软雅黑">
+        <ul>
+          <li><p>禁止把几段文字冒充成多个岗位在协作</p></li>
+          <li><p>禁止模拟岗位发言、代写岗位结论</p></li>
+          <li><p>禁止虚构子任务回执；调用失败如实上报失败岗位、原因与平台限制</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="454" width="800" height="24">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" textAlign="center" fontFamily="微软雅黑"><p>规则的目的：让分工可核查，让责任不落空，让这套体系能被同事放心复用。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲协作机制的底线。指挥官杨炒饭只做统筹拆分调度审核，不替下面岗位写专业结论。</p>
+      <p>三条禁止是硬纪律：不拿文字冒充多 Agent 协作，不模拟岗位说话，不编回执；真的调用失败，就如实报告是哪个岗位、什么原因、受什么平台限制。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,57 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="56" width="520" height="24">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" letterSpacing="1.2" wrap="false"><p>炒炒军团 · 03杨炒饼（销售策略师）</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="132" width="600" height="152">
+    <content textType="title" fontSize="44" color="rgba(28,36,32,1)" bold="true" lineSpacing="multiple:1.15" letterSpacing="0.5"><p>77户客户<br/>销售策略合作方案</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="300" width="560" height="54">
+    <content textType="body" fontSize="16" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>把「有交易记录」推到「有合作方案」：分层定打法、逐户定切入点、排定跟进节奏、设好对外门禁</p></content>
+  </shape>
+  <line startX="56" startY="392" endX="616" endY="392">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+  <shape type="text" topLeftX="56" topLeftY="408" width="576" height="96">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" lineSpacing="multiple:1.5"><p>事实底座：V3.1 精准销售策略库、客户画像库、客户经营作战清单、客户行动卡，各 77 行</p><p>2026-11-30 ｜ 全部策略为内部准备态，不对外承诺价格、折扣、交期与供货</p></content>
+  </shape>
+  <!-- citation: [79] -->
+  <shape type="text" topLeftX="676" topLeftY="128" width="228" height="58">
+    <content textType="body" fontSize="40" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>77</p></content>
+  </shape>
+  <shape type="text" topLeftX="676" topLeftY="188" width="228" height="22">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" wrap="false"><p>户客户 · 全量覆盖</p></content>
+  </shape>
+  <line startX="676" startY="222" endX="904" endY="222">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+  <!-- citation: [78] -->
+  <shape type="text" topLeftX="676" topLeftY="236" width="228" height="48">
+    <content textType="body" fontSize="32" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>690.52</p></content>
+  </shape>
+  <shape type="text" topLeftX="676" topLeftY="284" width="228" height="22">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" wrap="false"><p>万元 · 历史业绩合计</p></content>
+  </shape>
+  <line startX="676" startY="318" endX="904" endY="318">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+  <!-- citation: [82] -->
+  <shape type="text" topLeftX="676" topLeftY="332" width="228" height="48">
+    <content textType="body" fontSize="32" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>31</p></content>
+  </shape>
+  <shape type="text" topLeftX="676" topLeftY="380" width="228" height="22">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" wrap="false"><p>户 P1 · 优先推进</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<!-- citation: [79] -->
+<p>这份方案覆盖 V3.1 客户库里的全部77户，不是抽样，也没有筛掉小客户。</p>
+<!-- citation: [78] -->
+<p>77户历史业绩合计690.52万元、2221笔订单，这是本稿唯一的数据底座。</p>
+<!-- citation: [82] -->
+<p>其中31户进入P1优先推进，46户按验证与培育节奏走，所有方案目前都停在内部准备态。</p>
+<p>接下来三页先看全景，再进入每一户的合作方案卡，最后一页是合规边界。</p>
+</content>
+</note>
+</slide>

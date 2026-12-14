@@ -1,0 +1,172 @@
+<slide id="pZx">
+  <style>
+    <fill id="fZx">
+      <fillColor color="rgba(244, 246, 248, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <shape width="56" height="6" topLeftX="80" topLeftY="56" presetHandlers="0" type="rect" id="bfh">
+      <fill>
+        <fillColor color="rgba(0, 110, 105, 1)"/>
+      </fill>
+      <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+    </shape>
+    <shape width="700" height="38" topLeftX="80" topLeftY="72" type="text" id="bfT">
+      <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+        <p>先用一份真实台账，看看军团面对的基本盘</p>
+      </content>
+    </shape>
+    <shape width="190" height="86" topLeftX="80" topLeftY="130" presetHandlers="10" type="round-rect" id="bfV">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 1)"/>
+      </fill>
+      <border color="rgba(221, 228, 232, 1)" width="1"/>
+      <content fontSize="24" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.3">
+        <p>1251.88<span color="rgba(74, 90, 102, 1)" fontSize="13"> 万元</span></p>
+        <p><span color="rgba(74, 90, 102, 1)" fontSize="12">正向成交额</span></p>
+      </content>
+    </shape>
+    <shape width="190" height="86" topLeftX="280" topLeftY="130" presetHandlers="10" type="round-rect" id="bfj">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 1)"/>
+      </fill>
+      <border color="rgba(221, 228, 232, 1)" width="1"/>
+      <content fontSize="24" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.3">
+        <p>2486<span color="rgba(74, 90, 102, 1)" fontSize="13"> 笔</span></p>
+        <p><span color="rgba(74, 90, 102, 1)" fontSize="12">正向成交笔数</span></p>
+      </content>
+    </shape>
+    <shape width="190" height="86" topLeftX="480" topLeftY="130" presetHandlers="10" type="round-rect" id="bfU">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 1)"/>
+      </fill>
+      <border color="rgba(221, 228, 232, 1)" width="1"/>
+      <content fontSize="24" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.3">
+        <p>85<span color="rgba(74, 90, 102, 1)" fontSize="13"> 户</span></p>
+        <p><span color="rgba(74, 90, 102, 1)" fontSize="12">成交客户</span></p>
+      </content>
+    </shape>
+    <shape width="190" height="86" topLeftX="680" topLeftY="130" presetHandlers="10" type="round-rect" id="bfQ">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 1)"/>
+      </fill>
+      <border color="rgba(221, 228, 232, 1)" width="1"/>
+      <content fontSize="24" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.3">
+        <p>78.8<span color="rgba(74, 90, 102, 1)" fontSize="13"> %</span></p>
+        <p><span color="rgba(74, 90, 102, 1)" fontSize="12">复购客户占比</span></p>
+      </content>
+    </shape>
+    <shape width="500" height="24" topLeftX="80" topLeftY="240" type="text" id="bfP">
+      <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+        <p>二级品类成交额构成（万元）</p>
+      </content>
+    </shape>
+    <shape width="90" height="18" topLeftX="80" topLeftY="282" type="text" id="bfN">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>链路</p>
+      </content>
+    </shape>
+    <shape width="500" height="18" topLeftX="190" topLeftY="282" presetHandlers="0" type="rect" id="bfq">
+      <fill>
+        <fillColor color="rgba(15, 38, 52, 1)"/>
+      </fill>
+      <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+    </shape>
+    <shape width="120" height="18" topLeftX="700" topLeftY="282" type="text" id="bfc">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>1003.06</p>
+      </content>
+    </shape>
+    <shape width="90" height="18" topLeftX="80" topLeftY="312" type="text" id="bfl">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>资质授权</p>
+      </content>
+    </shape>
+    <shape width="64" height="18" topLeftX="190" topLeftY="312" presetHandlers="0" type="rect" id="bfk">
+      <fill>
+        <fillColor color="rgba(74, 90, 102, 1)"/>
+      </fill>
+      <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+    </shape>
+    <shape width="120" height="18" topLeftX="264" topLeftY="312" type="text" id="bff">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>129.05</p>
+      </content>
+    </shape>
+    <shape width="90" height="18" topLeftX="80" topLeftY="342" type="text" id="bfD">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>军需</p>
+      </content>
+    </shape>
+    <shape width="27" height="18" topLeftX="190" topLeftY="342" presetHandlers="0" type="rect" id="bfX">
+      <fill>
+        <fillColor color="rgba(0, 110, 105, 1)"/>
+      </fill>
+      <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+    </shape>
+    <shape width="120" height="18" topLeftX="227" topLeftY="342" type="text" id="bfO">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>53.87</p>
+      </content>
+    </shape>
+    <shape width="90" height="18" topLeftX="80" topLeftY="372" type="text" id="bfF">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>办公</p>
+      </content>
+    </shape>
+    <shape width="26" height="18" topLeftX="190" topLeftY="372" presetHandlers="0" type="rect" id="bfd">
+      <fill>
+        <fillColor color="rgba(0, 110, 105, 1)"/>
+      </fill>
+      <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+    </shape>
+    <shape width="120" height="18" topLeftX="226" topLeftY="372" type="text" id="bfp">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>52.90</p>
+      </content>
+    </shape>
+    <shape width="90" height="18" topLeftX="80" topLeftY="402" type="text" id="bfW">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>代运营</p>
+      </content>
+    </shape>
+    <shape width="8" height="18" topLeftX="190" topLeftY="402" presetHandlers="0" type="rect" id="bfJ">
+      <fill>
+        <fillColor color="rgba(140, 150, 158, 1)"/>
+      </fill>
+      <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+    </shape>
+    <shape width="120" height="18" topLeftX="208" topLeftY="402" type="text" id="bfZ">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>9.37</p>
+      </content>
+    </shape>
+    <shape width="90" height="18" topLeftX="80" topLeftY="432" type="text" id="bfR">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>撮合</p>
+      </content>
+    </shape>
+    <shape width="6" height="18" topLeftX="190" topLeftY="432" presetHandlers="0" type="rect" id="bfm">
+      <fill>
+        <fillColor color="rgba(140, 150, 158, 1)"/>
+      </fill>
+      <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+    </shape>
+    <shape width="120" height="18" topLeftX="206" topLeftY="432" type="text" id="bfC">
+      <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+        <p>3.63</p>
+      </content>
+    </shape>
+    <shape width="800" height="18" topLeftX="80" topLeftY="470" type="text" id="bfx">
+      <content textType="caption" fontSize="11" fontFamily="Microsoft YaHei" color="rgba(140, 150, 158, 1)">
+        <p>口径：销售员=杨帆，RDC 仅保留 2026-09-01 以来；正向（≥0）计入业绩，负向红冲单列。来源：FY26 筛选明细台账复算。</p>
+      </content>
+    </shape>
+  </data>
+  <note id="bac">
+    <content>
+      <p>这一页用真实台账说明基本盘：FY26 正向成交 1251.88 万元、2486 笔、85 户，复购客户占比 78.8%。</p>
+      <p>品类上链路是基本盘，资质授权、军需、办公是另外几块值得关注的方向。这些数字只用于说明现状，不代表同比目标或对外承诺。</p>
+    </content>
+  </note>
+</slide>

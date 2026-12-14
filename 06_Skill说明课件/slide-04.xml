@@ -1,0 +1,64 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="800" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>B1 查商品：京东商品库里的选品与替补</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="78" width="820" height="26">
+      <content textType="body" fontSize="15" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>京东商品库选品、同款/替代款查找、规格比对、上架天数、品牌到期｜典型场景：客户要备选、规格对不上要换货</p></content>
+    </shape>
+
+    <!-- citation: [5] -->
+    <shape type="text" topLeftX="80" topLeftY="122" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>01 创建背景</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="152" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>客户常问两句话：这个能不能换个款、有没有同规格更便宜的。过去要去前台反复搜、逐个比价，慢且容易把链接给错。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="252" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>02 创建过程</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="282" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>先定检索口径（关键词、品牌、价格区间、规格），数据来源锁定京东商品库，再设计同款去重与同款多价两种模式，小范围试跑后修正。试跑轮次待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="382" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>03 实现过程</p></content>
+    </shape>
+    <!-- citation: [5][2] -->
+    <shape type="text" topLeftX="80" topLeftY="412" width="400" height="110">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>输入关键词或预算区间，输出候选表：缩略图、挂网价、规格、上架天数、品牌到期、所属品线，并自带商品链接，可直接发给客户核对。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="520" topLeftY="112" width="410" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="544" topLeftY="130" width="370" height="26">
+      <content textType="body" fontSize="15" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>04 对业务的便利性</p></content>
+    </shape>
+    <shape type="text" topLeftX="544" topLeftY="162" width="370" height="112">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>一次给出多档备选，把"有没有更便宜的"从搜索变成点选；上架天数与品牌到期前置可见，减少选中即将到期商品；同一单可比出替代款，不必来回问。节省工时待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="312" width="410" height="26">
+      <content textType="body" fontSize="15" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>05 可拓展空间</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="344" width="410" height="180">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.75" verticalAlign="top" fontFamily="微软雅黑"><p>· 与归属查询联动，选定商品即知能不能直接供<br/>· 按客户历史采购生成推荐清单，前提是有可用的历史数据<br/>· 定期推送同款价格变化，只提醒不动价</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="500" width="410" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>注意：有链接不等于有货，库存仍需另行确认</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这个工具的核心价值是替代"前台翻页"，把搜索变成选择题。</p>
+      <p>我特意在右下角标了一句：有链接不等于有货。这是新人最容易犯的错。</p>
+      <p>可拓展三条都写了前提条件，不写"已实现"。</p>
+    </content>
+  </note>
+</slide>

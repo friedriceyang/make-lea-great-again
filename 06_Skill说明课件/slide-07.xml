@@ -1,0 +1,64 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="820" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>B4 库存区域：唯一会写后台的工具，也最讲规矩</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="78" width="820" height="26">
+      <content textType="body" fontSize="15" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>按店铺加库存、设限售/不发货区域｜典型场景：备货、区域限售（写操作需授权）</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="112" width="410" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="130" width="370" height="26">
+      <content textType="body" fontSize="15" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>04 对业务的便利性</p></content>
+    </shape>
+    <!-- citation: [8] -->
+    <shape type="text" topLeftX="104" topLeftY="162" width="370" height="112">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>上百条 SKU 一次下发，替代逐条手点；三要素前置校验，减少改错店铺或数量；执行后有回读清单，改了什么可追。节省时间待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="312" width="410" height="26">
+      <content textType="body" fontSize="15" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>05 可拓展空间</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="344" width="410" height="180">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.75" verticalAlign="top" fontFamily="微软雅黑"><p>· 与归属查询联动，先判归属再加库存（只读判定）<br/>· 变更留痕看板，谁改了什么可查<br/>· 按销量定时补库存，属写操作，须逐次授权</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="122" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>01 创建背景</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="152" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>备货或区域管控时，几十上百个 SKU 要在后台逐条点，慢且易漏；改错一个就影响售卖，限售规则不统一还会出现该发发不出、不该发发出去。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="252" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>02 创建过程</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="282" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>先定三要素作为执行前提（店铺、SKU 与数量或区域），再定批量下发与结果回读方式，最后定授权与留痕规则：授权只对当次有效。试运行待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="382" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>03 实现过程</p></content>
+    </shape>
+    <!-- citation: [8][2] -->
+    <shape type="text" topLeftX="520" topLeftY="412" width="400" height="110">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>输入店铺、SKU 清单与数量或限售区域，批量下发后回读后台结果，输出执行清单并标出成功与失败条目。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="504" width="820" height="24">
+      <content textType="body" fontSize="14" color="rgb(180,90,20)" fontFamily="微软雅黑"><p>安全边界：三要素不全不动手；不改库存、不下单，除非明确授权</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>六个工具里只有这一支会真的写后台，所以标题就把它点出来，让新人一看到就收紧手。</p>
+      <p>三要素是硬门槛：店铺、SKU、数量或区域，缺一个就不执行。</p>
+      <p>授权只对当次有效，这句话要背下来，不能拿上一次的口头同意当长期通行证。</p>
+    </content>
+  </note>
+</slide>

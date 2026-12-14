@@ -1,0 +1,59 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="64" width="64" height="6">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="92" width="560" height="70">
+      <content textType="title" fontSize="32" color="rgb(26,58,120)" bold="true" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>记住一条就够：<br/>先有依据，再开口</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="216" width="560" height="60">
+      <content textType="body" fontSize="15" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>六个技能做的是同一件事：把客户的一句话，翻译成可以核对的依据。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="294" width="560" height="60">
+      <content textType="body" fontSize="15" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>五支只读，只有库存区域会写后台，所以也只有它每次都重新拿授权。</p></content>
+    </shape>
+
+    <!-- citation: [6] -->
+    <shape type="text" topLeftX="80" topLeftY="366" width="560" height="70">
+      <content textType="body" fontSize="15" color="rgb(180,90,20)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>交付完成即触发付款义务，机关事业单位 30 日内、最长 60 日：话说满了，后面都是账。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="686" topLeftY="92" width="2" height="352">
+      <fill><fillColor color="rgb(232,236,244)"/></fill>
+    </shape>
+
+    <shape type="text" topLeftX="716" topLeftY="92" width="224" height="26">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>接着要补的三件事</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="716" topLeftY="132" width="224" height="80">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>一、给六个技能补量化基线：节省工时、拦截超时单数</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="716" topLeftY="228" width="224" height="90">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>二、确认数据源扩容与推送打通的接口与授权范围</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="716" topLeftY="334" width="224" height="90">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>三、每个技能定一个固定复盘口径，按季度回看一次</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="462" width="860" height="26">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>六个技能的上线时间、负责人与调用数据：待补充</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：左侧三句话竖排，右侧细线分隔放三件待办，不加装饰。</p>
+      <p>收尾不总结全部内容，只留一条能带走的原则：先有依据，再开口。</p>
+      <p>第二句是讲权限，第三句是讲钱，两句都是不能忘的。</p>
+      <p>右边三件待办都是下一步能落地的事，不需要等新工具。</p>
+    </content>
+  </note>
+</slide>

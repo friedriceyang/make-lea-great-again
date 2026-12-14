@@ -1,0 +1,72 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="860" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>查询组：客户的"换个款"和"归谁"，同一轮答完</p></content>
+    </shape>
+
+    <!-- citation: [7] -->
+    <shape type="text" topLeftX="80" topLeftY="106" width="400" height="30">
+      <content textType="body" fontSize="20" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>查商品｜京东商品库选品</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="146" width="400" height="26">
+      <content textType="body" fontSize="14" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>把"有没有别的款"从搜索变成点选</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="186" width="400" height="24">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>能干什么</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="212" width="400" height="96">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>· 按关键词、品牌、价格区间、规格选品<br/>· 找同款与替代款，含同款多报备<br/>· 比对规格、上架天数与品牌到期，附链接</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="318" width="400" height="24">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>触发与场景</p></content>
+    </shape>
+    <shape type="rect" topLeftX="80" topLeftY="348" width="400" height="100" presetHandlers="5">
+      <fill><fillColor color="rgb(246,248,252)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="362" width="352" height="76">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>客户说"这个能不能换个更便宜的款"。<br/>一次给出多档价格并附链接，规格对不上时同步给替代款。</p></content>
+    </shape>
+
+    <!-- citation: [8] -->
+    <shape type="text" topLeftX="530" topLeftY="106" width="410" height="30">
+      <content textType="body" fontSize="20" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>查借用｜归属与可直接供</p></content>
+    </shape>
+    <shape type="text" topLeftX="530" topLeftY="146" width="410" height="26">
+      <content textType="body" fontSize="14" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>先把"这货归谁"判掉，再谈发货</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="530" topLeftY="186" width="410" height="24">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>能干什么</p></content>
+    </shape>
+    <shape type="text" topLeftX="530" topLeftY="212" width="410" height="96">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>· 判 SKU 归属人与所属店铺<br/>· 判能否直接供，还是需要走借用<br/>· 判本人名下借用是否仍然有效</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="530" topLeftY="318" width="410" height="24">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>触发与场景</p></content>
+    </shape>
+    <shape type="rect" topLeftX="530" topLeftY="348" width="410" height="100" presetHandlers="5">
+      <fill><fillColor color="rgb(246,248,252)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="554" topLeftY="362" width="362" height="76">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>客户一次丢来一串十位编码。<br/>批量判定哪几个能直接发、哪几个要申请借用，避免报完价才发现发不出。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="472" width="860" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>两个工具都不写后台：判定给结论，动作仍由有权限的人执行</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：左右两栏纯文字排版，中间一条细竖线分隔，右下各一个浅底场景块，不放图标。</p>
+      <p>这两支解决的是开口之前的两个问题：能不能换、这货归谁。</p>
+      <p>场景是按用户给的典型场景写的，没有编造具体客户与单号。</p>
+      <p>底线一句：判定归判定，动手还是要有权限的人来。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,135 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="28" width="700" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" letterSpacing="0.5" wrap="false"><p>04 行动清单</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="50" width="848" height="38">
+    <content textType="body" fontSize="26" color="rgba(28,36,32,1)" bold="true" letterSpacing="0.2" wrap="false"><p>七个岗各接一段，每段都要交得出证据</p></content>
+  </shape>
+  <line startX="56" startY="96" endX="904" endY="96">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="rect" topLeftX="56" topLeftY="112" width="848" height="30">
+    <fill><fillColor color="rgba(233,243,238,1)"/></fill>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="117" width="150" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>责任岗</p></content>
+  </shape>
+  <shape type="text" topLeftX="214" topLeftY="117" width="400" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>本稿分配的动作</p></content>
+  </shape>
+  <shape type="text" topLeftX="622" topLeftY="117" width="282" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>交付物 / 证据</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="146" width="150" height="36">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.3"><p>00杨炒饭·指挥官</p></content>
+  </shape>
+  <shape type="text" topLeftX="214" topLeftY="146" width="400" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>定优先级、放行门禁，审每户方案能否对外</p></content>
+  </shape>
+  <shape type="text" topLeftX="622" topLeftY="146" width="282" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>每周作战会纪要（含放行名单）</p></content>
+  </shape>
+  <line startX="56" startY="186" endX="904" endY="186">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="190" width="150" height="36">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.3"><p>01杨炒面·商机</p></content>
+  </shape>
+  <shape type="text" topLeftX="214" topLeftY="190" width="400" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>库外补公开线索，为有线索的客户挂上时间窗</p></content>
+  </shape>
+  <shape type="text" topLeftX="622" topLeftY="190" width="282" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>线索清单（查无即写未见公开信息）</p></content>
+  </shape>
+  <line startX="56" startY="230" endX="904" endY="230">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="234" width="150" height="36">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.3"><p>02杨炒粉·研究</p></content>
+  </shape>
+  <shape type="text" topLeftX="214" topLeftY="234" width="400" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>做21户复核证据，补B层18户与D层9户背景</p></content>
+  </shape>
+  <shape type="text" topLeftX="622" topLeftY="234" width="282" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>客户画像卡（含采购归口与联系人）</p></content>
+  </shape>
+  <line startX="56" startY="274" endX="904" endY="274">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="278" width="150" height="36">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.3"><p>03杨炒饼·策略</p></content>
+  </shape>
+  <shape type="text" topLeftX="214" topLeftY="278" width="400" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>出77户五段式方案与首触提问单，按层定打法</p></content>
+  </shape>
+  <shape type="text" topLeftX="622" topLeftY="278" width="282" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>本稿方案册 + 分层次首触话术单</p></content>
+  </shape>
+  <line startX="56" startY="318" endX="904" endY="318">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="322" width="150" height="36">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.3"><p>04杨炒蛋·交付</p></content>
+  </shape>
+  <shape type="text" topLeftX="214" topLeftY="322" width="400" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>核品类、库存与发货可行性，回可供范围</p></content>
+  </shape>
+  <shape type="text" topLeftX="622" topLeftY="322" width="282" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>可供清单与交付风险提示（书面）</p></content>
+  </shape>
+  <line startX="56" startY="362" endX="904" endY="362">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="366" width="150" height="36">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.3"><p>05杨炒锅·台账</p></content>
+  </shape>
+  <shape type="text" topLeftX="214" topLeftY="366" width="400" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>建77户台账，记状态、下一步、截止日与阻断</p></content>
+  </shape>
+  <shape type="text" topLeftX="622" topLeftY="366" width="282" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>客户经营台账（77行，可核对编码）</p></content>
+  </shape>
+  <line startX="56" startY="406" endX="904" endY="406">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="410" width="150" height="36">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.3"><p>06杨炒勺·复盘</p></content>
+  </shape>
+  <shape type="text" topLeftX="214" topLeftY="410" width="400" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>按阶段记复盘，内部动作与成交严格分开</p></content>
+  </shape>
+  <shape type="text" topLeftX="622" topLeftY="410" width="282" height="36">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.3"><p>阶段复盘表（准备/执行/反馈/成交）</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="454" width="848" height="24">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>一条纪律：台账里没有证据行，就等于这个动作没做；不写回执、不认进度</p></content>
+  </shape>
+
+  <!-- citation: [78][79][87] -->
+  <shape type="text" topLeftX="56" topLeftY="494" width="700" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" wrap="false"><p>来源：户数与分层见参考资料[78][79]，21户门禁见[87]；岗位为本军团正式编制，动作均为内部准备态</p></content>
+  </shape>
+  <shape type="text" topLeftX="824" topLeftY="494" width="80" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" textAlign="right" wrap="false"><p>28 / 29</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<p>这一页是分工表，七个岗位各接一段，谁也不越位替别人做专业判断。</p>
+<p>策略口出方案和话术，研究口补画像和复核证据，交付口只回可供范围，台账口管状态，复盘口管沉淀。</p>
+<p>关键在最后一句：台账里没有证据行，就等于这个动作没做，不认口头进度。</p>
+<p>所以每人交的都是文件，不是一句“已经联系过了”。</p>
+<p>全部动作仍是内部准备态，对外接触前要过00杨炒饭的门禁放行。</p>
+</content>
+</note>
+</slide>

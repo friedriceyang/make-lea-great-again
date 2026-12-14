@@ -1,0 +1,92 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="28" width="700" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" letterSpacing="0.5" wrap="false"><p>01 全景数据 · 分层与集中度</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="50" width="848" height="38">
+    <content textType="body" fontSize="26" color="rgba(28,36,32,1)" bold="true" letterSpacing="0.2" wrap="false"><p>A层13户贡献66.9%业绩，C、D两层46户只占6.4%</p></content>
+  </shape>
+  <line startX="56" startY="96" endX="904" endY="96">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="108" width="520" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>图1 · 各层业绩（万元）</p></content>
+  </shape>
+  <chart width="520" height="316" topLeftX="56" topLeftY="134">
+    <chartPlotArea>
+      <chartPlot type="column">
+        <chartExtra/>
+        <chartLabels position="outside" value="true" fontSize="14" color="rgba(28,36,32,1)" format="0.00"/>
+      </chartPlot>
+      <chartAxes>
+        <chartAxis type="x">
+          <chartLabel fontSize="14" color="rgba(28,36,32,1)"/>
+        </chartAxis>
+        <chartAxis type="y" position="left">
+          <chartGridLine color="rgba(218,222,227,1)"/>
+          <chartLabel fontSize="14" color="rgba(99,106,113,1)"/>
+        </chartAxis>
+      </chartAxes>
+    </chartPlotArea>
+    <chartData>
+      <dim1>
+        <chartField name="分层">A层,B层,C层,D层</chartField>
+      </dim1>
+      <dim2>
+        <chartField name="业绩（万元）">461.89,184.38,36.64,7.61</chartField>
+      </dim2>
+    </chartData>
+    <chartStyle>
+      <chartBackground color="rgba(0,0,0,0)"/>
+      <chartBorder color="rgba(218,222,227,1)" width="0"/>
+      <chartColorTheme>
+        <color value="rgba(30,77,58,1)"/>
+      </chartColorTheme>
+    </chartStyle>
+  </chart>
+
+  <!-- citation: [81][82] -->
+  <shape type="text" topLeftX="604" topLeftY="134" width="300" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>守住31户基本盘</p></content>
+  </shape>
+  <shape type="text" topLeftX="604" topLeftY="160" width="300" height="60">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>A+B两层31户占93.6%，先守住这31户的补货节奏与业务回顾，就是守住基本盘。</p></content>
+  </shape>
+
+  <!-- citation: [91] -->
+  <shape type="text" topLeftX="604" topLeftY="232" width="300" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>户均差距悬殊</p></content>
+  </shape>
+  <shape type="text" topLeftX="604" topLeftY="258" width="300" height="60">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>户均A层35.53万、D层0.33万；资源按层分配，D层23户不做铺量投入。</p></content>
+  </shape>
+
+  <!-- citation: [79][81] -->
+  <shape type="text" topLeftX="604" topLeftY="336" width="300" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>长尾46户慢养</p></content>
+  </shape>
+  <shape type="text" topLeftX="604" topLeftY="362" width="300" height="60">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>C、D两层46户合计仅6.4%，按验证节奏培育，先核实立项与时间窗，再决定是否升级。</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="494" width="700" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" wrap="false"><p>来源：V3.1 客户画像库 / 精准销售策略库 / 客户经营作战清单（77户全量）｜业绩单位：万元｜全部为内部准备态，不对外承诺价格、折扣、交期与供货</p></content>
+  </shape>
+  <shape type="text" topLeftX="824" topLeftY="494" width="80" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" textAlign="right" wrap="false"><p>03 / 29</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<!-- citation: [78] -->
+<p>全库77户、历史业绩690.52万元、订单2221笔，这一页先看业绩在四层之间怎么分布。</p>
+<!-- citation: [80][81] -->
+<p>A层13户461.89万、占66.9%，B层18户184.38万；A+B两层31户合计占93.6%，守住这31户就是守住基本盘。</p>
+<!-- citation: [91] -->
+<p>户均差距很明显：A层35.53万，D层只有0.33万，资源必须按层分配，不能对46户长尾平均铺量。</p>
+<!-- citation: [79][81] -->
+<p>C、D两层46户合计只占6.4%，先按验证节奏培育，核实立项和时间窗之后再决定是否升级。</p>
+</content>
+</note>
+</slide>

@@ -1,0 +1,64 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="820" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>B6 军网京东订单：查原单，一个入口就够</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="78" width="820" height="26">
+      <content textType="body" fontSize="15" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>按订单号、日期、服务商导出订单｜典型场景：查原单、查订单分给了哪个服务商</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="112" width="410" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="130" width="370" height="26">
+      <content textType="body" fontSize="15" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>04 对业务的便利性</p></content>
+    </shape>
+    <!-- citation: [10] -->
+    <shape type="text" topLeftX="104" topLeftY="162" width="370" height="112">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>一个入口覆盖两类订单，不必来回切后台；服务商归属直接落在表里，追问不用再找人；查原单从翻记录变成查号。节省时间待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="312" width="410" height="26">
+      <content textType="body" fontSize="15" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>05 可拓展空间</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="344" width="410" height="180">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.75" verticalAlign="top" fontFamily="微软雅黑"><p>· 与七步交付联动，导出即生成待核对清单<br/>· 按服务商做时效统计，前提是时间字段完整<br/>· 定时导出存档，替代人工归集</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="122" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>01 创建背景</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="152" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>客户追问"我那单下到哪了"，或要核对某一天的订单，得在军网商城与京东两个后台来回切；订单分给了哪个服务商，往往还要另外找人问。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="252" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>02 创建过程</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="282" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>先定三种查法（订单号、下单日期、服务商），再定两平台订单的合并口径与字段，最后定导出格式与命名。试运行范围待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="382" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>03 实现过程</p></content>
+    </shape>
+    <!-- citation: [10][2] -->
+    <shape type="text" topLeftX="520" topLeftY="412" width="400" height="110">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>任选一种入口查询，输出订单明细并标明来源平台与服务商账号，可直接导出表格做后续核对与转交。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="504" width="820" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>只读导出：不改订单状态、不下单，订单上的承诺仍需按授权口径对外</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这支工具解决的是"翻"的问题，三个入口覆盖日常九成查单场景。</p>
+      <p>它天然和主业七步接得上：拿到原单，七步核查才有输入。</p>
+      <p>仍然是只读，导出不改状态。</p>
+    </content>
+  </note>
+</slide>

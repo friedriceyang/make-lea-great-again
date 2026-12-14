@@ -1,0 +1,64 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="150" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="178" width="520" height="70">
+      <content textType="title" fontSize="44" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑">
+        <p>炒炒军团</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="262" width="520" height="44">
+      <content textType="headline" fontSize="24" bold="true" color="rgb(74,90,110)" fontFamily="微软雅黑">
+        <p>AI 多岗销售作战小队</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="330" width="480" height="60">
+      <content textType="body" fontSize="16" color="rgb(99,106,113)" lineSpacing="multiple:1.5" fontFamily="微软雅黑">
+        <p>把个人销售经验，沉淀成一套可复用、可调度、可复盘的作战体系。</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="470" width="300" height="24">
+      <content textType="caption" fontSize="14" color="rgb(153,159,166)" fontFamily="微软雅黑">
+        <p>2026-11 · 内部体系介绍</p>
+      </content>
+    </shape>
+    <shape type="ellipse" topLeftX="676" topLeftY="120" width="96" height="96">
+      <fill><fillColor color="rgb(22,40,60)"/></fill>
+      <content textType="body" fontSize="15" bold="true" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" fontFamily="微软雅黑">
+        <p>00 统帅</p>
+      </content>
+    </shape>
+    <line startX="724" startY="216" endX="724" endY="270"><border color="rgb(204,213,225)" width="2"/></line>
+    <shape type="round-rect" topLeftX="560" topLeftY="290" width="100" height="64" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" fontFamily="微软雅黑"><p>01 炒面</p></content>
+    </shape>
+    <shape type="round-rect" topLeftX="672" topLeftY="290" width="100" height="64" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" fontFamily="微软雅黑"><p>02 炒粉</p></content>
+    </shape>
+    <shape type="round-rect" topLeftX="784" topLeftY="290" width="100" height="64" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" fontFamily="微软雅黑"><p>03 炒饼</p></content>
+    </shape>
+    <shape type="round-rect" topLeftX="560" topLeftY="378" width="100" height="64" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" fontFamily="微软雅黑"><p>04 炒蛋</p></content>
+    </shape>
+    <shape type="round-rect" topLeftX="672" topLeftY="378" width="100" height="64" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" fontFamily="微软雅黑"><p>05 炒锅</p></content>
+    </shape>
+    <shape type="round-rect" topLeftX="784" topLeftY="378" width="100" height="64" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" fontFamily="微软雅黑"><p>06 炒勺</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这是炒炒军团的介绍页。军团是一支由 AI 承担不同销售岗位角色的多岗作战小队，目标是把过去依赖个人经验的销售动作，变成一套可复用、可调度、可复盘的体系。</p>
+      <p>今天从建立过程、内部机制、可拓展业务、实际作用和未来方向五个部分向大家汇报。</p>
+    </content>
+  </note>
+</slide>

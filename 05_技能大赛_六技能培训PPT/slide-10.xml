@@ -1,0 +1,80 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="50" width="820" height="50">
+      <content textType="title" fontSize="32" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>六句话，背下来能保命</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="100" width="800" height="34">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>每个技能一句，都是踩过才知道的</p></content>
+    </shape>
+
+    <line startX="80" startY="170" endX="98" endY="170">
+      <border color="rgb(230,126,34)" width="4"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="158" width="380" height="86">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑">
+        <p>1查商品</p>
+        <p><span fontSize="22" color="rgb(26,58,120)" bold="true">有链接，不等于有货</span></p>
+      </content>
+    </shape>
+
+    <line startX="500" startY="170" endX="518" endY="170">
+      <border color="rgb(230,126,34)" width="4"/>
+    </line>
+    <shape type="text" topLeftX="500" topLeftY="158" width="380" height="86">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑">
+        <p>2查借用</p>
+        <p><span fontSize="22" color="rgb(26,58,120)" bold="true">JDJY 开头，不等于还有效</span></p>
+      </content>
+    </shape>
+
+    <line startX="80" startY="300" endX="98" endY="300">
+      <border color="rgb(230,126,34)" width="4"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="288" width="380" height="86">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑">
+        <p>3查纸品</p>
+        <p><span fontSize="22" color="rgb(26,58,120)" bold="true">控价是底线，不是客户价</span></p>
+      </content>
+    </shape>
+
+    <line startX="500" startY="300" endX="518" endY="300">
+      <border color="rgb(230,126,34)" width="4"/>
+    </line>
+    <shape type="text" topLeftX="500" topLeftY="288" width="380" height="86">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑">
+        <p>库存区域</p>
+        <p><span fontSize="22" color="rgb(26,58,120)" bold="true">没有授权，一个字都不改</span></p>
+      </content>
+    </shape>
+
+    <line startX="80" startY="430" endX="98" endY="430">
+      <border color="rgb(230,126,34)" width="4"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="418" width="380" height="86">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑">
+        <p>4查BI</p>
+        <p><span fontSize="22" color="rgb(26,58,120)" bold="true">看板内部看，不往外发</span></p>
+      </content>
+    </shape>
+
+    <line startX="500" startY="430" endX="518" endY="430">
+      <border color="rgb(230,126,34)" width="4"/>
+    </line>
+    <shape type="text" topLeftX="500" topLeftY="418" width="380" height="86">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑">
+        <p>军网京东订单</p>
+        <p><span fontSize="22" color="rgb(26,58,120)" bold="true">军网单缺明细，别许 SKU 级</span></p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这六句是每一页的浓缩，建议直接记手机备忘录。</p>
+      <p>它们的共同点都是：看上去能用，其实还差一个条件。</p>
+      <p>真正让你出事的从来不是不会用工具，而是少问了那一个条件。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,56 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="50" width="820" height="50">
+      <content textType="title" fontSize="32" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>技能六 军网京东订单：对单别再两头翻</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="100" width="800" height="34">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>一次导出两个来源，合到一张表，顺手把服务商账号也提出来</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="156" width="240" height="36">
+      <content textType="body" fontSize="20" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>你给一个入口</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="196" width="240" height="120">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>业务员加下单日期，或者直接甩一个订单号过来，两种都接。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="400" topLeftY="156" width="240" height="36">
+      <content textType="body" fontSize="20" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>它合并两个来源</p></content>
+    </shape>
+    <shape type="text" topLeftX="400" topLeftY="196" width="240" height="120">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>军网销售订单和京东平台订单，按同一套字段拼到一张表里。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="720" topLeftY="156" width="180" height="36">
+      <content textType="body" fontSize="20" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>你拿到两张</p></content>
+    </shape>
+    <shape type="text" topLeftX="720" topLeftY="196" width="180" height="120">
+      <content textType="body" fontSize="19" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>订单明细表，加上服务商账号清单。</p></content>
+    </shape>
+
+    <line startX="80" startY="330" endX="880" endY="330">
+      <border color="rgb(222,228,238)" width="2"/>
+    </line>
+
+    <shape type="text" topLeftX="80" topLeftY="348" width="800" height="40">
+      <content textType="body" fontSize="21" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>一个必须提前知道的坑</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="392" width="800" height="96">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>军网订单 2150 单、约 2458 万元，占总单量一半以上，却没有商品明细。所以订单级能核，SKU 级核不了，别答应客户"我逐条给你对规格"。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="492" width="800" height="30">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>数据来源：内部订单快照 2026-11-28，字段状态待核实</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>第六个技能是收尾那一环：单子出去了要能对得上。</p>
+      <p>给一个业务员加日期，或者一个订单号，它把军网和京东两个来源合到一张表，还顺手把服务商账号提出来。</p>
+      <p>但有个坑必须知道：军网这一半以上的单没有商品明细，所以只能做到订单级核对，SKU 级的规格核对做不了，别轻易答应客户。</p>
+    </content>
+  </note>
+</slide>

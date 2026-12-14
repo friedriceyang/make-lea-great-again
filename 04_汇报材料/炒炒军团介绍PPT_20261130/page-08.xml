@@ -1,0 +1,53 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>所有判断，都落在四类可核对的台账上</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="760" height="26">
+      <content textType="body" fontSize="15" color="rgb(99,106,113)" fontFamily="微软雅黑"><p>复用既有中台与数据库，不另起炉灶；口径先对齐，再做分析和动作建议。</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="180" width="380" height="120" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="17" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.5" fontFamily="微软雅黑">
+        <p>客户台账</p>
+        <p><span fontSize="13" color="rgb(74,90,110)">单位背景、采购历史、价值分层、跟进状态</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="500" topLeftY="180" width="380" height="120" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="17" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.5" fontFamily="微软雅黑">
+        <p>订单台账</p>
+        <p><span fontSize="13" color="rgb(74,90,110)">成交笔数、金额、红冲、客单价、复购记录</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="80" topLeftY="320" width="380" height="120" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="17" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.5" fontFamily="微软雅黑">
+        <p>商品与品类台账</p>
+        <p><span fontSize="13" color="rgb(74,90,110)">品类构成、销售排行、采购结构与增长机会</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="500" topLeftY="320" width="380" height="120" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="17" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.5" fontFamily="微软雅黑">
+        <p>行动线索台账</p>
+        <p><span fontSize="13" color="rgb(74,90,110)">商机池、待办、风险阻断、证据与复盘回填</span></p>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="456" width="800" height="24">
+      <content textType="body" fontSize="13" color="rgb(99,106,113)" textAlign="center" fontFamily="微软雅黑"><p>事实分六档留痕：已证实、公开来源、内部历史、合理推断、待验证、未知；不把推断当成结论。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲数据底座。军团的判断不是拍脑袋，全部挂在四类台账上：客户、订单、商品品类、行动线索。</p>
+      <p>底座原则是复用既有中台，不重复建系统；证据分六档，推断和待验证的内容单独标注，避免把假设说成事实。</p>
+    </content>
+  </note>
+</slide>

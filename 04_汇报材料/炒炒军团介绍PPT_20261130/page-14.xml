@@ -1,0 +1,59 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>这套做法可以怎么复制，边界在哪里</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="150" width="380" height="250" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="170" width="332" height="28">
+      <content textType="body" fontSize="17" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>复制到新团队的三步</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="212" width="332" height="170">
+      <content textType="body" fontSize="14" color="rgb(31,34,38)" lineSpacing="multiple:1.8" fontFamily="微软雅黑">
+        <ol>
+          <li><p>先把客户、订单、商品数据理成统一台账，口径对齐</p></li>
+          <li><p>按岗位拆分动作，每个动作留任务卡与证据等级</p></li>
+          <li><p>小范围试点，复盘回填规则，再逐步推广</p></li>
+        </ol>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="500" topLeftY="150" width="380" height="250" presetHandlers="12">
+      <fill><fillColor color="rgb(247,249,251)"/></fill>
+      <border color="rgb(204,213,225)" width="1"/>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="170" width="332" height="28">
+      <content textType="body" fontSize="17" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>必须守住的边界</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="212" width="332" height="170">
+      <content textType="body" fontSize="14" color="rgb(31,34,38)" lineSpacing="multiple:1.8" fontFamily="微软雅黑">
+        <ul>
+          <li><p>事实分层标注：已证实、公开来源、内部历史、推断、待验证、未知</p></li>
+          <li><p>对外联系、报价、承诺供货与交期，须先取得授权</p></li>
+          <li><p>内部准备不等于成交，不虚构反馈与满意度结论</p></li>
+          <li><p>复用既有中台与数据库，不重复建设系统</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="426" width="800" height="50" presetHandlers="12">
+      <fill><fillColor color="rgb(22,40,60)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="438" width="752" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgb(255,255,255)" textAlign="center" fontFamily="微软雅黑"><p>体系的价值：让经验留下来，让动作可检查，让下一次比这一次做得更好。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>最后一页讲两件事：怎么复制，以及不能越过的边界。</p>
+      <p>复制路径是先理台账、再拆动作、小步试点再推广；边界是事实分层、对外动作先授权、不把准备当成交、复用既有系统。</p>
+      <p>结束语想表达：这套体系最终不是为了展示 AI，而是把个人经验变成团队可复用的能力。</p>
+    </content>
+  </note>
+</slide>

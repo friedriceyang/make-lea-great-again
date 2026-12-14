@@ -1,0 +1,123 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="28" width="700" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" letterSpacing="0.5" wrap="false"><p>03 风险与前置条件</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="50" width="848" height="38">
+    <content textType="body" fontSize="26" color="rgba(28,36,32,1)" bold="true" letterSpacing="0.2" wrap="false"><p>五类风险各有前置条件，没满足就不推进</p></content>
+  </shape>
+  <line startX="56" startY="96" endX="904" endY="96">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="rect" topLeftX="56" topLeftY="112" width="848" height="32">
+    <fill><fillColor color="rgba(233,243,238,1)"/></fill>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="118" width="110" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>风险项</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="118" width="210" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>触发信号</p></content>
+  </shape>
+  <shape type="text" topLeftX="396" topLeftY="118" width="230" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>前置条件（不满足即停）</p></content>
+  </shape>
+  <shape type="text" topLeftX="636" topLeftY="118" width="268" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>处置动作与责任岗</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="150" width="110" height="52">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.35"><p>数据风险<br/>21户门禁</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="150" width="210" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>源表现红冲、零业绩或低可信记录</p></content>
+  </shape>
+  <shape type="text" topLeftX="396" topLeftY="150" width="230" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>复核结论出具前，一律不对外联系</p></content>
+  </shape>
+  <shape type="text" topLeftX="636" topLeftY="150" width="268" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>05杨炒锅核台账出复核单，逐户定性</p></content>
+  </shape>
+  <line startX="56" startY="208" endX="904" endY="208">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="216" width="110" height="52">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.35"><p>合规风险<br/>价格与交期</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="216" width="210" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>首轮触达即被追问价位或到货时间</p></content>
+  </shape>
+  <shape type="text" topLeftX="396" topLeftY="216" width="230" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>报价需业务核价与授权，交期同理</p></content>
+  </shape>
+  <shape type="text" topLeftX="636" topLeftY="216" width="268" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>只答按流程核价，回内部走授权，不当场报价</p></content>
+  </shape>
+  <line startX="56" startY="274" endX="904" endY="274">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="282" width="110" height="52">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.35"><p>执行风险<br/>找不到人</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="282" width="210" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>连续两次触达无回应，角色不明</p></content>
+  </shape>
+  <shape type="text" topLeftX="396" topLeftY="282" width="230" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>先确认采购归口与经办岗位，再谈需求</p></content>
+  </shape>
+  <shape type="text" topLeftX="636" topLeftY="282" width="268" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>02杨炒粉补客户画像，换切入对象与人</p></content>
+  </shape>
+  <line startX="56" startY="340" endX="904" endY="340">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="348" width="110" height="52">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.35"><p>供货风险<br/>品类未核</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="348" width="210" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>客户问到历史未采购的品类</p></content>
+  </shape>
+  <shape type="text" topLeftX="396" topLeftY="348" width="230" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>品类授权与供货能力书面确认后再谈</p></content>
+  </shape>
+  <shape type="text" topLeftX="636" topLeftY="348" width="268" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>04杨炒蛋出可供清单，不口头承诺供货</p></content>
+  </shape>
+  <line startX="56" startY="406" endX="904" endY="406">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="414" width="110" height="52">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.35"><p>验证失败<br/>无时间窗</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="414" width="210" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>三问都答暂无，也无立项信息</p></content>
+  </shape>
+  <shape type="text" topLeftX="396" topLeftY="414" width="230" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>归入季度观察，不重复推送打扰</p></content>
+  </shape>
+  <shape type="text" topLeftX="636" topLeftY="414" width="268" height="52">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>06杨炒勺记入复盘，降频观察等新信号</p></content>
+  </shape>
+
+  <!-- citation: [86][87][88] -->
+  <shape type="text" topLeftX="56" topLeftY="474" width="848" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" wrap="false"><p>来源：门禁与可信度口径见参考资料[86][87][88]，风险项按源表「风险提示」「经营风险」字段归并；全部处置均为内部准备态</p></content>
+  </shape>
+  <shape type="text" topLeftX="824" topLeftY="494" width="80" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" textAlign="right" wrap="false"><p>27 / 29</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<p>这一页把停下来的条件写死：不是我们不想推，是这五类前置没满足就不能推。</p>
+<p>第一类是数据，21户门禁户，红冲、零业绩、低可信，复核结论没出来之前一律不对外。</p>
+<p>第二类是价格和交期，首轮触达一定会被问，标准答法只有一句：按流程核价，报价需业务核价与授权。</p>
+<p>第三类是找不到人，第四类是品类供货能力没确认，第五类是客户根本没时间窗——这三类都退回内部补证据。</p>
+<p>五类风险的处置都落到具体岗位，谁补证据、谁签字，写清楚才好追责。</p>
+</content>
+</note>
+</slide>

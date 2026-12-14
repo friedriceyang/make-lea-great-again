@@ -1,0 +1,72 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>传统销售里，常遇到这四个卡点</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="760" height="26">
+      <content textType="body" fontSize="15" color="rgb(99,106,113)" fontFamily="微软雅黑"><p>不是不努力，而是经验、节奏和数据没有被系统地攒下来、用起来。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="172" width="380" height="140" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="192" width="60" height="24">
+      <content textType="body" fontSize="15" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>01</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="220" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>经验在个人脑子里</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="252" width="332" height="48">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>客户喜好、历史报价、跟进节奏都靠记忆，人一走，经验就散了。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="500" topLeftY="172" width="380" height="140" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="192" width="60" height="24">
+      <content textType="body" fontSize="15" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>02</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="220" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>跟进靠记忆和手感</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="252" width="332" height="48">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>客户多、线索散，容易漏跟迟跟，谁先谁后常常凭主观判断。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="336" width="380" height="140" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="356" width="60" height="24">
+      <content textType="body" fontSize="15" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>03</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="384" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>数据分散在多个后台</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="416" width="332" height="48">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>客户、订单、商品、标讯各看一处，缺一张能对得上的统一台账。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="500" topLeftY="336" width="380" height="140" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="356" width="60" height="24">
+      <content textType="body" fontSize="15" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>04</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="384" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>复盘慢、凭感觉</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="416" width="332" height="48">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>事后才翻账，问题和机会难以及时识别，经验也难复制到下一次。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲背景：我们不是否定销售个人的努力，而是指出传统方式里四个结构性卡点——经验留不住、跟进靠记忆、数据不统一、复盘滞后。</p>
+      <p>炒炒军团要解决的，正是把这四件事从个人手感变成有规则、有台账、可复盘的流程。</p>
+    </content>
+  </note>
+</slide>

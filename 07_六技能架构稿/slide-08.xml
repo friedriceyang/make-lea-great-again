@@ -1,0 +1,118 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="860" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>协同：每一支的输出，都是下一支的输入</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="100" width="154" height="66" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="94" topLeftY="112" width="126" height="44">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑"><p>客户需求进来<br/>接单核查</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="240" topLeftY="118" width="26" height="24">
+      <content textType="body" fontSize="16" color="rgb(160,172,190)" textAlign="center" fontFamily="微软雅黑"><p>→</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="272" topLeftY="100" width="154" height="66" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="286" topLeftY="112" width="126" height="44">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑"><p>查商品<br/>查借用</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="432" topLeftY="118" width="26" height="24">
+      <content textType="body" fontSize="16" color="rgb(160,172,190)" textAlign="center" fontFamily="微软雅黑"><p>→</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="464" topLeftY="100" width="154" height="66" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="478" topLeftY="112" width="126" height="44">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑"><p>查纸品<br/>库存区域</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="624" topLeftY="118" width="26" height="24">
+      <content textType="body" fontSize="16" color="rgb(160,172,190)" textAlign="center" fontFamily="微软雅黑"><p>→</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="656" topLeftY="100" width="154" height="66" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="670" topLeftY="112" width="126" height="44">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑"><p>军网京东订单<br/>查BI</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="816" topLeftY="118" width="26" height="24">
+      <content textType="body" fontSize="16" color="rgb(160,172,190)" textAlign="center" fontFamily="微软雅黑"><p>→</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="848" topLeftY="100" width="92" height="66" presetHandlers="5">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="854" topLeftY="112" width="80" height="44">
+      <content textType="body" fontSize="14" color="rgb(255,255,255)" lineSpacing="multiple:1.5" verticalAlign="top" textAlign="center" fontFamily="微软雅黑"><p>交付<br/>与盯办</p></content>
+    </shape>
+
+    <!-- citation: [4][5] -->
+    <shape type="text" topLeftX="80" topLeftY="180" width="860" height="26">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>链路全程压在平台硬性时限上：接单 24 小时、发货 48 小时、妥投 7 个工作日、验收 15 日历天</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="228" width="270" height="24">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>组合一</p></content>
+    </shape>
+    <!-- citation: [7][8] -->
+    <shape type="text" topLeftX="80" topLeftY="256" width="270" height="26">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>可推荐清单</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="288" width="270" height="80">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>查商品出备选，查借用判归属。推荐之前先确认能供，避免"报了款却发不出"。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="390" topLeftY="228" width="270" height="24">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>组合二</p></content>
+    </shape>
+    <!-- citation: [9][10] -->
+    <shape type="text" topLeftX="390" topLeftY="256" width="270" height="26">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>可成交清单</p></content>
+    </shape>
+    <shape type="text" topLeftX="390" topLeftY="288" width="270" height="80">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>查纸品报得出价，库存区域铺得下货。价格守住底线，货备到该在的地方。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="700" topLeftY="228" width="240" height="24">
+      <content textType="body" fontSize="14" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>组合三</p></content>
+    </shape>
+    <!-- citation: [3][12] -->
+    <shape type="text" topLeftX="700" topLeftY="256" width="240" height="26">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>可盯办清单</p></content>
+    </shape>
+    <shape type="text" topLeftX="700" topLeftY="288" width="240" height="80">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>订单查原单，七步定责任人。每条风险落到具体单、具体人、具体时限。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="392" width="860" height="82" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="406" width="812" height="56">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>1+1 大于 2 的地方在于不用重新问一遍：客户只提一次需求，编码、价格、库存、原单、进度在链路里逐段复用，交付报告与盯办清单由同一批证据生成。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="492" width="860" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>链路中每一段的实际节省工时与拦截超时单数：待补充</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：横向五段链路，段间用箭头，末端深蓝块收口到"交付与盯办"；下方三组并排。</p>
+      <p>协同不是把六个工具排一排，而是让输出能喂给下一个输入。</p>
+      <p>看链路下面那行时限：整条链是压在硬性时限上的，超时系统会自动过。</p>
+      <p>三组组合都可以落到一张清单上，清单才是能拿去干活的东西。</p>
+    </content>
+  </note>
+</slide>

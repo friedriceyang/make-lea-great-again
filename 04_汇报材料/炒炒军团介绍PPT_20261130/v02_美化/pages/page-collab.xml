@@ -1,0 +1,95 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(244, 246, 248)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(0, 110, 105)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="780" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(15, 38, 52)" fontFamily="微软雅黑"><p>一单怎么接力：派单 → 制件 → 复核 → 交回</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="800" height="24">
+      <content textType="body" fontSize="15" color="rgb(110, 122, 130)" fontFamily="微软雅黑"><p>岗位按任务卡交接；成品由非本岗开同版复核，结论回统帅；知情不等于获准执行。</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="168" width="189" height="112" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(15, 38, 52)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.45" fontFamily="微软雅黑">
+        <p>统帅派单</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">锁定目标、验收条件与收件位置，拆成独立子任务分派对应岗。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="283" topLeftY="168" width="189" height="112" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(15, 38, 52)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.45" fontFamily="微软雅黑">
+        <p>岗位制件</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">按目标与锁定项产出成品；需查证或支持时，向上游或统帅提出。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="486" topLeftY="168" width="189" height="112" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(0, 110, 105)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.45" fontFamily="微软雅黑">
+        <p>同版复核</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">非本岗打开同一版成果，只核不改，给出通过、退修或待决定。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="689" topLeftY="168" width="189" height="112" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(15, 38, 52)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.45" fontFamily="微软雅黑">
+        <p>统帅交回</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">合并成果与复核结论，按原入口交回，核对用户能取得什么。</span></p>
+      </content>
+    </shape>
+
+    <line startX="269" startY="224" endX="283" endY="224"><border color="rgb(0, 110, 105)" width="2"/><endArrow type="arrow"/></line>
+    <line startX="472" startY="224" endX="486" endY="224"><border color="rgb(0, 110, 105)" width="2"/><endArrow type="arrow"/></line>
+    <line startX="675" startY="224" endX="689" endY="224"><border color="rgb(0, 110, 105)" width="2"/><endArrow type="arrow"/></line>
+
+    <shape type="text" topLeftX="80" topLeftY="296" width="800" height="24">
+      <content textType="body" fontSize="13" color="rgb(74, 90, 102)" textAlign="center" fontFamily="微软雅黑"><p>复核有缺陷：退回原执行岗局部修订 → 再核新版；保留不受影响的有效成果。</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="330" width="253" height="80" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(0, 110, 105)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="16" fontFamily="微软雅黑">
+        <p>通过</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">交回并核收，任务进入闭环留痕。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="353" topLeftY="330" width="253" height="80" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(0, 110, 105)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="16" fontFamily="微软雅黑">
+        <p>有缺陷</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">退回原岗返修，复核人再核新版。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="626" topLeftY="330" width="253" height="80" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(0, 110, 105)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="16" fontFamily="微软雅黑">
+        <p>缺料 / 超范围</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">缺材料补足后再判；超出范围停该步，报统帅或用户决定。</span></p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="426" width="800" height="50" presetHandlers="10">
+      <fill><fillColor color="rgb(244, 246, 248)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="436" width="752" height="32">
+      <content textType="body" fontSize="13" color="rgb(19, 42, 59)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>交接与决策边界：岗位直连须登记，未登记由统帅中转；岗位提建议与产出，统帅做整合决策，对外授权归用户；送审不等于放行。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲一单内部各岗位怎么交接、谁来复核、怎么退修，对应体系里的协作接力环节。</p>
+      <p>复核人不能是制作者本人：成品由跨岗或统帅打开同一版成果核验，只核不改，结论回统帅。</p>
+      <p>退修回到原执行岗局部修订，再由复核人核新版；缺料、超范围分别处理，有缺陷不写通过。</p>
+      <p>岗位之间直连要先登记，未登记由统帅中转；知情不等于获准执行，对外联系、报价仍需单独授权。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,86 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="860" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>接下来能往哪长：四个方向，四个前提</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="96" width="40" height="34">
+      <content textType="body" fontSize="28" color="rgb(200,210,225)" bold="true" fontFamily="微软雅黑"><p>01</p></content>
+    </shape>
+    <shape type="text" topLeftX="136" topLeftY="100" width="360" height="26">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>数据源扩容：从有货到何时到</p></content>
+    </shape>
+    <shape type="text" topLeftX="136" topLeftY="132" width="364" height="60">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>把库存快照、物流轨迹、供应商交期接进来，交付报告才可能同时回答"有没有"和"什么时候到"。</p></content>
+    </shape>
+    <shape type="text" topLeftX="136" topLeftY="196" width="364" height="24">
+      <content textType="body" fontSize="14" color="rgb(200,96,20)" fontFamily="微软雅黑"><p>前提：接口可取、口径统一，查不到仍写待确认</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="540" topLeftY="96" width="40" height="34">
+      <content textType="body" fontSize="28" color="rgb(200,210,225)" bold="true" fontFamily="微软雅黑"><p>02</p></content>
+    </shape>
+    <shape type="text" topLeftX="596" topLeftY="100" width="344" height="26">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>多模态：把截图和聊天记录读成清单</p></content>
+    </shape>
+    <shape type="text" topLeftX="596" topLeftY="132" width="344" height="60">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>客户发来图片、表格或一段聊天记录，直接解析成 SKU 与型号，省掉手工抄编码这一步。</p></content>
+    </shape>
+    <shape type="text" topLeftX="596" topLeftY="196" width="344" height="24">
+      <content textType="body" fontSize="14" color="rgb(200,96,20)" fontFamily="微软雅黑"><p>前提：识别结果必须可回看、可人工复核</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="238" width="860" height="1">
+      <fill><fillColor color="rgb(232,236,244)"/></fill>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="264" width="40" height="34">
+      <content textType="body" fontSize="28" color="rgb(200,210,225)" bold="true" fontFamily="微软雅黑"><p>03</p></content>
+    </shape>
+    <shape type="text" topLeftX="136" topLeftY="268" width="360" height="26">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>系统打通：盯办清单自己跑起来</p></content>
+    </shape>
+    <shape type="text" topLeftX="136" topLeftY="300" width="364" height="60">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>把盯办清单接到推送与审批，临近时限自动提醒、超时自动升级，不用人工逐条盯。</p></content>
+    </shape>
+    <!-- citation: [13] -->
+    <shape type="text" topLeftX="136" topLeftY="364" width="364" height="40">
+      <content textType="body" fontSize="14" color="rgb(200,96,20)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>前提：涉及写操作须逐次授权，授权不继承</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="540" topLeftY="264" width="40" height="34">
+      <content textType="body" fontSize="28" color="rgb(200,210,225)" bold="true" fontFamily="微软雅黑"><p>04</p></content>
+    </shape>
+    <shape type="text" topLeftX="596" topLeftY="268" width="344" height="26">
+      <content textType="body" fontSize="17" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>自动化升级：从人问到事件触发</p></content>
+    </shape>
+    <shape type="text" topLeftX="596" topLeftY="300" width="344" height="60">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>控价变动、库存低于阈值、订单临近时限，触发即出简报，而不是等人来问。</p></content>
+    </shape>
+    <shape type="text" topLeftX="596" topLeftY="364" width="344" height="40">
+      <content textType="body" fontSize="14" color="rgb(200,96,20)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>前提：阈值与规则先由业务确认，避免误报</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="416" width="860" height="66" presetHandlers="5">
+      <fill><fillColor color="rgb(246,248,252)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="428" width="812" height="44">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>推进顺序建议：先 01 补数据源，再 03 打通推送，回到 04 做事件触发，02 作为效率增益并行推进。前两个打底，后两个才跑得稳。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="498" width="860" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>以上为方向建议，均未实施；所需接口与授权范围待确认</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：2×2 四宫格，淡灰大序号做视觉锚点，前提用橙色小字压在每个方向的底部。</p>
+      <p>四个方向都配了前提，因为能不能做取决于接口和授权，不取决于想法。</p>
+      <p>底部给了推进顺序：先补数据源，再打通推送，然后事件触发，多模态并行。</p>
+      <p>这一页全部是建议，标注未实施，不与现有能力混为一谈。</p>
+    </content>
+  </note>
+</slide>

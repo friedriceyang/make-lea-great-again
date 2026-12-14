@@ -1,0 +1,140 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="28" width="700" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" letterSpacing="0.5" wrap="false"><p>02 合作方案标准结构</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="50" width="848" height="38">
+    <content textType="body" fontSize="26" color="rgba(28,36,32,1)" bold="true" letterSpacing="0.2" wrap="false"><p>每户方案五段写：现状→切入→验证→动作→门禁</p></content>
+  </shape>
+  <line startX="56" startY="96" endX="904" endY="96">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="110" width="60" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>01</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="134" width="160" height="26">
+    <content textType="body" fontSize="17" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>事实现状</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="166" width="160" height="104">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>分层、业绩、笔数、活跃月、渠道占比，全部取源表</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="228" topLeftY="110" width="60" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>02</p></content>
+  </shape>
+  <shape type="text" topLeftX="228" topLeftY="134" width="160" height="26">
+    <content textType="body" fontSize="17" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>合作切入点</p></content>
+  </shape>
+  <shape type="text" topLeftX="228" topLeftY="166" width="160" height="104">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>只选一个主切入点，写清为什么是这里</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="400" topLeftY="110" width="60" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>03</p></content>
+  </shape>
+  <shape type="text" topLeftX="400" topLeftY="134" width="160" height="26">
+    <content textType="body" fontSize="17" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>需求验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="400" topLeftY="166" width="160" height="104">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>三个问题：是否立项、什么时间、先看价格还是看服务</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="572" topLeftY="110" width="60" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>04</p></content>
+  </shape>
+  <shape type="text" topLeftX="572" topLeftY="134" width="160" height="26">
+    <content textType="body" fontSize="17" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>下一步动作</p></content>
+  </shape>
+  <shape type="text" topLeftX="572" topLeftY="166" width="160" height="104">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>动词开头，有对象、有交付物、有时间窗</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="744" topLeftY="110" width="60" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>05</p></content>
+  </shape>
+  <shape type="text" topLeftX="744" topLeftY="134" width="160" height="26">
+    <content textType="body" fontSize="17" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>对外门禁</p></content>
+  </shape>
+  <shape type="text" topLeftX="744" topLeftY="166" width="160" height="104">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>红冲、零业绩、低可信先复核，未清不对外</p></content>
+  </shape>
+
+  <shape type="rect" topLeftX="56" topLeftY="286" width="848" height="32">
+    <fill><fillColor color="rgba(233,243,238,1)"/></fill>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="292" width="110" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>需求性质</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="292" width="310" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>判定特征</p></content>
+  </shape>
+  <shape type="text" topLeftX="496" topLeftY="292" width="180" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>本库 77 户适用</p></content>
+  </shape>
+  <shape type="text" topLeftX="686" topLeftY="292" width="218" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>走的路径</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="330" width="110" height="24">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>刚性</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="330" width="310" height="24">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" wrap="false"><p>公告已发、预算已批、截止时间明确</p></content>
+  </shape>
+  <shape type="text" topLeftX="496" topLeftY="330" width="180" height="24">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" wrap="false"><p>本库暂无</p></content>
+  </shape>
+  <shape type="text" topLeftX="686" topLeftY="330" width="218" height="44">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>资格核对→报名→报价（需授权）</p></content>
+  </shape>
+  <line startX="56" startY="368" endX="904" endY="368">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="378" width="110" height="24">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>半刚性</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="378" width="310" height="44">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>意向公开、预算已批复、正在征集供应商</p></content>
+  </shape>
+  <shape type="text" topLeftX="496" topLeftY="378" width="180" height="44">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>少量复购户可争取</p></content>
+  </shape>
+  <shape type="text" topLeftX="686" topLeftY="378" width="218" height="44">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>提前接触→锁定规格→争取入围</p></content>
+  </shape>
+  <line startX="56" startY="416" endX="904" endY="416">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="426" width="110" height="24">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>弹性</p></content>
+  </shape>
+  <shape type="text" topLeftX="176" topLeftY="426" width="310" height="44">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>只有历史采购，没有公开线索与时间窗</p></content>
+  </shape>
+  <shape type="text" topLeftX="496" topLeftY="426" width="180" height="44">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" lineSpacing="multiple:1.4"><p>77 户主体</p></content>
+  </shape>
+  <shape type="text" topLeftX="686" topLeftY="426" width="218" height="44">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>先验证立项与时间窗，低成本触达</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="494" width="700" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" wrap="false"><p>来源：源表未提供公告与预算信息，77 户需求性质按历史采购判定为弹性，全部方案止于内部准备态</p></content>
+  </shape>
+  <shape type="text" topLeftX="824" topLeftY="494" width="80" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" textAlign="right" wrap="false"><p>08 / 29</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<p>这一段是全稿的写作纪律：每一户都按这五段写，缺一段就说明这户还不能动。</p>
+<p>第一段只写源表里有的事实，不写判断；第二段只给一个主切入点，不给一串品类。</p>
+<p>第三段要问的是三个问题：是否立项、什么时间、先看价格还是看服务。</p>
+<p>最后一段是门禁，红冲、零业绩、低可信的客户先复核，没清就不进入对外动作。</p>
+<p>下面这张表说明为什么77户都按弹性的节奏走：源表里没有任何一户有已发的公告或已批的预算。</p>
+</content>
+</note>
+</slide>

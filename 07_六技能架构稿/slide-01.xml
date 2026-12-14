@@ -1,0 +1,40 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="64" width="64" height="6">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="120" width="820" height="132">
+      <content textType="title" fontSize="46" color="rgb(26,58,120)" bold="true" lineSpacing="multiple:1.25" fontFamily="微软雅黑"><p>六个技能，<br/>拼成一条从选品到交付的流水线</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="286" width="820" height="34">
+      <content textType="body" fontSize="20" color="rgb(60,72,90)" fontFamily="微软雅黑"><p>查商品 · 查借用 · 查纸品 · 库存区域 · 查BI · 军网京东订单</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="334" width="820" height="28">
+      <content textType="body" fontSize="16" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>能力定位｜构建逻辑｜全景与触发条件｜协同工作流｜拓展方向</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="404" width="860" height="1">
+      <fill><fillColor color="rgb(226,232,242)"/></fill>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="424" width="500" height="26">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>内部产品说明 · 2026.12</p></content>
+    </shape>
+    <shape type="text" topLeftX="580" topLeftY="424" width="360" height="26">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" textAlign="right" fontFamily="微软雅黑"><p>事实依据：现有配置与业务材料，未覆盖处标注待补充</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：左侧放一条六段横向流水线示意，节点是六个技能，末端收口到"交付"。</p>
+      <p>这份说明回答四件事：六个技能各自干什么、怎么被造出来的、怎么串起来用、下一步往哪长。</p>
+      <p>先说一句：构建过程那一节是按现有配置反向推演的方法论，不是历史档案。</p>
+    </content>
+  </note>
+</slide>

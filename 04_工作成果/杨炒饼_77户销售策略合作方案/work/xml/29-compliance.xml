@@ -1,0 +1,120 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="28" width="700" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" letterSpacing="0.5" wrap="false"><p>05 合规边界</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="50" width="848" height="38">
+    <content textType="body" fontSize="26" color="rgba(28,36,32,1)" bold="true" letterSpacing="0.2" wrap="false"><p>全稿内部准备态：能做什么，不能做什么</p></content>
+  </shape>
+  <line startX="56" startY="96" endX="904" endY="96">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="110" width="400" height="22">
+    <content textType="body" fontSize="15" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>可以做（对内、有证据、可复核）</p></content>
+  </shape>
+  <shape type="text" topLeftX="504" topLeftY="110" width="400" height="22">
+    <content textType="body" fontSize="15" color="rgba(176,138,62,1)" bold="true" wrap="false"><p>不可以做（对外、无授权、无出处）</p></content>
+  </shape>
+  <line startX="56" startY="136" endX="904" endY="136">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="146" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>01</p></content>
+  </shape>
+  <shape type="text" topLeftX="92" topLeftY="146" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>按源表历史采购做分层与优先级判断</p></content>
+  </shape>
+  <shape type="text" topLeftX="504" topLeftY="146" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(176,138,62,1)" bold="true" wrap="false"><p>01</p></content>
+  </shape>
+  <shape type="text" topLeftX="540" topLeftY="146" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>对外报出任何价格、折扣与账期</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="186" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>02</p></content>
+  </shape>
+  <shape type="text" topLeftX="92" topLeftY="186" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>内部调取品类、笔数、活跃月、渠道占比</p></content>
+  </shape>
+  <shape type="text" topLeftX="504" topLeftY="186" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(176,138,62,1)" bold="true" wrap="false"><p>02</p></content>
+  </shape>
+  <shape type="text" topLeftX="540" topLeftY="186" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>承诺交期、库存与供货能力</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="226" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>03</p></content>
+  </shape>
+  <shape type="text" topLeftX="92" topLeftY="226" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>逐户写五段式方案与需求验证问题</p></content>
+  </shape>
+  <shape type="text" topLeftX="504" topLeftY="226" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(176,138,62,1)" bold="true" wrap="false"><p>03</p></content>
+  </shape>
+  <shape type="text" topLeftX="540" topLeftY="226" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>以回扣、宴请、关系疏通推进业务</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="266" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>04</p></content>
+  </shape>
+  <shape type="text" topLeftX="92" topLeftY="266" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>对红冲、零业绩、低可信记录做内部复核</p></content>
+  </shape>
+  <shape type="text" topLeftX="504" topLeftY="266" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(176,138,62,1)" bold="true" wrap="false"><p>04</p></content>
+  </shape>
+  <shape type="text" topLeftX="540" topLeftY="266" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>编造客户意向、预算与立项信息</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="306" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>05</p></content>
+  </shape>
+  <shape type="text" topLeftX="92" topLeftY="306" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>向授权岗位申请核价与供货能力确认</p></content>
+  </shape>
+  <shape type="text" topLeftX="504" topLeftY="306" width="24" height="22">
+    <content textType="body" fontSize="14" color="rgba(176,138,62,1)" bold="true" wrap="false"><p>05</p></content>
+  </shape>
+  <shape type="text" topLeftX="540" topLeftY="306" width="364" height="34">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>引用非公开来源评价竞争对手</p></content>
+  </shape>
+
+  <shape type="rect" topLeftX="56" topLeftY="352" width="848" height="122">
+    <fill><fillColor color="rgba(233,243,238,1)"/></fill>
+  </shape>
+  <shape type="text" topLeftX="72" topLeftY="362" width="816" height="22">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>价格与交期：本稿不出现任何具体报价、折扣与交期数字</p></content>
+  </shape>
+  <shape type="text" topLeftX="72" topLeftY="388" width="816" height="22">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>对外口径只有一句：报价需业务核价与授权，交期以书面确认为准</p></content>
+  </shape>
+  <shape type="text" topLeftX="72" topLeftY="416" width="816" height="22">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>竞争对手：只引公开中标信息；查不到即写「未见公开信息」，不做评价与比较</p></content>
+  </shape>
+  <shape type="text" topLeftX="72" topLeftY="444" width="816" height="22">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.35"><p>客户名称与编码：全部逐字取自源表，77户可逐条核对，不做改写与合并</p></content>
+  </shape>
+
+  <shape type="text" topLeftX="56" topLeftY="494" width="700" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" wrap="false"><p>来源：按03销售策略师岗位合规红线执行；全稿为内部准备态，未经授权不对外发送、不用于投标报价</p></content>
+  </shape>
+  <shape type="text" topLeftX="824" topLeftY="494" width="80" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" textAlign="right" wrap="false"><p>29 / 29</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<p>最后一页把边界摆明：左边是我们现在就能做的，右边是无论客户怎么问都不能做的。</p>
+<p>价格和交期是最容易被追问的两件事，本稿一个数字都没写，对外只有一句：报价需业务核价与授权。</p>
+<p>竞争对手只引公开中标信息，查不到就写未见公开信息，不评价、不比较、不编。</p>
+<p>关系类的动作一律不写，靠产品、服务和交付响应去赢，不靠别的。</p>
+<p>全部内容都是内部准备态，77户编码逐字取自源表，任何对外使用都要先过授权。</p>
+</content>
+</note>
+</slide>

@@ -1,0 +1,73 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="30" width="860" height="40">
+      <content textType="title" fontSize="26" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>能力全景：六张触发条件，一张表看完</p></content>
+    </shape>
+
+    <table topLeftX="80" topLeftY="86" width="860" height="406">
+      <colgroup>
+        <col width="150"/>
+        <col width="230"/>
+        <col width="190"/>
+        <col width="290"/>
+      </colgroup>
+      <tr height="34">
+        <td><fill><fillColor color="rgb(26,58,120)"/></fill><content fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="left"><p>技能</p></content></td>
+        <td><fill><fillColor color="rgb(26,58,120)"/></fill><content fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="left"><p>触发条件</p></content></td>
+        <td><fill><fillColor color="rgb(26,58,120)"/></fill><content fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="left"><p>输入</p></content></td>
+        <td><fill><fillColor color="rgb(26,58,120)"/></fill><content fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="left"><p>输出标准</p></content></td>
+      </tr>
+      <tr height="62">
+        <td><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>查商品</p></content></td>
+        <td><content fontSize="14"><p>客户要备选、规格对不上要换货</p></content></td>
+        <td><content fontSize="14"><p>关键词、品牌、价格区间、规格</p></content></td>
+        <td><content fontSize="14"><p>候选表：挂网价、规格、上架天数、品牌到期、链接</p></content></td>
+      </tr>
+      <tr height="62">
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>查借用</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>收到一个或多个 SKU 编码</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>十位 SKU 编码，可批量</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>归属明细表、可直接备货清单、借用是否有效</p></content></td>
+      </tr>
+      <tr height="62">
+        <td><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>查纸品</p></content></td>
+        <td><content fontSize="14"><p>纸品报价、核价格底线</p></content></td>
+        <td><content fontSize="14"><p>型号、名称片段或编码</p></content></td>
+        <td><content fontSize="14"><p>候选条目、各档价格、编码与采购链接，纯文本</p></content></td>
+      </tr>
+      <tr height="62">
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>库存区域</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>备货、区域限售</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>店铺 + SKU + 数量或区域</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>执行清单，标出成功与失败条目</p></content></td>
+      </tr>
+      <tr height="62">
+        <td><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>查BI</p></content></td>
+        <td><content fontSize="14"><p>看业绩进度</p></content></td>
+        <td><content fontSize="14"><p>看板类型：业务员或事业部</p></content></td>
+        <td><content fontSize="14"><p>标注版截图，附截图时间与报表更新时间</p></content></td>
+      </tr>
+      <tr height="62">
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>军网京东订单</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>查原单、查订单分给了谁</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>订单号、下单日期或服务商</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>订单明细表，标明来源平台与服务商账号</p></content></td>
+      </tr>
+    </table>
+
+    <shape type="text" topLeftX="80" topLeftY="502" width="860" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>五支只读，一支可写（库存区域），写操作须当次授权</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：表格右侧留白处不放装饰，保持表格主导；表头深蓝即可。</p>
+      <p>这张表是后续讲解的索引，谁问哪个技能干什么，直接指行。</p>
+      <p>最后一列是输出标准，用来避免每次交付形态都不一样。</p>
+      <p>底部一句先立规矩：五支只读，一支可写。</p>
+    </content>
+  </note>
+</slide>

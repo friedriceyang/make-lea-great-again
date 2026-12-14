@@ -1,0 +1,101 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="42" width="800" height="46">
+      <content textType="title" fontSize="30" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>九个 skill 一览：各管一段，彼此能接上</p></content>
+    </shape>
+
+    <table topLeftX="80" topLeftY="98" width="880" height="394">
+      <colgroup>
+        <col width="164"/>
+        <col width="176"/>
+        <col width="180"/>
+        <col width="176"/>
+        <col width="184"/>
+      </colgroup>
+      <tr height="34">
+        <td><fill><fillColor color="rgb(26,58,120)"/></fill><content fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="left"><p>skill 名称</p></content></td>
+        <td><fill><fillColor color="rgb(26,58,120)"/></fill><content fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="left"><p>核心功能</p></content></td>
+        <td><fill><fillColor color="rgb(26,58,120)"/></fill><content fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="left"><p>解决的核心痛点</p></content></td>
+        <td><fill><fillColor color="rgb(26,58,120)"/></fill><content fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="left"><p>最主要便利</p></content></td>
+        <td><fill><fillColor color="rgb(26,58,120)"/></fill><content fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="left"><p>最值得拓展的方向</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>主业七步</p></content></td>
+        <td><content fontSize="14"><p>接单到交付的七步检查</p></content></td>
+        <td><content fontSize="14"><p>人工核对慢、易漏、时限压力</p></content></td>
+        <td><content fontSize="14"><p>固定口径，逐条带时限</p></content></td>
+        <td><content fontSize="14"><p>时限自动提醒与升级</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>查商品</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>选品、替代款、规格比对</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>反复搜索比对，易给错链接</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>一次给多个备选</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>与归属查询联动</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>查借用</p></content></td>
+        <td><content fontSize="14"><p>归属、能否直接供</p></content></td>
+        <td><content fontSize="14"><p>编码多，易误判能否供</p></content></td>
+        <td><content fontSize="14"><p>批量编码一次判定</p></content></td>
+        <td><content fontSize="14"><p>选定即知归属</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>查纸品</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>报价、军网价与控价</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>翻表慢，易越价格底线</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>报价有据，底线前置</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>批量报价单生成</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>库存区域</p></content></td>
+        <td><content fontSize="14"><p>加库存、设限售区域</p></content></td>
+        <td><content fontSize="14"><p>逐个手改慢且易错</p></content></td>
+        <td><content fontSize="14"><p>批量替代手工</p></content></td>
+        <td><content fontSize="14"><p>变更留痕与复核</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>查BI</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>看板截图与黄框标注</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>多张看板找自己那一行</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>一图定位本人与部门</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>定时内部推送</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>军网京东订单</p></content></td>
+        <td><content fontSize="14"><p>按单号、日期、服务商导出</p></content></td>
+        <td><content fontSize="14"><p>多入口切换翻找</p></content></td>
+        <td><content fontSize="14"><p>一个入口统一导出</p></content></td>
+        <td><content fontSize="14"><p>与七步交付联动</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>通用办公与内容</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>文档、表格、演示、推送</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>多格式重复搬运</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>一份内容多格式产出</p></content></td>
+        <td><fill><fillColor color="rgb(246,248,252)"/></fill><content fontSize="14"><p>模板库与自动归档</p></content></td>
+      </tr>
+      <tr height="40">
+        <td><content fontSize="14" bold="true" color="rgb(26,58,120)"><p>数据与研究</p></content></td>
+        <td><content fontSize="14"><p>分析归因、研究、证据比对</p></content></td>
+        <td><content fontSize="14"><p>人工核对易漏项</p></content></td>
+        <td><content fontSize="14"><p>齐缺清单与归因结论</p></content></td>
+        <td><content fontSize="14"><p>定期自动复盘</p></content></td>
+      </tr>
+    </table>
+
+    <shape type="text" topLeftX="80" topLeftY="502" width="800" height="26">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>上线时间、责任人与数据量：待补充</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这一页是索引，后面每一节都按同样五段展开，可以先看这张表选你关心的那一行。</p>
+      <p>排列顺序按业务发生顺序：先有主业七步，才有六个工具，最后是支撑性的办公与研究能力。</p>
+      <p>右边两列是给同事看的重点：现在最省事的地方，以及下一步还能往哪长。</p>
+    </content>
+  </note>
+</slide>

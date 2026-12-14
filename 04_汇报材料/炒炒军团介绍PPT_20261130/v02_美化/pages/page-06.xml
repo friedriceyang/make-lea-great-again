@@ -1,0 +1,88 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(244, 246, 248)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(0, 110, 105)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(15, 38, 52)" fontFamily="微软雅黑"><p>一条完整闭环：从找商机到做复盘，再回流下一轮</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="760" height="26">
+      <content textType="body" fontSize="15" color="rgb(110, 122, 130)" fontFamily="微软雅黑"><p>每个动作都带任务卡、证据等级、优先级和下一步，不靠一句感觉推进。</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="200" width="120" height="92" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(15, 38, 52)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p>01 炒面</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">找商机</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="216" topLeftY="200" width="120" height="92" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(15, 38, 52)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p>02 炒粉</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">摸客户</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="352" topLeftY="200" width="120" height="92" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(15, 38, 52)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p>03 炒饼</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">定打法</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="488" topLeftY="200" width="120" height="92" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(15, 38, 52)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p>04 炒蛋</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">保交付</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="624" topLeftY="200" width="120" height="92" presetHandlers="10">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="14" bold="true" color="rgb(15, 38, 52)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p>05 炒锅</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">管台账</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="760" topLeftY="200" width="120" height="92" presetHandlers="10">
+      <fill><fillColor color="rgb(15, 38, 52)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.4" fontFamily="微软雅黑">
+        <p>06 炒勺</p>
+        <p><span fontSize="12" color="rgb(221, 228, 232)">做复盘</span></p>
+      </content>
+    </shape>
+
+    <line startX="200" startY="246" endX="216" endY="246"><border color="rgb(0, 110, 105)" width="2"/><endArrow type="arrow"/></line>
+    <line startX="336" startY="246" endX="352" endY="246"><border color="rgb(0, 110, 105)" width="2"/><endArrow type="arrow"/></line>
+    <line startX="472" startY="246" endX="488" endY="246"><border color="rgb(0, 110, 105)" width="2"/><endArrow type="arrow"/></line>
+    <line startX="608" startY="246" endX="624" endY="246"><border color="rgb(0, 110, 105)" width="2"/><endArrow type="arrow"/></line>
+    <line startX="744" startY="246" endX="760" endY="246"><border color="rgb(0, 110, 105)" width="2"/><endArrow type="arrow"/></line>
+
+    <line startX="820" startY="292" endX="820" endY="360"><border color="rgb(221, 228, 232)" width="2"/></line>
+    <line startX="140" startY="360" endX="820" endY="360"><border color="rgb(221, 228, 232)" width="2"/></line>
+    <line startX="140" startY="360" endX="140" endY="292"><border color="rgb(221, 228, 232)" width="2"/><endArrow type="arrow"/></line>
+    <shape type="text" topLeftX="300" topLeftY="370" width="360" height="24">
+      <content textType="body" fontSize="13" color="rgb(74, 90, 102)" textAlign="center" fontFamily="微软雅黑"><p>复盘结论回流，指导下一轮优先跟进与培育</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="424" width="800" height="48" presetHandlers="10">
+      <fill><fillColor color="rgb(244, 246, 248)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="436" width="752" height="24">
+      <content textType="body" fontSize="13" color="rgb(19, 42, 59)" fontFamily="微软雅黑"><p>任务卡必填：任务 ID、客户/商机 ID、责任岗、目标、证据来源、状态、下一步、责任人、截止日期、风险、阻断原因、完成证据、复盘结论。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲内部流程机制。销售链路拆成六段：找商机、摸客户、定打法、保交付、管台账、做复盘，顺序对应六个岗位。</p>
+      <p>复盘不是终点：结论回流到下一轮，决定哪些客户优先跟、哪些长期培育。底部任务卡字段保证每一步都可追溯、可检查。</p>
+    </content>
+  </note>
+</slide>

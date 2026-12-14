@@ -1,0 +1,78 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="56" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="72" width="700" height="38">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>先用一份真实台账，看看军团面对的基本盘</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="130" width="190" height="86" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="24" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.3" fontFamily="微软雅黑">
+        <p>1251.88<span fontSize="13" color="rgb(74,90,110)"> 万元</span></p>
+        <p><span fontSize="12" color="rgb(74,90,110)">正向成交额</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="280" topLeftY="130" width="190" height="86" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="24" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.3" fontFamily="微软雅黑">
+        <p>2486<span fontSize="13" color="rgb(74,90,110)"> 笔</span></p>
+        <p><span fontSize="12" color="rgb(74,90,110)">正向成交笔数</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="480" topLeftY="130" width="190" height="86" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="24" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.3" fontFamily="微软雅黑">
+        <p>85<span fontSize="13" color="rgb(74,90,110)"> 户</span></p>
+        <p><span fontSize="12" color="rgb(74,90,110)">成交客户</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="680" topLeftY="130" width="190" height="86" presetHandlers="10">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+      <content textType="body" fontSize="24" bold="true" color="rgb(22,40,60)" textAlign="center" verticalAlign="middle" lineSpacing="multiple:1.3" fontFamily="微软雅黑">
+        <p>78.8<span fontSize="13" color="rgb(74,90,110)"> %</span></p>
+        <p><span fontSize="12" color="rgb(74,90,110)">复购客户占比</span></p>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="240" width="500" height="24">
+      <content textType="body" fontSize="15" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>二级品类成交额构成（万元）</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="282" width="90" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>链路</p></content></shape>
+    <shape type="rect" topLeftX="190" topLeftY="282" width="500" height="18"><fill><fillColor color="rgb(22,40,60)"/></fill></shape>
+    <shape type="text" topLeftX="700" topLeftY="282" width="120" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>1003.06</p></content></shape>
+
+    <shape type="text" topLeftX="80" topLeftY="312" width="90" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>资质授权</p></content></shape>
+    <shape type="rect" topLeftX="190" topLeftY="312" width="64" height="18"><fill><fillColor color="rgb(74,90,110)"/></fill></shape>
+    <shape type="text" topLeftX="264" topLeftY="312" width="120" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>129.05</p></content></shape>
+
+    <shape type="text" topLeftX="80" topLeftY="342" width="90" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>军需</p></content></shape>
+    <shape type="rect" topLeftX="190" topLeftY="342" width="27" height="18"><fill><fillColor color="rgb(180,120,45)"/></fill></shape>
+    <shape type="text" topLeftX="227" topLeftY="342" width="120" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>53.87</p></content></shape>
+
+    <shape type="text" topLeftX="80" topLeftY="372" width="90" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>办公</p></content></shape>
+    <shape type="rect" topLeftX="190" topLeftY="372" width="26" height="18"><fill><fillColor color="rgb(180,120,45)"/></fill></shape>
+    <shape type="text" topLeftX="226" topLeftY="372" width="120" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>52.90</p></content></shape>
+
+    <shape type="text" topLeftX="80" topLeftY="402" width="90" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>代运营</p></content></shape>
+    <shape type="rect" topLeftX="190" topLeftY="402" width="8" height="18"><fill><fillColor color="rgb(153,159,166)"/></fill></shape>
+    <shape type="text" topLeftX="208" topLeftY="402" width="120" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>9.37</p></content></shape>
+
+    <shape type="text" topLeftX="80" topLeftY="432" width="90" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>撮合</p></content></shape>
+    <shape type="rect" topLeftX="190" topLeftY="432" width="6" height="18"><fill><fillColor color="rgb(153,159,166)"/></fill></shape>
+    <shape type="text" topLeftX="206" topLeftY="432" width="120" height="18"><content textType="body" fontSize="12" color="rgb(31,34,38)" fontFamily="微软雅黑"><p>3.63</p></content></shape>
+
+    <shape type="text" topLeftX="80" topLeftY="470" width="800" height="18">
+      <content textType="caption" fontSize="11" color="rgb(153,159,166)" fontFamily="微软雅黑"><p>口径：销售员=杨帆，RDC 仅保留 2026-09-01 以来；正向（≥0）计入业绩，负向红冲单列。来源：FY26 筛选明细台账复算。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页用真实台账说明基本盘：FY26 正向成交 1251.88 万元、2486 笔、85 户，复购客户占比 78.8%。</p>
+      <p>品类上链路是基本盘，资质授权、军需、办公是另外几块值得关注的方向。这些数字只用于说明现状，不代表同比目标或对外承诺。</p>
+    </content>
+  </note>
+</slide>

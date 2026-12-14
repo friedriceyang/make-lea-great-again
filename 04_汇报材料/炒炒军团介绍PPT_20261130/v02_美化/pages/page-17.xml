@@ -1,0 +1,73 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(244, 246, 248)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="56" width="56" height="6">
+      <fill><fillColor color="rgb(0, 110, 105)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="72" width="800" height="38">
+      <content textType="title" fontSize="28" bold="true" color="rgb(15, 38, 52)" fontFamily="微软雅黑"><p>顺着这套体系，还能落地这些业务场景</p></content>
+    </shape>
+    <shape type="rect" topLeftX="80" topLeftY="120" width="800" height="34" presetHandlers="8">
+      <fill><fillColor color="rgb(244, 246, 248)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="126" width="760" height="24">
+      <content textType="body" fontSize="13" color="rgb(74, 90, 102)" fontFamily="微软雅黑"><p>规划方向 · 待验证：以下为基于现有岗位与台账能力设想的场景，需小范围试点、看真实反馈后再推广。</p></content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="176" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="15" bold="true" color="rgb(15, 38, 52)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(0, 110, 105)">01</span> 老客定期体检</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">按周期自动产出头部、沉默、复购预警名单，销售每周拿到待跟进清单。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="353" topLeftY="176" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="15" bold="true" color="rgb(15, 38, 52)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(0, 110, 105)">02</span> 标讯商机流水线</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">公开标讯 → 品类/资质初筛 → 匹配存量客户 → 入池待核验。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="626" topLeftY="176" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="15" bold="true" color="rgb(15, 38, 52)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(0, 110, 105)">03</span> 新客大单背调</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">自动汇总工商状态、历史成交、风险记录，形成客户背景卡。</span></p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="80" topLeftY="326" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="15" bold="true" color="rgb(15, 38, 52)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(0, 110, 105)">04</span> 品类连带推荐</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">按历史采购结构，提示可搭配的办公、资质授权等连带品类。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="353" topLeftY="326" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="15" bold="true" color="rgb(15, 38, 52)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(0, 110, 105)">05</span> 团队区域复制</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">把七岗流程与台账模板套用到其他销售或区域，统一口径。</span></p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="626" topLeftY="326" width="253" height="130" presetHandlers="12">
+      <fill><fillColor color="rgb(255, 255, 255)"/></fill>
+      <border color="rgb(221, 228, 232)" width="1"/>
+      <content textType="body" fontSize="15" bold="true" color="rgb(15, 38, 52)" textAlign="left" verticalAlign="top" lineSpacing="multiple:1.4" paddingLeft="18" paddingRight="18" paddingTop="18" fontFamily="微软雅黑">
+        <p><span color="rgb(0, 110, 105)">06</span> 异常风险预警</p>
+        <p><span fontSize="12" color="rgb(74, 90, 102)">红冲、同号、供货交付异常自动标红进台账，提前介入处理。</span></p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲可行的业务场景憧憬，六个方向：老客体检、标讯流水线、大单背调、连带推荐、团队复制、风险预警。</p>
+      <p>和前面的未来技术方向配套：场景是业务上能用在哪，技术方向是靠什么能力实现。所有场景都还没落地，先小范围试点，用真实数据和反馈说话，再决定要不要推广。</p>
+    </content>
+  </note>
+</slide>

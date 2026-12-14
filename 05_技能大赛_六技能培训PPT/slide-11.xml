@@ -1,0 +1,105 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="56" width="820" height="50">
+      <content textType="title" fontSize="34" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>别一次学六个，按天拆着练</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="106" width="800" height="34">
+      <content textType="body" fontSize="20" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>一天一个，第七天串成一条线，正好一周上手</p></content>
+    </shape>
+
+    <line startX="110" startY="270" endX="850" endY="270">
+      <border color="rgb(214,222,236)" width="3"/>
+    </line>
+
+    <shape type="ellipse" topLeftX="104" topLeftY="263" width="14" height="14">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="60" topLeftY="212" width="110" height="30">
+      <content textType="body" fontSize="19" color="rgb(230,126,34)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>第 1 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="55" topLeftY="290" width="120" height="60">
+      <content textType="body" fontSize="19" color="rgb(40,52,72)" textAlign="center" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>找货练手</p></content>
+    </shape>
+
+    <shape type="ellipse" topLeftX="224" topLeftY="263" width="14" height="14">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="180" topLeftY="212" width="110" height="30">
+      <content textType="body" fontSize="19" color="rgb(230,126,34)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>第 2 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="175" topLeftY="290" width="120" height="60">
+      <content textType="body" fontSize="19" color="rgb(40,52,72)" textAlign="center" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>查归属</p></content>
+    </shape>
+
+    <shape type="ellipse" topLeftX="344" topLeftY="263" width="14" height="14">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="300" topLeftY="212" width="110" height="30">
+      <content textType="body" fontSize="19" color="rgb(230,126,34)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>第 3 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="295" topLeftY="290" width="120" height="60">
+      <content textType="body" fontSize="19" color="rgb(40,52,72)" textAlign="center" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>跟一次报价</p></content>
+    </shape>
+
+    <shape type="ellipse" topLeftX="464" topLeftY="263" width="14" height="14">
+      <fill><fillColor color="rgb(200,96,20)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="420" topLeftY="212" width="110" height="30">
+      <content textType="body" fontSize="19" color="rgb(230,126,34)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>第 4 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="415" topLeftY="290" width="120" height="80">
+      <content textType="body" fontSize="19" color="rgb(200,96,20)" textAlign="center" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>只看不动</p></content>
+    </shape>
+
+    <shape type="ellipse" topLeftX="584" topLeftY="263" width="14" height="14">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="540" topLeftY="212" width="110" height="30">
+      <content textType="body" fontSize="19" color="rgb(230,126,34)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>第 5 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="535" topLeftY="290" width="120" height="60">
+      <content textType="body" fontSize="19" color="rgb(40,52,72)" textAlign="center" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>看板截图</p></content>
+    </shape>
+
+    <shape type="ellipse" topLeftX="704" topLeftY="263" width="14" height="14">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="660" topLeftY="212" width="110" height="30">
+      <content textType="body" fontSize="19" color="rgb(230,126,34)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>第 6 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="655" topLeftY="290" width="120" height="60">
+      <content textType="body" fontSize="19" color="rgb(40,52,72)" textAlign="center" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>导一次单</p></content>
+    </shape>
+
+    <shape type="ellipse" topLeftX="824" topLeftY="263" width="14" height="14">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="780" topLeftY="212" width="110" height="30">
+      <content textType="body" fontSize="19" color="rgb(230,126,34)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>第 7 天</p></content>
+    </shape>
+    <shape type="text" topLeftX="775" topLeftY="290" width="120" height="80">
+      <content textType="body" fontSize="19" color="rgb(40,52,72)" textAlign="center" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>串成完整流程</p></content>
+    </shape>
+
+    <line startX="80" startY="412" endX="880" endY="412">
+      <border color="rgb(222,228,238)" width="2"/>
+    </line>
+
+    <shape type="text" topLeftX="80" topLeftY="430" width="800" height="44">
+      <content textType="body" fontSize="24" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>四个只读技能随便练，两个橙色节点等授权</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="478" width="800" height="36">
+      <content textType="body" fontSize="19" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>第 4 天只看不练，第 7 天全程跟一遍，就是最好的入门</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>最后给一个可执行的安排：一天一个，不要贪多。</p>
+      <p>前三天在只读技能里练手感，第四天库存区域只看不动，等真正拿到授权再上手。</p>
+      <p>第七天跟着完整跑一遍，从客户询价到订单落地，这一遍走完，六个技能就算真的会了。</p>
+    </content>
+  </note>
+</slide>

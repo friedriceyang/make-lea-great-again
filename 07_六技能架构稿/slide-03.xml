@@ -1,0 +1,103 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="860" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>从 0 到 1：六个技能都走同一条造法</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="84" width="860" height="28">
+      <content textType="body" fontSize="15" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>先定判定，再定数据源，然后把规则写成硬校验</p></content>
+    </shape>
+
+    <!-- citation: [14] -->
+    <shape type="rect" topLeftX="80" topLeftY="128" width="288" height="268" presetHandlers="5">
+      <fill><fillColor color="rgb(246,248,252)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="146" width="240" height="26">
+      <content textType="body" fontSize="15" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>这份路径的口径</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="180" width="242" height="200">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.75" verticalAlign="top" fontFamily="微软雅黑"><p>依据现有功能配置与场景说明反向推演，不是建设档案。<br/><br/>上线时间、迭代轮次、负责人，材料未覆盖，标注待补充。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="420" topLeftY="128" width="34" height="34" presetHandlers="5">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="420" topLeftY="136" width="34" height="20">
+      <content textType="body" fontSize="14" color="rgb(255,255,255)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>1</p></content>
+    </shape>
+    <shape type="text" topLeftX="466" topLeftY="128" width="474" height="24">
+      <content textType="body" fontSize="16" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>需求拆解：把"帮我查一下"拆成判定动作</p></content>
+    </shape>
+    <shape type="text" topLeftX="466" topLeftY="156" width="474" height="26">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" fontFamily="微软雅黑"><p>每次都只回答三件事：找什么对象、判什么结论、交什么形式。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="420" topLeftY="202" width="34" height="34" presetHandlers="5">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="420" topLeftY="210" width="34" height="20">
+      <content textType="body" fontSize="14" color="rgb(255,255,255)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>2</p></content>
+    </shape>
+    <shape type="text" topLeftX="466" topLeftY="202" width="474" height="24">
+      <content textType="body" fontSize="16" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>数据源确定：一个判定只认一个权威源</p></content>
+    </shape>
+    <!-- citation: [7][8][9][11][12] -->
+    <shape type="text" topLeftX="466" topLeftY="230" width="474" height="26">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" fontFamily="微软雅黑"><p>商品库、归属库、军网价格体系表、BI 看板、订单后台，各管一段，不交叉。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="420" topLeftY="276" width="34" height="34" presetHandlers="5">
+      <fill><fillColor color="rgb(230,126,34)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="420" topLeftY="284" width="34" height="20">
+      <content textType="body" fontSize="14" color="rgb(255,255,255)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>3</p></content>
+    </shape>
+    <shape type="text" topLeftX="466" topLeftY="276" width="474" height="24">
+      <content textType="body" fontSize="16" color="rgb(180,90,20)" bold="true" fontFamily="微软雅黑"><p>规则设计：把口径写成硬校验，不写成建议</p></content>
+    </shape>
+    <!-- citation: [4][10][13] -->
+    <shape type="text" topLeftX="466" topLeftY="304" width="474" height="26">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" fontFamily="微软雅黑"><p>时限、控价档位、三要素前置校验，没满足就不出结论。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="420" topLeftY="350" width="34" height="34" presetHandlers="5">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="420" topLeftY="358" width="34" height="20">
+      <content textType="body" fontSize="14" color="rgb(255,255,255)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>4</p></content>
+    </shape>
+    <shape type="text" topLeftX="466" topLeftY="350" width="474" height="24">
+      <content textType="body" fontSize="16" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>工具配置：输入收到最窄，输出收到三种</p></content>
+    </shape>
+    <shape type="text" topLeftX="466" topLeftY="378" width="474" height="26">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" fontFamily="微软雅黑"><p>输入只留编码、关键词、日期三类；输出只有表格、纯文本、标注截图。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="420" topLeftY="424" width="34" height="34" presetHandlers="5">
+      <fill><fillColor color="rgb(26,58,120)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="420" topLeftY="432" width="34" height="20">
+      <content textType="body" fontSize="14" color="rgb(255,255,255)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>5</p></content>
+    </shape>
+    <shape type="text" topLeftX="466" topLeftY="424" width="474" height="24">
+      <content textType="body" fontSize="16" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>调试优化：先跑通真实单，再补失败分支</p></content>
+    </shape>
+    <shape type="text" topLeftX="466" topLeftY="452" width="474" height="26">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" fontFamily="微软雅黑"><p>查不到、命中多条、无权限，三种情况必须有明确出口，而不是沉默。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="424" width="288" height="90">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" lineSpacing="multiple:1.6" verticalAlign="top" fontFamily="微软雅黑"><p>这三条失败分支，决定了工具能不能被信任。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：右侧竖排五步阶梯，第 3 步用橙色标出，因为规则硬校验是六个技能的共同分水岭。</p>
+      <p>这一页要先声明口径：是按现有配置反向推演的，不是历史档案。</p>
+      <p>五步里最关键的是第 3 步，把口径写成硬校验，工具才敢替人下结论。</p>
+      <p>第 5 步的三种失败分支，是判断一个技能是否成熟的标志。</p>
+    </content>
+  </note>
+</slide>

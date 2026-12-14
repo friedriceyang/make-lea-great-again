@@ -1,0 +1,85 @@
+{
+  "total_xlsx": 13,
+  "parsed": 13,
+  "failed": [],
+  "files": [
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\商机档案\\商机台账_广东_20261127.xlsx",
+      "sheets": 2,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\商机台账_广东_20261127.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\商机档案\\商机核验表_广东T02_20261127.xlsx",
+      "sheets": 6,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\商机核验表_广东T02_20261127.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\客户研究\\20261130_杨炒粉主体核查\\A_主体主档核查台账.xlsx",
+      "sheets": 1,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\A_主体主档核查台账.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\数据台账\\20261127_杨炒锅实战\\01_子AgentA_商机提取\\商机台账_提取稿.xlsx",
+      "sheets": 1,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\商机台账_提取稿.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\数据台账\\20261127_杨炒锅实战\\02_子AgentB_客户档案\\客户档案_提取稿.xlsx",
+      "sheets": 3,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\客户档案_提取稿.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\数据台账\\20261127_杨炒锅实战\\03_子AgentC_质检\\数据质量与风险台账_检查稿.xlsx",
+      "sheets": 1,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\数据质量与风险台账_检查稿.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\数据台账\\20261127_杨炒锅实战\\04_主台账\\台账汇总_20261127.xlsx",
+      "sheets": 6,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\台账汇总_20261127.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\数据台账\\20261130_数据核验\\杨炒锅_数据台账核验_20261130.xlsx",
+      "sheets": 9,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\杨炒锅_数据台账核验_20261130.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\经营分析\\20261127_杨炒勺经营分析中枢建设\\A_经营指标字典\\A_指标字典_20261127.xlsx",
+      "sheets": 3,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\A_指标字典_20261127.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\经营分析\\20261127_杨炒勺经营分析中枢建设\\G_数据字段及数据结构设计\\G_字段级数据字典_20261127.xlsx",
+      "sheets": 10,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\G_字段级数据字典_20261127.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\经营分析\\P0_真实经营数据迁入\\H_真实订单导入模板.xlsx",
+      "sheets": 3,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\H_真实订单导入模板.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\经营分析\\V3.1_真实客户经营学习与精准销售策略训练战\\_原始数据\\客户交易数据_20260401_20260920.xlsx",
+      "sheets": 3,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\客户交易数据_20260401_20260920.xlsx.json"
+    },
+    {
+      "file": "H:/makeleagreatagain\\03_业务数据\\订单交付\\20261130_杨炒蛋履约风险专项\\杨炒蛋_订单交付履约风险台账_20261130.xlsx",
+      "sheets": 6,
+      "errors": [],
+      "json": "H:/makeleagreatagain/07_Phase2_WorkBuddy版/_xlsx_json\\杨炒蛋_订单交付履约风险台账_20261130.xlsx.json"
+    }
+  ]
+}

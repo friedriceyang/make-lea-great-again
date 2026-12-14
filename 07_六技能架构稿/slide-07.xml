@@ -1,0 +1,66 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="860" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>监控与订单组：被追问时，不给回忆，给依据</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="94" width="230" height="70">
+      <content textType="body" fontSize="17" color="rgb(92,128,184)" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑"><p>这个月<br/>进度到哪了</p></content>
+    </shape>
+    <shape type="text" topLeftX="330" topLeftY="94" width="610" height="28">
+      <content textType="body" fontSize="16" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>查BI：一张图指到重点</p></content>
+    </shape>
+    <!-- citation: [11] -->
+    <shape type="text" topLeftX="330" topLeftY="126" width="610" height="50">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>业务员看板看本人整行，事业部看板看所辖板块，黄框直接圈出来；截图带时间，报表最近更新时间一并写明。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="192" width="860" height="1">
+      <fill><fillColor color="rgb(232,236,244)"/></fill>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="208" width="230" height="70">
+      <content textType="body" fontSize="17" color="rgb(92,128,184)" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑"><p>这单下到哪了<br/>谁在办</p></content>
+    </shape>
+    <shape type="text" topLeftX="330" topLeftY="208" width="610" height="28">
+      <content textType="body" fontSize="16" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>军网京东订单：一个入口查原单</p></content>
+    </shape>
+    <!-- citation: [12] -->
+    <shape type="text" topLeftX="330" topLeftY="240" width="610" height="50">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>按订单号、下单日期或服务商三种查法，导出时标明来源平台与服务商账号，承办方是谁一目了然。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="306" width="860" height="1">
+      <fill><fillColor color="rgb(232,236,244)"/></fill>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="322" width="230" height="70">
+      <content textType="body" fontSize="17" color="rgb(200,96,20)" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑"><p>这些能不能<br/>直接发出去</p></content>
+    </shape>
+    <shape type="text" topLeftX="330" topLeftY="322" width="610" height="28">
+      <content textType="body" fontSize="16" color="rgb(180,90,20)" bold="true" fontFamily="微软雅黑"><p>两支的边界不一样</p></content>
+    </shape>
+    <!-- citation: [11][13] -->
+    <shape type="text" topLeftX="330" topLeftY="354" width="610" height="50">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>看板是内部只读，不外发、不据此改数据；订单导出可用于核对原单，但订单上的交期与价格仍按授权口径对外。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="424" width="860" height="76" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="438" width="812" height="52">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.7" verticalAlign="top" fontFamily="微软雅黑"><p>两者合起来是一问一答：图上说进度，单上说出处。被追问"为什么慢了"，能顺着原单回到具体环节，而不是靠回忆解释。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>配图建议：三行问答结构，左列问句右列答案，第三行用橙色标题提示这是边界问题。</p>
+      <p>这一页的形式是三问三答，问的都是日常真会被问到的三句。</p>
+      <p>第三问不是功能，是边界：看板不外发，订单对外仍受授权约束。</p>
+      <p>底部一句把两支的关系说透：一个给进度，一个给出处。</p>
+    </content>
+  </note>
+</slide>

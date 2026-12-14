@@ -1,0 +1,210 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="28" width="700" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" letterSpacing="0.5"><p>客户合作方案 ｜ B层 · 增长突破 ｜ 第1/4页 · 本页5户</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="50" width="848" height="38">
+    <content textType="body" fontSize="26" color="rgba(28,36,32,1)" textAlign="left" bold="true" wrap="false" letterSpacing="0.2"><p>B层首批5户：1户先核红冲，4户画像后验证</p></content>
+  </shape>
+  <line startX="56" startY="96" endX="904" endY="96">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+  <!-- citation: [3] -->
+  <shape type="text" topLeftX="56" topLeftY="106" width="460" height="24">
+    <content textType="body" fontSize="15" color="rgba(28,36,32,1)" textAlign="left" bold="true" wrap="false"><p>中创智信（武汉）科技有限公司</p></content>
+  </shape>
+  <shape type="text" topLeftX="520" topLeftY="108" width="124" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>B2317-BJA223</p></content>
+  </shape>
+  <shape type="text" topLeftX="644" topLeftY="108" width="78" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>B·P1</p></content>
+  </shape>
+  <shape type="text" topLeftX="726" topLeftY="108" width="178" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>48.93万·12笔·2月</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="131" width="310" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>G采通100%｜单品类·中频</p></content>
+  </shape>
+  <shape type="text" topLeftX="376" topLeftY="131" width="84" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>增长突破</p></content>
+  </shape>
+  <shape type="text" topLeftX="464" topLeftY="131" width="440" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>切入：高频订单关联配套品类</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="155" width="290" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>验证：使用场景与未满足需求</p></content>
+  </shape>
+  <shape type="text" topLeftX="356" topLeftY="155" width="246" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>动作：画像→候选→验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="608" topLeftY="155" width="172" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>2周画像·1月验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="788" topLeftY="155" width="116" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>可对外接触</p></content>
+  </shape>
+  <line startX="56" startY="176" endX="904" endY="176">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+  <!-- citation: [12] -->
+  <shape type="text" topLeftX="56" topLeftY="182" width="460" height="24">
+    <content textType="body" fontSize="15" color="rgba(28,36,32,1)" textAlign="left" bold="true" wrap="false"><p>陵水广纳达实业有限公司</p></content>
+  </shape>
+  <shape type="text" topLeftX="520" topLeftY="184" width="124" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>B0861-HID041</p></content>
+  </shape>
+  <shape type="text" topLeftX="644" topLeftY="184" width="78" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>B·P1</p></content>
+  </shape>
+  <shape type="text" topLeftX="726" topLeftY="184" width="178" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>19.24万·37笔·1月</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="207" width="310" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>G采通100%｜单品类·中频</p></content>
+  </shape>
+  <shape type="text" topLeftX="376" topLeftY="207" width="84" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>增长突破</p></content>
+  </shape>
+  <shape type="text" topLeftX="464" topLeftY="207" width="440" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>切入：高频订单关联配套品类</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="231" width="290" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>验证：使用场景与未满足需求</p></content>
+  </shape>
+  <shape type="text" topLeftX="356" topLeftY="231" width="246" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>动作：画像→候选→验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="608" topLeftY="231" width="172" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>2周画像·1月验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="788" topLeftY="231" width="116" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>可对外接触</p></content>
+  </shape>
+  <line startX="56" startY="252" endX="904" endY="252">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+  <!-- citation: [16] -->
+  <shape type="text" topLeftX="56" topLeftY="258" width="460" height="24">
+    <content textType="body" fontSize="15" color="rgba(28,36,32,1)" textAlign="left" bold="true" wrap="false"><p>博思创伟（黑龙江）商贸有限责任公司</p></content>
+  </shape>
+  <shape type="text" topLeftX="520" topLeftY="260" width="124" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>B3703-HLA462</p></content>
+  </shape>
+  <shape type="text" topLeftX="644" topLeftY="260" width="78" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>B·P1</p></content>
+  </shape>
+  <shape type="text" topLeftX="726" topLeftY="260" width="178" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>13.73万·82笔·4月</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="283" width="310" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>G采通100%｜单品类·高频</p></content>
+  </shape>
+  <shape type="text" topLeftX="376" topLeftY="283" width="84" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>增长突破</p></content>
+  </shape>
+  <shape type="text" topLeftX="464" topLeftY="283" width="440" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>切入：高频订单关联配套品类</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="307" width="290" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>验证：使用场景与未满足需求</p></content>
+  </shape>
+  <shape type="text" topLeftX="356" topLeftY="307" width="246" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>动作：画像→候选→验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="608" topLeftY="307" width="172" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>2周画像·1月验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="788" topLeftY="307" width="116" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>可对外接触</p></content>
+  </shape>
+  <line startX="56" startY="328" endX="904" endY="328">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+  <!-- citation: [17] -->
+  <shape type="text" topLeftX="56" topLeftY="334" width="460" height="24">
+    <content textType="body" fontSize="15" color="rgba(28,36,32,1)" textAlign="left" bold="true" wrap="false"><p>河南戎盛科技有限公司</p></content>
+  </shape>
+  <shape type="text" topLeftX="520" topLeftY="336" width="124" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>B2916-HAA425</p></content>
+  </shape>
+  <shape type="text" topLeftX="644" topLeftY="336" width="78" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>B·P1</p></content>
+  </shape>
+  <shape type="text" topLeftX="726" topLeftY="336" width="178" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>12.19万·11笔·4月</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="359" width="310" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>G采通92%｜跨品类·中频·红冲</p></content>
+  </shape>
+  <shape type="text" topLeftX="376" topLeftY="359" width="84" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>增长突破</p></content>
+  </shape>
+  <shape type="text" topLeftX="464" topLeftY="359" width="440" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>切入：高频订单关联配套品类</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="383" width="290" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>验证：使用场景与未满足需求</p></content>
+  </shape>
+  <shape type="text" topLeftX="356" topLeftY="383" width="246" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>动作：核实红冲→画像→验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="608" topLeftY="383" width="172" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>2周画像·1月验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="788" topLeftY="383" width="116" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>先内部复核</p></content>
+  </shape>
+  <line startX="56" startY="404" endX="904" endY="404">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+  <!-- citation: [18] -->
+  <shape type="text" topLeftX="56" topLeftY="410" width="460" height="24">
+    <content textType="body" fontSize="15" color="rgba(28,36,32,1)" textAlign="left" bold="true" wrap="false"><p>济南久恒光电科技有限公司</p></content>
+  </shape>
+  <shape type="text" topLeftX="520" topLeftY="412" width="124" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>B4260-SDA601</p></content>
+  </shape>
+  <shape type="text" topLeftX="644" topLeftY="412" width="78" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>B·P1</p></content>
+  </shape>
+  <shape type="text" topLeftX="726" topLeftY="412" width="178" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>10.75万·5笔·1月</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="435" width="310" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>G采通100%｜单品类·低频</p></content>
+  </shape>
+  <shape type="text" topLeftX="376" topLeftY="435" width="84" height="20">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" textAlign="left" bold="true" wrap="false"><p>增长突破</p></content>
+  </shape>
+  <shape type="text" topLeftX="464" topLeftY="435" width="440" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>切入：高频订单关联配套品类</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="459" width="290" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>验证：使用场景与未满足需求</p></content>
+  </shape>
+  <shape type="text" topLeftX="356" topLeftY="459" width="246" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>动作：画像→候选→验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="608" topLeftY="459" width="172" height="20">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" textAlign="left" wrap="false"><p>2周画像·1月验证</p></content>
+  </shape>
+  <shape type="text" topLeftX="788" topLeftY="459" width="116" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>可对外接触</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="494" width="700" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" textAlign="left" wrap="false"><p>来源：V3.1 客户画像库 / 精准销售策略库 / 客户经营作战清单（77户全量）｜业绩单位：万元｜全部为内部准备态，不对外承诺价格、折扣、交期与供货</p></content>
+  </shape>
+  <shape type="text" topLeftX="824" topLeftY="494" width="80" height="18">
+    <content textType="body" fontSize="12" color="rgba(99,106,113,1)" textAlign="right" wrap="false"><p>12 / 29</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<p>本页共5户B层客户，本组合计业绩104.84万元。</p>
+<p>这一层统一走「增长突破」：高频订单关联配套品类，需要确认的是使用场景与未满足需求。</p>
+<p>其中河南戎盛科技有限公司存在红冲或数据异常，原因未明前只做内部复核，不得对外联系或报价。</p>
+<p>时间安排按2周画像·1月验证执行，T+14 未拿到立项与时间窗的，转季度维护，不重复推送。</p>
+<p>客户编码与源表逐字一致，业绩、笔数、活跃月全部取自客户画像库，可在原表核对。</p>
+</content>
+</note>
+</slide>

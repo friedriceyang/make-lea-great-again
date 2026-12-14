@@ -1,0 +1,57 @@
+{
+  "references": [
+    {
+      "id": 1,
+      "fact": "1查商品按关键词、规格正则、价格区间在京东商品库选品，产出选品表 PNG 与可复制文本，价格取挂网价 memberPrice",
+      "sources": [{"source": "用户技能包 1查商品/SKILL.md", "locator": "技能说明与脚本 jd_select.py", "evidence": "按关键词/品牌/价格区间/规格在京东商品库(g3.tlwok.com)里找SKU、选品、找备选"}],
+      "kind": "direct",
+      "status": "已安装技能，实际调用过"
+    },
+    {
+      "id": 2,
+      "fact": "2查借用判定要同时满足方式=借用、发起人=本人、状态属于 0待点单/40待上架/50已提交/60已出编码 三条，输出PNG+TXT+加库存清单+归属明细四件套",
+      "sources": [{"source": "用户技能包 2查借用/SKILL.md", "locator": "判定一节与输出一节", "evidence": "一条记录要同时满足下面三条才算「本人有借用」：type == 2、siSalesPersonName == my_name、status 属于有效态 0/40/50/60"}],
+      "kind": "direct",
+      "status": "已安装技能，实际调用过"
+    },
+    {
+      "id": 3,
+      "fact": "3查纸品以天章纸品军网价格体系表为准，控价是报价底线，控价为斜杠/待定/限价过低不可对外报，每次必出纯文本加一键复制网页",
+      "sources": [{"source": "用户技能包 3查纸品/SKILL.md 与用户偏好记录", "locator": "报价口径", "evidence": "天章纸品报价用3查纸品技能，军网价格体系表价格为准，输出纯文本采购信息"}],
+      "kind": "direct",
+      "status": "已安装技能"
+    },
+    {
+      "id": 4,
+      "fact": "库存区域是六个技能里唯一的写操作，一店一浏览器沙盒，每批不超过20个SKU，下柜商品跳过不改，登录验证码由用户本人完成，提交后必须回读核验",
+      "sources": [{"source": "用户技能包 库存区域/SKILL.md", "locator": "操作约束", "evidence": "按指定店铺对SKU批量加库存、限制售卖区域"}],
+      "kind": "direct",
+      "status": "已安装技能，尚未实际执行"
+    },
+    {
+      "id": 5,
+      "fact": "4查BI跑 bi_dashboards.py 取 SPL05 业务员看板与 SA00 销售事业部当月看板，自动黄框标注，交付标注版 PNG，BI 为内部只读截图不外发",
+      "sources": [{"source": "用户偏好记录 mem://preference/p1_AQtn-WeoYes", "locator": "每日汇报固定接入4查bi", "evidence": "跑 bi_dashboards.py 取 SPL05 业务员看板 + SA00 销售事业部当月看板（自动黄框标注）"}],
+      "kind": "direct",
+      "status": "已安装技能"
+    },
+    {
+      "id": 6,
+      "fact": "军网京东订单技能从 G采通后台查询导出订单，合并 JW 军网销售订单与 JD 京东平台订单两个来源并提取服务商账号",
+      "sources": [{"source": "用户技能包 军网京东订单/SKILL.md", "locator": "技能说明", "evidence": "合并 JW 军网销售订单与 JD 京东平台订单两个来源并提取服务商账号"}],
+      "kind": "direct",
+      "status": "已安装技能"
+    },
+    {
+      "id": 7,
+      "fact": "订单数据快照中军网2150单、2457.56万元占53.7%无商品明细，无法做SKU级核对；promise_days承诺交期100%为空，准时率无法计算",
+      "sources": [{"source": "D:\\makeleagreatagain\\03_业务数据\\订单交付\\20261130_杨炒蛋履约风险专项\\订单交付履约风险专项报告_杨炒蛋_20261130.md", "locator": "阻断级风险章节", "evidence": "军网 2150 单 24,575,590.20 元（占 53.7%）无商品明细；promise_days 100% 为空"}],
+      "kind": "direct",
+      "status": "内部数据快照 2026-11-28，字段 evidence_level 待核实"
+    }
+  ],
+  "gaps": [
+    "六个技能各自的平均耗时、节省工时等效率数字没有实测口径，本稿不做量化承诺",
+    "技能大赛的评分维度与赛制未提供，本稿按新手培训场景组织"
+  ]
+}

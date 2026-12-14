@@ -1,0 +1,63 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(244, 246, 248)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(0, 110, 105)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(15, 38, 52)" fontFamily="微软雅黑"><p>按品类看：哪些是基本盘，哪些还有拓展空间</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="800" height="26">
+      <content textType="body" fontSize="15" color="rgb(110, 122, 130)" fontFamily="微软雅黑"><p>左列为台账现状；右列为基于现状的拓展方向，需结合后续标讯与授权再验证。</p></content>
+    </shape>
+
+    <table topLeftX="80" topLeftY="160" width="800" height="300">
+      <colgroup>
+        <col width="130"/>
+        <col width="230"/>
+        <col width="440"/>
+      </colgroup>
+      <tr height="32">
+        <td><fill><fillColor color="rgb(15, 38, 52)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(255,255,255)" textAlign="center" fontFamily="微软雅黑"><p>品类</p></content></td>
+        <td><fill><fillColor color="rgb(15, 38, 52)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(255,255,255)" textAlign="center" fontFamily="微软雅黑"><p>FY26 现状（台账）</p></content></td>
+        <td><fill><fillColor color="rgb(15, 38, 52)"/></fill><content textType="body" fontSize="12" bold="true" color="rgb(255,255,255)" textAlign="center" fontFamily="微软雅黑"><p>可拓展方向（待验证）</p></content></td>
+      </tr>
+      <tr height="44">
+        <td><content textType="body" fontSize="13" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>链路</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>1003.06 万 / 2024 笔 / 56 户</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>基本盘：稳住头部复购客户，巩固存量合作</p></content></td>
+      </tr>
+      <tr height="44">
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="13" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>资质授权</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>129.05 万 / 22 笔 / 4 户</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>高价值定向机会：盯同类资质需求的公开标讯</p></content></td>
+      </tr>
+      <tr height="44">
+        <td><content textType="body" fontSize="13" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>军需</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>53.87 万 / 42 笔 / 8 户</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>窄众高价值：定向匹配相关采购单位与项目</p></content></td>
+      </tr>
+      <tr height="44">
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="13" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>办公</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>52.90 万 / 343 笔 / 42 户</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>高频耗材：随主品类做交叉补量与连带推荐</p></content></td>
+      </tr>
+      <tr height="44">
+        <td><content textType="body" fontSize="13" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>代运营</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>9.37 万 / 46 笔 / 23 户</p></content></td>
+        <td><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>配套服务：随主订单附带推荐，观察接受度</p></content></td>
+      </tr>
+      <tr height="44">
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="13" bold="true" color="rgb(15, 38, 52)" textAlign="center" fontFamily="微软雅黑"><p>撮合</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>3.63 万 / 9 笔 / 2 户</p></content></td>
+        <td><fill><fillColor color="rgb(244, 246, 248)"/></fill><content textType="body" fontSize="12" color="rgb(19, 42, 59)" textAlign="left" fontFamily="微软雅黑"><p>长尾零散：低成本跟进观察，暂不投入重资源</p></content></td>
+      </tr>
+    </table>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页把六个品类摊开：左边是台账里的真实现状，右边是我们判断可以拓展的方向。</p>
+      <p>特别提醒：右列是方向判断，不是已经落地的结论；每个方向能不能做，还要看后续公开标讯、客户授权和实际匹配度。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,2354 @@
+<presentation id="OP5rsOlQ7lKIiIdkVrRcfuZlnqg" xmlns="https://www.larkoffice.com/sml/2.0" width="960" height="540">
+  <title>炒炒军团：AI 多岗销售作战小队</title>
+  <theme>
+    <textStyles>
+      <headline fontColor="rgba(31, 35, 41, 1)"/>
+      <sub-headline fontColor="rgba(31, 35, 41, 1)"/>
+      <body fontColor="rgba(31, 35, 41, 1)"/>
+      <caption fontColor="rgba(155, 158, 162, 1)" fontSize="14"/>
+    </textStyles>
+  </theme>
+  <slide id="pZZ">
+    <style>
+      <fill id="fZZ">
+        <fillColor color="rgba(15, 38, 52, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="360" height="20" topLeftX="80" topLeftY="40" type="text" id="bjI">
+        <content textType="caption" fontSize="12" fontFamily="Microsoft YaHei" color="rgba(45, 212, 191, 1)" bold="true" letterSpacing="1">
+          <p>MULTI-AGENT SYSTEM</p>
+        </content>
+      </shape>
+      <shape width="180" height="20" topLeftX="700" topLeftY="40" type="text" id="bjE">
+        <content textType="caption" fontSize="12" fontFamily="Microsoft YaHei" color="rgba(120, 136, 146, 1)" textAlign="right">
+          <p>01 / 体系定位</p>
+        </content>
+      </shape>
+      <shape width="56" height="6" topLeftX="80" topLeftY="150" presetHandlers="0" type="rect" id="bjK">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="520" height="70" topLeftX="80" topLeftY="178" type="text" id="bjH">
+        <content textType="title" fontSize="44" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+          <p>炒炒军团</p>
+        </content>
+      </shape>
+      <shape width="520" height="44" topLeftX="80" topLeftY="262" type="text" id="bfa">
+        <content textType="headline" fontSize="24" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+          <p>AI 多岗销售作战小队</p>
+        </content>
+      </shape>
+      <shape width="480" height="60" topLeftX="80" topLeftY="330" type="text" id="bjz">
+        <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(150, 164, 172, 1)">
+          <p>把个人销售经验，沉淀成一套可复用、可调度、可复盘的作战体系。</p>
+        </content>
+      </shape>
+      <shape width="300" height="24" topLeftX="80" topLeftY="470" type="text" id="bjy">
+        <content textType="caption" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(120, 136, 146, 1)">
+          <p>2026-11 · 内部体系介绍</p>
+        </content>
+      </shape>
+      <shape width="96" height="96" topLeftX="676" topLeftY="120" type="ellipse" id="bfv">
+        <fill>
+          <fillColor color="rgba(19, 42, 59, 1)"/>
+        </fill>
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+          <p>00 统帅</p>
+        </content>
+      </shape>
+      <line id="bjG" startX="724" startY="216" endX="724" endY="270.0092584655631">
+        <border color="rgba(255, 255, 255, 0.16)"/>
+      </line>
+      <shape width="100" height="64" topLeftX="560" topLeftY="290" presetHandlers="10" type="round-rect" id="bjM">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 0.07)"/>
+        </fill>
+        <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+          <p>01 炒面</p>
+        </content>
+      </shape>
+      <shape width="100" height="64" topLeftX="672" topLeftY="290" presetHandlers="10" type="round-rect" id="bjr">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 0.07)"/>
+        </fill>
+        <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+          <p>02 炒粉</p>
+        </content>
+      </shape>
+      <shape width="100" height="64" topLeftX="784" topLeftY="290" presetHandlers="10" type="round-rect" id="bjw">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 0.07)"/>
+        </fill>
+        <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+          <p>03 炒饼</p>
+        </content>
+      </shape>
+      <shape width="100" height="64" topLeftX="560" topLeftY="378" presetHandlers="10" type="round-rect" id="bju">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 0.07)"/>
+        </fill>
+        <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+          <p>04 炒蛋</p>
+        </content>
+      </shape>
+      <shape width="100" height="64" topLeftX="672" topLeftY="378" presetHandlers="10" type="round-rect" id="bjn">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 0.07)"/>
+        </fill>
+        <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+          <p>05 炒锅</p>
+        </content>
+      </shape>
+      <shape width="100" height="64" topLeftX="784" topLeftY="378" presetHandlers="10" type="round-rect" id="bjb">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 0.07)"/>
+        </fill>
+        <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+          <p>06 炒勺</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bvm">
+      <content>
+        <p>这是炒炒军团的介绍页。军团是一支由 AI 承担不同销售岗位角色的多岗作战小队，目标是把过去依赖个人经验的销售动作，变成一套可复用、可调度、可复盘的体系。</p>
+        <p>今天从建立过程、内部机制、可拓展业务、实际作用和未来方向五个部分向大家汇报。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZE">
+    <style>
+      <fill id="fZE">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bWT">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bWR">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>传统销售里，常遇到这四个卡点</p>
+        </content>
+      </shape>
+      <shape width="760" height="26" topLeftX="80" topLeftY="122" type="text" id="bWS">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>不是不努力，而是经验、节奏和数据没有被系统地攒下来、用起来。</p>
+        </content>
+      </shape>
+      <shape width="380" height="140" topLeftX="80" topLeftY="172" presetHandlers="12" type="rect" id="bWs">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="60" height="24" topLeftX="104" topLeftY="192" type="text" id="bWA">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>01</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="104" topLeftY="220" type="text" id="bWF">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>经验在个人脑子里</p>
+        </content>
+      </shape>
+      <shape width="332" height="48" topLeftX="104" topLeftY="252" type="text" id="bWd">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>客户喜好、历史报价、跟进节奏都靠记忆，人一走，经验就散了。</p>
+        </content>
+      </shape>
+      <shape width="380" height="140" topLeftX="500" topLeftY="172" presetHandlers="12" type="rect" id="bWY">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="60" height="24" topLeftX="524" topLeftY="192" type="text" id="bWB">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>02</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="524" topLeftY="220" type="text" id="bWc">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>跟进靠记忆和手感</p>
+        </content>
+      </shape>
+      <shape width="332" height="48" topLeftX="524" topLeftY="252" type="text" id="bWl">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>客户多、线索散，容易漏跟迟跟，谁先谁后常常凭主观判断。</p>
+        </content>
+      </shape>
+      <shape width="380" height="140" topLeftX="80" topLeftY="336" presetHandlers="12" type="rect" id="bWo">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="60" height="24" topLeftX="104" topLeftY="356" type="text" id="bWt">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>03</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="104" topLeftY="384" type="text" id="bWi">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>数据分散在多个后台</p>
+        </content>
+      </shape>
+      <shape width="332" height="48" topLeftX="104" topLeftY="416" type="text" id="bWq">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>客户、订单、商品、标讯各看一处，缺一张能对得上的统一台账。</p>
+        </content>
+      </shape>
+      <shape width="380" height="140" topLeftX="500" topLeftY="336" presetHandlers="12" type="rect" id="bWV">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="60" height="24" topLeftX="524" topLeftY="356" type="text" id="bWg">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>04</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="524" topLeftY="384" type="text" id="bWe">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>复盘慢、凭感觉</p>
+        </content>
+      </shape>
+      <shape width="332" height="48" topLeftX="524" topLeftY="416" type="text" id="bWL">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>事后才翻账，问题和机会难以及时识别，经验也难复制到下一次。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bvG">
+      <content>
+        <p>这一页讲背景：我们不是否定销售个人的努力，而是指出传统方式里四个结构性卡点——经验留不住、跟进靠记忆、数据不统一、复盘滞后。</p>
+        <p>炒炒军团要解决的，正是把这四件事从个人手感变成有规则、有台账、可复盘的流程。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZP">
+    <style>
+      <fill id="fZP">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bWW">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bWJ">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>一支 AI 多岗销售作战小队：一个统帅，六个岗位</p>
+        </content>
+      </shape>
+      <shape width="760" height="26" topLeftX="80" topLeftY="122" type="text" id="bWX">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>统帅只负责统筹、拆分、调度与审核；六个岗位各管一段，动作全部回到台账与复盘。</p>
+        </content>
+      </shape>
+      <shape width="200" height="72" topLeftX="380" topLeftY="168" presetHandlers="12" type="round-rect" id="bWO">
+        <fill>
+          <fillColor color="rgba(15, 38, 52, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:1.3">
+          <p>00 杨炒饭 · 指挥官</p>
+          <p><span color="rgba(221, 228, 232, 1)" fontSize="12">统筹 · 拆分 · 调度 · 审核</span></p>
+        </content>
+      </shape>
+      <line id="bWp" startX="480" startY="240" endX="480" endY="278.0131556174964">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <line id="bWC" startX="140" startY="278" endX="860.0006944441096" endY="278">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <line id="bWx" startX="140" startY="278" endX="140" endY="300.0227155455452">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <line id="bWZ" startX="284.00000000000006" startY="278" endX="284.00000000000006" endY="300.0227155455452">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <line id="bWm" startX="428" startY="278" endX="428" endY="300.0227155455452">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <line id="bWj" startX="572" startY="278" endX="572" endY="300.0227155455452">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <line id="bWU" startX="716" startY="278" endX="716" endY="300.0227155455452">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <line id="bWQ" startX="859.9999999999999" startY="278" endX="859.9999999999999" endY="300.0227155455452">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <shape width="120" height="96" topLeftX="80" topLeftY="300" presetHandlers="12" type="round-rect" id="bWh">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.35">
+          <p>01 炒面</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">商机获客</span></p>
+          <p><span color="rgba(110, 122, 130, 1)" fontSize="11">把商机找出来</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="96" topLeftX="224" topLeftY="300" presetHandlers="12" type="round-rect" id="bWv">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.35">
+          <p>02 炒粉</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">客户研究</span></p>
+          <p><span color="rgba(110, 122, 130, 1)" fontSize="11">把客户摸清楚</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="96" topLeftX="368" topLeftY="300" presetHandlers="12" type="round-rect" id="bWf">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.35">
+          <p>03 炒饼</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">销售策略</span></p>
+          <p><span color="rgba(110, 122, 130, 1)" fontSize="11">把打法制定好</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="96" topLeftX="512" topLeftY="300" presetHandlers="12" type="round-rect" id="bWD">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.35">
+          <p>04 炒蛋</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">订单交付</span></p>
+          <p><span color="rgba(110, 122, 130, 1)" fontSize="11">把订单接住</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="96" topLeftX="656" topLeftY="300" presetHandlers="12" type="round-rect" id="bWP">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.35">
+          <p>05 炒锅</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">数据台账</span></p>
+          <p><span color="rgba(110, 122, 130, 1)" fontSize="11">把数据管好</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="96" topLeftX="800" topLeftY="300" presetHandlers="12" type="round-rect" id="bWN">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.35">
+          <p>06 炒勺</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">经营复盘</span></p>
+          <p><span color="rgba(110, 122, 130, 1)" fontSize="11">把经验沉淀</span></p>
+        </content>
+      </shape>
+      <shape width="800" height="30" topLeftX="80" topLeftY="430" type="text" id="bWk">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)" textAlign="center">
+          <p>岗位不是挂名标签，而是对应一套有输入、有产出、有证据留痕的工作规则。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bvd">
+      <content>
+        <p>这一页是军团的组织结构。00 杨炒饭是指挥官，只做统筹、拆分、调度、审核和最终决策，不包办下面六个岗位的专业工作。</p>
+        <p>下面六个岗位从左到右，对应销售链路的前后段：找商机、摸客户、定打法、保交付、管台账、做复盘。每个岗位都有明确的一句话职责。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZK">
+    <style>
+      <fill id="fZK">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bCa">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bCC">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>七个岗位，各管一段：职责与产出对照</p>
+        </content>
+      </shape>
+      <shape width="760" height="26" topLeftX="80" topLeftY="122" type="text" id="bCZ">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>每个岗位都有明确的输入、动作和交付物，避免职责交叉、互相甩锅。</p>
+        </content>
+      </shape>
+      <table id="bWK" width="800" height="312" topLeftX="80" topLeftY="162">
+        <colgroup>
+          <col span="2" width="150"/>
+          <col span="1" width="280"/>
+          <col span="1" width="220"/>
+        </colgroup>
+        <tr height="32">
+          <td id="bCv">
+            <fill>
+              <fillColor color="rgba(15, 38, 52, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>岗位</p>
+            </content>
+          </td>
+          <td id="bCU">
+            <fill>
+              <fillColor color="rgba(15, 38, 52, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>花名</p>
+            </content>
+          </td>
+          <td id="bCh">
+            <fill>
+              <fillColor color="rgba(15, 38, 52, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>核心职责</p>
+            </content>
+          </td>
+          <td id="bWz">
+            <fill>
+              <fillColor color="rgba(15, 38, 52, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>主要产出</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="40">
+          <td id="bWr">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>00 指挥官</p>
+            </content>
+          </td>
+          <td id="bCk">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+              <p>杨炒饭</p>
+            </content>
+          </td>
+          <td id="bCD">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>拆分任务、调度岗位、审核结论、最终决策</p>
+            </content>
+          </td>
+          <td id="bCN">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>任务卡、调度记录、闭环结论</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="40">
+          <td id="bWG">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>01 商机获客</p>
+            </content>
+          </td>
+          <td id="bWn">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+              <p>杨炒面</p>
+            </content>
+          </td>
+          <td id="bCp">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>扫标讯、询价与采购意向，整理线索并评级</p>
+            </content>
+          </td>
+          <td id="bCJ">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>商机清单、A/B/C 级评级</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="40">
+          <td id="bCO">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>02 客户研究</p>
+            </content>
+          </td>
+          <td id="bWI">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+              <p>杨炒粉</p>
+            </content>
+          </td>
+          <td id="bWH">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>研究单位背景、采购历史，判断需求与客户价值</p>
+            </content>
+          </td>
+          <td id="bWy">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>客户画像、价值分层</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="40">
+          <td id="bCm">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>03 销售策略</p>
+            </content>
+          </td>
+          <td id="bCx">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+              <p>杨炒饼</p>
+            </content>
+          </td>
+          <td id="bCT">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>判断需求匹配，设计切入路径、跟进节奏与话术</p>
+            </content>
+          </td>
+          <td id="bWE">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>开发策略、跟进计划</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="40">
+          <td id="bWw">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>04 订单交付</p>
+            </content>
+          </td>
+          <td id="bCj">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+              <p>杨炒蛋</p>
+            </content>
+          </td>
+          <td id="bCQ">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>核 SKU、查库存供货、估交期、识别交付风险</p>
+            </content>
+          </td>
+          <td id="bCq">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>订单核验、交付风险清单</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="40">
+          <td id="bWM">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>05 数据台账</p>
+            </content>
+          </td>
+          <td id="bWb">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+              <p>杨炒锅</p>
+            </content>
+          </td>
+          <td id="bCf">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>维护客户、订单、线索台账，留痕并核验口径</p>
+            </content>
+          </td>
+          <td id="bCP">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>统一台账、数据快照</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="40">
+          <td id="bCc">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>06 经营复盘</p>
+            </content>
+          </td>
+          <td id="bWu">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+              <p>杨炒勺</p>
+            </content>
+          </td>
+          <td id="bCX">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>分阶段复盘，沉淀经验，识别问题与进化方向</p>
+            </content>
+          </td>
+          <td id="bCW">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>复盘报告、规则沉淀</p>
+            </content>
+          </td>
+        </tr>
+      </table>
+    </data>
+    <note id="bkI">
+      <content>
+        <p>这张表把七个岗位摊开给大家看：岗位、花名、核心职责、主要产出一一对应。</p>
+        <p>重点是最后一列产出——每个岗位都必须留下可检查的东西，不能只给一句口头判断。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZN">
+    <style>
+      <fill id="fZN">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bCt">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bCi">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>军团是一轮一轮迭代出来的，不是一步到位</p>
+        </content>
+      </shape>
+      <shape width="760" height="26" topLeftX="80" topLeftY="122" type="text" id="bCM">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>先把真实数据接进来，再建中台、分岗位、跑闭环，每一轮都有真实台账支撑。</p>
+        </content>
+      </shape>
+      <shape width="760" height="24" topLeftX="80" topLeftY="160" type="text" id="bCr">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>第一阶段 · 把真实数据接进来（V2.x）</p>
+        </content>
+      </shape>
+      <shape width="190" height="84" topLeftX="80" topLeftY="190" presetHandlers="10" type="round-rect" id="bCB">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(0, 110, 105, 1)">V2.0</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">真实数据迁入</span></p>
+        </content>
+      </shape>
+      <shape width="190" height="84" topLeftX="280" topLeftY="190" presetHandlers="10" type="round-rect" id="bCG">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(0, 110, 105, 1)">V2.1</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">单源订单接入</span></p>
+        </content>
+      </shape>
+      <shape width="190" height="84" topLeftX="480" topLeftY="190" presetHandlers="10" type="round-rect" id="bCu">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(0, 110, 105, 1)">V2.2</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">经营诊断</span></p>
+        </content>
+      </shape>
+      <shape width="190" height="84" topLeftX="680" topLeftY="190" presetHandlers="10" type="round-rect" id="bCn">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(0, 110, 105, 1)">V2.3</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">执行闭环</span></p>
+        </content>
+      </shape>
+      <shape width="760" height="24" topLeftX="80" topLeftY="300" type="text" id="bCA">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>第二阶段 · 建中台、分岗位、跑闭环（V3.x）</p>
+        </content>
+      </shape>
+      <shape width="124" height="100" topLeftX="80" topLeftY="330" presetHandlers="10" type="round-rect" id="bCI">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(0, 110, 105, 1)">V3.1</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">数据底座</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">与七岗分析</span></p>
+        </content>
+      </shape>
+      <shape width="124" height="100" topLeftX="216" topLeftY="330" presetHandlers="10" type="round-rect" id="bCK">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(0, 110, 105, 1)">V3.3</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">统一数据</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">同步机制</span></p>
+        </content>
+      </shape>
+      <shape width="124" height="100" topLeftX="352" topLeftY="330" presetHandlers="10" type="round-rect" id="bCH">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(0, 110, 105, 1)">V3.5</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">商品分类</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">与增长洞察</span></p>
+        </content>
+      </shape>
+      <shape width="124" height="100" topLeftX="488" topLeftY="330" presetHandlers="10" type="round-rect" id="bCe">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(0, 110, 105, 1)">V3.6</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">机会转化</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">候选清单</span></p>
+        </content>
+      </shape>
+      <shape width="124" height="100" topLeftX="624" topLeftY="330" presetHandlers="10" type="round-rect" id="bCL">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(0, 110, 105, 1)">V3.7</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">财年订单</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="11">客户画像</span></p>
+        </content>
+      </shape>
+      <shape width="124" height="100" topLeftX="760" topLeftY="330" presetHandlers="10" type="round-rect" id="bCE">
+        <fill>
+          <fillColor color="rgba(15, 38, 52, 1)"/>
+        </fill>
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p><span color="rgba(45, 212, 191, 1)">V3.7A</span></p>
+          <p><span color="rgba(221, 228, 232, 1)" fontSize="11">指挥舱</span></p>
+          <p><span color="rgba(221, 228, 232, 1)" fontSize="11">可视化升级</span></p>
+        </content>
+      </shape>
+      <shape width="800" height="24" topLeftX="80" topLeftY="452" type="text" id="bCz">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)" textAlign="center">
+          <p>中间还穿插了客户重排、派单复核、策略校准等迭代，方向始终是同一套：数据先行，规则落地，复盘回填。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bkK">
+      <content>
+        <p>这一页讲建立过程。军团不是一开始就成型的，V2 阶段先把真实订单和客户数据接进来、做诊断；V3 阶段逐步建数据底座、分岗位、搭中台、跑闭环，最后到指挥舱可视化。</p>
+        <p>要强调的是节奏：每一轮都先读真实数据再定规则，没有先搭一个空架子再找数据填。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZQ">
+    <style>
+      <fill id="fZQ">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bUj">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bUU">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>一条完整闭环：从找商机到做复盘，再回流下一轮</p>
+        </content>
+      </shape>
+      <shape width="760" height="26" topLeftX="80" topLeftY="122" type="text" id="bUP">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>每个动作都带任务卡、证据等级、优先级和下一步，不靠一句感觉推进。</p>
+        </content>
+      </shape>
+      <shape width="120" height="92" topLeftX="80" topLeftY="200" presetHandlers="10" type="round-rect" id="bUN">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p>01 炒面</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">找商机</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="92" topLeftX="216" topLeftY="200" presetHandlers="10" type="round-rect" id="bUc">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p>02 炒粉</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">摸客户</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="92" topLeftX="352" topLeftY="200" presetHandlers="10" type="round-rect" id="bUf">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p>03 炒饼</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">定打法</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="92" topLeftX="488" topLeftY="200" presetHandlers="10" type="round-rect" id="bUD">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p>04 炒蛋</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">保交付</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="92" topLeftX="624" topLeftY="200" presetHandlers="10" type="round-rect" id="bUX">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p>05 炒锅</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">管台账</span></p>
+        </content>
+      </shape>
+      <shape width="120" height="92" topLeftX="760" topLeftY="200" presetHandlers="10" type="round-rect" id="bUO">
+        <fill>
+          <fillColor color="rgba(15, 38, 52, 1)"/>
+        </fill>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:1.4">
+          <p>06 炒勺</p>
+          <p><span color="rgba(221, 228, 232, 1)" fontSize="12">做复盘</span></p>
+        </content>
+      </shape>
+      <line id="bUF" startX="200" startY="246" endX="216.0312195418814" endY="246">
+        <border color="rgba(0, 110, 105, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <line id="bUW" startX="336" startY="246" endX="352.0312195418814" endY="246">
+        <border color="rgba(0, 110, 105, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <line id="bUJ" startX="472" startY="246" endX="488.0312195418814" endY="246">
+        <border color="rgba(0, 110, 105, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <line id="bUx" startX="608" startY="246" endX="624.0312195418813" endY="246">
+        <border color="rgba(0, 110, 105, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <line id="bUZ" startX="744" startY="246" endX="760.0312195418813" endY="246">
+        <border color="rgba(0, 110, 105, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <line id="bUT" startX="820" startY="292" endX="820" endY="360.0073525436772">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <line id="bUR" startX="140" startY="360" endX="820.0007352937201" endY="360">
+        <border color="rgba(221, 228, 232, 1)"/>
+      </line>
+      <line id="bUC" startX="140" startY="360" endX="140" endY="291.9926474563228">
+        <border color="rgba(221, 228, 232, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <shape width="360" height="24" topLeftX="300" topLeftY="370" type="text" id="bUQ">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)" textAlign="center">
+          <p>复盘结论回流，指导下一轮优先跟进与培育</p>
+        </content>
+      </shape>
+      <shape width="800" height="48" topLeftX="80" topLeftY="424" presetHandlers="10" type="rect" id="bUh">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="752" height="24" topLeftX="104" topLeftY="436" type="text" id="bUq">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>任务卡必填：任务 ID、客户/商机 ID、责任岗、目标、证据来源、状态、下一步、责任人、截止日期、风险、阻断原因、完成证据、复盘结论。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bpD">
+      <content>
+        <p>这一页讲内部流程机制。销售链路拆成六段：找商机、摸客户、定打法、保交付、管台账、做复盘，顺序对应六个岗位。</p>
+        <p>复盘不是终点：结论回流到下一轮，决定哪些客户优先跟、哪些长期培育。底部任务卡字段保证每一步都可追溯、可检查。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZS">
+    <style>
+      <fill id="fZS">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bJN">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="780" height="40" topLeftX="80" topLeftY="76" type="text" id="bJc">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>一单怎么接力：派单 → 制件 → 复核 → 交回</p>
+        </content>
+      </shape>
+      <shape width="800" height="24" topLeftX="80" topLeftY="122" type="text" id="bJl">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>岗位按任务卡交接；成品由非本岗开同版复核，结论回统帅；知情不等于获准执行。</p>
+        </content>
+      </shape>
+      <shape width="189" height="112" topLeftX="80" topLeftY="168" presetHandlers="10" type="round-rect" id="bJQ">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.45">
+          <p>统帅派单</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">锁定目标、验收条件与收件位置，拆成独立子任务分派对应岗。</span></p>
+        </content>
+      </shape>
+      <shape width="189" height="112" topLeftX="283" topLeftY="168" presetHandlers="10" type="round-rect" id="bJh">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.45">
+          <p>岗位制件</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">按目标与锁定项产出成品；需查证或支持时，向上游或统帅提出。</span></p>
+        </content>
+      </shape>
+      <shape width="189" height="112" topLeftX="486" topLeftY="168" presetHandlers="10" type="round-rect" id="bJq">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true" lineSpacing="multiple:1.45">
+          <p>同版复核</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">非本岗打开同一版成果，只核不改，给出通过、退修或待决定。</span></p>
+        </content>
+      </shape>
+      <shape width="189" height="112" topLeftX="689" topLeftY="168" presetHandlers="10" type="round-rect" id="bJV">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.45">
+          <p>统帅交回</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">合并成果与复核结论，按原入口交回，核对用户能取得什么。</span></p>
+        </content>
+      </shape>
+      <line id="bJx" startX="269" startY="224" endX="283.0356688476182" endY="224">
+        <border color="rgba(0, 110, 105, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <line id="bJZ" startX="472" startY="224" endX="486.0356688476182" endY="224">
+        <border color="rgba(0, 110, 105, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <line id="bJT" startX="675" startY="224" endX="689.0356688476182" endY="224">
+        <border color="rgba(0, 110, 105, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <shape width="800" height="24" topLeftX="80" topLeftY="296" type="text" id="bJR">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)" textAlign="center">
+          <p>复核有缺陷：退回原执行岗局部修订 → 再核新版；保留不受影响的有效成果。</p>
+        </content>
+      </shape>
+      <shape width="253" height="80" topLeftX="80" topLeftY="330" presetHandlers="10" type="round-rect" id="bJJ">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="16" paddingLeft="18" paddingRight="18" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p>通过</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">交回并核收，任务进入闭环留痕。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="80" topLeftX="353" topLeftY="330" presetHandlers="10" type="round-rect" id="bJX">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="16" paddingLeft="18" paddingRight="18" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p>有缺陷</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">退回原岗返修，复核人再核新版。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="80" topLeftX="626" topLeftY="330" presetHandlers="10" type="round-rect" id="bJO">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="16" paddingLeft="18" paddingRight="18" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p>缺料 / 超范围</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">缺材料补足后再判；超出范围停该步，报统帅或用户决定。</span></p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="426" presetHandlers="10" type="rect" id="bJF">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="752" height="32" topLeftX="104" topLeftY="436" type="text" id="bJd">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>交接与决策边界：岗位直连须登记，未登记由统帅中转；岗位提建议与产出，统帅做整合决策，对外授权归用户；送审不等于放行。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bJP">
+      <content>
+        <p>这一页讲一单内部各岗位怎么交接、谁来复核、怎么退修，对应体系里的协作接力环节。</p>
+        <p>复核人不能是制作者本人：成品由跨岗或统帅打开同一版成果核验，只核不改，结论回统帅。</p>
+        <p>退修回到原执行岗局部修订，再由复核人核新版；缺料、超范围分别处理，有缺陷不写通过。</p>
+        <p>岗位之间直连要先登记，未登记由统帅中转；知情不等于获准执行，对外联系、报价仍需单独授权。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZU">
+    <style>
+      <fill id="fZU">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bCo">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bCR">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>调度有纪律：只认真实协作，不演戏</p>
+        </content>
+      </shape>
+      <shape width="760" height="26" topLeftX="80" topLeftY="122" type="text" id="bCl">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>指挥官不包办专业工作，协作是否真实发生，看调度记录和回执，不看台词写得多像。</p>
+        </content>
+      </shape>
+      <shape width="380" height="262" topLeftX="80" topLeftY="172" presetHandlers="12" type="rect" id="bCS">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="332" height="28" topLeftX="104" topLeftY="192" type="text" id="bCg">
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>指挥官怎么调度</p>
+        </content>
+      </shape>
+      <shape width="332" height="190" topLeftX="104" topLeftY="232" type="text" id="bCY">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.7" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>只做统筹、拆分、调度、整合、审核与最终决策</p>
+            </li>
+            <li>
+              <p>多岗位任务拆成独立子任务，分派对应岗位</p>
+            </li>
+            <li>
+              <p>每次任务留调度证据：拆分方案、执行岗位、输入、交付物、独立结果、阻塞项</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="380" height="262" topLeftX="500" topLeftY="172" presetHandlers="12" type="rect" id="bCs">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="332" height="28" topLeftX="524" topLeftY="192" type="text" id="bCF">
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>三条硬纪律</p>
+        </content>
+      </shape>
+      <shape width="332" height="190" topLeftX="524" topLeftY="232" type="text" id="bCV">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.7" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>禁止把几段文字冒充成多个岗位在协作</p>
+            </li>
+            <li>
+              <p>禁止模拟岗位发言、代写岗位结论</p>
+            </li>
+            <li>
+              <p>禁止虚构子任务回执；调用失败如实上报失败岗位、原因与平台限制</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="800" height="24" topLeftX="80" topLeftY="454" type="text" id="bCd">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)" textAlign="center">
+          <p>规则的目的：让分工可核查，让责任不落空，让这套体系能被同事放心复用。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bpA">
+      <content>
+        <p>这一页讲协作机制的底线。指挥官杨炒饭只做统筹拆分调度审核，不替下面岗位写专业结论。</p>
+        <p>三条禁止是硬纪律：不拿文字冒充多 Agent 协作，不模拟岗位说话，不编回执；真的调用失败，就如实报告是哪个岗位、什么原因、受什么平台限制。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZd">
+    <style>
+      <fill id="fZd">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bUm">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bCw">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>所有判断，都落在四类可核对的台账上</p>
+        </content>
+      </shape>
+      <shape width="760" height="26" topLeftX="80" topLeftY="122" type="text" id="bUa">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>复用既有中台与数据库，不另起炉灶；口径先对齐，再做分析和动作建议。</p>
+        </content>
+      </shape>
+      <shape width="380" height="120" topLeftX="80" topLeftY="180" presetHandlers="12" type="round-rect" id="bUk">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>客户台账</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="13">单位背景、采购历史、价值分层、跟进状态</span></p>
+        </content>
+      </shape>
+      <shape width="380" height="120" topLeftX="500" topLeftY="180" presetHandlers="12" type="round-rect" id="bUp">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>订单台账</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="13">成交笔数、金额、红冲、客单价、复购记录</span></p>
+        </content>
+      </shape>
+      <shape width="380" height="120" topLeftX="80" topLeftY="320" presetHandlers="12" type="round-rect" id="bCy">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>商品与品类台账</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="13">品类构成、销售排行、采购结构与增长机会</span></p>
+        </content>
+      </shape>
+      <shape width="380" height="120" topLeftX="500" topLeftY="320" presetHandlers="12" type="round-rect" id="bCb">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>行动线索台账</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="13">商机池、待办、风险阻断、证据与复盘回填</span></p>
+        </content>
+      </shape>
+      <shape width="800" height="24" topLeftX="80" topLeftY="456" type="text" id="bUv">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)" textAlign="center">
+          <p>事实分六档留痕：已证实、公开来源、内部历史、合理推断、待验证、未知；不把推断当成结论。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bpr">
+      <content>
+        <p>这一页讲数据底座。军团的判断不是拍脑袋，全部挂在四类台账上：客户、订单、商品品类、行动线索。</p>
+        <p>底座原则是复用既有中台，不重复建系统；证据分六档，推断和待验证的内容单独标注，避免把假设说成事实。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZx">
+    <style>
+      <fill id="fZx">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="56" presetHandlers="0" type="rect" id="bfh">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="38" topLeftX="80" topLeftY="72" type="text" id="bfT">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>先用一份真实台账，看看军团面对的基本盘</p>
+        </content>
+      </shape>
+      <shape width="190" height="86" topLeftX="80" topLeftY="130" presetHandlers="10" type="round-rect" id="bfV">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="24" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.3">
+          <p>1251.88<span color="rgba(74, 90, 102, 1)" fontSize="13"> 万元</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">正向成交额</span></p>
+        </content>
+      </shape>
+      <shape width="190" height="86" topLeftX="280" topLeftY="130" presetHandlers="10" type="round-rect" id="bfj">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="24" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.3">
+          <p>2486<span color="rgba(74, 90, 102, 1)" fontSize="13"> 笔</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">正向成交笔数</span></p>
+        </content>
+      </shape>
+      <shape width="190" height="86" topLeftX="480" topLeftY="130" presetHandlers="10" type="round-rect" id="bfU">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="24" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.3">
+          <p>85<span color="rgba(74, 90, 102, 1)" fontSize="13"> 户</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">成交客户</span></p>
+        </content>
+      </shape>
+      <shape width="190" height="86" topLeftX="680" topLeftY="130" presetHandlers="10" type="round-rect" id="bfQ">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="24" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.3">
+          <p>78.8<span color="rgba(74, 90, 102, 1)" fontSize="13"> %</span></p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">复购客户占比</span></p>
+        </content>
+      </shape>
+      <shape width="500" height="24" topLeftX="80" topLeftY="240" type="text" id="bfP">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>二级品类成交额构成（万元）</p>
+        </content>
+      </shape>
+      <shape width="90" height="18" topLeftX="80" topLeftY="282" type="text" id="bfN">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>链路</p>
+        </content>
+      </shape>
+      <shape width="500" height="18" topLeftX="190" topLeftY="282" presetHandlers="0" type="rect" id="bfq">
+        <fill>
+          <fillColor color="rgba(15, 38, 52, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="120" height="18" topLeftX="700" topLeftY="282" type="text" id="bfc">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>1003.06</p>
+        </content>
+      </shape>
+      <shape width="90" height="18" topLeftX="80" topLeftY="312" type="text" id="bfl">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>资质授权</p>
+        </content>
+      </shape>
+      <shape width="64" height="18" topLeftX="190" topLeftY="312" presetHandlers="0" type="rect" id="bfk">
+        <fill>
+          <fillColor color="rgba(74, 90, 102, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="120" height="18" topLeftX="264" topLeftY="312" type="text" id="bff">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>129.05</p>
+        </content>
+      </shape>
+      <shape width="90" height="18" topLeftX="80" topLeftY="342" type="text" id="bfD">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>军需</p>
+        </content>
+      </shape>
+      <shape width="27" height="18" topLeftX="190" topLeftY="342" presetHandlers="0" type="rect" id="bfX">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="120" height="18" topLeftX="227" topLeftY="342" type="text" id="bfO">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>53.87</p>
+        </content>
+      </shape>
+      <shape width="90" height="18" topLeftX="80" topLeftY="372" type="text" id="bfF">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>办公</p>
+        </content>
+      </shape>
+      <shape width="26" height="18" topLeftX="190" topLeftY="372" presetHandlers="0" type="rect" id="bfd">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="120" height="18" topLeftX="226" topLeftY="372" type="text" id="bfp">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>52.90</p>
+        </content>
+      </shape>
+      <shape width="90" height="18" topLeftX="80" topLeftY="402" type="text" id="bfW">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>代运营</p>
+        </content>
+      </shape>
+      <shape width="8" height="18" topLeftX="190" topLeftY="402" presetHandlers="0" type="rect" id="bfJ">
+        <fill>
+          <fillColor color="rgba(140, 150, 158, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="120" height="18" topLeftX="208" topLeftY="402" type="text" id="bfZ">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>9.37</p>
+        </content>
+      </shape>
+      <shape width="90" height="18" topLeftX="80" topLeftY="432" type="text" id="bfR">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>撮合</p>
+        </content>
+      </shape>
+      <shape width="6" height="18" topLeftX="190" topLeftY="432" presetHandlers="0" type="rect" id="bfm">
+        <fill>
+          <fillColor color="rgba(140, 150, 158, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="120" height="18" topLeftX="206" topLeftY="432" type="text" id="bfC">
+        <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)">
+          <p>3.63</p>
+        </content>
+      </shape>
+      <shape width="800" height="18" topLeftX="80" topLeftY="470" type="text" id="bfx">
+        <content textType="caption" fontSize="11" fontFamily="Microsoft YaHei" color="rgba(140, 150, 158, 1)">
+          <p>口径：销售员=杨帆，RDC 仅保留 2026-09-01 以来；正向（≥0）计入业绩，负向红冲单列。来源：FY26 筛选明细台账复算。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bac">
+      <content>
+        <p>这一页用真实台账说明基本盘：FY26 正向成交 1251.88 万元、2486 笔、85 户，复购客户占比 78.8%。</p>
+        <p>品类上链路是基本盘，资质授权、军需、办公是另外几块值得关注的方向。这些数字只用于说明现状，不代表同比目标或对外承诺。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZf">
+    <style>
+      <fill id="fZf">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bUl">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bUo">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>这套体系给销售工作带来四个实实在在的帮助</p>
+        </content>
+      </shape>
+      <shape width="760" height="26" topLeftX="80" topLeftY="122" type="text" id="bUt">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>帮助销售把注意力放在该放的地方，而不是被零散事务牵着走。</p>
+        </content>
+      </shape>
+      <shape width="380" height="132" topLeftX="80" topLeftY="172" presetHandlers="12" type="rect" id="bUi">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="60" height="24" topLeftX="104" topLeftY="192" type="text" id="bUM">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>01</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="104" topLeftY="220" type="text" id="bUd">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>守住复购</p>
+        </content>
+      </shape>
+      <shape width="332" height="44" topLeftX="104" topLeftY="252" type="text" id="bUY">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>按成交频次和金额把客户分层，优先稳住头部与高价值复购户。</p>
+        </content>
+      </shape>
+      <shape width="380" height="132" topLeftX="500" topLeftY="172" presetHandlers="12" type="rect" id="bUB">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="60" height="24" topLeftX="524" topLeftY="192" type="text" id="bUG">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>02</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="524" topLeftY="220" type="text" id="bUu">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>看清结构</p>
+        </content>
+      </shape>
+      <shape width="332" height="44" topLeftX="524" topLeftY="252" type="text" id="bUS">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>用品类、集中度、客单价看清盘子结构，知道量在哪、风险在哪。</p>
+        </content>
+      </shape>
+      <shape width="380" height="132" topLeftX="80" topLeftY="328" presetHandlers="12" type="rect" id="bUs">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="60" height="24" topLeftX="104" topLeftY="348" type="text" id="bUA">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>03</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="104" topLeftY="376" type="text" id="bUI">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>找出线索</p>
+        </content>
+      </shape>
+      <shape width="332" height="44" topLeftX="104" topLeftY="408" type="text" id="bUV">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>从沉默户、品类缺口、公开标讯里筛出待跟进机会，并排好优先级。</p>
+        </content>
+      </shape>
+      <shape width="380" height="132" topLeftX="500" topLeftY="328" presetHandlers="12" type="rect" id="bUg">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="60" height="24" topLeftX="524" topLeftY="348" type="text" id="bUe">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>04</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="524" topLeftY="376" type="text" id="bUL">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>提前防风险</p>
+        </content>
+      </shape>
+      <shape width="332" height="44" topLeftX="524" topLeftY="408" type="text" id="bUE">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>红冲、同号、供货与交付异常先标注留痕，避免问题事后才暴露。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bmU">
+      <content>
+        <p>这一页讲体系对销售工作的价值，分四块：守复购、看结构、找线索、防风险。</p>
+        <p>要说明白：这些是机制上的帮助，不等于已经带来的业绩增长；实际成效还要看后续跟进与成交结果，不能把内部准备工作当成销售成功率。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZw">
+    <style>
+      <fill id="fZw">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bfo">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bft">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>按品类看：哪些是基本盘，哪些还有拓展空间</p>
+        </content>
+      </shape>
+      <shape width="800" height="26" topLeftX="80" topLeftY="122" type="text" id="bfi">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>左列为台账现状；右列为基于现状的拓展方向，需结合后续标讯与授权再验证。</p>
+        </content>
+      </shape>
+      <table id="bfu" width="800" height="300" topLeftX="80" topLeftY="160">
+        <colgroup>
+          <col span="1" width="130"/>
+          <col span="1" width="230"/>
+          <col span="1" width="440"/>
+        </colgroup>
+        <tr height="32">
+          <td id="bfn">
+            <fill>
+              <fillColor color="rgba(15, 38, 52, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>品类</p>
+            </content>
+          </td>
+          <td id="bfw">
+            <fill>
+              <fillColor color="rgba(15, 38, 52, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>FY26 现状（台账）</p>
+            </content>
+          </td>
+          <td id="bfg">
+            <fill>
+              <fillColor color="rgba(15, 38, 52, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>可拓展方向（待验证）</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="45">
+          <td id="bfe">
+            <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>链路</p>
+            </content>
+          </td>
+          <td id="bfL">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>1003.06 万 / 2024 笔 / 56 户</p>
+            </content>
+          </td>
+          <td id="bfM">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>基本盘：稳住头部复购客户，巩固存量合作</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="45">
+          <td id="bfr">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>资质授权</p>
+            </content>
+          </td>
+          <td id="bfy">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>129.05 万 / 22 笔 / 4 户</p>
+            </content>
+          </td>
+          <td id="bfS">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>高价值定向机会：盯同类资质需求的公开标讯</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="45">
+          <td id="bfs">
+            <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>军需</p>
+            </content>
+          </td>
+          <td id="bfA">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>53.87 万 / 42 笔 / 8 户</p>
+            </content>
+          </td>
+          <td id="bfE">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>窄众高价值：定向匹配相关采购单位与项目</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="45">
+          <td id="bfz">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>办公</p>
+            </content>
+          </td>
+          <td id="bfH">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>52.90 万 / 343 笔 / 42 户</p>
+            </content>
+          </td>
+          <td id="bWa">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>高频耗材：随主品类做交叉补量与连带推荐</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="45">
+          <td id="bfY">
+            <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>代运营</p>
+            </content>
+          </td>
+          <td id="bfB">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>9.37 万 / 46 笔 / 23 户</p>
+            </content>
+          </td>
+          <td id="bfG">
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>配套服务：随主订单附带推荐，观察接受度</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="43">
+          <td id="bfI">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+              <p>撮合</p>
+            </content>
+          </td>
+          <td id="bfK">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>3.63 万 / 9 笔 / 2 户</p>
+            </content>
+          </td>
+          <td id="bfb">
+            <fill>
+              <fillColor color="rgba(244, 246, 248, 1)"/>
+            </fill>
+            <content fontSize="12" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" textAlign="left">
+              <p>长尾零散：低成本跟进观察，暂不投入重资源</p>
+            </content>
+          </td>
+        </tr>
+      </table>
+    </data>
+    <note id="bmS">
+      <content>
+        <p>这一页把六个品类摊开：左边是台账里的真实现状，右边是我们判断可以拓展的方向。</p>
+        <p>特别提醒：右列是方向判断，不是已经落地的结论；每个方向能不能做，还要看后续公开标讯、客户授权和实际匹配度。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZq">
+    <style>
+      <fill id="fZq">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bUH">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bUw">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>举两个已经跑过的动作，看流程怎么落地</p>
+        </content>
+      </shape>
+      <shape width="800" height="26" topLeftX="80" topLeftY="122" type="text" id="bDv">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>这些是内部研究与准备动作；真正对外联系、报价、承诺，都要等单独授权。</p>
+        </content>
+      </shape>
+      <shape width="380" height="292" topLeftX="80" topLeftY="170" presetHandlers="12" type="rect" id="bUK">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="332" height="28" topLeftX="104" topLeftY="190" type="text" id="bUr">
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>示例一 · 头部客户复购加固</p>
+        </content>
+      </shape>
+      <shape width="332" height="200" topLeftX="104" topLeftY="232" type="text" id="bUy">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.8" list="number" listStyle="number-lower-alpha-lower-roman">
+          <ol>
+            <li>
+              <p>拉取头部客户成交金额与购买频次记录</p>
+            </li>
+            <li>
+              <p>按金额、复购次数做客户分层</p>
+            </li>
+            <li>
+              <p>形成复购加固名单与跟进优先级</p>
+            </li>
+            <li>
+              <p>内部备好跟进建议，等待授权再联系</p>
+            </li>
+          </ol>
+        </content>
+      </shape>
+      <shape width="332" height="30" topLeftX="104" topLeftY="418" type="text" id="bUb">
+        <content textType="caption" fontSize="12" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)">
+          <p>边界：未授权前不主动外联客户、不报价。</p>
+        </content>
+      </shape>
+      <shape width="380" height="292" topLeftX="500" topLeftY="170" presetHandlers="12" type="rect" id="bDa">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="332" height="28" topLeftX="524" topLeftY="190" type="text" id="bDk">
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>示例二 · 采购线索核验</p>
+        </content>
+      </shape>
+      <shape width="332" height="200" topLeftX="524" topLeftY="232" type="text" id="bUz">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.8" list="number" listStyle="number-lower-alpha-lower-roman">
+          <ol>
+            <li>
+              <p>搜集公开标讯与采购意向线索</p>
+            </li>
+            <li>
+              <p>核对商品、客户与需求的匹配程度</p>
+            </li>
+            <li>
+              <p>标注证据等级与 P1/P2/P3 优先级</p>
+            </li>
+            <li>
+              <p>入行动线索台账，留痕待跟进</p>
+            </li>
+          </ol>
+        </content>
+      </shape>
+      <shape width="332" height="30" topLeftX="524" topLeftY="418" type="text" id="bUn">
+        <content textType="caption" fontSize="12" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)">
+          <p>边界：公开来源与内部历史分开标注，待验证不下结论。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bpy">
+      <content>
+        <p>这一页用两个已做过的动作说明流程怎么落地：左边是头部客户复购加固，右边是采购线索核验。</p>
+        <p>两个示例都停在内部准备和台账留痕阶段；对外联系客户、报价、承诺供货交期，必须经过单独授权，这一点不能省。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZk">
+    <style>
+      <fill id="fZk">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="56" presetHandlers="0" type="rect" id="bDD">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="38" topLeftX="80" topLeftY="72" type="text" id="bDx">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>下一步可以往这些方向走（规划方向 · 待验证）</p>
+        </content>
+      </shape>
+      <shape width="800" height="34" topLeftX="80" topLeftY="120" presetHandlers="8" type="rect" id="bDm">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="760" height="24" topLeftX="100" topLeftY="126" type="text" id="bDf">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>下面六条是设想中的演进方向，尚未全部落地；是否可行、效果如何，要在后续试点中验证。</p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="80" topLeftY="176" presetHandlers="12" type="round-rect" id="bDC">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">01</span> 商机自动入池</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12" bold="false">定时扫描公开标讯与采购意向，自动进入线索池待核验。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="353" topLeftY="176" presetHandlers="12" type="round-rect" id="bDU">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">02</span> 台账自动核验</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12" bold="false">订单、客户、商品口径自动对账，异常项先标注出来。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="626" topLeftY="176" presetHandlers="12" type="round-rect" id="bDJ">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">03</span> 复购沉默预警</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12" bold="false">按成交间隔识别该跟未跟的客户，提前提醒跟进。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="80" topLeftY="326" presetHandlers="12" type="round-rect" id="bDp">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">04</span> 交叉销售建议</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12" bold="false">结合客户历史品类，推荐可连带搭配的商品方向。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="353" topLeftY="326" presetHandlers="12" type="round-rect" id="bDj">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">05</span> 动态作战看板</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12" bold="false">客户、线索、风险一屏可见，随台账数据同步更新。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="626" topLeftY="326" presetHandlers="12" type="round-rect" id="bDW">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">06</span> 经验沉淀进化</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12" bold="false">复盘结论沉淀为规则库，下一轮任务自动复用。</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="baM">
+      <content>
+        <p>这一页讲未来的可行模式，六条方向：自动入池、自动核验、复购预警、交叉销售建议、动态看板、经验进化。</p>
+        <p>必须讲清楚：这些是规划设想，不是已经实现的成效；每条都需要小范围试点、看真实数据和反馈，再决定是否推广。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZc">
+    <style>
+      <fill id="fZc">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bDX">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bDh">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>这套做法可以怎么复制，边界在哪里</p>
+        </content>
+      </shape>
+      <shape width="380" height="250" topLeftX="80" topLeftY="150" presetHandlers="12" type="rect" id="bDN">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="332" height="28" topLeftX="104" topLeftY="170" type="text" id="bDO">
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>复制到新团队的三步</p>
+        </content>
+      </shape>
+      <shape width="332" height="170" topLeftX="104" topLeftY="212" type="text" id="bDq">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.8" list="number" listStyle="number-lower-alpha-lower-roman">
+          <ol>
+            <li>
+              <p>先把客户、订单、商品数据理成统一台账，口径对齐</p>
+            </li>
+            <li>
+              <p>按岗位拆分动作，每个动作留任务卡与证据等级</p>
+            </li>
+            <li>
+              <p>小范围试点，复盘回填规则，再逐步推广</p>
+            </li>
+          </ol>
+        </content>
+      </shape>
+      <shape width="380" height="250" topLeftX="500" topLeftY="150" presetHandlers="12" type="rect" id="bDQ">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="332" height="28" topLeftX="524" topLeftY="170" type="text" id="bDZ">
+        <content fontSize="17" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>必须守住的边界</p>
+        </content>
+      </shape>
+      <shape width="332" height="170" topLeftX="524" topLeftY="212" type="text" id="bDT">
+        <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.8" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>事实分层标注：已证实、公开来源、内部历史、推断、待验证、未知</p>
+            </li>
+            <li>
+              <p>对外联系、报价、承诺供货与交期，须先取得授权</p>
+            </li>
+            <li>
+              <p>内部准备不等于成交，不虚构反馈与满意度结论</p>
+            </li>
+            <li>
+              <p>复用既有中台与数据库，不重复建设系统</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="426" presetHandlers="12" type="rect" id="bDc">
+        <fill>
+          <fillColor color="rgba(15, 38, 52, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="752" height="26" topLeftX="104" topLeftY="438" type="text" id="bDP">
+        <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" textAlign="center">
+          <p>体系的价值：让经验留下来，让动作可检查，让下一次比这一次做得更好。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bjQ">
+      <content>
+        <p>最后一页讲两件事：怎么复制，以及不能越过的边界。</p>
+        <p>复制路径是先理台账、再拆动作、小步试点再推广；边界是事实分层、对外动作先授权、不把准备当成交、复用既有系统。</p>
+        <p>结束语想表达：这套体系最终不是为了展示 AI，而是把个人经验变成团队可复用的能力。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZC">
+    <style>
+      <fill id="fZC">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bDd">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="700" height="40" topLeftX="80" topLeftY="76" type="text" id="bDS">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>案例一：两个已经在内部跑过的客户分层</p>
+        </content>
+      </shape>
+      <shape width="800" height="26" topLeftX="80" topLeftY="122" type="text" id="bDB">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>以下均为内部研究与清单准备，未对外联系、未报价；成交与反馈以授权后的实际记录为准。</p>
+        </content>
+      </shape>
+      <shape width="380" height="286" topLeftX="80" topLeftY="164" presetHandlers="12" type="rect" id="bDF">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="332" height="22" topLeftX="104" topLeftY="184" type="text" id="bDR">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>案例① · 任务 T-01</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="104" topLeftY="210" type="text" id="bDt">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>头部 17 户复购加固</p>
+        </content>
+      </shape>
+      <shape width="332" height="120" topLeftX="104" topLeftY="250" type="text" id="bDi">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.7" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>筛出 A/B 档客户，按末次成交拆为活跃头部 14 户、已沉默头部 3 户</p>
+            </li>
+            <li>
+              <p>逐户梳理采购节奏、品类缺口与跟进优先级，形成内部加固清单</p>
+            </li>
+            <li>
+              <p>回访要点待授权后再形成对外动作</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="332" height="50" topLeftX="104" topLeftY="378" presetHandlers="8" type="rect" id="bDl">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="304" height="36" topLeftX="118" topLeftY="386" type="text" id="bDY">
+        <content textType="caption" fontSize="12" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)" lineSpacing="multiple:1.4">
+          <p>台账举例：长春RDC 110.62 万/109 笔；长沙舜辰 101.89 万/36 笔；宁波臻庆 96.77 万/33 笔</p>
+        </content>
+      </shape>
+      <shape width="380" height="286" topLeftX="500" topLeftY="164" presetHandlers="12" type="rect" id="bDL">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="332" height="22" topLeftX="524" topLeftY="184" type="text" id="bDo">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>案例② · 任务 T-04</p>
+        </content>
+      </shape>
+      <shape width="332" height="28" topLeftX="524" topLeftY="210" type="text" id="bDe">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>29 户沉默客户分层激活</p>
+        </content>
+      </shape>
+      <shape width="332" height="120" topLeftX="524" topLeftY="250" type="text" id="bDs">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.7" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>末次成交 ≤2026-08 的客户，按体量与采购次数分三档处置</p>
+            </li>
+            <li>
+              <p>优先复盘 8 户 · 观察 6 户 · 暂不投入 15 户</p>
+            </li>
+            <li>
+              <p>有体量先复盘中断原因；小额单次入观察池；零额单次保留台账</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="332" height="50" topLeftX="524" topLeftY="378" presetHandlers="8" type="rect" id="bDA">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="304" height="36" topLeftX="538" topLeftY="386" type="text" id="bDV">
+        <content textType="caption" fontSize="12" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)" lineSpacing="multiple:1.4">
+          <p>边界：是否激活、何时联系，须单独授权后再定，不主动外联。</p>
+        </content>
+      </shape>
+      <shape width="800" height="20" topLeftX="80" topLeftY="466" type="text" id="bDg">
+        <content textType="caption" fontSize="12" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)" textAlign="center">
+          <p>两例都停在内部研究与清单准备阶段：未对外联系、未报价，也不据此认定成交或客户满意度。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bas">
+      <content>
+        <p>这一页讲两个真实跑过的客户分层案例。T-01 把头部 17 户按活跃度拆成加固优先和转背景核实两类；T-04 把 29 户沉默客户分成优先复盘、观察、暂不投入三档。</p>
+        <p>必须强调：这两个案例产出的都是内部清单和研判，没有打电话、没有报价；后续要不要联系客户，要等单独授权。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZa">
+    <style>
+      <fill id="fZa">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="60" presetHandlers="0" type="rect" id="bDy">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="760" height="40" topLeftX="80" topLeftY="76" type="text" id="bJv">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>案例二：线索核验与大单背景，先核实再决定动不动</p>
+        </content>
+      </shape>
+      <shape width="800" height="26" topLeftX="80" topLeftY="122" type="text" id="bJf">
+        <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(110, 122, 130, 1)">
+          <p>核验动作对应 01 找商机、02 摸客户、04 保交付的前置判断环节。</p>
+        </content>
+      </shape>
+      <shape width="240" height="248" topLeftX="80" topLeftY="166" presetHandlers="12" type="rect" id="bJD">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="22" topLeftX="100" topLeftY="184" type="text" id="bDw">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>T-03 · 办公线索核验</p>
+        </content>
+      </shape>
+      <shape width="200" height="180" topLeftX="100" topLeftY="216" type="text" id="bJk">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.7" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>2 条已过期，排除</p>
+            </li>
+            <li>
+              <p>3 条截止日待核实，暂不投</p>
+            </li>
+            <li>
+              <p>1 条年度框架，持续观察</p>
+            </li>
+            <li>
+              <p>在售 SKU 与供货价核验，因商品主数据未接入而阻断</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="240" height="248" topLeftX="360" topLeftY="166" presetHandlers="12" type="rect" id="bJW">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="22" topLeftX="380" topLeftY="184" type="text" id="bDb">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>T-02 · 大单背景核实</p>
+        </content>
+      </shape>
+      <shape width="200" height="180" topLeftX="380" topLeftY="216" type="text" id="bJp">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.7" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>驰展 80.96 万、华睿浩天 45.75 万，均为 8 月单笔链路</p>
+            </li>
+            <li>
+              <p>公开信息显示为投标型小微贸易商，参保人数少</p>
+            </li>
+            <li>
+              <p>是否一次性项目或流失，待核实</p>
+            </li>
+            <li>
+              <p>不主动外联、不报价、不承诺供货</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="240" height="248" topLeftX="640" topLeftY="166" presetHandlers="12" type="rect" id="bJm">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="22" topLeftX="660" topLeftY="184" type="text" id="bJC">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(0, 110, 105, 1)" bold="true">
+          <p>T-05 · 标讯补扫</p>
+        </content>
+      </shape>
+      <shape width="200" height="180" topLeftX="660" topLeftY="216" type="text" id="bJa">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(19, 42, 59, 1)" lineSpacing="multiple:1.7" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>链路/军需公开标讯 L1–L5 列入待资质核验观察</p>
+            </li>
+            <li>
+              <p>本轮未发现资质可直接承接的高匹配新标讯</p>
+            </li>
+            <li>
+              <p>需先核通信资源、投标资质与同类中标记录</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="800" height="44" topLeftX="80" topLeftY="430" presetHandlers="10" type="rect" id="bJj">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="752" height="24" topLeftX="104" topLeftY="440" type="text" id="bJU">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>边界：以上为公开来源与内部台账的内部研判；历史购买不等于当前需求，未经合同/交付记录证实前不下定性结论。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bjp">
+      <content>
+        <p>这一页讲三类核验动作：办公线索是否还来得及投、两笔大单客户背景是否可靠、高价值品类有没有可做的标讯。</p>
+        <p>结论里能看到，有些线索被排除、有些挂起待核实、有些因数据没接入而阻断——这正是台账和证据分层在起作用，宁可标待验证，也不把推断说成结论。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pZj">
+    <style>
+      <fill id="fZj">
+        <fillColor color="rgba(244, 246, 248, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="56" height="6" topLeftX="80" topLeftY="56" presetHandlers="0" type="rect" id="bDG">
+        <fill>
+          <fillColor color="rgba(0, 110, 105, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="800" height="38" topLeftX="80" topLeftY="72" type="text" id="bDE">
+        <content textType="title" fontSize="28" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true">
+          <p>顺着这套体系，还能落地这些业务场景</p>
+        </content>
+      </shape>
+      <shape width="800" height="34" topLeftX="80" topLeftY="120" presetHandlers="8" type="rect" id="bDu">
+        <fill>
+          <fillColor color="rgba(244, 246, 248, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="760" height="24" topLeftX="100" topLeftY="126" type="text" id="bDz">
+        <content fontSize="13" fontFamily="Microsoft YaHei" color="rgba(74, 90, 102, 1)">
+          <p>规划方向 · 待验证：以下为基于现有岗位与台账能力设想的场景，需小范围试点、看真实反馈后再推广。</p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="80" topLeftY="176" presetHandlers="12" type="round-rect" id="bDn">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">01</span> 老客定期体检</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">按周期自动产出头部、沉默、复购预警名单，销售每周拿到待跟进清单。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="353" topLeftY="176" presetHandlers="12" type="round-rect" id="bDI">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">02</span> 标讯商机流水线</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">公开标讯 → 品类/资质初筛 → 匹配存量客户 → 入池待核验。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="626" topLeftY="176" presetHandlers="12" type="round-rect" id="bDM">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">03</span> 新客大单背调</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">自动汇总工商状态、历史成交、风险记录，形成客户背景卡。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="80" topLeftY="326" presetHandlers="12" type="round-rect" id="bDK">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">04</span> 品类连带推荐</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">按历史采购结构，提示可搭配的办公、资质授权等连带品类。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="353" topLeftY="326" presetHandlers="12" type="round-rect" id="bDr">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">05</span> 团队区域复制</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">把七岗流程与台账模板套用到其他销售或区域，统一口径。</span></p>
+        </content>
+      </shape>
+      <shape width="253" height="130" topLeftX="626" topLeftY="326" presetHandlers="12" type="round-rect" id="bDH">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(221, 228, 232, 1)" width="1"/>
+        <content verticalAlign="top" paddingTop="18" paddingLeft="18" paddingRight="18" fontSize="15" fontFamily="Microsoft YaHei" color="rgba(15, 38, 52, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(0, 110, 105, 1)">06</span> 异常风险预警</p>
+          <p><span color="rgba(74, 90, 102, 1)" fontSize="12">红冲、同号、供货交付异常自动标红进台账，提前介入处理。</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bjS">
+      <content>
+        <p>这一页讲可行的业务场景憧憬，六个方向：老客体检、标讯流水线、大单背调、连带推荐、团队复制、风险预警。</p>
+        <p>和前面的未来技术方向配套：场景是业务上能用在哪，技术方向是靠什么能力实现。所有场景都还没落地，先小范围试点，用真实数据和反馈说话，再决定要不要推广。</p>
+      </content>
+    </note>
+  </slide>
+</presentation>

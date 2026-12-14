@@ -1,0 +1,72 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+  <style><fill><fillColor color="rgb(255,255,255)"/></fill></style>
+  <data>
+    <shape type="rect" topLeftX="80" topLeftY="60" width="56" height="6">
+      <fill><fillColor color="rgb(180,120,45)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="76" width="700" height="40">
+      <content textType="title" fontSize="28" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>这套体系给销售工作带来四个实实在在的帮助</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="122" width="760" height="26">
+      <content textType="body" fontSize="15" color="rgb(99,106,113)" fontFamily="微软雅黑"><p>帮助销售把注意力放在该放的地方，而不是被零散事务牵着走。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="172" width="380" height="132" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="192" width="60" height="24">
+      <content textType="body" fontSize="15" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>01</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="220" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>守住复购</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="252" width="332" height="44">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>按成交频次和金额把客户分层，优先稳住头部与高价值复购户。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="500" topLeftY="172" width="380" height="132" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="192" width="60" height="24">
+      <content textType="body" fontSize="15" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>02</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="220" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>看清结构</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="252" width="332" height="44">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>用品类、集中度、客单价看清盘子结构，知道量在哪、风险在哪。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="80" topLeftY="328" width="380" height="132" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="348" width="60" height="24">
+      <content textType="body" fontSize="15" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>03</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="376" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>找出线索</p></content>
+    </shape>
+    <shape type="text" topLeftX="104" topLeftY="408" width="332" height="44">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>从沉默户、品类缺口、公开标讯里筛出待跟进机会，并排好优先级。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="500" topLeftY="328" width="380" height="132" presetHandlers="12">
+      <fill><fillColor color="rgb(236,241,246)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="348" width="60" height="24">
+      <content textType="body" fontSize="15" bold="true" color="rgb(180,120,45)" fontFamily="微软雅黑"><p>04</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="376" width="332" height="28">
+      <content textType="body" fontSize="18" bold="true" color="rgb(22,40,60)" fontFamily="微软雅黑"><p>提前防风险</p></content>
+    </shape>
+    <shape type="text" topLeftX="524" topLeftY="408" width="332" height="44">
+      <content textType="body" fontSize="14" color="rgb(74,90,110)" lineSpacing="multiple:1.5" fontFamily="微软雅黑"><p>红冲、同号、供货与交付异常先标注留痕，避免问题事后才暴露。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontFamily="微软雅黑">
+      <p>这一页讲体系对销售工作的价值，分四块：守复购、看结构、找线索、防风险。</p>
+      <p>要说明白：这些是机制上的帮助，不等于已经带来的业绩增长；实际成效还要看后续跟进与成交结果，不能把内部准备工作当成销售成功率。</p>
+    </content>
+  </note>
+</slide>

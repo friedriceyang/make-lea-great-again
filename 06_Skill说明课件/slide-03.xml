@@ -1,0 +1,110 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="800" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>A 主业七步：把订单从接下来管到交出去</p></content>
+    </shape>
+
+    <!-- citation: [1] -->
+    <shape type="rect" topLeftX="80" topLeftY="86" width="110" height="52" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="100" width="110" height="26">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>接单核查</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="194" topLeftY="86" width="110" height="52" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="194" topLeftY="100" width="110" height="26">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>SKU与规格</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="308" topLeftY="86" width="110" height="52" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="308" topLeftY="100" width="110" height="26">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>库存与供货</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="422" topLeftY="86" width="110" height="52" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="422" topLeftY="100" width="110" height="26">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>供应商</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="536" topLeftY="86" width="110" height="52" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="536" topLeftY="100" width="110" height="26">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>物流时效</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="650" topLeftY="86" width="110" height="52" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="650" topLeftY="100" width="110" height="26">
+      <content textType="body" fontSize="14" color="rgb(180,90,20)" bold="true" textAlign="center" fontFamily="微软雅黑"><p>风险分级</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="764" topLeftY="86" width="110" height="52" presetHandlers="5">
+      <fill><fillColor color="rgb(240,244,251)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="764" topLeftY="100" width="110" height="26">
+      <content textType="body" fontSize="14" color="rgb(26,58,120)" textAlign="center" fontFamily="微软雅黑"><p>方案与跟踪</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="152" width="800" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>固定七步，不允许跳步；判定依据是平台硬性时限，不是个人感觉</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="188" width="148" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>01 创建背景</p></content>
+    </shape>
+    <!-- citation: [1][3] -->
+    <shape type="text" topLeftX="80" topLeftY="220" width="148" height="290">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>订单从接下来到交出去，过去没有统一检查口径；人工逐单核对慢、易漏项，平台时限一旦超时，系统会自动确认或自动验收。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="238" topLeftY="188" width="148" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>02 创建过程</p></content>
+    </shape>
+    <shape type="text" topLeftX="238" topLeftY="220" width="148" height="290">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>先排定七步顺序，再定红黄蓝三级风险与升级条件，把平台时限嵌进判定，最后小范围试跑并修正。试跑范围待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="396" topLeftY="188" width="148" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>03 实现过程</p></content>
+    </shape>
+    <!-- citation: [2][3][4] -->
+    <shape type="text" topLeftX="396" topLeftY="220" width="148" height="290">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>对接京东商品库、军网商城、BI 看板与企业微信；内置 24 小时、48 小时、7 个工作日、15 日历天与 30 日付款校验；输出七段式报告、风险清单、盯办清单。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="554" topLeftY="188" width="148" height="26">
+      <content textType="body" fontSize="15" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>04 便利性</p></content>
+    </shape>
+    <!-- citation: [2][4] -->
+    <shape type="text" topLeftX="554" topLeftY="220" width="148" height="290">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>超时点提前暴露，不再靠回忆；每条风险都有责任人、时限和升级条件；交付即提醒付款义务（30 日、最长 60 日）。量化节省待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="712" topLeftY="188" width="148" height="26">
+      <content textType="body" fontSize="15" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>05 可拓展</p></content>
+    </shape>
+    <shape type="text" topLeftX="712" topLeftY="220" width="148" height="290">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>一是时限自动提醒与升级，前提是订单时间字段完整，现状待补充；二是与看板联动看履约健康度，仅内部；三是按服务商自动分派盯办，只推送不写后台。</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>主业七步是所有工具的服务对象，先把它讲清，后面的工具才知道为什么存在。</p>
+      <p>七步顺序固定，判定依据是平台硬性时限，不是个人感觉，这是这套流程最硬的一条。</p>
+      <p>输出固定为七段式报告加两张清单，每条都带责任人、时限和升级条件，新人照格式填就不会漏。</p>
+      <p>便利性里我不编数字，节省多少工时和拦截多少单需要实测，这里标待补充。</p>
+    </content>
+  </note>
+</slide>

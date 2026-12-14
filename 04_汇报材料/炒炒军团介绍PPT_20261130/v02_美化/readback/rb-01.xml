@@ -1,0 +1,116 @@
+<slide id="pZZ">
+  <style>
+    <fill id="fZZ">
+      <fillColor color="rgba(15, 38, 52, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <shape width="360" height="20" topLeftX="80" topLeftY="40" type="text" id="bjI">
+      <content textType="caption" fontSize="12" fontFamily="Microsoft YaHei" color="rgba(45, 212, 191, 1)" bold="true" letterSpacing="1">
+        <p>MULTI-AGENT SYSTEM</p>
+      </content>
+    </shape>
+    <shape width="180" height="20" topLeftX="700" topLeftY="40" type="text" id="bjE">
+      <content textType="caption" fontSize="12" fontFamily="Microsoft YaHei" color="rgba(120, 136, 146, 1)" textAlign="right">
+        <p>01 / 体系定位</p>
+      </content>
+    </shape>
+    <shape width="56" height="6" topLeftX="80" topLeftY="150" presetHandlers="0" type="rect" id="bjK">
+      <fill>
+        <fillColor color="rgba(0, 110, 105, 1)"/>
+      </fill>
+      <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+    </shape>
+    <shape width="520" height="70" topLeftX="80" topLeftY="178" type="text" id="bjH">
+      <content textType="title" fontSize="44" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+        <p>炒炒军团</p>
+      </content>
+    </shape>
+    <shape width="520" height="44" topLeftX="80" topLeftY="262" type="text" id="bfa">
+      <content textType="headline" fontSize="24" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+        <p>AI 多岗销售作战小队</p>
+      </content>
+    </shape>
+    <shape width="480" height="60" topLeftX="80" topLeftY="330" type="text" id="bjz">
+      <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(150, 164, 172, 1)">
+        <p>把个人销售经验，沉淀成一套可复用、可调度、可复盘的作战体系。</p>
+      </content>
+    </shape>
+    <shape width="300" height="24" topLeftX="80" topLeftY="470" type="text" id="bjy">
+      <content textType="caption" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(120, 136, 146, 1)">
+        <p>2026-11 · 内部体系介绍</p>
+      </content>
+    </shape>
+    <shape width="96" height="96" topLeftX="676" topLeftY="120" type="ellipse" id="bfv">
+      <fill>
+        <fillColor color="rgba(19, 42, 59, 1)"/>
+      </fill>
+      <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true">
+        <p>00 统帅</p>
+      </content>
+    </shape>
+    <line id="bjG" startX="724" startY="216" endX="724" endY="270.0092584655631">
+      <border color="rgba(255, 255, 255, 0.16)"/>
+    </line>
+    <shape width="100" height="64" topLeftX="560" topLeftY="290" presetHandlers="10" type="round-rect" id="bjM">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 0.07)"/>
+      </fill>
+      <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+      <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+        <p>01 炒面</p>
+      </content>
+    </shape>
+    <shape width="100" height="64" topLeftX="672" topLeftY="290" presetHandlers="10" type="round-rect" id="bjr">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 0.07)"/>
+      </fill>
+      <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+      <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+        <p>02 炒粉</p>
+      </content>
+    </shape>
+    <shape width="100" height="64" topLeftX="784" topLeftY="290" presetHandlers="10" type="round-rect" id="bjw">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 0.07)"/>
+      </fill>
+      <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+      <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+        <p>03 炒饼</p>
+      </content>
+    </shape>
+    <shape width="100" height="64" topLeftX="560" topLeftY="378" presetHandlers="10" type="round-rect" id="bju">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 0.07)"/>
+      </fill>
+      <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+      <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+        <p>04 炒蛋</p>
+      </content>
+    </shape>
+    <shape width="100" height="64" topLeftX="672" topLeftY="378" presetHandlers="10" type="round-rect" id="bjn">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 0.07)"/>
+      </fill>
+      <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+      <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+        <p>05 炒锅</p>
+      </content>
+    </shape>
+    <shape width="100" height="64" topLeftX="784" topLeftY="378" presetHandlers="10" type="round-rect" id="bjb">
+      <fill>
+        <fillColor color="rgba(255, 255, 255, 0.07)"/>
+      </fill>
+      <border color="rgba(255, 255, 255, 0.16)" width="1"/>
+      <content fontSize="14" fontFamily="Microsoft YaHei" color="rgba(226, 232, 236, 1)" bold="true">
+        <p>06 炒勺</p>
+      </content>
+    </shape>
+  </data>
+  <note id="bvm">
+    <content>
+      <p>这是炒炒军团的介绍页。军团是一支由 AI 承担不同销售岗位角色的多岗作战小队，目标是把过去依赖个人经验的销售动作，变成一套可复用、可调度、可复盘的体系。</p>
+      <p>今天从建立过程、内部机制、可拓展业务、实际作用和未来方向五个部分向大家汇报。</p>
+    </content>
+  </note>
+</slide>

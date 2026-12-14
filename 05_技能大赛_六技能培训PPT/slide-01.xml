@@ -1,0 +1,32 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="90" width="620" height="36">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>炒炒军团 · 新人实操课 · 2026.12</p></content>
+    </shape>
+    <shape type="text" topLeftX="700" topLeftY="120" width="200" height="230">
+      <content textType="title" fontSize="160" color="rgb(232,238,248)" bold="true" textAlign="right" lineSpacing="multiple:1.0" fontFamily="微软雅黑"><p>6</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="150" width="600" height="170">
+      <content textType="title" fontSize="56" color="rgb(26,58,120)" bold="true" lineSpacing="multiple:1.25" fontFamily="微软雅黑"><p>六个技能，六把扳手</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="330" width="560" height="80">
+      <content textType="body" fontSize="26" color="rgb(52,64,84)" lineSpacing="multiple:1.4" fontFamily="微软雅黑"><p>新人第一天就能上手的六件趁手工具</p></content>
+    </shape>
+    <line startX="80" startY="430" endX="880" endY="430">
+      <border color="rgb(222,228,238)" width="2"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="448" width="680" height="40">
+      <content textType="body" fontSize="18" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>不背概念，只练手感：一页一个技能，看完就能干一件活</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>今天不讲大道理，就讲六个工具：它们分别管找货、查归属、报价、改库存、看数、导单。</p>
+      <p>你可以把这一小时当成领工具，六把扳手挨个上手拧一遍，散会就能干活。</p>
+      <p>规矩先说明：有一个是能真改后台的，其余都是只读查询，我们最后会单独讲那条红线。</p>
+    </content>
+  </note>
+</slide>

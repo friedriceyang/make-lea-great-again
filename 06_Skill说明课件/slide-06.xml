@@ -1,0 +1,64 @@
+<slide>
+  <style>
+    <fill><fillColor color="rgb(255,255,255)"/></fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="80" topLeftY="34" width="820" height="42">
+      <content textType="title" fontSize="28" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>B3 查纸品：报价、军网价与控价一次对齐</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="78" width="820" height="26">
+      <content textType="body" fontSize="15" color="rgb(92,128,184)" fontFamily="微软雅黑"><p>天章纸品报价、军网价与控价、代发/集采档、编码链接核对｜典型场景：纸品报价、核价格底线</p></content>
+    </shape>
+
+    <!-- citation: [7] -->
+    <shape type="text" topLeftX="80" topLeftY="122" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>01 创建背景</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="152" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>纸品型号多、箱规不一，一次报价要同时对上军网价、控价、代发档与集采档。翻表核价慢，最怕报穿控价底线，也怕型号和箱规对不上。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="252" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>02 创建过程</p></content>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="282" width="400" height="84">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>先定以军网价格体系表为准，再梳理控价、代发、集采三类档位与编码、采购链接的对应关系，随后定下"命中多条先确认型号"的规则。试运行待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="80" topLeftY="382" width="400" height="26">
+      <content textType="body" fontSize="15" color="rgb(230,126,34)" bold="true" fontFamily="微软雅黑"><p>03 实现过程</p></content>
+    </shape>
+    <!-- citation: [7][2] -->
+    <shape type="text" topLeftX="80" topLeftY="412" width="400" height="110">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>输入型号、名称片段或编码，输出候选条目与各档价格，附编码和采购链接；报价以纯文本给出，方便直接转发给客户。</p></content>
+    </shape>
+
+    <shape type="rect" topLeftX="520" topLeftY="112" width="410" height="176" presetHandlers="5">
+      <fill><fillColor color="rgb(255,244,232)"/></fill>
+    </shape>
+    <shape type="text" topLeftX="544" topLeftY="130" width="370" height="26">
+      <content textType="body" fontSize="15" color="rgb(200,96,20)" bold="true" fontFamily="微软雅黑"><p>04 对业务的便利性</p></content>
+    </shape>
+    <shape type="text" topLeftX="544" topLeftY="162" width="370" height="112">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.65" verticalAlign="top" fontFamily="微软雅黑"><p>一次查到全部档位，控价底线在开口报价前就摆在眼前；型号、箱规、编码一起核对，减少发错规格；口径统一，谁报都一样。节省时间待补充。</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="312" width="410" height="26">
+      <content textType="body" fontSize="15" color="rgb(26,58,120)" bold="true" fontFamily="微软雅黑"><p>05 可拓展空间</p></content>
+    </shape>
+    <shape type="text" topLeftX="520" topLeftY="344" width="410" height="180">
+      <content textType="body" fontSize="14" color="rgb(60,72,90)" lineSpacing="multiple:1.75" verticalAlign="top" fontFamily="微软雅黑"><p>· 多型号一单出批量报价单，前提是箱规字段完整<br/>· 控价异常自动预警，前提是价格表口径稳定<br/>· 与订单导出联动核实际成交价，口径需先对齐</p></content>
+    </shape>
+
+    <shape type="text" topLeftX="520" topLeftY="500" width="410" height="24">
+      <content textType="body" fontSize="14" color="rgb(122,134,152)" fontFamily="微软雅黑"><p>报价一律以军网价格体系表价格为准</p></content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>纸品是报价最容易出事的地方，所以这一页把"以军网价格体系表为准"单独拎出来放在底部。</p>
+      <p>创建过程里那条"命中多条先确认型号"，是防止顺手挑一条就发出去。</p>
+      <p>这个工具只出价格与编码，不承诺交期，也不改任何价格。</p>
+    </content>
+  </note>
+</slide>

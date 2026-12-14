@@ -1,0 +1,90 @@
+<slide xmlns="https://www.larkoffice.com/sml/2.0">
+<data>
+  <shape type="text" topLeftX="56" topLeftY="28" width="700" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" letterSpacing="0.5" wrap="false"><p>00 执行摘要</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="50" width="848" height="38">
+    <content textType="body" fontSize="26" color="rgba(28,36,32,1)" bold="true" letterSpacing="0.2" wrap="false"><p>先打31户守住93.6%的业绩，46户按验证节奏养</p></content>
+  </shape>
+  <line startX="56" startY="96" endX="904" endY="96">
+    <border color="rgba(218,222,227,1)" width="1"/>
+  </line>
+
+  <shape type="text" topLeftX="56" topLeftY="112" width="200" height="40">
+    <content textType="body" fontSize="30" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>77 户</p></content>
+  </shape>
+  <shape type="text" topLeftX="56" topLeftY="154" width="200" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" wrap="false"><p>全库覆盖，无抽样</p></content>
+  </shape>
+  <shape type="text" topLeftX="270" topLeftY="112" width="200" height="40">
+    <content textType="body" fontSize="30" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>690.52 万</p></content>
+  </shape>
+  <shape type="text" topLeftX="270" topLeftY="154" width="200" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" wrap="false"><p>历史业绩 · 2221 笔</p></content>
+  </shape>
+  <shape type="text" topLeftX="484" topLeftY="112" width="200" height="40">
+    <content textType="body" fontSize="30" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>31 户</p></content>
+  </shape>
+  <shape type="text" topLeftX="484" topLeftY="154" width="220" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" wrap="false"><p>P1 · A层13 + B层18</p></content>
+  </shape>
+  <shape type="text" topLeftX="698" topLeftY="112" width="206" height="40">
+    <content textType="body" fontSize="30" color="rgba(176,138,62,1)" bold="true" wrap="false"><p>21 户</p></content>
+  </shape>
+  <shape type="text" topLeftX="698" topLeftY="154" width="206" height="20">
+    <content textType="body" fontSize="14" color="rgba(99,106,113,1)" wrap="false"><p>对外前必须先内部复核</p></content>
+  </shape>
+
+  <!-- citation: [81] -->
+  <shape type="text" topLeftX="56" topLeftY="198" width="30" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>01</p></content>
+  </shape>
+  <shape type="text" topLeftX="94" topLeftY="194" width="760" height="26">
+    <content textType="body" fontSize="17" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>业绩高度集中：A+B两层31户占93.6%，守住存量就是守住基本盘</p></content>
+  </shape>
+  <shape type="text" topLeftX="94" topLeftY="222" width="800" height="24">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" wrap="false"><p>A层461.89万、B层184.38万，两层合计占93.6%；C、D两层46户合计44.25万，仅占6.4%。</p></content>
+  </shape>
+
+  <!-- citation: [85] -->
+  <shape type="text" topLeftX="56" topLeftY="262" width="30" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>02</p></content>
+  </shape>
+  <shape type="text" topLeftX="94" topLeftY="258" width="760" height="26">
+    <content textType="body" fontSize="17" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>结构单薄：87.1%的业绩走G采通一条通路，跨品类是唯一可验证的增量</p></content>
+  </shape>
+  <!-- citation: [88] -->
+  <shape type="text" topLeftX="94" topLeftY="286" width="800" height="24">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" wrap="false"><p>G采通601.33万、B采通42.79万、后保物资32.46万、行业物资8.19万；42户提示品类单一或活跃月份少。</p></content>
+  </shape>
+
+  <!-- citation: [87] -->
+  <shape type="text" topLeftX="56" topLeftY="326" width="30" height="22">
+    <content textType="body" fontSize="14" color="rgba(30,77,58,1)" bold="true" wrap="false"><p>03</p></content>
+  </shape>
+  <shape type="text" topLeftX="94" topLeftY="322" width="800" height="26">
+    <content textType="body" fontSize="17" color="rgba(28,36,32,1)" bold="true" wrap="false"><p>执行先过门禁：21户在对外接触前必须完成内部复核</p></content>
+  </shape>
+  <shape type="text" topLeftX="94" topLeftY="350" width="800" height="44">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.4"><p>7户有红冲记录、5户零业绩、10户判断可信度低（去重21户）；原因未明前不得对外联系、报价或承诺，处理后才能进入跟进节奏。</p></content>
+  </shape>
+
+  <shape type="rect" topLeftX="56" topLeftY="410" width="848" height="66" presetHandlers="4">
+    <fill><fillColor color="rgba(233,243,238,1)"/></fill>
+  </shape>
+  <shape type="text" topLeftX="72" topLeftY="418" width="816" height="50">
+    <content textType="body" fontSize="14" color="rgba(28,36,32,1)" lineSpacing="multiple:1.45"><p>四条打法按层落地：存量深耕13户 · 增长突破18户 · 复购维护23户 · 潜力培育23户</p><p>全部方案为内部准备态，涉价涉期一律「报价需业务核价与授权」。</p></content>
+  </shape>
+</data>
+<note>
+<content textType="body" fontSize="14">
+<!-- citation: [81] -->
+<p>先看结论：77户里真正能决定业绩的是A、B两层31户，占93.6%。</p>
+<!-- citation: [85] -->
+<p>但结构很单薄，87.1%的业绩来自G采通一条通路，所以增量只能从跨品类里找，这也决定了后面每户的切入点写法。</p>
+<!-- citation: [87] -->
+<p>第三点最需要纪律：21户在对外前必须先做内部复核，包括7户红冲、5户零业绩、10户低可信度。</p>
+<p>所以这份方案的顺序是：先复核、再验证、后接触、最后才谈参与采购。</p>
+</content>
+</note>
+</slide>

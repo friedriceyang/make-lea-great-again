@@ -211,10 +211,24 @@ def check_quality(title, result, status):
                 bad.append('result 无数量声明（形如「21 条」「92 单」）：对账时无从复算')
             # 白名单：必须有真实存在的产物
             tokens = PATH_RE.findall(r)
-            hit = [x for x in tokens if resolve_artifact(x)]
+            hit = [r for r in (resolve_artifact(x) for x in tokens) if r]
             if not hit:
                 bad.append('result 里没有可核验产物：至少给一个真实存在的文件路径'
                            '（reports/*.md、work/*/*.json、data/*.json），路径必须存在且非空')
+            else:
+                # 只验「路径存在」不够：随手写个 README.md 也能过。产物必须落在当日目录，
+                # 否则等于用旧文件冒充今天的交付物。这是 v1.5.0 自审补的第二道。
+                # 判据用文件 mtime，不用文件名里的日期：文件名可以改，改动时间改不了。
+                today = dt.datetime.now().strftime('%Y%m%d')
+                try:
+                    fresh_hit = [h for h in hit
+                                 if dt.datetime.fromtimestamp(os.path.getmtime(h)).strftime('%Y%m%d') == today]
+                except OSError:
+                    fresh_hit = hit   # 取不到 mtime 就不拦，别让护栏自己崩''',1)
+                if not fresh_hit:
+                    bad.append('产物不是今天生成的：引用文件均为旧文件（mtime 非 %s）。'
+                               '今天的卡必须指向今天动过的产物（reports/*_%s.md、work/%s/*）'
+                               % (today, today, today))
     return bad
 
 

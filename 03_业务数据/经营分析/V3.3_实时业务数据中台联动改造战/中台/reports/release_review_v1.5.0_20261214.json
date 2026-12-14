@@ -1,16 +1,318 @@
 {
   "version": "v1.5.0",
   "since": "f248342",
-  "generated_at": "2026-12-14 21:42:41",
+  "generated_at": "2026-12-14 21:43:10",
   "files": {
-    "added": [],
-    "modified": [],
+    "added": [
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/01_标讯台账_20261214.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/02_客户画像_20261214.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/03_策略稿_20261214.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/04_交付风险_20261214.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/06_复盘_20261214.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/release_review_v1.5.0_20261214.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/release_review_v1.5.0_20261214.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/task_reconcile_20261214.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/版本基线_v1.5.0_20261214.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/reconcile_tasks.py",
+      "skills/炒饭看板_v1.5.0_20261214/scripts/reconcile_tasks.py"
+    ],
+    "modified": [
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/data/cust_inq_match_20261214.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/data/inquiry_collect_20261214.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/data/snapshot.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/index.html",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/nightcity/data/snapshot.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/nightcity/dist/index.html",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/publish_batch_20261214.py",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/publish_role.py",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/refresh_inquiry_daily.py",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/verify_nightcity.py",
+      "README.md",
+      "团队岗位与职责总览.md"
+    ],
     "deleted": [],
-    "renamed": []
+    "renamed": [
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/00_ai销售总监/SKILL.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/00_ai销售总监/SKILL.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/00_ai销售总监/agents/doubao.yaml",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/00_ai销售总监/agents/doubao.yaml"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/00_ai销售总监/references/compliance.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/00_ai销售总监/references/compliance.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/00_ai销售总监/references/report-template.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/00_ai销售总监/references/report-template.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/00_ai销售总监/references/roles.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/00_ai销售总监/references/roles.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/00_ai销售总监/references/tooling.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/00_ai销售总监/references/tooling.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/01_商机获客队员/SKILL.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/01_商机获客队员/SKILL.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/01_商机获客队员/agents/doubao.yaml",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/01_商机获客队员/agents/doubao.yaml"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/01_商机获客队员/references/compliance.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/01_商机获客队员/references/compliance.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/01_商机获客队员/references/output.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/01_商机获客队员/references/output.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/01_商机获客队员/references/rating.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/01_商机获客队员/references/rating.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/01_商机获客队员/references/sources.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/01_商机获客队员/references/sources.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/02_客户研究队员/SKILL.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/02_客户研究队员/SKILL.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/02_客户研究队员/agents/doubao.yaml",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/02_客户研究队员/agents/doubao.yaml"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/02_客户研究队员/references/compliance.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/02_客户研究队员/references/compliance.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/02_客户研究队员/references/dimensions.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/02_客户研究队员/references/dimensions.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/02_客户研究队员/references/evidence.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/02_客户研究队员/references/evidence.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/02_客户研究队员/references/output.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/02_客户研究队员/references/output.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/03_销售策略队员/SKILL.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/03_销售策略队员/SKILL.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/03_销售策略队员/agents/doubao.yaml",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/03_销售策略队员/agents/doubao.yaml"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/03_销售策略队员/references/compliance.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/03_销售策略队员/references/compliance.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/03_销售策略队员/references/frameworks.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/03_销售策略队员/references/frameworks.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/03_销售策略队员/references/output.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/03_销售策略队员/references/output.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/03_销售策略队员/references/scripts.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/03_销售策略队员/references/scripts.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/04_订单交付队员/SKILL.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/04_订单交付队员/SKILL.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/04_订单交付队员/agents/doubao.yaml",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/04_订单交付队员/agents/doubao.yaml"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/04_订单交付队员/references/checks.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/04_订单交付队员/references/checks.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/04_订单交付队员/references/compliance.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/04_订单交付队员/references/compliance.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/04_订单交付队员/references/output.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/04_订单交付队员/references/output.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/04_订单交付队员/references/risk.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/04_订单交付队员/references/risk.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/04_订单交付队员/references/toolkit.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/04_订单交付队员/references/toolkit.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/05_数据台账队员/SKILL.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/05_数据台账队员/SKILL.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/05_数据台账队员/agents/doubao.yaml",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/05_数据台账队员/agents/doubao.yaml"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/05_数据台账队员/references/processing.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/05_数据台账队员/references/processing.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/06_销售经营分析与复盘/SKILL.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/06_销售经营分析与复盘/SKILL.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/06_销售经营分析与复盘/agents/doubao.yaml",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/06_销售经营分析与复盘/agents/doubao.yaml"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/06_销售经营分析与复盘/references/analysis-modules.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/06_销售经营分析与复盘/references/analysis-modules.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/06_销售经营分析与复盘/references/output-standard.md",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/06_销售经营分析与复盘/references/output-standard.md"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/06_销售经营分析与复盘/scripts/cross_check.py",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/06_销售经营分析与复盘/scripts/cross_check.py"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/06_销售经营分析与复盘/scripts/kpi_baseline.py"
+      ],
+      [
+        "skills/炒炒军团岗位职责技能包_v2.4.0_20261214/06_销售经营分析与复盘/scripts/ledger_io.py",
+        "skills/炒炒军团岗位职责技能包_v2.5.0_20261214/06_销售经营分析与复盘/scripts/ledger_io.py"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/SKILL.md",
+        "skills/炒饭看板_v1.5.0_20261214/SKILL.md"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/references/guardrails.md",
+        "skills/炒饭看板_v1.5.0_20261214/references/guardrails.md"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/references/pipeline.md",
+        "skills/炒饭看板_v1.5.0_20261214/references/pipeline.md"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/references/portability.md",
+        "skills/炒饭看板_v1.5.0_20261214/references/portability.md"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/references/redlines.md",
+        "skills/炒饭看板_v1.5.0_20261214/references/redlines.md"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/references/release-review.md",
+        "skills/炒饭看板_v1.5.0_20261214/references/release-review.md"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/audit_freshness.py",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/audit_freshness.py"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/auto_refresh.py",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/auto_refresh.py"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/autorefresh.ps1",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/autorefresh.ps1"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/autostart.ps1",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/autostart.ps1"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/dashboard_refresh.py",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/dashboard_refresh.py"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/deploy.ps1",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/deploy.ps1"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/doctor.py",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/doctor.py"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/mlga_root.py",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/mlga_root.py"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/pack_kit.ps1",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/pack_kit.ps1"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/publish_role.py",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/publish_role.py"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/release_review.py",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/release_review.py"
+      ],
+      [
+        "skills/炒饭看板_v1.4.1_20261214/scripts/serve_launch.ps1",
+        "skills/炒饭看板_v1.5.0_20261214/scripts/serve_launch.ps1"
+      ]
+    ]
   },
-  "assert_delta": [],
-  "assert_net": 0,
-  "new_flags": [],
+  "assert_delta": [
+    {
+      "file": "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/verify_nightcity.py",
+      "before": 25,
+      "after": 30,
+      "delta": 5
+    }
+  ],
+  "assert_net": 5,
+  "new_flags": [
+    {
+      "file": "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/reconcile_tasks.py",
+      "flag": "--date"
+    },
+    {
+      "file": "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/reconcile_tasks.py",
+      "flag": "--role"
+    },
+    {
+      "file": "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/reconcile_tasks.py",
+      "flag": "--quiet"
+    },
+    {
+      "file": "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/reconcile_tasks.py",
+      "flag": "--all"
+    },
+    {
+      "file": "skills/炒饭看板_v1.5.0_20261214/scripts/reconcile_tasks.py",
+      "flag": "--date"
+    },
+    {
+      "file": "skills/炒饭看板_v1.5.0_20261214/scripts/reconcile_tasks.py",
+      "flag": "--role"
+    },
+    {
+      "file": "skills/炒饭看板_v1.5.0_20261214/scripts/reconcile_tasks.py",
+      "flag": "--quiet"
+    },
+    {
+      "file": "skills/炒饭看板_v1.5.0_20261214/scripts/reconcile_tasks.py",
+      "flag": "--all"
+    }
+  ],
   "danger_switches": [],
-  "deleted_lines": 0
+  "deleted_lines": 449
 }

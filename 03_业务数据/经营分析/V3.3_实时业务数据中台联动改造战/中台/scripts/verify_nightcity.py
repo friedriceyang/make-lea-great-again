@@ -8,6 +8,7 @@
   G2 隐私：页面不得出现手机号/联系人字段
   G3 新鲜度：数据源超 SLA 的模块，页面必须有对应 STALE 红条；未超期的不得误标
   G4 口径：净额 = 正向 + 红冲；三套口径 can_sum 必须为 false，且无未登记复合数字
+G5 上屏：agent_tasks 当日任务卡必须全进快照与页面（防写了不显示）
 
 退出码：0 全过；2 有 FAIL（明细打印在 stdout）
 """
@@ -105,6 +106,41 @@ try:
        '视图红冲 %s vs 页面 %s' % (neg, FY['negative']))
 except Exception as e:
     ok('G4 与库比对', False, '查询失败 %s' % e)
+
+# G5 上屏完整性：agent_tasks 表里的任务卡必须真的进了快照与页面
+# 2026-12-14 新增：此前 build 只读 audit_log，任务卡写进表却不进快照，看板看不到六岗动作
+try:
+    import sqlite3 as _sq
+    _c = _sq.connect('file:' + DB + '?mode=ro', uri=True)
+    _c.row_factory = _sq.Row
+    _today = (D['meta'].get('generated_at') or '')[:10]
+    _rows = _c.execute("""select role, title, status, updated_at from agent_tasks
+                          where date(updated_at)=? order by updated_at""", (_today,)).fetchall()
+    _c.close()
+    _tb = D.get('task_board') or {}
+    _flat = {(x['role'], x['title'], x['status']) for x in (D.get('tasks') or [])}
+    _miss = []
+    for _r in _rows:
+        _role = (_r['role'] or '').split('/')[0]
+        if (_role, _r['title'], _r['status']) not in _flat:
+            _miss.append('%s/%s' % (_role, _r['title'][:14]))
+    ok('G5 当日任务卡全部上屏', not _miss,
+       '未进快照 %d 条：%s' % (len(_miss), _miss[:3]))
+
+    _cnt = {}
+    for _r in _rows:
+        _role = (_r['role'] or '').split('/')[0]
+        _cnt[_role] = _cnt.get(_role, 0) + 1
+    _bad = [k for k, v in _cnt.items() if (_tb.get(k) or {}).get('today_n') != v]
+    ok('G5 今日条数与库一致', not _bad,
+       '不一致：%s' % [(k, _cnt[k], (_tb.get(k) or {}).get('today_n')) for k in _bad[:3]])
+
+    ok('G5 页面含任务卡渲染', ('task_board' in html) and ('今日有动作' in html),
+       '前端未渲染任务卡面板')
+    ok('G5 快照含当日标记', D.get('tasks_today') == _today,
+       'tasks_today=%r 与 generated_at 日期不符' % D.get('tasks_today'))
+except Exception as e:
+    ok('G5 上屏完整性', False, '查询失败 %s' % e)
 
 # 汇总
 for name, st, detail in checks:

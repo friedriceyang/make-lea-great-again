@@ -327,21 +327,23 @@ P.opp=()=>{const cal=D.inq_caliber||{public:D.inq_n,existing:0,web:0,leads:0,mat
  i:()=>{const f=()=>{const q=$('#oq').value.trim();const r=D.opp_list.filter(o=>!q||(o.demand+o.cust+o.src).includes(q));
   $('#otab').innerHTML=table([['需求'],['预算'],['风险'],['负责人'],['下一步'],['来源'],['日期']],r.map(o=>`<tr><td title="${esc(o.demand)}">${esc(o.demand).slice(0,42)}</td><td>${esc(o.budget)}</td><td><span class="tag tg-r">${esc(o.risk).slice(0,12)}</span></td><td>${esc(o.owner)}</td><td>${esc(o.next).slice(0,24)}</td><td>${esc(o.src)}</td><td>${esc(o.date)}</td></tr>`));};
  $('#oq').oninput=f;f()}}};
-P.agent=()=>{const SC={'已完成':'#39ff88','进行中':'#00f0ff','待启动':'#fcee0a','阻断-待授权':'#ff2a6d'};
+P.agent=()=>{const SC={'已完成':'#39ff88','进行中':'#00f0ff','待启动':'#fcee0a','阻断-待授权':'#ff2a6d','阻断':'#ff2a6d','待核实':'#ff7a2f'};
  const ORDER=['00杨炒饭','01杨炒面','02杨炒粉','03杨炒饼','04杨炒蛋','05杨炒锅','06杨炒勺'];
- const roles=Object.entries(D.roles);
+ const roles=Object.entries(D.roles);const TB=D.task_board||{};const TODAY=(D.tasks_today||'').slice(5);
  let tot=0,done=0;roles.forEach(([,s])=>Object.entries(s).forEach(([k,v])=>{tot+=v;if(k==='已完成')done+=v}));
  const cards=ORDER.map(n=>{
-   const s=D.roles[n]||{};
-   const act=D.agent_activity[n]||{logs:[]};
-   const logs=act.logs.map(l=>`<div class="al"><span class="at">${(l.at||'').slice(5,16)}</span><span class="t">${esc(l.task)}</span></div>`).join('');
-   const noLog=act.logs.length===0?'<div class="al dim">今日无审计记录</div>':'';
+   const s=D.roles[n]||{};const b=TB[n]||{items:[],today_n:0,total_n:0,last_at:''};
+   const it=(b.items||[]).map(t=>`<div class="al" style="flex-direction:column;align-items:flex-start;gap:2px"><div><span class="at">${(t.at||'').slice(5,16)}</span> <b style="color:${SC[t.status]||'#9aa'};font-size:11px">${esc(t.status||'')}</b></div><div class="t">${esc(t.title)}</div>${t.result?`<div style="color:#7f8fa6;font-size:11px;line-height:1.5">${esc(t.result)}</div>`:''}</div>`).join('');
+   const empty=(b.items||[]).length===0?'<div class="al dim">今日台账无记录</div>':'';
    const st=Object.entries(s).map(([k,v])=>`<i style="width:${v/(Object.values(s).reduce((a,b)=>a+b,0)||1)*100}%;background:${SC[k]||'#888'}"></i>`).join('');
-   return `<section class="p c"><div class="role"><h4>${esc(n)}</h4><div class="seg">${st}</div><div class="al-wrap">${logs}${noLog}</div></div></section>`;
+   const flag=b.today_n===0?'<span class="tag tg-r">今日无动作</span>':`<span class="tag tg-g">今日 ${b.today_n} 条</span>`;
+   return `<section class="p c"><div class="role"><h4>${esc(n)} ${flag}</h4><div class="tk-meta" style="color:#7f8fa6;font-size:11px;margin:2px 0 4px">累计 ${b.total_n||0} 条 · 最后 ${(b.last_at||'').slice(5,16)||'—'}</div><div class="seg">${st}</div><div class="al-wrap">${it}${empty}</div></div></section>`;
  }).join('');
- return {h:`<div class="grid g4">${kpi('军团成员',ORDER.length,'岗','按岗位归档')+kpi('台账已完成',done+' / '+tot,'','任务台账口径','g')+kpi('阻断待授权',roles.filter(([,s])=>s['阻断-待授权']).length,'岗','待权限/授权','m')+kpi('有留痕岗位',Object.keys(D.agent_activity).length,'岗','审计日志','pp')}</div>
+ const nodo=ORDER.filter(n=>!((TB[n]||{}).today_n));
+ const tsum=ORDER.reduce((a,n)=>a+(((TB[n]||{}).today_n)||0),0);
+ return {h:`<div class="grid g4">${kpi('军团成员',ORDER.length,'岗','按岗位归档')+kpi('今日有动作',(ORDER.length-nodo.length)+' / '+ORDER.length,'岗','任务台账 '+TODAY,'g')+kpi('今日任务条数',tsum,'条','agent_tasks 表','m')+kpi('台账已完成',done+' / '+tot,'','审计口径','pp')}</div>
  <div class="grid g2">${cards}</div>
- <div class="note"><b>口径说明：</b>本页记录来自审计日志与任务台账；研究/准备类记录不计为销售成果；系统无实时执行心跳，不显示在线状态，今日无记录的岗位不代表未工作。</div>`}};
+ <div class="note"><b>口径说明：</b>任务卡直接读 agent_tasks 表（各岗收工用 publish_role.py 自助发布），与审计日志分开计数；研究/准备类记录不计为销售成果；系统无实时执行心跳，不显示在线状态，今日无记录的岗位不代表未工作，但标红提示。</div>`}};
 P.risk=()=>{const rc={};D.cust.forEach(c=>{const k=/高/.test(c.r)?'高':/中/.test(c.r)?'中':'低';rc[k]=(rc[k]||0)+1});const hi=D.cust.filter(c=>/高/.test(c.r)).sort((a,b)=>b.a-a.a).slice(0,12);
  const stCl=s=>/完成|通过|闭环/.test(s)?'tg-g':/已提交|待权限|待开通|待申请/.test(s)?'tg-o':'tg-r';
  const apr=D.approvals.map(p=>`<div class="rk appr"><div class="rk-head"><span class="id">${esc(p.id)}</span><span class="tag ${stCl(p.s)}">${esc(p.s)}</span></div><div class="tt">${esc(p.obj)}</div><div class="dd">${esc(p.act)}</div><div class="rk-grid"><div class="f"><b>审批人</b><span>${esc(p.apr)||'—'}</span></div><div class="f"><b>来源</b><span>${esc(p.src)||'—'}</span></div><div class="f"><b>前置条件</b><span>${esc(p.period)||'—'}</span></div><div class="f"><b>回执</b><span>${esc(p.receipt)||'—'}</span></div></div></div>`).join('');

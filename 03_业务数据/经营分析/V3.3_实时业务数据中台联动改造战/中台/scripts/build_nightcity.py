@@ -464,6 +464,39 @@ for role, logs in agent_logs.items():
             seen[t] = l
     agent_activity[role] = {"logs": sorted(seen.values(), key=lambda x: x["at"], reverse=True)[:8]}
 
+# 六岗任务台账：直接读 agent_tasks 表（各岗收工自助发布的任务卡）
+# 2026-12-14 修：此前 build 只读 audit_log，任务卡写进了表却没进快照 → 看板看不到六岗今天干了什么
+try:
+    _c3 = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
+    _c3.row_factory = sqlite3.Row
+    _tk = _c3.execute("""select task_id, role, title, status, result, source, created_at, updated_at
+                         from agent_tasks order by updated_at desc limit 300""").fetchall()
+    _c3.close()
+except Exception as _e:
+    print('  ! agent_tasks 读取失败:', _e)
+    _tk = []
+
+_today = (snap["meta"].get("generated_at") or "")[:10]
+_seen_task = set()
+_flat = []
+for r in _tk:
+    role = (r["role"] or "未标注").split("/")[0]
+    k = (role, r["title"])
+    if k in _seen_task:
+        continue
+    _seen_task.add(k)
+    _flat.append({"id": r["task_id"], "role": role, "title": r["title"],
+                  "status": r["status"] or "", "result": (r["result"] or "")[:180],
+                  "src": r["source"] or "", "at": (r["updated_at"] or "")[:19],
+                  "today": (r["updated_at"] or "")[:10] == _today})
+
+_board = {}
+for t in _flat:
+    _board.setdefault(t["role"], []).append(t)
+task_board = {r: {"items": v[:4], "today_n": sum(1 for x in v if x["today"]),
+                  "total_n": len(v), "last_at": v[0]["at"] if v else ""}
+              for r, v in _board.items()}
+
 k = snap["dash"]["kpi"]
 D = {
     "meta": {
@@ -514,6 +547,9 @@ D = {
     "alerts": alerts,
     "approvals": approvals,
     "agent_activity": agent_activity,
+    "tasks": _flat[:80],
+    "task_board": task_board,
+    "tasks_today": _today,
     "log": log,
 }
 

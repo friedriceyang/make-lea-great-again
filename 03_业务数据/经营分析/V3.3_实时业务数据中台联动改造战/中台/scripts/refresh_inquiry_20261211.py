@@ -11,7 +11,8 @@
 import json, os, re, sqlite3
 from datetime import datetime
 
-ROOT = r'D:\makeleagreatagain\03_业务数据\经营分析\V3.3_实时业务数据中台联动改造战\中台'
+# 中台根：优先 MLGA_ROOT，否则从本文件位置推导（scripts/ 的上一级）
+ROOT = os.environ.get('MLGA_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = ROOT + r'\data'
 DB = DATA + r'\ops.db'
 DATE_STR = '20261211'

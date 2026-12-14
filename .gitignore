@@ -144,3 +144,7 @@ v37_jd_orders.json
 03_业务数据/经营分析/V3.7_财年订单画像与投标匹配战/data/v37_inquiry_open.json
 03_业务数据/经营分析/V3.7_财年订单画像与投标匹配战/data/v37_jw_orders.json
 03_业务数据/经营分析/炒炒军团_V2.0_可视化经营中台MVP/index.html
+
+# ---- 本机私有路径配置（每台机器不同，不入库） ----
+**/.mlga_root
+

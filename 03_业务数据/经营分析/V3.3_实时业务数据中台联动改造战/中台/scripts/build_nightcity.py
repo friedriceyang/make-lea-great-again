@@ -10,7 +10,8 @@ snapshot.json / fy.json，再调用 build.py 注入单文件看板。
 import json, os, re, glob, sqlite3, subprocess, sys
 from collections import Counter, defaultdict
 
-ROOT = r'D:\makeleagreatagain\03_业务数据\经营分析\V3.3_实时业务数据中台联动改造战\中台'
+# 中台根：优先环境变量 MLGA_ROOT（换机器/多副本时用），否则从本文件位置推导（中台整体搬迁即可用）
+ROOT = os.environ.get('MLGA_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = ROOT + r'\data\ops.db'
 SNAP = ROOT + r'\data\snapshot.json'
 NC = ROOT + r'\nightcity'

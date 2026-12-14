@@ -19,25 +19,41 @@ DATA = NC + r'\data'
 os.makedirs(DATA, exist_ok=True)
 
 snap = json.load(open(SNAP, encoding='utf-8'))
-STRAT = ROOT + r'\data\customer_strategy_20261203.json'
-ROSTER = ROOT + r'\data\customer_roster_20261203.json'
+
+
+def _latest_ledger(prefix, fallback, exclude=('draft', 'section')):
+    """自动取 data 目录下最新 prefix_YYYYMMDD.json（排除 draft / section）；无新版回退兜底。"""
+    fs = [f for f in glob.glob(ROOT + r'\data\\' + prefix + r'_*.json')
+          if not any(x in os.path.basename(f) for x in exclude)]
+    fs.sort()
+    return fs[-1] if fs else fallback
+
+
+# 策略稿 / 客户底册：跟随日期滚动（2026-12-14 修）
+# 原来硬编码 customer_strategy_20261203.json，导致 03 当天补的策略稿只落 action_cards 表，
+# 看板策略页仍读 12-03 旧文件 —— 写了等于没上屏。现与采集清单同口径滚动。
+STRAT = _latest_ledger('customer_strategy', ROOT + r'\data\customer_strategy_20261203.json')
+ROSTER = _latest_ledger('customer_roster', ROOT + r'\data\customer_roster_20261203.json')
 strategy = json.load(open(STRAT, encoding='utf-8'))
 strat_by_name = {n: v for n, v in strategy.get('customers', {}).items()}
 roster_doc = json.load(open(ROSTER, encoding='utf-8'))
 roster_by_name = {x['name']: x for x in roster_doc.get('customers', [])}
-
-def _latest_ledger(prefix, fallback):
-    """自动取 data 目录下最新 prefix_YYYYMMDD.json（排除 draft）；无新版回退兜底。"""
-    fs = [f for f in glob.glob(ROOT + r'\data\\' + prefix + r'_*.json')
-          if 'draft' not in os.path.basename(f)]
-    fs.sort()
-    return fs[-1] if fs else fallback
 
 # 商机采集清单 + 客户匹配台账（只读 JSON，不入库、不回写 ops.db）；随每日刷新自动滚动
 COLLECT = _latest_ledger('inquiry_collect', ROOT + r'\data\inquiry_collect_20261203.json')
 MATCHDOC = _latest_ledger('cust_inq_match', ROOT + r'\data\cust_inq_match_20261203.json')
 collect = json.load(open(COLLECT, encoding='utf-8'))
 matchdoc = json.load(open(MATCHDOC, encoding='utf-8'))
+
+# 淘汰/无法核验名单（01 逐条核源结论）：不进有效标讯口径，避免页面数 > 台账数
+_EXCL_DOC = _latest_ledger('inquiry_excluded', '')
+_EXCL = {}
+if _EXCL_DOC:
+    try:
+        _EXCL = {x['inq_id']: x.get('reason') or '' for x
+                 in json.load(open(_EXCL_DOC, encoding='utf-8')).get('excluded', [])}
+    except Exception:
+        _EXCL = {}
 con = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
 con.row_factory = sqlite3.Row
 
@@ -321,8 +337,12 @@ def _push_inquiry(q, mark):
     inq_cat[cat] += 1
 
 for q in collect.get("existing_filtered", []):
+    if q.get("inq_id") in _EXCL:
+        continue
     _push_inquiry(q, "库内")
 for q in collect.get("web_collected", []):
+    if q.get("inq_id") in _EXCL:
+        continue
     _push_inquiry(q, "联网核验")
 # excluded_zhongtie 571 剔除不进看板；web_leads 11 为线索层，不计入商机/标讯 KPI
 inq_prov = [[p, n] for p, n in prov_cnt.most_common(10)]
@@ -365,9 +385,10 @@ for cname, rec in matchdoc.get("matches", {}).items():
     })
 
 _mcal = matchdoc.get("caliber", {})
-_ev = collect.get("existing_valid", [q for q in collect.get("existing_filtered", []) if not q.get("expired")])
+_ev = [q for q in collect.get("existing_valid", [q for q in collect.get("existing_filtered", []) if not q.get("expired")])
+       if q.get("inq_id") not in _EXCL]
 _ee = collect.get("existing_expired", [q for q in collect.get("existing_filtered", []) if q.get("expired")])
-_wv = collect.get("web_collected", [])
+_wv = [q for q in collect.get("web_collected", []) if q.get("inq_id") not in _EXCL]
 _we = collect.get("web_expired", [])
 inq_caliber = {
     "public": len(feed),
@@ -379,6 +400,7 @@ inq_caliber = {
     "valid_total": len(_ev) + len(_wv),
     "expired_total": len(_ee) + len(_we),
     "leads": len(collect.get("web_leads", [])),
+    "excluded_non_target": len(_EXCL),
     "matched_items": sum(len(g["items"]) for g in inq_match_groups),
     "matched_customers": len(inq_match_groups),
     "m1": _m1,

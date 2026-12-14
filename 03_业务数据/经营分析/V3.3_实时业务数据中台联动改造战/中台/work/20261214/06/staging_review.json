@@ -1,0 +1,139 @@
+{
+  "as_of": "2026-12-14",
+  "role": "06杨炒勺·销售复盘队员",
+  "scope": "复盘 2026-12-14 当日岗位执行；ops.db 只读取证；未运行 build_nightcity.py / publish_role.py，未改写 ops.db / index.html / data.js",
+  "root_causes": [
+    {
+      "phenomenon": "标讯台账 741 行，最新采集日停在 2026-11-29，近 7 日新增 0，deadline>=今日仅 11 条",
+      "evidence": "SQL: SELECT COUNT(*), MAX(pub) FROM v37_inquiry -> 741 / 2026-11-29 09:31:01；按日分布 11-27=356、11-26=208、11-29=43；SELECT COUNT(*) FROM v37_inquiry WHERE deadline>='2026-12-14' -> 11；refresh_inquiry_daily.py:58 sqlite3.connect('file:'+DB+'?mode=ro', uri=True)",
+      "root_cause": "采集脚本对 ops.db 只读打开，全脚本无 INSERT/REPLACE INTO；当日采集只写 JSON，从不回写台账表，采集层与台账层之间缺回填环节",
+      "owner": "01杨炒面(采集) / 05杨炒锅(回填) / 00杨炒饭(未设采集后必须入库闸口)",
+      "impact": "商机视图、客户匹配、新鲜度红条全部基于 15 天前旧库；730 条过期单仍混在台账里，days_left 快照失真"
+    },
+    {
+      "phenomenon": "当日采集 21 条 web_valid + 19 条线索，库内一条都没有",
+      "evidence": "inquiry_collect_20261214.json mtime 2026-12-14 08:32:49，caliber: web_valid=21, web_new_today=3, leads=19, existing_valid=1, existing_expired=169；meta.note(:205)='存量询比继承上一版过滤口径并按基准日重算；web 条目回原文核验；线索层不计入商机数；未写 ops.db'；SELECT COUNT(*) FROM v37_inquiry WHERE inq_id LIKE 'WEB-%' OR inq_id LIKE 'LEAD-%' -> 0；脚本写盘仅 :226/:242 两处 json.dump",
+      "root_cause": "JSON 是中间产物不是可信台账；没有脚本把 web_valid/leads 落 v37_inquiry，采集产物与库内台账未接续",
+      "owner": "05杨炒锅(数据回填) / 01杨炒面(采集口径)",
+      "impact": "新单只在前端 feed 按名称临时露出，库内台账、匹配分组、KPI 计数均不接续，无法复核与跟进"
+    },
+    {
+      "phenomenon": "17 条今日任务卡全部是盘点/巡检/复算/快照/清理，无外部执行证据",
+      "evidence": "SQL: SELECT role,title,status,created_at,LENGTH(result) FROM agent_tasks WHERE date(updated_at)='2026-12-14' -> 17 条，时段 15:04:33-17:13:28；标题动词为巡检/盘点/复算/快照/收口/清理/核实；result 为一行统计口径，无客户 ID、订单号、公告编号、URL；01 第二次 result 明写'本轮未启动外部实抓'",
+      "root_cause": "岗位层把盘点现状当成执行动作；验收只认状态已完成，未验交付物是否含可复核执行证据；研究稿/策略稿未产出",
+      "owner": "02杨炒粉 / 03杨炒饼 / 00杨炒饭(验收口径)",
+      "impact": "当日无外呼、无报价、无投标、无客户接触；内部动作量被误读为销售推进量"
+    },
+    {
+      "phenomenon": "客户研究台账空转：77 户中 67 户未研究/待建档",
+      "evidence": "SQL: SELECT research_status,COUNT(*) FROM customers GROUP BY research_status -> 未研究/待建档 67、内部准备中 9、仅内部研究 1；owner_role 全为杨帆；60 户沉默>90 天",
+      "root_cause": "02 岗位当日只做底册巡检与重点跟进清单，未对 P1 客户产出研究稿；主数据未授权字段保持空态后研究动作停滞",
+      "owner": "02杨炒粉",
+      "impact": "沉默客户无分层研究结论与切入依据，策略层无米下锅"
+    },
+    {
+      "phenomenon": "策略台账空转：10 张行动卡切入点 entry 全空",
+      "evidence": "SQL: SELECT card_id,LENGTH(entry) FROM action_cards -> 10 张 entry 长度全 0；状态 内部准备中 9 / 仅内部研究 1；next_action 为内部准备步骤文本，无首触切入点",
+      "root_cause": "03 岗位当日只做策略缺口盘点，未把 8 张 P1 卡的切入点/下一步写成策略稿回填；盘点结论未转化为可执行卡",
+      "owner": "03杨炒饼",
+      "impact": "行动卡无法指导跟进，授权后也没有现成话术与品类方案"
+    },
+    {
+      "phenomenon": "商机匹配链只挂在 3 条隔离测试单上",
+      "evidence": "SQL: SELECT * FROM tenders -> 3 条全部 is_test=1，标题【隔离测试】，verify_status=隔离测试-非真实商机；SELECT tender_id,COUNT(*) FROM tender_matches GROUP BY tender_id -> TEST-02=63、TEST-01=33、TEST-03=12 合计 108，status 全隔离测试待验证；opportunities 62 条全 stage=线索/verify_status=待验证；v37_match 20 条全 M0",
+      "root_cause": "真实商机从未进 tenders 表；108 条匹配是测试链路产物，不能计入真实匹配成果",
+      "owner": "01杨炒面(商机入库) / 03杨炒饼(匹配)",
+      "impact": "看板匹配分组展示测试数据；若不剥离会把链路测试误当成客户匹配战果"
+    },
+    {
+      "phenomenon": "看板没更新：新鲜度红条标出 inquiry 滞后 15 天、orders 滞后 3 天",
+      "evidence": "nightcity/data/snapshot.json mtime 2026-12-14 18:23:34；freshness: inquiry as_of 2026-11-29 09:31:01 age 15 天/SLA 3 stale=true；orders as_of 2026-12-11 age 3 天/SLA 2 stale=true；backend 不超期",
+      "root_cause": "展示层代码 18:23 已修好（G5 覆盖 agent_tasks），但上游业务数据未回填，页面只能继续渲染旧台账；新鲜度已如实标红",
+      "owner": "00杨炒饭(编排/验收闸) / 05杨炒锅(数据回填)",
+      "impact": "任务卡面板可见 17 条今日动作，但商机/客户/策略模块无新增内容；观感上看板没更新，实质是上游断供"
+    },
+    {
+      "phenomenon": "今日审计日志只有 PUBLISH，没有业务写库动作",
+      "evidence": "SQL: SELECT change_type,COUNT(*) FROM audit_log WHERE date(changed_at)='2026-12-14' -> 17 条全 PUBLISH，basis='队员收工自助发布（publish_role.py）'；历史全量 INSERT 265/REVIEW 109/UPDATE 59/UPSERT 35/PUBLISH 17；publish_role.py:103 insert agent_tasks、:108 insert audit_log(PUBLISH)，不写业务表；断档 15:46:43->16:58:17(71分34秒)、16:58:17->17:13:28(15分11秒)",
+      "root_cause": "发布脚本只落任务卡与审计记录；当日没有任何 INSERT/UPDATE/UPSERT/REVIEW 落到商机、客户、策略、标讯台账",
+      "owner": "05杨炒锅(台账回填) / 00杨炒饭(闸口)",
+      "impact": "库内业务数据当日零增长；任务卡已完成与台账实际状态脱节"
+    }
+  ],
+  "breakpoints": {
+    "collect": {
+      "status": "有数据但不入库",
+      "facts": [
+        "inquiry_collect_20261214.json 含 web_valid 21、web_new_today 3、leads 19",
+        "refresh_inquiry_daily.py:58 以 mode=ro 只读打开 ops.db，脚本内不存在 INSERT/REPLACE INTO，唯一落盘是 :226/:242 json.dump",
+        "库内 741 行全部 V37-I 前缀，WEB-/LEAD- 前缀命中 0 条；MAX(pub) 停在 2026-11-29 09:31:01"
+      ],
+      "missing_link": "采集→回填→复核强制闭环缺位，05 回填环节当日未触发",
+      "conclusion": "采集到的新单不进台账、不进匹配、不进 KPI"
+    },
+    "role": {
+      "status": "有动作但只做盘点",
+      "facts": [
+        "17 条任务卡标题动词为巡检/盘点/复算/快照/收口/清理/核实",
+        "02 输出重点跟进 17 户清单但未出研究稿；03 确认 10 卡切入点全空但未补策略稿；01 记录本轮未启动外部实抓",
+        "customers 未研究/待建档 67；action_cards entry 全空 10 张"
+      ],
+      "missing_link": "盘点结论未转化为下一阶段交付物（研究稿、策略切入点、跟进计划）；验收以状态为准未核验执行证据",
+      "conclusion": "无授权外部接触，也无内部交付物沉淀"
+    },
+    "display": {
+      "status": "代码修好了但没新东西可上",
+      "facts": [
+        "verify_nightcity.py:110-143 G5 断言覆盖 agent_tasks：当日任务卡全进快照与页面、条数与库一致、前端 task_board 渲染、tasks_today 标记",
+        "build_nightcity.py mtime 18:23:07、verify_nightcity.py mtime 18:24:01、index.html 与 nightcity/dist/index.html mtime 18:23:34",
+        "nightcity/data/snapshot.json tasks_today=2026-12-14，task_board today_n 05=4/00=3/04=2/06=2/01=2/02=2/03=2 合计 17，与库一致",
+        "freshness 已如实标红 inquiry 15 天、orders 3 天超 SLA"
+      ],
+      "missing_link": "商机/客户/策略模块数据源仍是 11-29 旧库与测试单；展示断言只能保证已写内容可见，补不出上游缺失数据",
+      "conclusion": "前端不是没更新，是上游断供后无新数据可渲染"
+    }
+  },
+  "checklist": [
+    {
+      "item": "采集入库一致性（采集层断点）",
+      "how": "SELECT COUNT(*) FROM v37_inquiry WHERE inq_id LIKE 'WEB-%' OR inq_id LIKE 'LEAD-%'；对照 inquiry_collect_YYYYMMDD.json caliber.web_valid/web_leads；SELECT MAX(pub) FROM v37_inquiry",
+      "pass_criteria": "库内 WEB 条数 = JSON web_valid 条数；MAX(pub) 等于当日基准日所在采集批次；过期单单列不混入有效台账",
+      "fail_action": "阻断上屏与简报；01 重跑全国盘采集、05 回填入库并复核；未入库前看板不得标新增商机"
+    },
+    {
+      "item": "任务卡执行证据核验（岗位层断点）",
+      "how": "逐条查当日 agent_tasks.result 是否含客户 ID(B 开头编码/cust_id)、订单号、公告编号、source_url；正则 \\d{4,}|\\.jd\\.com|\\.gov\\.cn|JDJY|JW\\d{5,}|cust",
+      "pass_criteria": "执行类任务 result 必须带至少一条可复核证据；盘点类显式标内部盘点/巡检，不得记已完成执行",
+      "fail_action": "证据缺失的任务降级为内部准备/盘点，不计入销售执行量；退回责任岗补交付物后再发布"
+    },
+    {
+      "item": "商机台账真实性（测试链隔离）",
+      "how": "SELECT COUNT(*) FROM tenders WHERE is_test=0 AND verify_status NOT LIKE '隔离测试%'；SELECT tender_id,COUNT(*) FROM tender_matches GROUP BY tender_id；核对匹配 tender_id 是否指向真实 tender",
+      "pass_criteria": "当日至少 1 条真实商机入库；匹配记录全部挂真实 tender；测试单/测试匹配在商机视图剥离标注",
+      "fail_action": "108 条隔离测试匹配不计入匹配成果；商机视图隐藏 is_test=1 记录；未核验商机保持待验证不升级跟进"
+    },
+    {
+      "item": "客户研究与策略落地（空转断点）",
+      "how": "SELECT research_status,COUNT(*) FROM customers GROUP BY research_status；SELECT COUNT(*) FROM action_cards WHERE entry IS NULL OR entry=''；抽 P1 卡查 entry/next_action",
+      "pass_criteria": "P1 客户有研究稿（画像/需求假设/证据等级）；P1 行动卡 entry 非空、切入点与下一步动作成文",
+      "fail_action": "02/03 次日优先补研究稿/策略稿并回填；禁止用巡检完成/盘点完成顶替研究与策略交付"
+    },
+    {
+      "item": "上屏闸口（展示层断点）",
+      "how": "只读运行 verify_nightcity.py；核对 snapshot tasks_today、task_board.today_n 与库内当日 agent_tasks 条数一致；G1-G5 全 PASS",
+      "pass_criteria": "断言全 PASS；快照当日标记正确；任务卡条数与库一致；超 SLA 模块红条与 freshness 一致",
+      "fail_action": "任一 FAIL 不发布、不推群；定位到失败断言对应模块（注入/隐私/新鲜度/口径/上屏），修完复验通过再上屏"
+    }
+  ],
+  "forbidden": [
+    "不许把内部盘点包装成执行：巡检/盘点/复算/快照/收口/清理一律记内部态；内部任务完成率不得当销售成功率，不得据此汇报推进了多少客户/商机",
+    "不许自我认定成交或虚构反馈：未授权不外联客户、不报价、不投标、不承诺供货/价格/交期；不得虚构客户反馈、订单结果或成交状态；研究稿与策略稿只能标内部准备/待授权",
+    "不许跳过回填与验收直接上屏推群：业务数据未回填中台、verify 闸口未全 PASS 之前，不写经营简报、不推企微群；不得只凭任务卡已完成状态判定当日战果"
+  ],
+  "review_conclusion": {
+    "internal_completion_rate_is_not_sales_win_rate": true,
+    "today_execution_state": "全部处于内部研究/准备/盘点阶段，无成交、无授权外部执行、无客户反馈证据；17/17 内部任务完成率不计为销售成果",
+    "root_order": "采集层不入库为根因之首；岗位层只盘点不落地致研究/策略缺位；展示层代码与断言已就位，无法补出上游缺失数据",
+    "next_priority": "P1 先补采集→回填闭环（清单 1），再由 02/03 补 P1 客户研究稿与行动卡切入点（清单 4）；00 按清单 2、5 把执行证据与 verify 闸口纳入验收，失败即阻断发布"
+  }
+}

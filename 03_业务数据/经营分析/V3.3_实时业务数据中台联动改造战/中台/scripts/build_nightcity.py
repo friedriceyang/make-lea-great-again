@@ -301,9 +301,9 @@ inq_cat = Counter()
 def _push_inquiry(q, mark):
     prov = q.get("province") or "未知"
     cat = q.get("cat_key") or "其他"
-    dl = q.get("days_left")
-    if dl is None:
-        dl = _days_left(q.get("deadline"))
+    # 口径纪律：临期天数一律按 deadline 现场重算，不信任台账里采集当时算好的 days_left
+    # （否则台账停更后，"临期 ≤7 天"会基于旧快照继续出数，属于静默失真）
+    dl = _days_left(q.get("deadline"))
     feed.append({
         "n": q.get("name") or "未命名标讯",
         "b": q.get("buyer") or "未知采购单位",
@@ -595,6 +595,101 @@ FY = {
 }
 
 _SEP = (",", ":")
+# ---------- 数据源新鲜度：超期即页面红条 + 验收失败（不靠人自己看日期） ----------
+import datetime as _dt
+
+_SLA = {
+    "inquiry": ("标讯台账", 3, "select max(pub) from v37_inquiry"),
+    "orders": ("订单明细", 2, "select max(order_date) from v37_orders"),
+    "backend": ("后台月度", 35, "select max(period) from backend_monthly"),
+}
+
+
+def _max_txt(sql):
+    try:
+        con = sqlite3.connect(DB, timeout=10)
+        try:
+            r = con.execute(sql).fetchone()
+            return (r[0] or "") if r else ""
+        finally:
+            con.close()
+    except Exception:
+        return ""
+
+
+_today = _dt.date.today()
+_fresh = []
+for _key, (_label, _sla, _sql) in _SLA.items():
+    _as_of = _max_txt(_sql)
+    if _key == "backend" and len(_as_of) == 7:
+        _as_of = _as_of + "-01"          # 月度期间补齐成日期，按月初计龄
+    _age = None
+    if _as_of:
+        try:
+            _age = (_today - _dt.date.fromisoformat(str(_as_of)[:10])).days
+        except Exception:
+            _age = None
+    _fresh.append({
+        "module": _key, "label": _label, "as_of": _as_of,
+        "age_days": _age, "sla_days": _sla,
+        "stale": (_age is None) or (_age > _sla),
+    })
+_fresh.sort(key=lambda m: -(m["age_days"] if m["age_days"] is not None else 99999))
+D["freshness"] = {
+    "checked_at": _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    "modules": _fresh,
+    "stale_count": sum(1 for m in _fresh if m["stale"]),
+}
+
+_stale_items = [m for m in _fresh if m["stale"]]
+if _stale_items:
+    _parts = []
+    for m in _stale_items:
+        _age_txt = "无更新时间" if m["age_days"] is None else "%d 天未更新" % m["age_days"]
+        _parts.append("%s%s（截止 %s）" % (m["label"], _age_txt, m["as_of"] or "未知"))
+    STALE_HTML = (
+        '<div id="stale-bar" data-stale="%s">'
+        'STALE · %s · 这几块数字来自旧快照，引用前先补采</div>'
+    ) % (",".join(m["module"] for m in _stale_items), " ｜ ".join(_parts))
+else:
+    STALE_HTML = ""
+
+# ---------- 口径注册表：每个数字标出能否相加（can_sum=false 即禁止参与任何合计） ----------
+# v37 行金额一律从库内视图取（快照 monthly 为去重聚合，两者不可混用）
+try:
+    _con2 = sqlite3.connect(DB, timeout=10)
+    _v37_row_amt = round(_con2.execute('select row_amt from v_src_v37_rows').fetchone()[0], 2)
+    _con2.close()
+except Exception:
+    _v37_row_amt = round(sum(m.get("amt") or 0 for m in snap["v37_summary"]["monthly"]), 2)
+D["metrics"] = [
+    {"id": "fy_net", "label": "FY 净额", "value": FY["net"], "unit": "元",
+     "can_sum": False, "as_of": "2026-12-14", "source": "v37_orders（净额=正向+红冲）",
+     "definition": "正向合计 + 红冲负向合计；负向行计入、不剔除；红冲 14 笔"},
+    {"id": "v37_row_amt", "label": "v37 行金额", "value": _v37_row_amt, "unit": "元",
+     "can_sum": False, "as_of": "2026-12-14", "source": "v37_orders",
+     "definition": "一单多 SKU 拆行的行金额，非去重订单额，不可与订单数相乘"},
+    {"id": "backend_amt", "label": "后台实取金额", "value": snap["backend"]["total"]["amt"],
+     "unit": "元", "can_sum": False, "as_of": "2026-12-14", "source": "backend_monthly",
+     "definition": "后台订单口径（含取消/在途），与 v37 行金额口径不同源"},
+    {"id": "backend_cnt", "label": "后台订单数", "value": snap["backend"]["total"]["cnt"],
+     "unit": "单", "can_sum": False, "as_of": "2026-12-14", "source": "backend_monthly",
+     "definition": "后台订单数，与 v37 去重整单数不同口径"},
+]
+D["metrics_policy"] = {"allow_sum": [], "note": "登记在此的 id 才允许参与合计；不在名单一律禁止相加"}
+
+# 口径分叉必须显式登记（不许让两个正向数静默并存）
+_gap = round(abs(_v37_row_amt - FY["positive"]), 2)
+if _gap > 0.01:
+    D["metrics"].append({
+        "id": "fy_net_gap", "label": "v37 行金额与 FY 正向之差",
+        "value": _gap, "unit": "元", "can_sum": False, "open": True,
+        "as_of": "2026-12-14", "source": "v_src_v37_rows − snapshot.fy_month_customers",
+        "definition": "两处正向口径未打通：v37 全量行金额 %s vs FY 正向聚合 %s；"
+                      "候选解释（中铁 571 剔除 / paper 45 行 / 客户缺失）待 05 逐条核，"
+                      "核实前禁止把两者当同一个数" % (_v37_row_amt, FY["positive"]),
+    })
+
 json.dump(D, open(DATA + r"\snapshot.json", "w", encoding="utf-8"),
           ensure_ascii=False, separators=_SEP)
 json.dump(FY, open(DATA + r"\fy.json", "w", encoding="utf-8"),
@@ -624,11 +719,12 @@ def _script_json(path):
     return txt.replace("</", "<\\/")
 
 tpl = open(NC + r"\src\template.html", encoding="utf-8").read()
-for _k in ("__D__", "__FY__", "__MAP__"):
+for _k in ("__D__", "__FY__", "__MAP__", "__STALEBAR__"):
     assert _k in tpl, "模板缺少占位符 " + _k
 tpl = (tpl.replace("__D__", _script_json(DATA + r"\snapshot.json"))
           .replace("__FY__", _script_json(DATA + r"\fy.json"))
-          .replace("__MAP__", _script_json(NC + r"\src\china-map.json")))
+          .replace("__MAP__", _script_json(NC + r"\src\china-map.json"))
+          .replace("__STALEBAR__", STALE_HTML))
 os.makedirs(NC + r"\dist", exist_ok=True)
 open(NC + r"\dist\index.html", "w", encoding="utf-8").write(tpl)
 

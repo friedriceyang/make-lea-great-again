@@ -118,6 +118,21 @@ def write_db(codes, title, result, status):
     return ids
 
 
+def undo_db(ids):
+    """补偿事务：重建失败时回滚本次写入，避免库里留下"已完成"的假记录。"""
+    if not ids:
+        return
+    c = sqlite3.connect(DB, timeout=15)
+    try:
+        for tid in ids:
+            c.execute('delete from agent_tasks where task_id=?', (tid,))
+            c.execute("delete from audit_log where record_id like ?",
+                      ('ROLE-%-' + tid.split('-', 2)[-1] + '%',))
+        c.commit()
+    finally:
+        c.close()
+
+
 def rebuild(python):
     """三连重建：导出快照 → 构建看板 → 四道闸验收。"""
     env = dict(os.environ)
@@ -153,7 +168,6 @@ def main():
     ap.add_argument('--title', required=True, help='本次工作标题')
     ap.add_argument('--result', default='', help='结果摘要')
     ap.add_argument('--status', default='已完成', help='已完成/进行中/跟踪中/阻断')
-    ap.add_argument('--only-db', action='store_true', help='只写库，不重建')
     ap.add_argument('--python', default=sys.executable)
     ap.add_argument('--quiet', action='store_true')
     args = ap.parse_args()
@@ -171,13 +185,12 @@ def main():
         ids = write_db(codes, args.title, args.result, args.status)
         if not args.quiet:
             print('已写库: %s' % ', '.join(ids))
-        if args.only_db:
-            print('已按 --only-db 跳过重建；看板会在下一轮自动刷新时带上本次记录')
-            return 0
 
         ok, detail = rebuild(args.python)
         if not ok:
-            print('重建失败:\n%s' % detail, file=sys.stderr)
+            undo_db(ids)
+            print('重建失败，已回滚本次写入（%s）:\n%s' % (', '.join(ids), detail),
+                  file=sys.stderr)
             return 3
 
         meta = {}

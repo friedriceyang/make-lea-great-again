@@ -162,6 +162,35 @@ def http_ok(port=8899):
         return False
 
 
+def check_quality(title, result, status):
+    """深度作业标准 v2.4.0 的机制化：标题必须是动作、result 必须带数字与细节。
+    返回 [(问题描述)]，空列表表示通过。这不是建议，是闸门——过不了就拒发。
+    依据：2026-12-14 首轮六岗 17 条任务卡全写「盘点/巡检/复算/快照」，无一条带证据。"""
+    bad = []
+    t = (title or '').strip()
+    r = (result or '').strip()
+
+    # 1) 标题：不得以状态词结尾/独立成句（巡检、盘点、复算、快照、检查、完成、核对）
+    STATE_TAIL = ('巡检', '盘点', '复算', '快照', '检查', '核对', '完成', '梳理', '跟踪')
+    if len(t) < 8:
+        bad.append('标题过短（%d 字，至少 8 字）：写清对象+动作+数量' % len(t))
+    if t.endswith(STATE_TAIL) and not any(c.isdigit() for c in t):
+        bad.append('标题是状态词不是动作（「%s」）：改成「核验 21 条并入库 14 条」这种带对象和数量的写法' % t)
+
+    # 2) result：必须含数字（数量/金额/行数/条数/时间之一）
+    if status in ('已完成', '进行中'):
+        if not r:
+            bad.append('result 为空：已完成的任务必须写关键数字与证据')
+        else:
+            if not any(c.isdigit() for c in r):
+                bad.append('result 无任何数字：至少写条数/金额/行数/耗时之一')
+            if len(r) < 40:
+                bad.append('result 过短（%d 字，至少 40 字）：补证据（URL/路径/断言数/快照时间）' % len(r))
+            if not any(k in r for k in ('http', 'HTTP', '行', '条', '单', '元', 'PASS', '项', '%', '路径', '\\', '/')):
+                bad.append('result 无证据痕迹：补 URL / 文件路径 / 断言数 / 快照时间')
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser(description='队员自助发布：写库 + 三连重建 + 验收')
     ap.add_argument('--role', required=True, help='00-06 或 all，也可写岗位名')
@@ -177,6 +206,16 @@ def main():
         print('错误: 无法识别岗位 %r，可用 00-06 / all' % args.role, file=sys.stderr)
         return 2
     codes = list(ROLES) if code == 'all' else [code]
+
+    # 深度作业标准闸门：不合格直接拒发（exit 2），不允许「发个巡检糊弄过去」
+    probs = check_quality(args.title, args.result, args.status)
+    if probs:
+        print('发布被拒（深度作业标准 v2.4.0）：', file=sys.stderr)
+        for i, p in enumerate(probs, 1):
+            print('  %d) %s' % (i, p), file=sys.stderr)
+        print('\n示例 · 不合格: --title "标讯巡检" --result "已完成"', file=sys.stderr)
+        print('示例 · 合格  : --title "核验21条公告并入库3条" --result "通过16/需更正1/无法核验4；库内741→755行"', file=sys.stderr)
+        return 2
 
     if not acquire_lock():
         print('已有发布任务正在进行（锁 %s），本次跳过' % LOCK, file=sys.stderr)

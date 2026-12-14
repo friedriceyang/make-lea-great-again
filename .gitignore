@@ -163,3 +163,6 @@ v37_jd_orders.json
 11_资料库/06_合规资质/*.pdf
 11_资料库/07_产物/
 .mlga_data
+
+# 中台当日作业现场（staging/临时脚本），不入库
+中台/work/

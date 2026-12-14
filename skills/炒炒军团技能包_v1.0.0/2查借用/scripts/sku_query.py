@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """技能1：SKU归属查询（京东借用视角）
 用法:
-  python sku_query.py 100xxxxxxxxxx 100xxxxxxxxxx
-  python sku_query.py --code JDJYxxxxxxxxxxxxx
+  python sku_query.py 100342360163 100389347286
+  python sku_query.py --code JDJY20251120001
 
 判定（两档颜色）:
   🟢 归我·直接用      正式报备归本人
@@ -11,6 +11,12 @@
   ⚪ 无记录
 """
 import os, sys, json
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -103,7 +109,7 @@ def _stat(r):
 
 
 def judge(api, sku):
-    """判定：借用只认「方式=借用 + 业务员（发起人）=当前业务员 my_name + 状态未失效」的单。
+    """判定：借用只认「方式=借用 + 业务员（发起人）=杨帆 + 状态未失效」的单。
     上新（type=1）只用于判断归属；借用单是否可用看报备商品状态，审批结果仍以企微为准。"""
     recs = query_report(api, sku=sku)
     new = [r for r in recs if not _is_jy(r)]
@@ -111,7 +117,7 @@ def judge(api, sku):
     mine = [r for r in new if _name(r) == MY_NAME]
     others = [r for r in new if _name(r) != MY_NAME]
 
-    # 本人发起的借用：业务员=当前业务员（MY_NAME）
+    # 本人发起的借用：业务员=杨帆
     myjy = sorted([r for r in jy if _name(r) == MY_NAME],
                   key=lambda r: str(r.get("reportTime") or ""), reverse=True)
     ok = [r for r in myjy if _stat(r) in STAT_READY]
@@ -201,7 +207,7 @@ def run(skus, code=None, out_dir=None, tag=None):
              "最近借用单·报备SI": r["jy_si"],
              "商品": str(r["name"])[:20], "色": r["tone"],
              "到期红": r["expire_warn"] in ("临期", "已过期")} for r in res]
-    out_dir = out_dir or CFG.get("out_dir") or os.path.join(PKG_ROOT, "output")
+    out_dir = out_dir or (mlga_data.out_dir("2查借用") if mlga_data else r"D:\MLGA")
     t = tag or f"{len(skus)}个"
     png = os.path.join(out_dir, f"SKU查询_{t}_{datetime.now():%Y%m%d_%H%M}.png")
     render_table_png(rows, f"SKU归属查询  {t}  ({MY_NAME})", png,

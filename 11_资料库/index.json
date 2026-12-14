@@ -1,0 +1,71 @@
+{
+  "generated": "2026-12-14 14:58",
+  "root": "11_资料库",
+  "retention_days": 7,
+  "note": "清单只记录文件名与用途，不含任何数据值；secret/private 项绝不提交公开仓库。",
+  "items": [
+    {
+      "file": "26财年天章标准产品库价格体系.xlsx",
+      "dir": "01_价格体系",
+      "size_mb": 1.73,
+      "updated": "2026-11-13",
+      "used_by": [
+        "3查纸品"
+      ],
+      "sensitivity": "public"
+    },
+    {
+      "file": "天章纸品军网价格体系表（26财年).xlsx",
+      "dir": "01_价格体系",
+      "size_mb": 0.28,
+      "updated": "2026-11-25",
+      "used_by": [
+        "3查纸品"
+      ],
+      "sensitivity": "public"
+    },
+    {
+      "file": "京东店铺账户密码.xlsx",
+      "dir": "02_店铺与账号",
+      "size_mb": 0.01,
+      "updated": "2026-11-26",
+      "used_by": [
+        "库存区域",
+        "军网京东订单"
+      ],
+      "sensitivity": "secret"
+    },
+    {
+      "file": "品牌品线到期.json",
+      "dir": "03_商品资产",
+      "size_mb": 2.04,
+      "updated": "2026-11-25",
+      "used_by": [
+        "1查商品",
+        "2查借用"
+      ],
+      "sensitivity": "public"
+    },
+    {
+      "file": "21年4月-26年10月京东报备明细表-v4.0版.xlsx",
+      "dir": "04_订单与报备",
+      "size_mb": 44.89,
+      "updated": "2026-11-20",
+      "used_by": [
+        "2查借用",
+        "05_杨炒锅"
+      ],
+      "sensitivity": "private"
+    },
+    {
+      "file": "annotate_presets.json",
+      "dir": "05_BI配置",
+      "size_mb": 0.0,
+      "updated": "2026-12-14",
+      "used_by": [
+        "4查BI"
+      ],
+      "sensitivity": "public"
+    }
+  ]
+}

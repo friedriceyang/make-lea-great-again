@@ -1,12 +1,16 @@
 # -*- coding: utf-8 -*-
 """天章纸品报价查询：军网价格体系为准，标准产品库交叉核对。"""
 import argparse, glob, os, re, sys
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 import openpyxl
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-PKG_ROOT = os.path.dirname(HERE)
-# 价格体系表默认目录：环境变量 TANGO_DATA_DIR > 包内 data/；找不到时用 --mj/--std 显式指定文件
-DEFAULT_DATA_DIR = os.environ.get("TANGO_DATA_DIR") or os.path.join(PKG_ROOT, "data")
+_P = mlga_data.find_quiet("price_mj") if mlga_data else None
+DEFAULT_MJ_DIR = os.path.dirname(_P) if _P else r"C:\Users\LEA\Desktop\快件"
 MJ_PAT = "天章纸品军网价格体系表*.xlsx"
 STD_PAT = "26财年天章标准产品库价格体系*.xlsx"
 
@@ -79,12 +83,10 @@ def _num(v):
 def find_file(pattern, explicit=None):
     if explicit:
         return explicit
-    if not os.path.isdir(DEFAULT_DATA_DIR):
-        sys.exit("数据目录不存在：%s。请用 --mj/--std 指定价格体系表文件，或设置环境变量 TANGO_DATA_DIR 指向表所在目录。" % DEFAULT_DATA_DIR)
-    hits = glob.glob(os.path.join(DEFAULT_DATA_DIR, pattern))
+    hits = glob.glob(os.path.join(DEFAULT_MJ_DIR, pattern))
     hits = [h for h in hits if not os.path.basename(h).startswith("~$")]
     if not hits:
-        sys.exit("找不到数据文件：%s（目录 %s）。可在该目录放入对应 xlsx，或用 --mj/--std 显式指定文件路径。" % (pattern, DEFAULT_DATA_DIR))
+        sys.exit("找不到数据文件：%s（目录 %s）" % (pattern, DEFAULT_MJ_DIR))
     return max(hits, key=os.path.getmtime)
 
 

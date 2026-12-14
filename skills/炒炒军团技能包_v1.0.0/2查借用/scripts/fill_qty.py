@@ -9,14 +9,17 @@
 只写「数量」列，不动样式、不动行序、不动其它列。
 """
 import os, re, sys, glob
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 from datetime import datetime
 import openpyxl
 from openpyxl.styles import Font, Alignment
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-PKG_ROOT = os.path.dirname(HERE)
-# 输出/读取目录：环境变量 TANGO_OUT_DIR > 包内 output/
-OUT_DIR = os.environ.get("TANGO_OUT_DIR") or os.path.join(PKG_ROOT, "output")
+OUT_DIR = os.environ.get("MLGA_OUT") or (mlga_data.out_dir("2查借用") if mlga_data else r"D:\MLGA")
 CODE_RE = re.compile(r"^\d{12}$")
 
 

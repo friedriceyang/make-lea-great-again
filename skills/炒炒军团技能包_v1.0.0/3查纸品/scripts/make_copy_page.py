@@ -1,14 +1,19 @@
 # -*- coding: utf-8 -*-
 """生成“一键复制”报价网页：客户版（对外）+ 内部版（含控价/毛利/核对）。"""
 import argparse, json, os, re, sys
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tango_quote as tq
 
 TEMPLATE = os.path.join(HERE, "..", "assets", "copy_page.html")
-PKG_ROOT = os.path.dirname(HERE)
-DEFAULT_OUT = os.path.join(PKG_ROOT, "output", "天章报价复制台.html")
+DEFAULT_OUT = os.path.join(mlga_data.out_dir("3查纸品") if mlga_data else r"D:\MLGA", "天章报价复制台.html")
 
 # 客户版固定脚注（每份报价最下面必须带这几行，改文案只改这里；顺序即输出顺序）
 FOOTER_LINES = [

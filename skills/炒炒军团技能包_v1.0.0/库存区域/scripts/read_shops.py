@@ -3,18 +3,22 @@
 
 用法:
     python read_shops.py                      # 全量清单（默认不输出密码列）
-    python read_shops.py --match 店铺简称      # 按简称/主体/账号/简码/类目模糊匹配
+    python read_shops.py --match 腾果3c       # 按简称/主体/账号/简码/类目模糊匹配
     python read_shops.py --with-password      # 附带密码列（仅登录核对用，勿贴进对话）
     python read_shops.py --json               # 纯 JSON 输出（默认人类可读表格）
 
-数据源: 本地店铺账户密码表 xlsx（sheet: KA（厂直自营）账户密码）。
-路径优先级: 环境变量 TANGO_SHOPS_XLSX > 包内 data/京东店铺账户密码.xlsx > --xlsx 显式指定。
+数据源: D:\\MLGA\\京东店铺账户密码.xlsx（sheet: KA（厂直自营）账户密码）
 账号密码以源表为准，表内更新后本脚本自动跟随，不在技能内写死凭据。
 """
 
 import argparse
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -24,9 +28,7 @@ except ImportError:
     print("缺少 openpyxl，请先安装: pip install openpyxl", file=sys.stderr)
     sys.exit(2)
 
-HERE = Path(__file__).resolve().parent
-PKG_ROOT = HERE.parent
-DEFAULT_XLSX = os.environ.get("TANGO_SHOPS_XLSX") or str(PKG_ROOT / "data" / "京东店铺账户密码.xlsx")
+DEFAULT_XLSX = (mlga_data.find_quiet("shops") if mlga_data else None) or r"D:\MLGA\京东店铺账户密码.xlsx"
 
 COLUMNS = [
     "序号", "合作主体", "主体全称", "类目", "简称", "采销",
@@ -77,7 +79,6 @@ def main() -> None:
     path = Path(args.xlsx)
     if not path.exists():
         print(f"找不到账户密码表: {path}", file=sys.stderr)
-        print("请用 --xlsx 指定表路径，或设置环境变量 TANGO_SHOPS_XLSX 指向该 xlsx。", file=sys.stderr)
         sys.exit(1)
 
     shops = [s for s in load_shops(str(path), args.with_password) if match_shop(s, args.match)]

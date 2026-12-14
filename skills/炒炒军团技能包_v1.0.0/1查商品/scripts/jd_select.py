@@ -3,7 +3,7 @@
 用法:
   python jd_select.py --kw 汽油鼓风机 --max-price 460 --top 6
   python jd_select.py --kw 复印纸 --must "A4" "70g" --exclude 彩色 B5 --max-price 100
-  python jd_select.py --sku 100xxxxxxxxxx
+  python jd_select.py --sku 100224891923
 参数:
   --kw        搜索关键词（可多个，空格分开；脚本会自动翻 2 页）
   --must      商品名必须包含的正则（可多个）
@@ -16,6 +16,12 @@
 输出: output/京东选品_<kw>_<时间>.png（含商品缩略图） + JSON 行
 """
 import os, sys, json, re
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 from datetime import datetime
 from io import BytesIO
 
@@ -27,7 +33,7 @@ from gct_common import get_session, CFG, PKG_ROOT, query_report
 from expiry import lookup as expiry_lookup, line_text, expire_text
 from rate import rate_text as rate_lookup
 
-OUT_DIR = CFG.get("out_dir") or os.path.join(PKG_ROOT, "output")
+OUT_DIR = CFG.get("out_dir") or (mlga_data.out_dir("1查商品") if mlga_data else os.path.join(PKG_ROOT, "output"))
 FONT = CFG.get("font_path", "C:/Windows/Fonts/msyh.ttc")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")

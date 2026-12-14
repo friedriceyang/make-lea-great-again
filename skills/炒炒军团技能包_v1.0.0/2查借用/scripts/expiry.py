@@ -3,37 +3,32 @@
 
 用法：
     from expiry import lookup
-    info = lookup(shop_name="示例店铺", brand="示例品牌", category="一级类目---二级类目---三级类目")
+    info = lookup(shop_name="珠海腾果户外店", brand="奋战者", category="运动户外---健身训练---跳绳")
     # -> {"expire": "2026-12-31", "days": 36, "warn": "临期", "line": "运动户外-健身训练-跳绳",
     #     "level": "一般产品线", "grade": "一级授权", "note": ""}
 """
 import json, os, re
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 from datetime import date, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PKG_ROOT = os.path.dirname(HERE)
-ASSET = os.path.join(PKG_ROOT, "assets", "品牌品线到期.json")
+ASSET = (mlga_data.find_quiet("brand_expiry") if mlga_data else None) or os.path.join(os.path.dirname(HERE), "assets", "品牌品线到期.json")
 
-
-def _shop_config():
-    """轻量读取配置里的店铺段（不触发账号校验），供店铺映射/机构词使用。"""
-    for name in ("config.json", "config.example.json"):
-        p = os.path.join(PKG_ROOT, name)
-        if os.path.exists(p):
-            try:
-                with open(p, encoding="utf-8") as f:
-                    return json.load(f).get("shops") or {}
-            except Exception:
-                pass
-    return {}
-
-
-_SC = _shop_config()
-# 报备/商品库里出现的店铺名 → 品线表里的店铺简称；团队映射在 config.json 的 shops.map 配置
-SHOP_MAP = _SC.get("map") or {}
-# 机构/品牌前缀词 → 简称；团队映射在 config.json 的 shops.org_word 配置
-ORG_WORD = _SC.get("org_word") or {}
+# 报备/商品库里出现的店铺名 → 品线表里的店铺简称
+SHOP_MAP = {
+    "珠海腾果居家": "腾果-居家", "珠海腾果户外店": "腾果-户外", "珠海腾果3C数码": "腾果-3C",
+    "腾果工业品店": "腾果-工业品", "腾果工业品共建": "腾果-工业品共建",
+    "深圳中逸居家": "中逸-居家", "中逸居家": "中逸-居家", "中逸3C": "中逸-3C",
+    "乐活工业品共建": "乐活-工业品共建", "乐创居家店": "乐创-居家",
+    "LEA3C店": "乐活-3C", "LEA居家店": "乐活-居家", "LEA工业品店": "乐活-工业品", "LEA消费品店": "乐活-消费品",
+}
 CAT_WORD = {"居家": "居家", "户外": "户外", "3C": "3C", "工业品": "工业品", "消费品": "消费品", "健康": "健康", "汽车": "汽车"}
+ORG_WORD = {"腾果": "腾果", "中逸": "中逸", "乐活": "乐活", "乐创": "乐创", "LEA": "乐活"}
 
 _cache = {"data": None}
 
@@ -49,7 +44,7 @@ def _asset():
 
 
 def normalize_shop(name):
-    """按 config 里的 shops.map / shops.org_word 把店铺全称归一到品线表简称；无映射时返回空串"""
+    """把「珠海腾果户外店 / 腾果工业品店 / LEA3C店」归一到「腾果-户外 / 腾果-工业品 / 乐活-3C」"""
     s = str(name or "").strip()
     if not s:
         return ""
@@ -158,7 +153,7 @@ def expire_text(info):
 
 if __name__ == "__main__":
     import sys
-    s = sys.argv[1] if len(sys.argv) > 1 else "示例店铺"
-    b = sys.argv[2] if len(sys.argv) > 2 else "示例品牌"
-    c = sys.argv[3] if len(sys.argv) > 3 else "一级类目---二级类目---三级类目"
+    s = sys.argv[1] if len(sys.argv) > 1 else "珠海腾果户外店"
+    b = sys.argv[2] if len(sys.argv) > 2 else "奋战者"
+    c = sys.argv[3] if len(sys.argv) > 3 else "运动户外---健身训练---跳绳"
     print(json.dumps(lookup(s, b, c), ensure_ascii=False))

@@ -5,10 +5,16 @@
 格式: 每个 SKU 一段（商品全名 / 店铺 / 挂网价 / 归属 / 状态），末尾一句结论。
 """
 import os, sys
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gct_common import get_session, CFG, MY_NAME, PKG_ROOT
+from gct_common import get_session, CFG, MY_NAME
 from sku_query import judge
 
 DASH = "—"
@@ -46,7 +52,7 @@ def _status_text(r):
 
 
 def build(skus, res, out_dir=None, tag=None):
-    out_dir = out_dir or CFG.get("out_dir") or os.path.join(PKG_ROOT, "output")
+    out_dir = out_dir or CFG.get("out_dir") or (mlga_data.out_dir("2查借用") if mlga_data else r"D:\MLGA")
     os.makedirs(out_dir, exist_ok=True)
     now = datetime.now()
     title = f"SKU归属核对结果（{len(skus)}个）"
@@ -89,7 +95,7 @@ def build(skus, res, out_dir=None, tag=None):
     if parts:
         lines.append("结论：" + "；".join(parts) + "。")
     lines.append("")
-    lines.append("口径：借用单只认「方式=借用 + 业务员（发起人）=当前业务员」的单；报备商品状态 "
+    lines.append("口径：借用单只认「方式=借用 + 业务员（发起人）=杨帆」的单；报备商品状态 "
                  "0待点单/40待上架/50已提交/60已出编码 记为有效，10/20/30 记为审批中，"
                  "70已点单/-10取消/-20驳回 不计入。审批结果以企微为准。")
 

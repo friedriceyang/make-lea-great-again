@@ -8,6 +8,12 @@
 输出: output/BI_<看板名>_<日期>.png
 """
 import os, sys, json
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 from datetime import datetime
 from playwright.sync_api import sync_playwright
 
@@ -19,13 +25,10 @@ for name in ("config.json", "config.example.json"):
     if os.path.exists(p):
         CFG = json.load(open(p, encoding="utf-8")); break
 BI = CFG.get("bi", {})
-# BI 系统地址：config.bi.url 优先，其次环境变量 BI_URL；未配置则报错提示填写
-BASE = BI.get("url") or os.environ.get("BI_URL", "")
-if not BASE:
-    raise SystemExit("请在 config.json → bi.url 填入 BI 系统地址，或设置环境变量 BI_URL")
+BASE = BI.get("url", "http://bi.tzpaper.com:8088")
 USER, PWD = BI.get("user", ""), BI.get("pwd", "")
 STATE = os.path.join(ROOT, ".bi_state.json")
-OUT_DIR = CFG.get("out_dir") or os.path.join(ROOT, "output")
+OUT_DIR = CFG.get("out_dir") or (mlga_data.out_dir("4查BI") if mlga_data else os.path.join(ROOT, "output"))
 
 BOARDS = {
     "spl05":     {"kw": "SPL05", "match": "SPL05-业务员维度", "name": "业务员数据看板", "board": "spl05"},
@@ -72,7 +75,16 @@ def capture(which=("spl05", "sa00"), wait=15000):
     os.makedirs(OUT_DIR, exist_ok=True)
     outs = []
     with sync_playwright() as p:
-        b = p.chromium.launch(channel="chromium", headless=True)
+        b = None
+        for _ch in ("chromium", "chrome", "msedge"):
+            try:
+                b = p.chromium.launch(channel=_ch, headless=True)
+                print("浏览器:", _ch)
+                break
+            except Exception as _e:
+                print("浏览器不可用 %s: %s" % (_ch, str(_e).splitlines()[0]))
+        if b is None:
+            raise SystemExit("无可用浏览器内核")
         ctx_args = {"viewport": {"width": 1920, "height": 1080}, "locale": "zh-CN"}
         if os.path.exists(STATE):
             ctx_args["storage_state"] = STATE

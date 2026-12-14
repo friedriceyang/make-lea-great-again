@@ -9,12 +9,18 @@
 品牌到期列在「临期」「已过期」时标红加粗。
 """
 import os
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 from datetime import datetime
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 
 from sku_query import judge, MY_NAME
-from gct_common import get_session, SHOP_ORDER, PKG_ROOT
+from gct_common import get_session, SHOP_ORDER
 
 HEAD_BG = "FFEBF0FA"
 FONT_COLOR = {"green": "FF009646", "yellow": "FFE6A000", "gray": "FF828282"}
@@ -43,11 +49,11 @@ def sort_key(r):
 
 COLS = [("SKU", 20, "sku"), ("数量", 8, "qty"), ("状态", 13, "status"), ("店铺", 15, "shop"), ("费率", 22, "rate"),
         ("品线", 28, "line"), ("品牌到期", 22, "expire"), ("挂网价", 10, "price"),
-        ("本人借用单（本人发起）", 36, "borrow"), ("商品", 50, "name")]
+        ("本人借用单（杨帆发起）", 36, "borrow"), ("商品", 50, "name")]
 
 
 def build(skus, res, out_dir=None):
-    out_dir = out_dir or os.path.join(PKG_ROOT, "output")
+    out_dir = out_dir or (mlga_data.out_dir("2查借用") if mlga_data else r"D:\MLGA")
     res = sorted(res, key=sort_key)  # 表格按店铺顺序（config.shop_priority）排，同店铺可用优先
     thin = Side(style="thin", color="FFDCE0E8")
     bd = Border(left=thin, right=thin, top=thin, bottom=thin)

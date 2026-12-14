@@ -9,11 +9,17 @@
   绿 E2F3E9 = 归属他人本人已借用 / 归属本人   灰 F2F2F2 = 无记录
 """
 import os
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import mlga_data
+except Exception:
+    mlga_data = None
 from datetime import datetime
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Border, Side
 from sku_query import judge, MY_NAME
-from gct_common import get_session, PKG_ROOT
+from gct_common import get_session
 
 HEAD = "FF1A3A78"
 FILL = {"red": "FFFFE3E3", "yellow": "FFFFF6E5", "green": "FFE2F3E9", "gray": "FFF2F2F2"}
@@ -33,7 +39,7 @@ def classify(r):
 
 
 def build(skus, res, out_dir=None):
-    out_dir = out_dir or os.path.join(PKG_ROOT, "output")
+    out_dir = out_dir or (mlga_data.out_dir("2查借用") if mlga_data else r"D:\MLGA")
     thin = Side(style="thin", color="FF000000")
     bd = Border(left=thin, right=thin, top=thin, bottom=thin)
     wb = openpyxl.Workbook()

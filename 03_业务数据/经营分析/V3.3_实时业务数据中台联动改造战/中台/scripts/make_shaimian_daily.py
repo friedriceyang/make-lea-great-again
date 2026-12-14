@@ -212,8 +212,9 @@ def read_new_today_md(d):
     if not p.exists():
         return ""
     txt = p.read_text(encoding="utf-8")
-    m = re.search(r"## 当日回原文核验新增.*?(?=\n## )", txt, re.S)
-    return m.group(0).strip() if m else ""
+    # 商机更新日志的标题可能带“一、”这类中文序号，两者都要能取到正文
+    m = re.search(r"##\s*(?:[一二三四五六七八九十]+、)?\s*当日回原文核验新增[^\n]*\n(.*?)(?=\n## |\Z)", txt, re.S)
+    return m.group(1).strip() if m else ""
 
 
 def build_md(d, base, hot_path=None):

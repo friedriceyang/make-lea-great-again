@@ -43,8 +43,8 @@ https://github.com/user-attachments/assets/33f0700d-eeec-4f70-9f32-cc114e391095
 
 | 包 | 版本 | 内容 | 谁用 |
 |---|---|---|---|
-| [skills/炒炒军团岗位职责技能包_v2.2.0_20261214](skills/炒炒军团岗位职责技能包_v2.2.0_20261214) | v2.2.0 | 七岗 SKILL + references + agents，岗位口径与上屏纪律 | 任何 Agent 平台接手炒炒军团 |
-| [skills/炒饭看板_v1.4.0_20261214](skills/炒饭看板_v1.4.0_20261214) | v1.4.0 | 中台运维 + 三道硬护栏：`doctor` 自检、`dashboard_refresh` 三连重建、`publish_role` 自助发布（失败回滚）、`auto_refresh` 兜底刷新、G1–G4 验收闸、`deploy`/`pack_kit`/`autostart` | 中台部署与看板运维 |
+| [skills/炒炒军团岗位职责技能包_v2.3.0_20261214](skills/炒炒军团岗位职责技能包_v2.3.0_20261214) | 00 v2.3.0 / 01–06 v2.2.0 | 七岗 SKILL + references + agents；岗位口径、收工即上屏、版本评审门 | 任何 Agent 平台接手炒炒军团 |
+| [skills/炒饭看板_v1.4.1_20261214](skills/炒饭看板_v1.4.1_20261214) | v1.4.1 | 中台运维 + 三道硬护栏 + 版本评审门：`doctor` 自检、`dashboard_refresh` 三连重建、`publish_role` 自助发布（失败回滚）、`auto_refresh` 兜底刷新、G1–G4 验收闸、`deploy`/`pack_kit`/`autostart` | 中台部署与看板运维 |
 | [skills/炒炒军团技能包_v1.1.0_20261214](skills/炒炒军团技能包_v1.1.0_20261214) | v1.1.0 | 六个业务技能：1查商品、2查借用、3查纸品、4查BI、库存区域、军网京东订单（已改走 `11_资料库`） | 选品、报价、SKU 归属、BI 取数、订单导出 |
 
 **六个业务技能一句话**：`1查商品` 京东商品库选品与授权到期判断；`2查借用` SKU 归属与借用关系核查；`3查纸品` 天章纸品军网/标准库报价（军网价格体系为准）；`4查BI` 抓 SPL05 业务员看板与 SA00 事业部当月看板并黄框标注；`库存区域` 京麦店铺批量加库存与限售区域；`军网京东订单` G采通后台按业务员导出双源订单。
@@ -90,15 +90,15 @@ https://github.com/user-attachments/assets/33f0700d-eeec-4f70-9f32-cc114e391095
 - 只读快照：`中台/data/snapshot.json`
 - 数据源：`中台/data/ops.db`（SQLite，业务库不入 Git）
 
-**一键部署与运维**（详见 [skills/炒饭看板_v1.4.0_20261214](skills/炒饭看板_v1.4.0_20261214)）：
+**一键部署与运维**（详见 [skills/炒饭看板_v1.4.1_20261214](skills/炒饭看板_v1.4.1_20261214)）：
 
 ```powershell
 # 环境自检（这机器能不能跑）
-python skills\炒饭看板_v1.4.0_20261214\scripts\doctor.py
+python skills\炒饭看板_v1.4.1_20261214\scripts\doctor.py
 # 三连重建 + 四道闸验收
-python skills\炒饭看板_v1.4.0_20261214\scripts\dashboard_refresh.py --stage all
+python skills\炒饭看板_v1.4.1_20261214\scripts\dashboard_refresh.py --stage all
 # 换机器：代码走仓库、数据走私有包，一条命令装完
-powershell -ExecutionPolicy Bypass -File skills\炒饭看板_v1.4.0_20261214\scripts\deploy.ps1 -Source "<中台包.zip>" -Root "<新中台根>"
+powershell -ExecutionPolicy Bypass -File skills\炒饭看板_v1.4.1_20261214\scripts\deploy.ps1 -Source "<中台包.zip>" -Root "<新中台根>"
 ```
 
 当前快照口径（`V3.3-2026-12-14`，生成 2026-12-14 13:31:43）：
@@ -142,7 +142,23 @@ python "<中台根>\scripts\publish_role.py" --role 01 --title "全国盘标讯�
 - `build_nightcity.py` 标讯临期天数一律按 `deadline` 现算（原来读台账旧 `days_left`，导致 724 条假临期）；新增 `freshness` 三源 SLA 与页面红条 `data-stale`；
 - `sql/口径视图.sql` 把净额定义写进视图注释，`v_src_v37_rows`（行金额 20,944,677.96，禁止当净额）× `v_src_orders_neg`（红冲 -123,371.48，14 笔）。
 
-**待核口径分叉**：v37 行金额 20,944,677.96 与 FY 正向聚合 13,226,741.77 差 **7,717,936.19**，已登记为 `fy_net_gap`（`open: true`）并由 G4 断言强制展示，待 05 杨炒锅逐条核实（候选：中铁 571 单剔除 / paper 45 行 / 客户缺失）。
+**已核实（2026-12-14，见 `中台/reports/口径核实_20261214.md`）**：差额不是口径未打通、不是中铁剔除、不是客户缺失——**是一单多 SKU 时整单金额被重复写到每一行**（2,693 行对应 2,108 单，585 个重复行重复累加）。正确口径为去重整单额 **13,226,741.77**（`orders_dedup_amt`，与 FY 正向差 0.00）；全表行金额已改标 `redundant: true`，仅作审计。另登记两项待外部取数闭环：22 单拆行金额不一致（区间 614,236.92）、2026-04/05 缺 99 单（144,462.65）。
+
+### 版本评审门（v1.4.1 · 2026-12-14）
+
+改版前必须先过评审，**打回状态不得推送、不得上屏**。机器管对错（G1–G4），评审管方向（该不该这么改）。
+
+```powershell
+# 1) 生成评审输入包（只取证、不下结论）
+python "<中台根>\scripts\release_review.py" --since <基线rev> --version vX.Y.Z --out reports/release_review_vX.Y.Z_YYYYMMDD.md
+# 2) 按五问作答，写进同一文件的「复审结论」段
+```
+
+| 触发条件 | 五问 | 三档结论 |
+|---|---|---|
+| 版本行变更 / 断言增删 / CLI 参数增删 / 删除超 10 行 / 口径注册表增删改 | ①有没有落成断言 ②有没有新开后门 ③上版待办清了吗 ④新护栏绕得过去吗 ⑤删了什么谁依赖 | 放行 / 带条件放行（挂待办进下一版）/ 打回（不推不上屏） |
+
+首次评审样本：`中台/reports/release_review_v1.4.0_20261214.md`，结论**带条件放行**，挂 5 条待办。评审人是「土豆姐」（Lauren Tan 思维框架 skill），只在评审现场出现，不进日报、不进口吻。
 
 
 ## 五、每日产物：晨报与晚报

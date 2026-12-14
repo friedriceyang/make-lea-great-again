@@ -81,3 +81,16 @@ description: 客户研究队员——军政企电商采购销售团队的客户�
 - 货源与授权核对 → `1查商品`；纸品价格口径 → `3查纸品`；SKU 归属 → `2查借用`。
 - 研究完要出开发策略 → 交回 `00_AI销售总监` 派给销售策略队员。
 - 细分维度与来源：`references/dimensions.md`；证据分级：`references/evidence.md`；交付模板：`references/output.md`；合规边界：`references/compliance.md`。
+
+## 收工即发布（2026-12-14 起，替代"等 00 统一重建"）
+
+本岗当日收尾，自己把成果发布到中台看板，不等 00 杨炒饭代跑：
+
+```powershell
+python "<中台根>\scripts\publish_role.py" --role 02 --title "<本次工作>" --result "<结果摘要>"
+```
+
+- 该命令写 `agent_tasks`（看板 Agent 监控）+ `audit_log`（本岗新鲜度），并自动完成 `export_snapshot → build_nightcity → verify_nightcity` 三连重建与 HTTP 验收。
+- 当日无动作也要发布一行「无动作 + 原因」，不得缺岗。
+- 兜底：计划任务 `MLGA_中台自动刷新` 每 10 分钟比对库与快照，库更新就自动重建。
+- 只写简报不入库、只回填不发布、发布数与台账不符，视为未交付。

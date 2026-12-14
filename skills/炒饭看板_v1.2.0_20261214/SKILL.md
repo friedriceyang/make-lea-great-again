@@ -54,6 +54,10 @@ python <skill>\scripts\audit_freshness.py
 # 2) 三连重建 + 验收：导快照 → 构建注入 → 四道闸
 python <skill>\scripts\dashboard_refresh.py --stage all
 
+# 2.5) 队员自助发布（六岗各自收工即调，替代"等 00 统一重建"）
+python <中台根>\scripts\publish_role.py --role 01 --title "全国盘标讯采集" --result "新增 3 条"
+python <中台根>\scripts\auto_refresh.py --dry-run     # 兜底：库比快照新才重建（计划任务每 10 分钟跑）
+
 # 3) 拉起看板服务（已起则跳过，幂等）
 powershell -ExecutionPolicy Bypass -File <skill>\scripts\serve_launch.ps1
 

@@ -87,3 +87,16 @@ description: 订单交付队员——军政企电商采购团队的履约与交�
 - 交付地与时效 → 地图技能（`doubao-map-moa`）。
 - 交付风险要上升到客户策略时 → 交回 `00_AI销售总监`。
 - 核查清单与数据源：`references/checks.md`；四技能操作手册：`references/toolkit.md`；风险处置：`references/risk.md`；交付模板：`references/output.md`；合规与授权：`references/compliance.md`。
+
+## 收工即发布（2026-12-14 起，替代"等 00 统一重建"）
+
+本岗当日收尾，自己把成果发布到中台看板，不等 00 杨炒饭代跑：
+
+```powershell
+python "<中台根>\scripts\publish_role.py" --role 04 --title "<本次工作>" --result "<结果摘要>"
+```
+
+- 该命令写 `agent_tasks`（看板 Agent 监控）+ `audit_log`（本岗新鲜度），并自动完成 `export_snapshot → build_nightcity → verify_nightcity` 三连重建与 HTTP 验收。
+- 当日无动作也要发布一行「无动作 + 原因」，不得缺岗。
+- 兜底：计划任务 `MLGA_中台自动刷新` 每 10 分钟比对库与快照，库更新就自动重建。
+- 只写简报不入库、只回填不发布、发布数与台账不符，视为未交付。

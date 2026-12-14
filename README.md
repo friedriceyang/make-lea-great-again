@@ -94,6 +94,21 @@ powershell -ExecutionPolicy Bypass -File skills\炒饭看板_v1.2.0_20261214\scr
 
 > 三套口径（v37 去重整单 / orders 交易明细 / backend 后台实取）并列展示，不相加不相减；页面 KPI 用 `backend.total` 口径。
 
+### 看板由各岗自己更新（2026-12-14 起）
+
+不再"等 00 统一重建"。每岗收工自己发布，一条命令写库 + 三连重建 + 验收：
+
+```powershell
+python "<中台根>\scripts\publish_role.py" --role 01 --title "全国盘标讯采集" --result "新增 3 条 / 过期 4 条"
+```
+
+| 动作 | 脚本 | 说明 |
+|---|---|---|
+| 本岗发布 | `scripts\publish_role.py` | 写 `agent_tasks` + `audit_log`，再跑 `export_snapshot → build_nightcity → verify_nightcity` |
+| 兜底刷新 | `scripts\auto_refresh.py` + `autorefresh.ps1` | 计划任务 `MLGA_中台自动刷新` 每 10 分钟比对库与快照，库更新就重建 |
+
+00 杨炒饭改为抽检口径与缺岗，不再代跑重建；当日无动作也要发布一行并写明原因。
+
 ## 五、每日产物：晨报与晚报
 
 每天两份 HTML 报告由定时任务自动生成，与中台看板同源出数（中台只读台账 + G采通双源 + BI 只读截图），归档在 `中台/reports/`，不经人工改写数字。

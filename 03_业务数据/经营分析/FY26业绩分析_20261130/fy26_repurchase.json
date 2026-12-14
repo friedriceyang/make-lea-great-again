@@ -1,0 +1,100 @@
+{
+ "cust_total": 85,
+ "repurchase_cust": 67,
+ "single_cust": 18,
+ "repurchase_ratio": 78.8,
+ "repurchase_buckets": {
+  "1笔": 18,
+  "2-5笔": 22,
+  "6-20笔": 25,
+  "20笔以上": 20
+ },
+ "band_repurchase": {
+  "C10-20万": {
+   "total": 10,
+   "rep": 10
+  },
+  "B20-50万": {
+   "total": 9,
+   "rep": 8
+  },
+  "A≥50万": {
+   "total": 8,
+   "rep": 7
+  },
+  "D<10万": {
+   "total": 58,
+   "rep": 42
+  }
+ },
+ "l2": {
+  "链路": {
+   "amt_wan": 1003.06,
+   "rows": 2024,
+   "cust": 56
+  },
+  "办公": {
+   "amt_wan": 52.9,
+   "rows": 343,
+   "cust": 42
+  },
+  "代运营服务": {
+   "amt_wan": 9.37,
+   "rows": 46,
+   "cust": 23
+  },
+  "军需": {
+   "amt_wan": 53.87,
+   "rows": 42,
+   "cust": 8
+  },
+  "资质授权": {
+   "amt_wan": 129.05,
+   "rows": 22,
+   "cust": 4
+  },
+  "撮合": {
+   "amt_wan": 3.63,
+   "rows": 9,
+   "cust": 2
+  }
+ },
+ "monthly": {
+  "2026-08": {
+   "rows": 231,
+   "amt_wan": 256.03
+  },
+  "2026-09": {
+   "rows": 346,
+   "amt_wan": 144.83
+  },
+  "2026-10": {
+   "rows": 267,
+   "amt_wan": 171.98
+  },
+  "2026-11": {
+   "rows": 540,
+   "amt_wan": 322.09
+  },
+  "2026-04": {
+   "rows": 345,
+   "amt_wan": 109.94
+  },
+  "2026-06": {
+   "rows": 248,
+   "amt_wan": 101.28
+  },
+  "2026-07": {
+   "rows": 204,
+   "amt_wan": 62.19
+  },
+  "2026-05": {
+   "rows": 305,
+   "amt_wan": 83.55
+  }
+ },
+ "last3_avg_wan": 212.97,
+ "last3_avg_rows": 384,
+ "sep_oct_avg_wan": 158.4,
+ "sep_oct_avg_rows": 306
+}

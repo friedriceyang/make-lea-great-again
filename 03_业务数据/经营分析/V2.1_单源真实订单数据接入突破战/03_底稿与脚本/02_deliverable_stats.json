@@ -1,0 +1,55 @@
+{
+ "rows": 25,
+ "concl": {
+  "一致": 2,
+  "待核验": 21,
+  "疑似重复": 2
+ },
+ "dn": {
+  "JW": {
+   "groups": 107,
+   "contacts": 670,
+   "orders": 2175
+  },
+  "JD": {
+   "groups": 475,
+   "contacts": 3410,
+   "orders": 3627
+  }
+ },
+ "cross_exact": 0,
+ "unit": [
+  "CUST-V2-0010",
+  "CUST-V2-0041",
+  "CUST-V2-0060",
+  "CUST-V2-0061",
+  "CUST-V2-0136",
+  "CUST-V2-0142",
+  "CUST-V2-0395",
+  "CUST-V2-0424",
+  "CUST-V2-0475",
+  "CUST-V2-0564"
+ ],
+ "addr_unit": 1129,
+ "prov_empty": 0,
+ "city_empty": [
+  "CUST-V2-0321"
+ ],
+ "city_sheng": 453,
+ "masked": 322,
+ "masked_records": 716,
+ "rep": 434,
+ "rep_orders": 2479,
+ "fe": {
+  "address": 6961,
+  "projectName": 6955,
+  "serverCompanyName": 4360,
+  "shopName": 4360,
+  "email": 643
+ },
+ "comp_distinct": 69,
+ "yao": 19,
+ "xia": 25,
+ "wan": 3,
+ "remark": 80
+}

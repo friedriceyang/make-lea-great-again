@@ -1,0 +1,439 @@
+{
+ "checked_at": "2026-11-28T16:25:36",
+ "total": 86,
+ "passed": 86,
+ "errors": [],
+ "warnings": [],
+ "checks": [
+  {
+   "name": "BOM B_真实可用功能清单.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 B_真实可用功能清单.csv",
+   "ok": true,
+   "detail": "实读 22 / 预期 22"
+  },
+  {
+   "name": "BOM C_权限边界清单.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 C_权限边界清单.csv",
+   "ok": true,
+   "detail": "实读 6 / 预期 6"
+  },
+  {
+   "name": "BOM D_数据来源与证据索引.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 D_数据来源与证据索引.csv",
+   "ok": true,
+   "detail": "实读 9 / 预期 9"
+  },
+  {
+   "name": "BOM E_能力限制与阻断清单.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 E_能力限制与阻断清单.csv",
+   "ok": true,
+   "detail": "实读 13 / 预期 13"
+  },
+  {
+   "name": "BOM A_0001主体核验任务.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 A_0001主体核验任务.csv",
+   "ok": true,
+   "detail": "实读 9 / 预期 9"
+  },
+  {
+   "name": "BOM B_四证核验清单.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 B_四证核验清单.csv",
+   "ok": true,
+   "detail": "实读 4 / 预期 4"
+  },
+  {
+   "name": "BOM C_主体证据索引.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 C_主体证据索引.csv",
+   "ok": true,
+   "detail": "实读 12 / 预期 12"
+  },
+  {
+   "name": "BOM A_最小权限申请任务清单.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 A_最小权限申请任务清单.csv",
+   "ok": true,
+   "detail": "实读 8 / 预期 8"
+  },
+  {
+   "name": "BOM B_申请状态回执.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 B_申请状态回执.csv",
+   "ok": true,
+   "detail": "实读 8 / 预期 8"
+  },
+  {
+   "name": "BOM D_下一步授权申请任务.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 D_下一步授权申请任务.csv",
+   "ok": true,
+   "detail": "实读 8 / 预期 8"
+  },
+  {
+   "name": "BOM A_证据路径清单.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 A_证据路径清单.csv",
+   "ok": true,
+   "detail": "实读 13 / 预期 13"
+  },
+  {
+   "name": "BOM B_供货证据获取记录.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 B_供货证据获取记录.csv",
+   "ok": true,
+   "detail": "实读 16 / 预期 16"
+  },
+  {
+   "name": "BOM E_下一步核验任务.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 E_下一步核验任务.csv",
+   "ok": true,
+   "detail": "实读 10 / 预期 10"
+  },
+  {
+   "name": "BOM A_分渠道授权核验表.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 A_分渠道授权核验表.csv",
+   "ok": true,
+   "detail": "实读 11 / 预期 11"
+  },
+  {
+   "name": "BOM C_待审批清单.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 C_待审批清单.csv",
+   "ok": true,
+   "detail": "实读 11 / 预期 11"
+  },
+  {
+   "name": "BOM D_下一步审批任务.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 D_下一步审批任务.csv",
+   "ok": true,
+   "detail": "实读 11 / 预期 11"
+  },
+  {
+   "name": "BOM A_内部业务准备任务.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 A_内部业务准备任务.csv",
+   "ok": true,
+   "detail": "实读 1 / 预期 1"
+  },
+  {
+   "name": "BOM B_三闸门复核记录.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 B_三闸门复核记录.csv",
+   "ok": true,
+   "detail": "实读 24 / 预期 24"
+  },
+  {
+   "name": "BOM C_任务回填记录.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 C_任务回填记录.csv",
+   "ok": true,
+   "detail": "实读 8 / 预期 8"
+  },
+  {
+   "name": "BOM A_V2.7解锁进度表.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 A_V2.7解锁进度表.csv",
+   "ok": true,
+   "detail": "实读 62 / 预期 62"
+  },
+  {
+   "name": "BOM C_下一步任务优先级.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 C_下一步任务优先级.csv",
+   "ok": true,
+   "detail": "实读 15 / 预期 15"
+  },
+  {
+   "name": "BOM Q_V27数据质量清单.csv",
+   "ok": true,
+   "detail": "头3字节=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "name": "行数 Q_V27数据质量清单.csv",
+   "ok": true,
+   "detail": "实读 19 / 预期 19"
+  },
+  {
+   "name": "主键唯一 E_能力限制与阻断清单.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 E_能力限制与阻断清单.csv",
+   "ok": true,
+   "detail": "1~13 n=13"
+  },
+  {
+   "name": "主键唯一 A_0001主体核验任务.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 A_0001主体核验任务.csv",
+   "ok": true,
+   "detail": "1~9 n=9"
+  },
+  {
+   "name": "主键唯一 B_四证核验清单.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 B_四证核验清单.csv",
+   "ok": true,
+   "detail": "10~13 n=4"
+  },
+  {
+   "name": "主键唯一 C_主体证据索引.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 C_主体证据索引.csv",
+   "ok": true,
+   "detail": "14~25 n=12"
+  },
+  {
+   "name": "主键唯一 A_最小权限申请任务清单.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 A_最小权限申请任务清单.csv",
+   "ok": true,
+   "detail": "1~8 n=8"
+  },
+  {
+   "name": "主键唯一 B_申请状态回执.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 B_申请状态回执.csv",
+   "ok": true,
+   "detail": "1~8 n=8"
+  },
+  {
+   "name": "主键唯一 A_证据路径清单.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 A_证据路径清单.csv",
+   "ok": true,
+   "detail": "1~13 n=13"
+  },
+  {
+   "name": "主键唯一 E_下一步核验任务.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 E_下一步核验任务.csv",
+   "ok": true,
+   "detail": "1~10 n=10"
+  },
+  {
+   "name": "主键唯一 A_分渠道授权核验表.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 A_分渠道授权核验表.csv",
+   "ok": true,
+   "detail": "1~11 n=11"
+  },
+  {
+   "name": "主键唯一 A_内部业务准备任务.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 A_内部业务准备任务.csv",
+   "ok": true,
+   "detail": "1~1 n=1"
+  },
+  {
+   "name": "主键唯一 B_三闸门复核记录.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 B_三闸门复核记录.csv",
+   "ok": true,
+   "detail": "1~24 n=24"
+  },
+  {
+   "name": "主键唯一 C_任务回填记录.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 C_任务回填记录.csv",
+   "ok": true,
+   "detail": "9~16 n=8"
+  },
+  {
+   "name": "主键唯一 Q_V27数据质量清单.csv",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "编号连续 Q_V27数据质量清单.csv",
+   "ok": true,
+   "detail": "1~19 n=19"
+  },
+  {
+   "name": "跨文件主键唯一 PER-V27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "跨文件主键唯一 EV-V27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "跨文件主键唯一 REQ-V27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "跨文件主键唯一 REC-V27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "跨文件主键唯一 SUP-V27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "跨文件主键唯一 SUP-T27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "跨文件主键唯一 CH-V27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "跨文件主键唯一 TASK-V27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "跨文件主键唯一 CHK-V27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "跨文件主键唯一 Q-V27",
+   "ok": true,
+   "detail": "重复 []"
+  },
+  {
+   "name": "枚举 A_分渠道授权核验表.csv",
+   "ok": true,
+   "detail": "非法值 set()"
+  },
+  {
+   "name": "枚举 B_三闸门复核记录.csv",
+   "ok": true,
+   "detail": "非法值 set()"
+  },
+  {
+   "name": "枚举 A_最小权限申请任务清单.csv",
+   "ok": true,
+   "detail": "非法值 set()"
+  },
+  {
+   "name": "枚举 Q_V27数据质量清单.csv",
+   "ok": true,
+   "detail": "非法值 set()"
+  },
+  {
+   "name": "虚构敏感标识扫描",
+   "ok": true,
+   "detail": "命中 []"
+  },
+  {
+   "name": "基线哈希 0 变更",
+   "ok": true,
+   "detail": "变更 0 / 缺失 0 / 快照 386"
+  }
+ ]
+}

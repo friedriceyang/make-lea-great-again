@@ -1,0 +1,852 @@
+{
+ "meta": {
+  "review_role": "06杨炒勺·销售复盘/数据复核",
+  "review_time": "2026-12-03 18:36:43",
+  "mode": "独立只读复核；ops.db 只读 URI mode=ro；未写库、未改底稿、未对外联系",
+  "db": "data/ops.db",
+  "shown_files": [
+   "nightcity/data/snapshot.json",
+   "nightcity/data/fy.json",
+   "data/snapshot.json"
+  ]
+ },
+ "calibers": {
+  "backend": "backend_monthly source='合计'，2026-04..12 9 期",
+  "orders_positive": "orders amt>=0",
+  "orders_net": "orders 全量含红冲",
+  "v37_dedup": "v37_orders 按 order_code 去重"
+ },
+ "items": {
+  "item1_backend_total": {
+   "recomputed": {
+    "cnt": 2033,
+    "amt_yuan": 12313045.46,
+    "amt_wan": 1231.3,
+    "finished_cnt": 1894,
+    "intransit_cnt": 123,
+    "canceled_cnt": 16,
+    "finished_amt_wan": 1063.75,
+    "intransit_amt_wan": 53.83,
+    "canceled_amt_wan": 113.73
+   },
+   "shown": {
+    "cnt": 2033,
+    "amt": 12313045.46,
+    "finished_cnt": 1894,
+    "finished_amt": 10637500.0,
+    "intransit_cnt": 123,
+    "intransit_amt": 538300.0,
+    "canceled_cnt": 16,
+    "canceled_amt": 1137300.0
+   },
+   "match": true,
+   "diff_note": "总览『成交总额/订单总数』绑定 B.backend.total（后台实取口径）；nc.kpi.valid_* 为 orders 正向口径，二者并列不相加。",
+   "source_ref": "SQL: backend_monthly WHERE source='合计'; JSON: nightcity/data/snapshot.json -> backend.total, kpi"
+  },
+  "item2_backend_monthly": {
+   "match": true,
+   "rows": [
+    {
+     "period": "2026-04",
+     "recomputed": {
+      "cnt": 306,
+      "amt_wan": 110.23,
+      "fc": 305,
+      "ic": 0,
+      "cc": 1,
+      "fa_wan": 109.68,
+      "ia_wan": 0.0,
+      "ca_wan": 0.55
+     },
+     "shown": {
+      "cnt": 306,
+      "amt_wan": 110.23,
+      "fc": 305,
+      "ic": 0,
+      "cc": 1,
+      "fa_wan": 109.68,
+      "ia_wan": 0.0,
+      "ca_wan": 0.55
+     },
+     "match": true
+    },
+    {
+     "period": "2026-05",
+     "recomputed": {
+      "cnt": 210,
+      "amt_wan": 61.77,
+      "fc": 208,
+      "ic": 0,
+      "cc": 2,
+      "fa_wan": 60.89,
+      "ia_wan": 0.0,
+      "ca_wan": 0.88
+     },
+     "shown": {
+      "cnt": 210,
+      "amt_wan": 61.77,
+      "fc": 208,
+      "ic": 0,
+      "cc": 2,
+      "fa_wan": 60.89,
+      "ia_wan": 0.0,
+      "ca_wan": 0.88
+     },
+     "match": true
+    },
+    {
+     "period": "2026-06",
+     "recomputed": {
+      "cnt": 219,
+      "amt_wan": 149.78,
+      "fc": 215,
+      "ic": 1,
+      "cc": 3,
+      "fa_wan": 52.67,
+      "ia_wan": 4.75,
+      "ca_wan": 92.36
+     },
+     "shown": {
+      "cnt": 219,
+      "amt_wan": 149.78,
+      "fc": 215,
+      "ic": 1,
+      "cc": 3,
+      "fa_wan": 52.67,
+      "ia_wan": 4.75,
+      "ca_wan": 92.36
+     },
+     "match": true
+    },
+    {
+     "period": "2026-07",
+     "recomputed": {
+      "cnt": 179,
+      "amt_wan": 103.94,
+      "fc": 179,
+      "ic": 0,
+      "cc": 0,
+      "fa_wan": 103.94,
+      "ia_wan": 0.0,
+      "ca_wan": 0.0
+     },
+     "shown": {
+      "cnt": 179,
+      "amt_wan": 103.94,
+      "fc": 179,
+      "ic": 0,
+      "cc": 0,
+      "fa_wan": 103.94,
+      "ia_wan": 0.0,
+      "ca_wan": 0.0
+     },
+     "match": true
+    },
+    {
+     "period": "2026-08",
+     "recomputed": {
+      "cnt": 107,
+      "amt_wan": 173.48,
+      "fc": 106,
+      "ic": 0,
+      "cc": 1,
+      "fa_wan": 173.37,
+      "ia_wan": 0.0,
+      "ca_wan": 0.11
+     },
+     "shown": {
+      "cnt": 107,
+      "amt_wan": 173.48,
+      "fc": 106,
+      "ic": 0,
+      "cc": 1,
+      "fa_wan": 173.37,
+      "ia_wan": 0.0,
+      "ca_wan": 0.11
+     },
+     "match": true
+    },
+    {
+     "period": "2026-09",
+     "recomputed": {
+      "cnt": 262,
+      "amt_wan": 144.04,
+      "fc": 246,
+      "ic": 13,
+      "cc": 3,
+      "fa_wan": 130.55,
+      "ia_wan": 3.72,
+      "ca_wan": 9.77
+     },
+     "shown": {
+      "cnt": 262,
+      "amt_wan": 144.04,
+      "fc": 246,
+      "ic": 13,
+      "cc": 3,
+      "fa_wan": 130.55,
+      "ia_wan": 3.72,
+      "ca_wan": 9.77
+     },
+     "match": true
+    },
+    {
+     "period": "2026-10",
+     "recomputed": {
+      "cnt": 225,
+      "amt_wan": 174.69,
+      "fc": 217,
+      "ic": 4,
+      "cc": 4,
+      "fa_wan": 172.39,
+      "ia_wan": 1.89,
+      "ca_wan": 0.4
+     },
+     "shown": {
+      "cnt": 225,
+      "amt_wan": 174.69,
+      "fc": 217,
+      "ic": 4,
+      "cc": 4,
+      "fa_wan": 172.39,
+      "ia_wan": 1.89,
+      "ca_wan": 0.4
+     },
+     "match": true
+    },
+    {
+     "period": "2026-11",
+     "recomputed": {
+      "cnt": 513,
+      "amt_wan": 308.29,
+      "fc": 416,
+      "ic": 95,
+      "cc": 2,
+      "fa_wan": 258.5,
+      "ia_wan": 40.13,
+      "ca_wan": 9.66
+     },
+     "shown": {
+      "cnt": 513,
+      "amt_wan": 308.29,
+      "fc": 416,
+      "ic": 95,
+      "cc": 2,
+      "fa_wan": 258.5,
+      "ia_wan": 40.13,
+      "ca_wan": 9.66
+     },
+     "match": true
+    },
+    {
+     "period": "2026-12",
+     "recomputed": {
+      "cnt": 12,
+      "amt_wan": 5.1,
+      "fc": 2,
+      "ic": 10,
+      "cc": 0,
+      "fa_wan": 1.76,
+      "ia_wan": 3.34,
+      "ca_wan": 0.0
+     },
+     "shown": {
+      "cnt": 12,
+      "amt_wan": 5.1,
+      "fc": 2,
+      "ic": 10,
+      "cc": 0,
+      "fa_wan": 1.76,
+      "ia_wan": 3.34,
+      "ca_wan": 0.0
+     },
+     "match": true
+    }
+   ],
+   "diff_note": "9 期（2026-04..12）逐期单数/金额/完成/在途/取消单数与金额全部对平。",
+   "source_ref": "SQL: backend_monthly WHERE source='合计' ORDER BY period; JSON: backend.monthly"
+  },
+  "item3_backend_channel": {
+   "rows": [
+    {
+     "source": "JD京东",
+     "channel": "京东慧采",
+     "recomputed": {
+      "cnt": 1402,
+      "amt_wan": 545.57
+     },
+     "shown": {
+      "cnt": 1402,
+      "amt_wan": 545.57
+     },
+     "match": true
+    },
+    {
+     "source": "JW军网",
+     "channel": "军网",
+     "recomputed": {
+      "cnt": 631,
+      "amt_wan": 685.74
+     },
+     "shown": {
+      "cnt": 631,
+      "amt_wan": 685.74
+     },
+     "match": true
+    }
+   ],
+   "channel_sum_equals_total": true,
+   "channel_sum": {
+    "cnt": 2033,
+    "amt_wan": 1231.3
+   },
+   "match": true,
+   "diff_note": "后台渠道（backend_monthly 非合计/非补齐行）：京东慧采、军网；单数与金额两个维度合计均等于后台总额。业绩视图渠道环、商品情报京东/军网 KPI 消费的是此后台渠道口径。",
+   "source_ref": "SQL: backend_monthly source NOT LIKE '%合计%' AND NOT LIKE '%补齐%'; JSON: backend.channels; template.html L166/L254"
+  },
+  "item3b_v37_channel_caliber": {
+   "groupby_arbitrary_row": {
+    "jd": {
+     "cnt": 1307,
+     "amt_wan": 532.91
+    },
+    "jw": {
+     "cnt": 633,
+     "amt_wan": 692.37
+    },
+    "total_wan": 1225.28
+   },
+   "rownum_order_date_first": {
+    "jd": {
+     "cnt": 1307,
+     "amt_wan": 532.91
+    },
+    "jw": {
+     "cnt": 633,
+     "amt_wan": 693.02
+    },
+    "total_wan": 1225.94
+   },
+   "shown": {
+    "jd": {
+     "cnt": 1307,
+     "amt": 5329107.21
+    },
+    "jw": {
+     "cnt": 633,
+     "amt": 6923664.38
+    }
+   },
+   "shown_uses": "GROUP BY order_code 任意行(=rowid 首行) 实现；与 store.py v37_summary 一致",
+   "match_shown_vs_groupby": true,
+   "diff_note": "snapshot.jd/jw/v37m 来自 v37_summary（GROUP BY 去重）；concentration 用 ROW_NUMBER(order_date) 去重。两套实现并存于同一看板。D.jd/D.jw/v37m 已导出 JSON 但前端模板未绑定渲染（业绩视图/商品情报渠道用 backend.channels）。",
+   "source_ref": "SQL: v37_orders 两种去重; JSON: jd/jw/v37m; lib/store.py L391; scripts/build_nightcity.py L76-89,L470-473; template.html 无 D.jd/D.jw/v37m 引用"
+  },
+  "item4_customers": {
+   "recomputed": {
+    "n": 77,
+    "amt_wan": 690.52,
+    "orders": 2221,
+    "repurchase": 67,
+    "tier": {
+     "A": 13,
+     "B": 18,
+     "C": 23,
+     "D": 23
+    },
+    "concentration": {
+     "named": 53,
+     "total_amt_wan": 1225.94,
+     "top5_sum_wan": 335.77,
+     "top5_pct": 27.4,
+     "top5": [
+      {
+       "name": "长沙舜辰信息科技有限公司",
+       "amt_wan": 100.68
+      },
+      {
+       "name": "宁波臻庆信息技术有限公司",
+       "amt_wan": 96.59
+      },
+      {
+       "name": "博思创伟（黑龙江）商贸有限责任公司",
+       "amt_wan": 56.4
+      },
+      {
+       "name": "北京浩元优量科技有限公司",
+       "amt_wan": 53.02
+      },
+      {
+       "name": "哈尔滨天章纸品经销有限公司",
+       "amt_wan": 29.09
+      }
+     ]
+    }
+   },
+   "shown": {
+    "cust_len": 96,
+    "in_core": 77,
+    "pending": 19,
+    "tier": {
+     "A": 13,
+     "B": 18,
+     "C": 23,
+     "D": 23,
+     "待评定": 19
+    },
+    "concentration": {
+     "named": 53,
+     "total_amt": 12259350.5,
+     "top5_pct": 27.4
+    },
+    "in_core_amt_wan": 690.52,
+    "in_core_orders": 2221
+   },
+   "per_row_diff": [],
+   "match": true,
+   "pending_roster": [
+    {
+     "n": "信创装备科技(辽宁)有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "衢州市保硕商贸有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "长春裕泉经贸有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "武汉珂斯卡商贸有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "吉林市一方先锋商贸有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "四川聚信世纪科技有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "信华睿国际贸易（沈阳）有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "大连虎鲸智能科技有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "山东省济南市优集采商贸有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "江苏中融合胜商业管理有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "沈阳牧泽贸易有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·薄样本"
+    },
+    {
+     "n": "珠海奕源材料技术有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "南京菡堡包信息科技有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "甘南领先未来科技有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·薄样本"
+    },
+    {
+     "n": "天津华睿浩天高新科技有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "天津驰展科技发展有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "鞍山奈斯信息科技有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    },
+    {
+     "n": "南通蓝洁纺织品有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·薄样本"
+    },
+    {
+     "n": "沈阳新晟和供应链管理有限公司",
+     "t": "待评定",
+     "a": 0,
+     "o": 0,
+     "rs": "名单新增·暂无成交"
+    }
+   ],
+   "diff_note": "77 户台账逐户 amt_wan/orders 与清单 0 差异；分层 A13/B18/C23/D23 对平，无策略分级覆盖错配。19 户待评定来自 customer_roster_20261203.json（in_db=false），金额/订单置 0，grade=待评定，与 77 户不重名。集中度 top5 27.4%、53 有名户、总额 1225.94万（v37 rownum-date 口径）复算一致。",
+   "source_ref": "SQL: customers; v37_orders 集中度; JSON: cust, tier, concentration; data/customer_roster_20261203.json; scripts/build_nightcity.py L125-205"
+  },
+  "item5_counts": {
+   "recomputed": {
+    "opportunities": 62,
+    "alerts": 9,
+    "approvals": 9,
+    "action_cards": 10,
+    "agent_tasks": 54
+   },
+   "shown": {
+    "opportunities": 62,
+    "alerts": 9,
+    "approvals": 9,
+    "action_cards": 10,
+    "agent_tasks": 54
+   },
+   "match": true,
+   "diff_note": "商机 62 / 告警 9 / 审批 9 / 行动卡 10 / Agent 任务 54，表内计数与透出全部一致。",
+   "source_ref": "SQL: 各表 COUNT(*); JSON: opp_list/alerts/approvals/card_cnt/tasks"
+  },
+  "item6_dedup_diff": {
+   "recomputed": {
+    "groupby_rowid": {
+     "jd_wan": 532.91,
+     "jw_wan": 692.37,
+     "total_wan": 1225.28
+    },
+    "rownum_date": {
+     "jd_wan": 532.91,
+     "jw_wan": 693.02,
+     "total_wan": 1225.94
+    }
+   },
+   "shown": {
+    "jd_wan": 532.91,
+    "jw_wan": 692.37
+   },
+   "diff_codes": [
+    {
+     "order_code": "TY202411-CG0811-4",
+     "source": "JW军网",
+     "amt_rowid": 80541.11,
+     "amt_date": 87120.02,
+     "diff_yuan": 6578.91,
+     "diff_wan": 0.66,
+     "dates": "2026-09-28,2026-09-24",
+     "amts": "80541.11,87120.02"
+    }
+   ],
+   "jw_diff_wan": 0.66,
+   "total_diff_wan": 0.66,
+   "classification": "口径/去重取值实现差异（非代码算错）：重复订单码两行金额不同，SQLite GROUP BY 取 rowid 首行，ROW_NUMBER(order_date) 取最早日期行；唯一差额单 TY202411-CG0811-4。哪行为准待业务凭证核验。",
+   "source_ref": "SQL: v37_orders 两种 ROW_NUMBER/GROUP BY; JSON: jd/jw; lib/store.py L391; scripts/build_nightcity.py L76-89"
+  },
+  "item7_orders_channel_category": {
+   "recomputed": {
+    "rows": 2221,
+    "pos_cnt": 2207,
+    "pos_amt_wan": 702.83,
+    "neg_cnt": 14,
+    "neg_amt_wan": -12.34,
+    "net_amt_wan": 690.49,
+    "channel": [
+     {
+      "name": "G采通-委托订单",
+      "cnt": 1622,
+      "amt_wan": 619.17
+     },
+     {
+      "name": "妥了网B店销售订单",
+      "cnt": 399,
+      "amt_wan": 47.81
+     },
+     {
+      "name": "EAS销售出库单",
+      "cnt": 200,
+      "amt_wan": 35.84
+     }
+    ],
+    "category": [
+     {
+      "name": "G采通",
+      "cnt": 1611,
+      "amt_wan": 612.6
+     },
+     {
+      "name": "B采通",
+      "cnt": 386,
+      "amt_wan": 42.78
+     },
+     {
+      "name": "后保物资",
+      "cnt": 167,
+      "amt_wan": 32.67
+     },
+     {
+      "name": "行业物资",
+      "cnt": 46,
+      "amt_wan": 8.2
+     },
+     {
+      "name": "F+大G采通",
+      "cnt": 8,
+      "amt_wan": 3.43
+     },
+     {
+      "name": "大G采通",
+      "cnt": 3,
+      "amt_wan": 3.15
+     }
+    ]
+   },
+   "shown": {
+    "channel": [
+     {
+      "name": "G采通-委托订单",
+      "cnt": 1622,
+      "amt": 6191742.83
+     },
+     {
+      "name": "妥了网B店销售订单",
+      "cnt": 399,
+      "amt": 478083.71
+     },
+     {
+      "name": "EAS销售出库单",
+      "cnt": 200,
+      "amt": 358424.54
+     }
+    ],
+    "category": [
+     {
+      "name": "G采通",
+      "amt": 6125958.01,
+      "cnt": 1611
+     },
+     {
+      "name": "B采通",
+      "amt": 427756.41,
+      "cnt": 386
+     },
+     {
+      "name": "后保物资",
+      "amt": 326720.45,
+      "cnt": 167
+     },
+     {
+      "name": "行业物资",
+      "amt": 82031.39,
+      "cnt": 46
+     },
+     {
+      "name": "F+大G采通",
+      "amt": 34328.12,
+      "cnt": 8
+     },
+     {
+      "name": "大G采通",
+      "amt": 31456.7,
+      "cnt": 3
+     }
+    ]
+   },
+   "match": true,
+   "diff_note": "orders 正向渠道三项、品类六项金额/笔数与 snapshot.channel/category 对平。",
+   "source_ref": "SQL: orders GROUP BY channel/product_l1; JSON: channel, category; lib/store.py L508-513"
+  },
+  "item7b_fy": {
+   "recomputed": {
+    "positive_wan": 1225.28,
+    "negative_wan": -12.34,
+    "net_wan": 1212.94,
+    "negativeRows": 14,
+    "customerCount": 54
+   },
+   "shown": {
+    "positive": 12252771.59,
+    "negative": -123371.48,
+    "net": 12129400.11,
+    "negativeRows": 14,
+    "customerCount": 54
+   },
+   "match": true,
+   "diff_note": "fy.positive = v37 去重(实现a)正向；fy.negative = orders 红冲；fy.net = 二者相加，属跨口径净额（非同口径相减）。customerCount 54 = 53 有名客户 + 1 未署名客户。负向仅 2026-04/05/06 有红冲。",
+   "source_ref": "SQL: v37_orders 去重; orders amt<0; JSON: fy.json; scripts/build_nightcity.py L518-569"
+  },
+  "item7c_cross_snapshot": {
+   "backend_total_equal": true,
+   "v37_jd_equal": true,
+   "v37_jw_equal": true,
+   "valid_kpi_equal": true,
+   "note": "data/snapshot.json 与 nightcity/data/snapshot.json 共享指标逐项相等，未发现互相矛盾；但 core.kpi.order_cnt=2221(含红冲笔数) 而 order_amt=702.83万(仅正向金额)，笔数与金额口径不一致，nc.kpi 已改用 valid_cnt=2207。",
+   "source_ref": "JSON: core snapshot vs nightcity snapshot; lib/store.py L490-500,L534-540"
+  },
+  "item8_customer_view": {
+   "field_alignment": "77 户 months/repurchase/categories/main_products/top_l1/top_l2/risk_level/risk_tags/last_date 逐字段与库内一致，0 处字段错位、0 处金额串户。",
+   "tier_override_mismatch": [],
+   "pending_with_v37_orders": [
+    {
+     "name": "沈阳牧泽贸易有限公司",
+     "v37_cnt": 4,
+     "v37_amt_wan": 9.09,
+     "shown_a": 0,
+     "shown_o": 0
+    },
+    {
+     "name": "甘南领先未来科技有限公司",
+     "v37_cnt": 6,
+     "v37_amt_wan": 1.82,
+     "shown_a": 0,
+     "shown_o": 0
+    },
+    {
+     "name": "南通蓝洁纺织品有限公司",
+     "v37_cnt": 1,
+     "v37_amt_wan": 5.8,
+     "shown_a": 0,
+     "shown_o": 0
+    }
+   ],
+   "match": true,
+   "diff_note": "分层环、清单金额/订单、主营品类/渠道、风险标签、集中度模块未见字段错位或分层错配。挂账：3 户待评定在 v37 已有成交（沈阳牧泽 4单/9.09万、甘南领先未来 6单/1.82万、南通蓝洁 1单/5.80万），清单按 roster 置 0/0，金额漏显，待主体核验后回填。集中度头部（v37 客户名口径）与台账头部（长春RDC 等）不一致，系两套口径聚合对象不同，且 v37 含内部主体与 620 单未署名。",
+   "source_ref": "SQL: customers/customer_structure/customer_profile/v37_orders; JSON: cust; scripts/build_nightcity.py L125-205; template.html L171,L314-317"
+  }
+ },
+ "classification": {
+  "real_errors": [],
+  "caliber_or_implementation": [
+   {
+    "id": "D1",
+    "title": "v37 去重两套实现并存，同看板两个总额",
+    "loc": "scripts/build_nightcity.py L76-89(concentration) vs lib/store.py L391(v37_summary jd/jw/v37m)",
+    "impact": "JW 692.37万 vs 693.02万；总额 1225.28万 vs 1225.94万，差 0.66万（0.6579万，全部 JW）。",
+    "suggest": "统一去重取值规则（建议 ROW_NUMBER 按订单号+订单日期+rowid 取首行），j d/jw/v37m 与 concentration 同源。"
+   },
+   {
+    "id": "D2",
+    "title": "fy.net 跨口径相减",
+    "loc": "nightcity/data/fy.json net; scripts/build_nightcity.py L550-566",
+    "impact": "正向 v37 去重 1225.28万 + orders 红冲 -12.34万 = 净额 1212.94万，非同口径净额。",
+    "suggest": "净额旁标注『v37 正向 + 明细红冲』，或统一为同一口径后再出净额。"
+   },
+   {
+    "id": "D3",
+    "title": "core kpi 笔数含红冲、金额剔红冲，口径不一致",
+    "loc": "data/snapshot.json kpi.order_cnt/order_amt; lib/store.py L490-500",
+    "impact": "order_cnt=2221(含14笔红冲)，order_amt=702.83万(仅正向)；nc.kpi 已用 valid_cnt=2207。",
+    "suggest": "core kpi 同步拆为 order_cnt(全量)/valid_cnt(正向)，避免笔数金额口径错配。"
+   },
+   {
+    "id": "D4",
+    "title": "五个总额并列、页面口径提示强弱不一",
+    "loc": "总览/业绩/客户/主营/商品各模块",
+    "impact": "后台 1231.30万、v37 1225.28/1225.94万、orders 正向 702.83万、orders 净额 690.49万、台账 690.52万 并存。",
+    "suggest": "每个数据模块旁醒目标注口径来源；同口径跨页一致、不相加不相减。"
+   },
+   {
+    "id": "D5",
+    "title": "v37 jd/jw/v37m 已导出但前端未渲染",
+    "loc": "nightcity/data/snapshot.json jd/jw/v37m; template.html 无引用",
+    "impact": "JSON 留痕的 v37 渠道/月度聚合未上屏；业绩视图与商品情报渠道实际绑定 backend.channels，勿误读。",
+    "suggest": "确认是否需要上屏；若不上屏则在数据字典标注『仅留痕、不展示』。"
+   }
+  ],
+  "pending_verification": [
+   {
+    "id": "P1",
+    "title": "后台补齐批次未并入合计，是否并入待核",
+    "detail": "backend_monthly 带『·杨帆补齐20261202』后缀：JD 368单/187.22万、JW 171单/146.50万、合计 539单/333.72万（11月 519/318.57万，12月 20/15.15万）；未并入主合计 2033/1231.30万。"
+   },
+   {
+    "id": "P2",
+    "title": "3 户待评定在 v37 有成交但清单置 0",
+    "detail": "沈阳牧泽贸易 4单/9.09万、甘南领先未来科技 6单/1.82万、南通蓝洁纺织品 1单/5.80万（v37 去重口径，合计 11单/16.72万）；台账未建档，清单 0/0，待主体核验回填。"
+   },
+   {
+    "id": "P3",
+    "title": "重复单 TY202411-CG0811-4 两行金额待核",
+    "detail": "80,541.11元(2026-09-28) vs 87,120.02元(2026-09-24)，差 6,578.91元；哪行为准需业务凭证核对。"
+   },
+   {
+    "id": "P4",
+    "title": "13 户台账/v37 金额倍数差待复核",
+    "detail": "见 nc.meta.open_items（如宁波臻庆台账1.83万 vs v37 96.59万；江苏明之远 36.45万 vs 1.84万），状态/退款过滤规则待 05 炒锅复核，不互算同比。"
+   },
+   {
+    "id": "P5",
+    "title": "v37 未署名 620 单与内部主体混入集中度/地域",
+    "detail": "未署名客户 620 单无客户名；天章长春/沈阳分公司、哈市分公司经理等内部主体进入 v37 聚合；主体类型待 P-02 核验。"
+   },
+   {
+    "id": "P6",
+    "title": "台账合计 690.52万 vs orders 净额 690.49万，0.03万尾差",
+    "detail": "台账 amt_wan 逐户四舍五入后合计；orders 净额 6,904,879.60元=690.49万；尾差来源待核。"
+   },
+   {
+    "id": "P7",
+    "title": "沿用底稿历史挂账",
+    "detail": "#117 后台↔本地 11月 JD 对账 pending；P-03 商品数据源权限逾期；红冲 7 户+同号 3 组后台凭证受限；纸品授权 2026-12-31 到期续期未启动。"
+   }
+  ]
+ },
+ "tally": {
+  "real_errors": 0,
+  "caliber_diff": 5,
+  "pending": 7,
+  "items_checked": 8
+ }
+}

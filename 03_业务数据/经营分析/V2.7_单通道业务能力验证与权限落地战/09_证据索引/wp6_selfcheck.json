@@ -1,0 +1,244 @@
+{
+ "check_at": "2026-11-28T16:05:25",
+ "campaign": "V2.7",
+ "wp": "WP6",
+ "checks": [
+  {
+   "item": "file_exists:A_内部业务准备任务.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:B_三闸门复核记录.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:C_任务回填记录.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:D_内部闭环测试报告.md",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:E_下一阶段放行条件.md",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "bom:A_内部业务准备任务.csv",
+   "passed": true,
+   "detail": "BOM=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "item": "bom:B_三闸门复核记录.csv",
+   "passed": true,
+   "detail": "BOM=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "item": "bom:C_任务回填记录.csv",
+   "passed": true,
+   "detail": "BOM=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "item": "A_rows_eq_1",
+   "passed": true,
+   "detail": "rows=1"
+  },
+  {
+   "item": "B_rows_eq_24",
+   "passed": true,
+   "detail": "rows=24"
+  },
+  {
+   "item": "C_rows_eq_8",
+   "passed": true,
+   "detail": "rows=8"
+  },
+  {
+   "item": "A_task_code",
+   "passed": true,
+   "detail": "TASK-V27-001"
+  },
+  {
+   "item": "B_numbering_continuous",
+   "passed": true,
+   "detail": "CHK-V27-01,CHK-V27-02,CHK-V27-03,CHK-V27-04,CHK-V27-05,CHK-V27-06,CHK-V27-07,CHK-V27-08,CHK-V27-09,CHK-V27-10,CHK-V27-11,CHK-V27-12,CHK-V27-13,CHK-V27-14,CHK-V27-15,CHK-V27-16,CHK-V27-17,CHK-V27-18,CHK-V27-19,CHK-V27-20,CHK-V27-21,CHK-V27-22,CHK-V27-23,CHK-V27-24"
+  },
+  {
+   "item": "C_numbering_continuous",
+   "passed": true,
+   "detail": "REC-V27-009,REC-V27-010,REC-V27-011,REC-V27-012,REC-V27-013,REC-V27-014,REC-V27-015,REC-V27-016"
+  },
+  {
+   "item": "B_conclusion_enum_legal",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "A_task_status_enum_legal",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "C_backfill_status_legal",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "A_customer_fk",
+   "passed": true,
+   "detail": "CUST-V2-0001"
+  },
+  {
+   "item": "A_sku_fk",
+   "passed": true,
+   "detail": "SKU-V26-001（SKU-JW-152888899，天章 （TANGO）新绿天章A4打印纸 70g 500张*5包 双面打印复印纸；供货状态待核验）"
+  },
+  {
+   "item": "C_task_fk",
+   "passed": true,
+   "detail": "TASK-V27-001"
+  },
+  {
+   "item": "blocker_refs_legal",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "blocker_domain_consistent",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "no_old_supply_code_in_gate2",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "own_blockers_continuous",
+   "passed": true,
+   "detail": "BLK-V27-009,BLK-V27-010,BLK-V27-011,BLK-V27-012,BLK-V27-013,BLK-V27-014"
+  },
+  {
+   "item": "distribution_match",
+   "passed": true,
+   "detail": "{'满足': 1, '待核验': 13, '不满足': 2, '待审批': 7, '不适用': 1}"
+  },
+  {
+   "item": "no_fabricated_facts",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "no_fixed_approver",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "no_fabricated_approval_date",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "D_covers_task",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "D_covers_all_own_blockers",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "E_covers_gates",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "baseline_hash_unchanged",
+   "passed": true,
+   "detail": "changed=[]"
+  },
+  {
+   "item": "baseline_file_count",
+   "passed": true,
+   "detail": "files=386"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "receipt": {
+  "paths": {
+   "A_内部业务准备任务.csv": "06_内部业务准备闭环\\A_内部业务准备任务.csv",
+   "B_三闸门复核记录.csv": "06_内部业务准备闭环\\B_三闸门复核记录.csv",
+   "C_任务回填记录.csv": "06_内部业务准备闭环\\C_任务回填记录.csv",
+   "D_内部闭环测试报告.md": "06_内部业务准备闭环\\D_内部闭环测试报告.md",
+   "E_下一阶段放行条件.md": "06_内部业务准备闭环\\E_下一阶段放行条件.md"
+  },
+  "row_counts": {
+   "A": 1,
+   "B": 24,
+   "C": 8
+  },
+  "conclusion_distribution": {
+   "满足": 1,
+   "待核验": 13,
+   "不满足": 2,
+   "待审批": 7,
+   "不适用": 1
+  },
+  "own_blockers": [
+   "BLK-V27-009",
+   "BLK-V27-010",
+   "BLK-V27-011",
+   "BLK-V27-012",
+   "BLK-V27-013",
+   "BLK-V27-014"
+  ],
+  "blocker_refs": [
+   "BLK-V27-001",
+   "BLK-V27-004",
+   "BLK-V27-005",
+   "BLK-V27-009",
+   "BLK-V27-010",
+   "BLK-V27-011",
+   "BLK-V27-012",
+   "BLK-V27-014",
+   "BLK-V27-015",
+   "BLK-V27-016",
+   "BLK-V27-017",
+   "BLK-V27-018",
+   "BLK-V27-019",
+   "BLK-V27-020",
+   "BLK-V27-021",
+   "BLK-V27-022"
+  ],
+  "internal_loop_closed": "部分：内部八步环节形式跑通留痕；业务准备闭环未形成，未达外部放行"
+ },
+ "summary": {
+  "A_rows": 1,
+  "B_rows": 24,
+  "C_rows": 8,
+  "conclusion_distribution": {
+   "满足": 1,
+   "待核验": 13,
+   "不满足": 2,
+   "待审批": 7,
+   "不适用": 1
+  },
+  "own_blockers": [
+   "BLK-V27-009",
+   "BLK-V27-010",
+   "BLK-V27-011",
+   "BLK-V27-012",
+   "BLK-V27-013",
+   "BLK-V27-014"
+  ],
+  "passed": 33,
+  "failed": 0
+ }
+}

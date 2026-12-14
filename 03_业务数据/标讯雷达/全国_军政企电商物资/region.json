@@ -1,0 +1,27 @@
+{
+ "_说明": "由初始化向导生成，只含使用人输入的区域信息；不含任何预设省份资产。",
+ "province": "全国",
+ "province_short": "全国",
+ "province_alias": [],
+ "region_label_fmt": "全国·%s",
+ "cities": [
+  "全国"
+ ],
+ "zones": [],
+ "screen_new_tokens": [
+  "全国",
+  "全国"
+ ],
+ "city_tokens": {
+  "全国市": [
+   "全国",
+   "全国市"
+  ]
+ },
+ "buyer_city": {},
+ "exclude_provinces": [],
+ "pipeline_mode": "B",
+ "_pipeline_note": "恒为链路B：收录按四类明确不做的黑名单，品类只用于评级；导入靶单只作客户对碰依据，不是入池门槛。",
+ "_city_tokens_note": "本表只按使用人输入的市名生成最小映射；下辖区/县别名需使用人按本地实际补充。",
+ "_exclude_note": "省外排除词＝中国省级简称全集减去本省，避免把本省标当省外排掉；全国盘（--nationwide）恒为空表。"
+}

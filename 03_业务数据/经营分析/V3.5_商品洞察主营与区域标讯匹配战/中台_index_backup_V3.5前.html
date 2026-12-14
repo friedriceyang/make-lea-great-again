@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>炒炒军团 · 经营中台 V3.3</title>
+<style>
+:root{--bg:#04060c;--panel:rgba(11,17,29,.85);--line:rgba(96,128,190,.18);--txt:#e9efff;--sub:#7d8db0;
+--cyan:#3fd6e6;--purple:#9b8cff;--pink:#ff5470;--yellow:#ffd23f;--red:#f0565a;--green:#3ee08c;--gray:#56657f;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:13px}
+.wrap{max-width:1480px;margin:0 auto;padding:14px 18px 40px}
+.top{display:flex;align-items:center;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.brand .cn{font-size:17px;font-weight:700}.brand .cn span{color:var(--cyan)}
+.brand .en{font-size:10px;letter-spacing:.3em;color:var(--purple)}
+.meta{margin-left:auto;color:var(--sub);font-size:11px;display:flex;gap:14px;align-items:center}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
+button{background:rgba(155,140,255,.14);color:var(--txt);border:1px solid var(--line);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px}
+button:hover{border-color:var(--purple)}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.tabs button.on{background:rgba(63,214,230,.16);color:var(--cyan);border-color:rgba(63,214,230,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--purple);padding:12px 14px}
+.kpi .lab{color:var(--sub);font-size:11px}.kpi .num{font-size:21px;font-weight:700;margin-top:5px}.kpi .sub{color:var(--gray);font-size:10px;margin-top:3px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:14px;margin-bottom:14px}
+.panel h2{font-size:13px;margin-bottom:10px;color:var(--txt)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:400;font-size:11px;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;border:1px solid var(--line)}
+.t-A{color:var(--green)}.t-B{color:var(--cyan)}.t-C{color:var(--yellow)}.t-D{color:var(--gray)}
+.st-待核验,.st-待核,.st-待启动,.st-待申请,.st-未进入流程{color:var(--yellow)}
+.st-已完成,.st-已闭环{color:var(--green)}.st-进行中{color:var(--cyan)}
+.bar{height:8px;background:rgba(155,140,255,.15);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.search{background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:7px 10px;border-radius:6px;width:260px}
+.note{color:var(--gray);font-size:11px;margin-top:8px}
+.scroll{max-height:520px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="en">CHAOCHAO LEGION · OPS MIDDLE PLATFORM</div><div class="cn">炒炒军团 · 经营中台 <span>V3.3</span></div></div>
+    <div class="meta">
+      <span><span class="dot"></span><span id="metaTime">-</span></span>
+      <span id="metaVer"></span>
+      <button onclick="reloadData(true)">刷新数据</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  <div class="note" id="metaNote"></div>
+</div>
+<script src="data/data.js"></script>
+<script>
+let DATA = window.SNAPSHOT || {kpi:{},customers:[],opportunities:[],cards:[],sku_checks:[],tasks:[],alerts:[],approvals:[],audit_log:[],series:[],channels:[],categories:[]};
+const TABS=["经营总览","业绩视图","客户视图","商机视图","Agent监控","风险与决策"];
+let cur=TABS[0];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>{n=Number(n||0);return n>=10000?(n/10000).toFixed(2)+"万":n.toFixed(0)};
+function tagTier(t){return `<span class="tag t-${esc(t)}">${esc(t)}</span>`}
+function stCls(s){return "st-"+esc(String(s).split(" ")[0])}
+
+function kpiCard(lab,num,sub){return `<div class="kpi"><div class="lab">${lab}</div><div class="num">${num}</div><div class="sub">${sub||""}</div></div>`}
+
+function render(){
+  const d=DATA,k=d.kpi||{};
+  $("metaTime").textContent="数据时间 "+(d.meta?.generated_at||"-");
+  $("metaVer").textContent=d.meta?.data_version||"";
+  $("metaNote").textContent=(d.meta?.source||"")+"；"+(d.meta?.deploy||"");
+  $("tabs").innerHTML=TABS.map(t=>`<button class="${t===cur?'on':''}" onclick="setTab('${t}')">${t}</button>`).join("");
+  const v=$("view");
+  if(cur==="经营总览")v.innerHTML=viewOverview(d,k);
+  else if(cur==="业绩视图")v.innerHTML=viewPerf(d);
+  else if(cur==="客户视图")v.innerHTML=viewCustomers(d);
+  else if(cur==="商机视图")v.innerHTML=viewOpp(d);
+  else if(cur==="Agent监控")v.innerHTML=viewAgent(d);
+  else v.innerHTML=viewRisk(d);
+}
+function setTab(t){cur=t;render()}
+
+function viewOverview(d,k){
+  const tasks=d.tasks||[];
+  const taskRows=tasks.map(t=>`<div class="row"><div>${esc(t.role)} · ${esc(t.title)}</div><div><span class="${stCls(t.status)}">${esc(t.status)}</span></div></div>`).join("");
+  return `<div class="kpis">
+    ${kpiCard("客户数量",k.cust_cnt,"V3.1有交易客户")}
+    ${kpiCard("订单笔数",k.order_cnt,"只读快照")}
+    ${kpiCard("正向订单金额",fmt(k.order_amt),"元，不含红冲冲抵")}
+    ${kpiCard("商机线索",k.opp_cnt,"待验证")}
+    ${kpiCard("行动卡",k.card_cnt,"V3.2首批10户")}
+    ${kpiCard("待执行行动",k.card_pending,"含内部准备/研究")}
+    ${kpiCard("待审批",k.approval_pending,"未授权执行")}
+    ${kpiCard("待核验商品",k.check_pending,"无证据不认定可供货")}
+    ${kpiCard("待核异常",k.alert_open,"见风险视图")}
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>七岗任务状态</h2>${taskRows||'<div class="note">暂无任务</div>'}</div>
+    <div class="panel"><h2>最近变更日志</h2><div class="scroll">${(d.audit_log||[]).slice(0,12).map(l=>`<div class="row"><div>${esc(l.role)} · ${esc(l.table_name)} · ${esc(l.change_type)}</div><div class="sub">${esc(l.changed_at)}</div></div>`).join("")||'<div class="note">暂无日志</div>'}</div></div>
+  </div>`;
+}
+
+function viewPerf(d){
+  const maxAmt=Math.max(...(d.series||[]).map(s=>s.amt),1);
+  const series=(d.series||[]).map(s=>`<div class="row"><div>${esc(s.period)}</div><div style="flex:1"><div class="bar"><i style="width:${(s.amt/maxAmt*100).toFixed(1)}%"></i></div></div><div class="num">${fmt(s.amt)} / ${s.cnt}笔</div></div>`).join("");
+  const chan=(d.channels||[]).map(c=>`<div class="row"><div>${esc(c.name)}</div><div class="num">${c.cnt}笔</div></div>`).join("");
+  const maxCat=Math.max(...(d.categories||[]).map(c=>c.amt),1);
+  const cat=(d.categories||[]).map(c=>`<div class="row"><div>${esc(c.name)}</div><div style="flex:1"><div class="bar"><i style="width:${(c.amt/maxCat*100).toFixed(1)}%"></i></div></div><div class="num">${fmt(c.amt)}</div></div>`).join("");
+  return `<div class="grid2">
+    <div class="panel"><h2>月度订单趋势（金额 / 笔数）</h2>${series||'<div class="note">无数据</div>'}</div>
+    <div class="panel"><h2>渠道分布</h2>${chan}</div>
+  </div><div class="panel"><h2>品类金额分布</h2>${cat}</div>
+  <div class="note">成本、毛利、库存未授权接入，保持空态；不虚构成交金额以外的经营指标。</div>`;
+}
+
+function viewCustomers(d){
+  const rows=(d.customers||[]).map(c=>`<tr>
+    <td>${esc(c.cust_id)}</td><td>${esc(c.name)}</td><td>${tagTier(c.tier)}</td>
+    <td class="num">${c.amt_wan}</td><td class="num">${c.orders}</td><td class="num">${c.months}</td>
+    <td>${esc(c.action_priority)}</td><td>${esc(c.risk_level)}</td>
+    <td class="${stCls(c.research_status)}">${esc(c.research_status)}</td><td>${esc(c.main_products)}</td></tr>`).join("");
+  return `<div class="panel"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><h2>客户底座（${(d.customers||[]).length}）</h2><input class="search" placeholder="搜索编码 / 名称" oninput="filterCust(this.value)"></div>
+  <div class="scroll"><table id="custTable"><thead><tr><th>编码</th><th>名称</th><th>分层</th><th>金额(万)</th><th>笔数</th><th>活跃月</th><th>行动优先级</th><th>风险</th><th>研究状态</th><th>主营产品</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function filterCust(q){q=q.toLowerCase();document.querySelectorAll("#custTable tbody tr").forEach(tr=>{tr.style.display=tr.innerText.toLowerCase().includes(q)?"":"none"})}
+
+function viewOpp(d){
+  const rows=(d.opportunities||[]).map(o=>`<tr>
+    <td>${esc(o.opp_id)}</td><td>${esc(o.cust_id)}</td><td>${esc(o.demand)}</td>
+    <td>${esc(o.stage)}</td><td class="${stCls(o.verify_status)}">${esc(o.verify_status)}</td>
+    <td>${esc(o.owner_role)}</td><td>${esc(o.next_task)}</td><td class="${stCls(o.approval_status)}">${esc(o.approval_status)}</td></tr>`).join("");
+  return `<div class="panel"><h2>商机线索（${(d.opportunities||[]).length}，历史行为推导，非现有需求）</h2><div class="scroll"><table><thead><tr><th>编号</th><th>客户</th><th>需求线索</th><th>阶段</th><th>核验状态</th><th>责任岗</th><th>下一步</th><th>审批</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+function viewAgent(d){
+  const rows=(d.tasks||[]).map(t=>`<tr>
+    <td>${esc(t.task_id)}</td><td>${esc(t.role)}</td><td>${esc(t.title)}</td>
+    <td class="${stCls(t.status)}">${esc(t.status)}</td><td>${esc(t.result)}</td>
+    <td>${esc(t.related_cust)}</td><td>${esc(t.updated_at||t.created_at)}</td></tr>`).join("");
+  return `<div class="panel"><h2>Agent 任务台账</h2><div class="note">本环境无真实实时心跳，视图展示最近任务记录与更新时间，不虚构在线状态。</div>
+  <div class="scroll"><table><thead><tr><th>任务</th><th>岗位</th><th>标题</th><th>状态</th><th>结果回填</th><th>关联客户</th><th>更新时间</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+function viewRisk(d){
+  const al=(d.alerts||[]).map(a=>`<tr><td>${esc(a.alert_id)}</td><td>${esc(a.type)}</td><td>${esc(a.description)}</td><td>${esc(a.owner)}</td><td class="${stCls(a.status)}">${esc(a.status)}</td><td>${esc(a.ruling)}</td></tr>`).join("");
+  const ap=(d.approvals||[]).map(a=>`<tr><td>${esc(a.apr_id)}</td><td>${esc(a.obj)}</td><td>${esc(a.action)}</td><td class="${stCls(a.status)}">${esc(a.status)}</td><td>${esc(a.approver)}</td><td>${esc(a.receipt)}</td></tr>`).join("");
+  const sk=(d.sku_checks||[]).map(s=>`<tr><td>${esc(s.check_id)}</td><td>${esc(s.category)}</td><td>${esc(s.sku)}</td><td class="${stCls(s.status)}">${esc(s.status)}</td><td>${esc(s.evidence)}</td><td>${esc(s.auth_status)}</td></tr>`).join("");
+  const bl=(d.cards||[]).filter(c=>c.blocker).map(c=>`<tr><td>${esc(c.card_id)}</td><td>${esc(c.cust_id)}</td><td>${esc(c.status)}</td><td>${esc(c.blocker)}</td><td>${esc(c.product_check)}</td><td>${esc(c.entity_check)}</td><td>${esc(c.approval_status)}</td></tr>`).join("");
+  return `<div class="panel"><h2>数据异常与风险告警</h2><div class="scroll"><table><thead><tr><th>编号</th><th>类型</th><th>描述</th><th>责任岗</th><th>状态</th><th>裁决依据</th></tr></thead><tbody>${al}</tbody></table></div></div>
+  <div class="panel"><h2>行动卡阻断与核验状态</h2><div class="scroll"><table><thead><tr><th>卡</th><th>客户</th><th>状态</th><th>阻断原因</th><th>商品核验</th><th>主体核验</th><th>审批</th></tr></thead><tbody>${bl}</tbody></table></div></div>
+  <div class="grid2">
+    <div class="panel"><h2>商品 / SKU 核验准备</h2><div class="scroll"><table><thead><tr><th>编号</th><th>品类</th><th>SKU</th><th>状态</th><th>证据</th><th>授权</th></tr></thead><tbody>${sk}</tbody></table></div></div>
+    <div class="panel"><h2>审批待办</h2><div class="scroll"><table><thead><tr><th>编号</th><th>事项</th><th>授权范围</th><th>状态</th><th>责任岗</th><th>回执</th></tr></thead><tbody>${ap}</tbody></table></div></div>
+  </div>`;
+}
+
+function reloadData(manual){
+  const s=document.createElement("script");
+  s.src="data/data.js?t="+Date.now();
+  s.onload=()=>{DATA=window.SNAPSHOT||DATA;render();if(manual)flash("已刷新到最新中台数据");};
+  s.onerror=()=>flash("data.js 加载失败，请确认脚本已由数据层导出");
+  document.head.appendChild(s);
+}
+function flash(msg){const n=document.createElement("div");n.className="note";n.textContent=msg;$("view").prepend(n);setTimeout(()=>n.remove(),2600)}
+render();
+setInterval(()=>reloadData(false),30000);
+</script>
+</body>
+</html>

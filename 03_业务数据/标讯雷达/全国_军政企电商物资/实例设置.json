@@ -1,0 +1,21 @@
+{
+ "province": "全国",
+ "short": "全国",
+ "industry": "军政企电商物资",
+ "cities": [
+  "全国"
+ ],
+ "created": "2026-12-01",
+ "roster_imported": false,
+ "last_rollup": "",
+ "channels_bootstrapped": "2026-12-01",
+ "channels_verified": 8,
+ "first_run": {
+  "date": "2026-12-01",
+  "verdict": "ok",
+  "fetched": 326,
+  "candidates": 30,
+  "pool": 10,
+  "digest": 0
+ }
+}

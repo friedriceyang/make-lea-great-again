@@ -1,0 +1,151 @@
+{
+ "check_at": "2026-11-28T15:44:27",
+ "campaign": "V2.7",
+ "wp": "WP3",
+ "checks": [
+  {
+   "item": "file_exists:A_最小权限申请任务清单.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:B_申请状态回执.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:C_权限申请阻断报告.md",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:D_下一步授权申请任务.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "A_rows_eq_8",
+   "passed": true,
+   "detail": "rows=8"
+  },
+  {
+   "item": "B_rows_eq_8",
+   "passed": true,
+   "detail": "rows=8"
+  },
+  {
+   "item": "D_rows_eq_8",
+   "passed": true,
+   "detail": "rows=8"
+  },
+  {
+   "item": "A_numbering_continuous",
+   "passed": true,
+   "detail": "REQ-V27-001,REQ-V27-002,REQ-V27-003,REQ-V27-004,REQ-V27-005,REQ-V27-006,REQ-V27-007,REQ-V27-008"
+  },
+  {
+   "item": "B_numbering_match_A",
+   "passed": true,
+   "detail": "REQ-V27-001,REQ-V27-002,REQ-V27-003,REQ-V27-004,REQ-V27-005,REQ-V27-006,REQ-V27-007,REQ-V27-008"
+  },
+  {
+   "item": "B_receipt_numbering_continuous",
+   "passed": true,
+   "detail": "REC-V27-001,REC-V27-002,REC-V27-003,REC-V27-004,REC-V27-005,REC-V27-006,REC-V27-007,REC-V27-008"
+  },
+  {
+   "item": "D_numbering_match_A",
+   "passed": true,
+   "detail": "REQ-V27-003,REQ-V27-004,REQ-V27-001,REQ-V27-002,REQ-V27-005,REQ-V27-008,REQ-V27-006,REQ-V27-007"
+  },
+  {
+   "item": "D_order_continuous",
+   "passed": true,
+   "detail": "1,2,3,4,5,6,7,8"
+  },
+  {
+   "item": "status_enum_legal",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "B_status_enum_legal",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "approver_pending_only",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "no_fabricated_date_or_voucher",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "traceability_perm_mapping",
+   "passed": true,
+   "detail": "{'REQ-V27-001': 'PER-V26-001', 'REQ-V27-002': 'PER-V26-002', 'REQ-V27-003': 'PER-V26-003', 'REQ-V27-004': 'PER-V26-004', 'REQ-V27-005': 'PER-V26-005', 'REQ-V27-006': 'PER-V26-006', 'REQ-V27-007': 'PER-V26-007', 'REQ-V27-008': 'PER-V26-008'}"
+  },
+  {
+   "item": "inherit_two_blocked",
+   "passed": true,
+   "detail": "{'REQ-V27-001': '阻断', 'REQ-V27-002': '阻断', 'REQ-V27-003': '待授权', 'REQ-V27-004': '待授权', 'REQ-V27-005': '待授权', 'REQ-V27-006': '待授权', 'REQ-V27-007': '待授权', 'REQ-V27-008': '待授权'}"
+  },
+  {
+   "item": "C_covers_all_reqs",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "baseline_hash_unchanged",
+   "passed": true,
+   "detail": "changed=[]"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "receipt": {
+  "paths": {
+   "A": "03_数据授权申请\\A_最小权限申请任务清单.csv",
+   "B": "03_数据授权申请\\B_申请状态回执.csv",
+   "C": "03_数据授权申请\\C_权限申请阻断报告.md",
+   "D": "03_数据授权申请\\D_下一步授权申请任务.csv"
+  },
+  "row_counts": {
+   "A": 8,
+   "B": 8,
+   "D": 8
+  },
+  "status_distribution": {
+   "待申请": 8
+  },
+  "inherit_distribution": {
+   "阻断": 2,
+   "待授权": 6
+  },
+  "blocker_list": [
+   "REQ-V27-001",
+   "REQ-V27-002"
+  ]
+ },
+ "summary": {
+  "A_rows": 8,
+  "B_rows": 8,
+  "D_rows": 8,
+  "status_distribution": {
+   "待申请": 8
+  },
+  "inherit_distribution": {
+   "阻断": 2,
+   "待授权": 6
+  },
+  "blocker_list": [
+   "REQ-V27-001",
+   "REQ-V27-002"
+  ],
+  "passed": 20,
+  "failed": 0
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "_说明": "由使用人在首次培训时输入的自定义行业；词表可随时补，未配词时系统按品类命中兜底入池。",
+ "current": "军政企",
+ "industries": {
+  "军政企": {
+   "label": "军政企",
+   "source": "rules",
+   "scope_hint": "",
+   "buyer_keywords": [],
+   "title_keywords": [],
+   "exclude_keywords": [],
+   "domain_keywords": [],
+   "_note": "使用人可在培训后补「什么算目标甲方 / 名称里哪些词要剥掉 / 什么要排除」三类词；可投品类是全公司统一的产品目录，不在这里配。"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "中国招标投标网": {
+  "last_run": "2026-12-11",
+  "max_date": "2026-12-11",
+  "same_day_count": 2
+ },
+ "优质采云采购平台": {
+  "last_run": "2026-12-11",
+  "max_date": "2026-12-11",
+  "same_day_count": 8
+ },
+ "全国公共资源交易平台": {
+  "last_run": "2026-12-11",
+  "max_date": "2026-12-11",
+  "same_day_count": 23
+ },
+ "华润守正": {
+  "last_run": "2026-12-01",
+  "max_date": "2026-12-01",
+  "same_day_count": 17
+ },
+ "国义招标": {
+  "last_run": "2026-12-11",
+  "max_date": "2026-12-10",
+  "same_day_count": 17
+ },
+ "诚E招": {
+  "last_run": "2026-12-11",
+  "max_date": "2026-12-11",
+  "same_day_count": 3
+ },
+ "邮E招电子招标采购平台": {
+  "last_run": "2026-12-11",
+  "max_date": "2026-12-09",
+  "same_day_count": 2
+ },
+ "金采网": {
+  "last_run": "2026-12-11",
+  "max_date": "2026-12-10",
+  "same_day_count": 1
+ }
+}

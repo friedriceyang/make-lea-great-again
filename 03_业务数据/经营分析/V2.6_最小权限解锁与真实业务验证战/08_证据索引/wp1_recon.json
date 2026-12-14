@@ -1,0 +1,37 @@
+{
+ "复算时间": "2026-11-28T15:08:00",
+ "底座来源": "V2.1_单源真实订单数据接入突破战\\02_迁入数据表（只读）",
+ "锚点": {
+  "dim_customer": 4819,
+  "dim_sku": 4901,
+  "fact_order": 6961,
+  "fact_order_line": 7704,
+  "fact_order_valid": 6834,
+  "fact_order_valid_amt": 42179813.42,
+  "jw_valid": 2474,
+  "jw_valid_no_detail": 2044,
+  "jd_all": 4360,
+  "jd_registered_total_estimate": 4560,
+  "jd_gap_estimate": 200,
+  "line_unit_empty": 7054,
+  "sku_unit_empty": 4463,
+  "sku_supply_price_empty": 4901,
+  "sku_price_ceiling_empty": 4901,
+  "sku_brand_undisclosed": 4901,
+  "sku_spec_empty": 4901
+ },
+ "V2.5 台账计数": {
+  "entity_total": 4819,
+  "entity_pending": 4819,
+  "c_list_total": 96,
+  "merge_total": 908,
+  "supply_total": 82,
+  "supply_pending": 82,
+  "h_evidence_total": 82,
+  "approval_total": 19,
+  "approval_pending": 19,
+  "cat_rule_matched": 2365,
+  "cat_pending": 2536
+ },
+ "口径说明": "JD 约 200 条为接入登记估值（4,560-4,360），底座内不可复算精确缺口；品类命中/待分类按 V2.5 F 规则候选口径（C99 其他待分类计待分类）；成本/价格字段全空未取得授权。"
+}

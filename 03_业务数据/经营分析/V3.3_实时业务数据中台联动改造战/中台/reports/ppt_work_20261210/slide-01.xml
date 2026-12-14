@@ -1,0 +1,213 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(10,10,18)"/>
+    </fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="30" topLeftY="24" width="600" height="38">
+      <content textType="title" fontSize="28" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="top" wrap="false">
+        <p>NIGHT CITY · 数据中台 看板导览</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="30" topLeftY="64" width="620" height="22">
+      <content textType="body" fontSize="13" color="rgba(125,125,149,1)" fontFamily="微软雅黑" verticalAlign="top">
+        <p>9 大子页面 · 经营 / 业绩 / 主营 / 商机 / 商品 / 客户 / 风险 / 团队 / 情报</p>
+      </content>
+    </shape>
+    <shape type="rect" topLeftX="700" topLeftY="24" width="230" height="44" presetHandlers="8">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+      <content textType="body" fontSize="13" color="rgba(0,240,255,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle">
+        <p>96 户 · 正向 1301.64 万</p>
+        <p>净 1289.30 万 · 84 户</p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="30" topLeftY="100" width="290" height="126" presetHandlers="10">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+    </shape>
+    <shape type="rect" topLeftX="42" topLeftY="112" width="22" height="22" presetHandlers="5">
+      <fill><fillColor color="rgba(0,240,255,1)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgba(10,10,18,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle"><p>1</p></content>
+    </shape>
+    <shape type="text" topLeftX="74" topLeftY="110" width="232" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="middle"><p>经营总览</p></content>
+    </shape>
+    <shape type="text" topLeftX="42" topLeftY="142" width="266" height="76">
+      <content textType="body" fontSize="14" color="rgba(201,201,218,1)" fontFamily="微软雅黑" lineSpacing="multiple:1.5" verticalAlign="top">
+        <p>· 四 KPI：总额 / 订单 / 客户 / 集中度</p>
+        <p>· 月度销售额、资讯、渠道、品类、分层</p>
+        <p>· 财年晶体舞台 + 客户地域地图</p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="335" topLeftY="100" width="290" height="126" presetHandlers="10">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+    </shape>
+    <shape type="rect" topLeftX="347" topLeftY="112" width="22" height="22" presetHandlers="5">
+      <fill><fillColor color="rgba(252,238,10,1)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgba(10,10,18,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle"><p>2</p></content>
+    </shape>
+    <shape type="text" topLeftX="379" topLeftY="110" width="232" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="middle"><p>业绩视图</p></content>
+    </shape>
+    <shape type="text" topLeftX="347" topLeftY="142" width="266" height="76">
+      <content textType="body" fontSize="14" color="rgba(201,201,218,1)" fontFamily="微软雅黑" lineSpacing="multiple:1.5" verticalAlign="top">
+        <p>· 后台实取累计 / 峰值 / 月均订单</p>
+        <p>· 财年月度业绩柱线、渠道占比</p>
+        <p>· 月度明细环比（仅相邻月）</p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="640" topLeftY="100" width="290" height="126" presetHandlers="10">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+    </shape>
+    <shape type="rect" topLeftX="652" topLeftY="112" width="22" height="22" presetHandlers="5">
+      <fill><fillColor color="rgba(255,42,109,1)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgba(255,255,255,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle"><p>3</p></content>
+    </shape>
+    <shape type="text" topLeftX="684" topLeftY="110" width="232" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="middle"><p>主营分析</p></content>
+    </shape>
+    <shape type="text" topLeftX="652" topLeftY="142" width="266" height="76">
+      <content textType="body" fontSize="14" color="rgba(201,201,218,1)" fontFamily="微软雅黑" lineSpacing="multiple:1.5" verticalAlign="top">
+        <p>· G采通占比、各月产品线结构</p>
+        <p>· 产品线占比与品类体系明细</p>
+        <p>· 9 类：映射 / 复购 / 覆盖 / 置信度</p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="30" topLeftY="236" width="290" height="126" presetHandlers="10">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+    </shape>
+    <shape type="rect" topLeftX="42" topLeftY="248" width="22" height="22" presetHandlers="5">
+      <fill><fillColor color="rgba(138,92,255,1)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgba(255,255,255,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle"><p>4</p></content>
+    </shape>
+    <shape type="text" topLeftX="74" topLeftY="246" width="232" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="middle"><p>商机视图</p></content>
+    </shape>
+    <shape type="text" topLeftX="42" topLeftY="278" width="266" height="76">
+      <content textType="body" fontSize="14" color="rgba(201,201,218,1)" fontFamily="微软雅黑" lineSpacing="multiple:1.5" verticalAlign="top">
+        <p>· 公开标讯 / 已匹配 / 线索三 KPI</p>
+        <p>· 漏斗、匹配等级、标讯品类</p>
+        <p>· 预算 TOP10 省、TOP12、分组匹配</p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="335" topLeftY="236" width="290" height="126" presetHandlers="10">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+    </shape>
+    <shape type="rect" topLeftX="347" topLeftY="248" width="22" height="22" presetHandlers="5">
+      <fill><fillColor color="rgba(57,255,136,1)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgba(10,10,18,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle"><p>5</p></content>
+    </shape>
+    <shape type="text" topLeftX="379" topLeftY="246" width="232" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="middle"><p>商品情报</p></content>
+    </shape>
+    <shape type="text" topLeftX="347" topLeftY="278" width="266" height="76">
+      <content textType="body" fontSize="14" color="rgba(201,201,218,1)" fontFamily="微软雅黑" lineSpacing="multiple:1.5" verticalAlign="top">
+        <p>· 产品线金额、大类订单数</p>
+        <p>· 京东慧采 / 军网 KPI</p>
+        <p>· 8 维商品情报空态框架</p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="640" topLeftY="236" width="290" height="126" presetHandlers="10">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+    </shape>
+    <shape type="rect" topLeftX="652" topLeftY="248" width="22" height="22" presetHandlers="5">
+      <fill><fillColor color="rgba(255,122,47,1)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgba(10,10,18,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle"><p>6</p></content>
+    </shape>
+    <shape type="text" topLeftX="684" topLeftY="246" width="232" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="middle"><p>客户视图</p></content>
+    </shape>
+    <shape type="text" topLeftX="652" topLeftY="278" width="266" height="76">
+      <content textType="body" fontSize="14" color="rgba(201,201,218,1)" fontFamily="微软雅黑" lineSpacing="multiple:1.5" verticalAlign="top">
+        <p>· 分层分布、96 户清单检索</p>
+        <p>· 分层 / 风险筛选，按金额排序</p>
+        <p>· 七段客户档案弹窗</p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="30" topLeftY="372" width="290" height="126" presetHandlers="10">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+    </shape>
+    <shape type="rect" topLeftX="42" topLeftY="384" width="22" height="22" presetHandlers="5">
+      <fill><fillColor color="rgba(0,240,255,1)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgba(10,10,18,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle"><p>7</p></content>
+    </shape>
+    <shape type="text" topLeftX="74" topLeftY="382" width="232" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="middle"><p>风险与决策</p></content>
+    </shape>
+    <shape type="text" topLeftX="42" topLeftY="414" width="266" height="76">
+      <content textType="body" fontSize="14" color="rgba(201,201,218,1)" fontFamily="微软雅黑" lineSpacing="multiple:1.5" verticalAlign="top">
+        <p>· 风险高 / 中 / 低分布</p>
+        <p>· 9 项审批中心、9 项待核告警</p>
+        <p>· 高风险客户 TOP12</p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="335" topLeftY="372" width="290" height="126" presetHandlers="10">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+    </shape>
+    <shape type="rect" topLeftX="347" topLeftY="384" width="22" height="22" presetHandlers="5">
+      <fill><fillColor color="rgba(252,238,10,1)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgba(10,10,18,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle"><p>8</p></content>
+    </shape>
+    <shape type="text" topLeftX="379" topLeftY="382" width="232" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="middle"><p>Agent 监控</p></content>
+    </shape>
+    <shape type="text" topLeftX="347" topLeftY="414" width="266" height="76">
+      <content textType="body" fontSize="14" color="rgba(201,201,218,1)" fontFamily="微软雅黑" lineSpacing="multiple:1.5" verticalAlign="top">
+        <p>· 七岗成员 / 已完成 / 阻断 / 留痕</p>
+        <p>· 各岗任务状态分段条</p>
+        <p>· 当日审计日志</p>
+      </content>
+    </shape>
+
+    <shape type="rect" topLeftX="640" topLeftY="372" width="290" height="126" presetHandlers="10">
+      <fill><fillColor color="rgba(15,15,25,.92)"/></fill>
+      <border color="rgba(38,38,56,1)" width="1"/>
+    </shape>
+    <shape type="rect" topLeftX="652" topLeftY="384" width="22" height="22" presetHandlers="5">
+      <fill><fillColor color="rgba(138,92,255,1)"/></fill>
+      <content textType="body" fontSize="14" bold="true" color="rgba(255,255,255,1)" fontFamily="微软雅黑" textAlign="center" verticalAlign="middle"><p>9</p></content>
+    </shape>
+    <shape type="text" topLeftX="684" topLeftY="382" width="232" height="26">
+      <content textType="body" fontSize="16" bold="true" color="rgba(233,233,242,1)" fontFamily="微软雅黑" verticalAlign="middle"><p>创新项目</p></content>
+    </shape>
+    <shape type="text" topLeftX="652" topLeftY="414" width="266" height="76">
+      <content textType="body" fontSize="14" color="rgba(201,201,218,1)" fontFamily="微软雅黑" lineSpacing="multiple:1.5" verticalAlign="top">
+        <p>· GitHub Trending 仓库卡</p>
+        <p>· 星标 / 分叉 / 今日增量 / 中文化</p>
+        <p>· X 热门帖待授权接入</p>
+      </content>
+    </shape>
+
+    <shape type="text" topLeftX="30" topLeftY="508" width="900" height="22">
+      <content textType="caption" fontSize="12" color="rgba(125,125,149,1)" fontFamily="微软雅黑" verticalAlign="top">
+        <p>口径：后台实取与本地明细两套并列不相加；净额扣红冲；成本 / 毛利 / 库存空态不估算；不展示标讯联系人电话；未授权不外联、不报价、不承诺交期。</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body" fontSize="14" fontFamily="微软雅黑">
+      <p>这是夜之城数据中台的一页模块导览，整套看板共 9 个子页面。</p>
+      <p>前三个是经营盘面：经营总览看四 KPI 与晶体舞台，业绩视图看后台实取走势与渠道占比，主营分析看产品线结构与品类体系。</p>
+      <p>中间四个面向商机与客户：商机视图看标讯、匹配与线索，商品情报看品类与渠道，客户视图看分层与档案，风险与决策看审批、告警和高风险户。</p>
+      <p>后两个是团队与外部情报：Agent 监控看七岗任务留痕，创新项目看 GitHub 趋势与 X 热帖。</p>
+      <p>口径上后台实取与本地明细两套并列不相加，成本毛利库存保持空态不估算，未授权不外联、不报价、不承诺交期。</p>
+    </content>
+  </note>
+</slide>

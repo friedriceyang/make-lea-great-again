@@ -1,0 +1,50 @@
+{
+  "run_at": "2026-12-02 16:33:36",
+  "db_path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\ops.db",
+  "backup_path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\backup\\ops_pre_中台补数20261202.db",
+  "csv_source": "D:\\makeleagreatagain\\03_业务数据\\数据台账\\20261202_数据补齐_至12月2日\\杨帆_订单明细_20261101-20261202.csv",
+  "before_first_write": {
+    "v37_orders": 2451,
+    "orders": 2221,
+    "backend_monthly": 27,
+    "audit_log": 472
+  },
+  "after_final": {
+    "v37_orders": 2525,
+    "orders": 2221,
+    "backend_monthly": 33,
+    "audit_log": 476
+  },
+  "delta": {
+    "v37_orders": 74,
+    "orders": 0,
+    "backend_monthly": 6,
+    "audit_log": 4
+  },
+  "v37_inserted_first_run": 74,
+  "v37_skipped_existing_first_run": 465,
+  "idempotency_second_run": {"v37_inserted": 0, "v37_skipped": 539, "backend_inserted": 0, "backend_skipped": 6},
+  "inserted_period_source": [
+    {"period": "2026-11", "source": "JD京东", "cnt": 48, "amt": 60024.60},
+    {"period": "2026-11", "source": "JW军网", "cnt": 6, "amt": 15537.00},
+    {"period": "2026-12", "source": "JD京东", "cnt": 13, "amt": 47976.03},
+    {"period": "2026-12", "source": "JW军网", "cnt": 7, "amt": 103478.93}
+  ],
+  "backend_batch_rows": [
+    {"period": "2026-11", "source": "JD京东·杨帆补齐20261202", "order_cnt": 355, "amt": 1824216.82, "finished_cnt": 236, "finished_amt": 1455280.00, "intransit_cnt": 119, "intransit_amt": 368936.82, "canceled_cnt": 0, "canceled_amt": 0.0},
+    {"period": "2026-11", "source": "JW军网·杨帆补齐20261202", "order_cnt": 164, "amt": 1361483.23, "finished_cnt": 133, "finished_amt": 1070295.64, "intransit_cnt": 22, "intransit_amt": 77325.69, "canceled_cnt": 9, "canceled_amt": 213861.90},
+    {"period": "2026-11", "source": "合计·杨帆补齐20261202", "order_cnt": 519, "amt": 3185700.05, "finished_cnt": 369, "finished_amt": 2525575.64, "intransit_cnt": 141, "intransit_amt": 446262.51, "canceled_cnt": 9, "canceled_amt": 213861.90},
+    {"period": "2026-12", "source": "JD京东·杨帆补齐20261202", "order_cnt": 13, "amt": 47976.03, "finished_cnt": 2, "finished_amt": 17581.60, "intransit_cnt": 11, "intransit_amt": 30394.43, "canceled_cnt": 0, "canceled_amt": 0.0},
+    {"period": "2026-12", "source": "JW军网·杨帆补齐20261202", "order_cnt": 7, "amt": 103478.93, "finished_cnt": 0, "finished_amt": 0.0, "intransit_cnt": 6, "intransit_amt": 103268.93, "canceled_cnt": 1, "canceled_amt": 210.00},
+    {"period": "2026-12", "source": "合计·杨帆补齐20261202", "order_cnt": 20, "amt": 151454.96, "finished_cnt": 2, "finished_amt": 17581.60, "intransit_cnt": 17, "intransit_amt": 133663.36, "canceled_cnt": 1, "canceled_amt": 210.00}
+  ],
+  "orders_table_touched": false,
+  "caliber_ruling_20261202": {
+    "ruled_by": "用户",
+    "ruled_at": "2026-12-02",
+    "zhenqing": "宁波臻庆信息技术有限公司订单认定为正常采购，计入业绩，按可持续收入口径处理；单量与金额以台账明细为准",
+    "ignored_open_items": "台账差额、疑似拆单、既有 backend 旧行口径归属与旧快照行处理等其余待核实事项，按用户裁定忽略，不再作为开放项跟踪",
+    "kept_factual_notes": ["12-02 为进行中数据，不作月度终值", "成本/毛利/库存本次未接入"]
+  },
+  "note": "legacy orders 表（V3.1 交易明细口径 EAS/委托/妥了）未改动；本地台账原始文件只读未改；2026-04~2026-10 历史已核验数据零改动（已与写前备份逐期比对一致）；本文件数值字段未因 2026-12-02 口径裁定改动"
+}

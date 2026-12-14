@@ -1,0 +1,41 @@
+HTTP 验证时间: 2026-12-02 16:42:11
+
+GET / -> HTTP 200, 81696 bytes
+GET /data/data.js -> HTTP 200, 1155499 bytes
+GET /data/snapshot.json -> HTTP 200, 1285775 bytes
+
+=== v37_summary.monthly（按订单号去重，页面财年画像读取） ===
+{"period": "2026-04", "amt": 1070946.36, "cnt": 297}
+{"period": "2026-05", "amt": 504544.39, "cnt": 120}
+{"period": "2026-06", "amt": 1497843.01, "cnt": 219}
+{"period": "2026-07", "amt": 1039371.57, "cnt": 179}
+{"period": "2026-08", "amt": 1734826.89, "cnt": 107}
+{"period": "2026-09", "amt": 1440368.93, "cnt": 261}
+{"period": "2026-10", "amt": 1746851.28, "cnt": 225}
+{"period": "2026-11", "amt": 3066564.2, "cnt": 512}
+{"period": "2026-12", "amt": 151454.96, "cnt": 20}
+
+2026-12 v37_summary: [{"period": "2026-12", "amt": 151454.96, "cnt": 20}]
+
+=== backend.channels（含本次独立标记批次行） ===
+{"name": "JW军网", "cnt": 631, "amt": 6857358.2}
+{"name": "JD京东", "cnt": 1402, "amt": 5455687.26}
+{"name": "合计·杨帆补齐20261202", "cnt": 539, "amt": 3337155.01}
+{"name": "JD京东·杨帆补齐20261202", "cnt": 368, "amt": 1872192.85}
+{"name": "JW军网·杨帆补齐20261202", "cnt": 171, "amt": 1464962.16}
+
+=== backend.monthly（旧快照合计口径，未被覆盖） ===
+{"period": "2026-04", "cnt": 306, "amt": 1102274.04, "finished_cnt": 305, "finished_amt": 1096800.0, "intransit_cnt": 0, "intransit_amt": 0, "canceled_cnt": 1, "canceled_amt": 5500.0}
+{"period": "2026-05", "cnt": 210, "amt": 617679.36, "finished_cnt": 208, "finished_amt": 608900.0, "intransit_cnt": 0, "intransit_amt": 0, "canceled_cnt": 2, "canceled_amt": 8800.0}
+{"period": "2026-06", "cnt": 219, "amt": 1497843.01, "finished_cnt": 215, "finished_amt": 526700.0, "intransit_cnt": 1, "intransit_amt": 47500.0, "canceled_cnt": 3, "canceled_amt": 923600.0}
+{"period": "2026-07", "cnt": 179, "amt": 1039371.57, "finished_cnt": 179, "finished_amt": 1039400.0, "intransit_cnt": 0, "intransit_amt": 0, "canceled_cnt": 0, "canceled_amt": 0}
+{"period": "2026-08", "cnt": 107, "amt": 1734826.89, "finished_cnt": 106, "finished_amt": 1733700.0, "intransit_cnt": 0, "intransit_amt": 0, "canceled_cnt": 1, "canceled_amt": 1100.0}
+{"period": "2026-09", "cnt": 262, "amt": 1440377.54, "finished_cnt": 246, "finished_amt": 1305500.0, "intransit_cnt": 13, "intransit_amt": 37200.0, "canceled_cnt": 3, "canceled_amt": 97700.0}
+{"period": "2026-10", "cnt": 225, "amt": 1746851.28, "finished_cnt": 217, "finished_amt": 1723900.0, "intransit_cnt": 4, "intransit_amt": 18900.0, "canceled_cnt": 4, "canceled_amt": 4000.0}
+{"period": "2026-11", "cnt": 513, "amt": 3082866.2, "finished_cnt": 416, "finished_amt": 2585000.0, "intransit_cnt": 95, "intransit_amt": 401300.0, "canceled_cnt": 2, "canceled_amt": 96600.0}
+{"period": "2026-12", "cnt": 12, "amt": 50955.57, "finished_cnt": 2, "finished_amt": 17600.0, "intransit_cnt": 10, "intransit_amt": 33400.0, "canceled_cnt": 0, "canceled_amt": 0}
+data.js 含 '151454.96': True
+data.js 含 '47976.03': False
+data.js 含 '103478.93': False
+data.js 含 '杨帆补齐20261202': True
+data.js 含 '进行中·非终值': True

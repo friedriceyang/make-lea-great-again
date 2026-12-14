@@ -1,0 +1,462 @@
+{
+ "2024-03|JW": {
+  "period": "2024-03",
+  "channel": "JW",
+  "actual_amt_full": 300.0,
+  "order_cnt_full": 1,
+  "cust_cnt_full": 1
+ },
+ "2024-04|JD": {
+  "period": "2024-04",
+  "channel": "JD",
+  "actual_amt_full": 17429.3,
+  "order_cnt_full": 15,
+  "cust_cnt_full": 5
+ },
+ "2024-04|JW": {
+  "period": "2024-04",
+  "channel": "JW",
+  "actual_amt_full": 9198.9,
+  "order_cnt_full": 2,
+  "cust_cnt_full": 2
+ },
+ "2024-05|JD": {
+  "period": "2024-05",
+  "channel": "JD",
+  "actual_amt_full": 134969.0,
+  "order_cnt_full": 45,
+  "cust_cnt_full": 17
+ },
+ "2024-05|JW": {
+  "period": "2024-05",
+  "channel": "JW",
+  "actual_amt_full": 194944.0,
+  "order_cnt_full": 9,
+  "cust_cnt_full": 8
+ },
+ "2024-06|JD": {
+  "period": "2024-06",
+  "channel": "JD",
+  "actual_amt_full": 210327.85,
+  "order_cnt_full": 45,
+  "cust_cnt_full": 17
+ },
+ "2024-06|JW": {
+  "period": "2024-06",
+  "channel": "JW",
+  "actual_amt_full": 76643.82,
+  "order_cnt_full": 25,
+  "cust_cnt_full": 14
+ },
+ "2024-07|JD": {
+  "period": "2024-07",
+  "channel": "JD",
+  "actual_amt_full": 169111.2,
+  "order_cnt_full": 100,
+  "cust_cnt_full": 28
+ },
+ "2024-07|JW": {
+  "period": "2024-07",
+  "channel": "JW",
+  "actual_amt_full": 164384.57,
+  "order_cnt_full": 65,
+  "cust_cnt_full": 32
+ },
+ "2024-08|JD": {
+  "period": "2024-08",
+  "channel": "JD",
+  "actual_amt_full": 647498.31,
+  "order_cnt_full": 79,
+  "cust_cnt_full": 32
+ },
+ "2024-08|JW": {
+  "period": "2024-08",
+  "channel": "JW",
+  "actual_amt_full": 305543.57,
+  "order_cnt_full": 53,
+  "cust_cnt_full": 25
+ },
+ "2024-09|JD": {
+  "period": "2024-09",
+  "channel": "JD",
+  "actual_amt_full": 209770.86,
+  "order_cnt_full": 106,
+  "cust_cnt_full": 52
+ },
+ "2024-09|JW": {
+  "period": "2024-09",
+  "channel": "JW",
+  "actual_amt_full": 795594.02,
+  "order_cnt_full": 110,
+  "cust_cnt_full": 46
+ },
+ "2024-10|JD": {
+  "period": "2024-10",
+  "channel": "JD",
+  "actual_amt_full": 445058.92,
+  "order_cnt_full": 146,
+  "cust_cnt_full": 73
+ },
+ "2024-10|JW": {
+  "period": "2024-10",
+  "channel": "JW",
+  "actual_amt_full": 856208.11,
+  "order_cnt_full": 148,
+  "cust_cnt_full": 70
+ },
+ "2024-11|JD": {
+  "period": "2024-11",
+  "channel": "JD",
+  "actual_amt_full": 793451.42,
+  "order_cnt_full": 205,
+  "cust_cnt_full": 155
+ },
+ "2024-11|JW": {
+  "period": "2024-11",
+  "channel": "JW",
+  "actual_amt_full": 1356605.95,
+  "order_cnt_full": 138,
+  "cust_cnt_full": 83
+ },
+ "2024-12|JD": {
+  "period": "2024-12",
+  "channel": "JD",
+  "actual_amt_full": 2530065.66,
+  "order_cnt_full": 462,
+  "cust_cnt_full": 455
+ },
+ "2024-12|JW": {
+  "period": "2024-12",
+  "channel": "JW",
+  "actual_amt_full": 1637677.41,
+  "order_cnt_full": 110,
+  "cust_cnt_full": 52
+ },
+ "2025-01|JD": {
+  "period": "2025-01",
+  "channel": "JD",
+  "actual_amt_full": 40473.0,
+  "order_cnt_full": 6,
+  "cust_cnt_full": 6
+ },
+ "2025-01|JW": {
+  "period": "2025-01",
+  "channel": "JW",
+  "actual_amt_full": 168691.81,
+  "order_cnt_full": 29,
+  "cust_cnt_full": 17
+ },
+ "2025-02|JD": {
+  "period": "2025-02",
+  "channel": "JD",
+  "actual_amt_full": 71881.2,
+  "order_cnt_full": 29,
+  "cust_cnt_full": 29
+ },
+ "2025-02|JW": {
+  "period": "2025-02",
+  "channel": "JW",
+  "actual_amt_full": 486879.37,
+  "order_cnt_full": 65,
+  "cust_cnt_full": 48
+ },
+ "2025-03|JD": {
+  "period": "2025-03",
+  "channel": "JD",
+  "actual_amt_full": 318431.75,
+  "order_cnt_full": 98,
+  "cust_cnt_full": 98
+ },
+ "2025-03|JW": {
+  "period": "2025-03",
+  "channel": "JW",
+  "actual_amt_full": 969309.09,
+  "order_cnt_full": 182,
+  "cust_cnt_full": 45
+ },
+ "2025-04|JD": {
+  "period": "2025-04",
+  "channel": "JD",
+  "actual_amt_full": 335843.46,
+  "order_cnt_full": 89,
+  "cust_cnt_full": 89
+ },
+ "2025-04|JW": {
+  "period": "2025-04",
+  "channel": "JW",
+  "actual_amt_full": 1554889.47,
+  "order_cnt_full": 165,
+  "cust_cnt_full": 58
+ },
+ "2025-05|JD": {
+  "period": "2025-05",
+  "channel": "JD",
+  "actual_amt_full": 408347.88,
+  "order_cnt_full": 99,
+  "cust_cnt_full": 99
+ },
+ "2025-05|JW": {
+  "period": "2025-05",
+  "channel": "JW",
+  "actual_amt_full": 600493.98,
+  "order_cnt_full": 82,
+  "cust_cnt_full": 29
+ },
+ "2025-06|JD": {
+  "period": "2025-06",
+  "channel": "JD",
+  "actual_amt_full": 450922.08,
+  "order_cnt_full": 123,
+  "cust_cnt_full": 123
+ },
+ "2025-06|JW": {
+  "period": "2025-06",
+  "channel": "JW",
+  "actual_amt_full": 494001.33,
+  "order_cnt_full": 66,
+  "cust_cnt_full": 32
+ },
+ "2025-07|JD": {
+  "period": "2025-07",
+  "channel": "JD",
+  "actual_amt_full": 433188.7,
+  "order_cnt_full": 169,
+  "cust_cnt_full": 169
+ },
+ "2025-07|JW": {
+  "period": "2025-07",
+  "channel": "JW",
+  "actual_amt_full": 2649723.7,
+  "order_cnt_full": 141,
+  "cust_cnt_full": 52
+ },
+ "2025-08|JD": {
+  "period": "2025-08",
+  "channel": "JD",
+  "actual_amt_full": 472244.77,
+  "order_cnt_full": 66,
+  "cust_cnt_full": 66
+ },
+ "2025-08|JW": {
+  "period": "2025-08",
+  "channel": "JW",
+  "actual_amt_full": 201388.31,
+  "order_cnt_full": 88,
+  "cust_cnt_full": 51
+ },
+ "2025-09|JD": {
+  "period": "2025-09",
+  "channel": "JD",
+  "actual_amt_full": 789956.4,
+  "order_cnt_full": 231,
+  "cust_cnt_full": 231
+ },
+ "2025-09|JW": {
+  "period": "2025-09",
+  "channel": "JW",
+  "actual_amt_full": 775669.76,
+  "order_cnt_full": 97,
+  "cust_cnt_full": 40
+ },
+ "2025-10|JD": {
+  "period": "2025-10",
+  "channel": "JD",
+  "actual_amt_full": 440487.7,
+  "order_cnt_full": 131,
+  "cust_cnt_full": 131
+ },
+ "2025-10|JW": {
+  "period": "2025-10",
+  "channel": "JW",
+  "actual_amt_full": 1762263.61,
+  "order_cnt_full": 88,
+  "cust_cnt_full": 50
+ },
+ "2025-11|JD": {
+  "period": "2025-11",
+  "channel": "JD",
+  "actual_amt_full": 1435114.6,
+  "order_cnt_full": 257,
+  "cust_cnt_full": 257
+ },
+ "2025-11|JW": {
+  "period": "2025-11",
+  "channel": "JW",
+  "actual_amt_full": 2573304.44,
+  "order_cnt_full": 86,
+  "cust_cnt_full": 50
+ },
+ "2025-12|JD": {
+  "period": "2025-12",
+  "channel": "JD",
+  "actual_amt_full": 1721098.45,
+  "order_cnt_full": 329,
+  "cust_cnt_full": 329
+ },
+ "2025-12|JW": {
+  "period": "2025-12",
+  "channel": "JW",
+  "actual_amt_full": 1286410.17,
+  "order_cnt_full": 108,
+  "cust_cnt_full": 58
+ },
+ "2026-01|JD": {
+  "period": "2026-01",
+  "channel": "JD",
+  "actual_amt_full": 213597.15,
+  "order_cnt_full": 71,
+  "cust_cnt_full": 71
+ },
+ "2026-01|JW": {
+  "period": "2026-01",
+  "channel": "JW",
+  "actual_amt_full": 454383.65,
+  "order_cnt_full": 42,
+  "cust_cnt_full": 21
+ },
+ "2026-02|JD": {
+  "period": "2026-02",
+  "channel": "JD",
+  "actual_amt_full": 67692.0,
+  "order_cnt_full": 47,
+  "cust_cnt_full": 47
+ },
+ "2026-02|JW": {
+  "period": "2026-02",
+  "channel": "JW",
+  "actual_amt_full": 135128.91,
+  "order_cnt_full": 22,
+  "cust_cnt_full": 12
+ },
+ "2026-03|JD": {
+  "period": "2026-03",
+  "channel": "JD",
+  "actual_amt_full": 451595.46,
+  "order_cnt_full": 166,
+  "cust_cnt_full": 166
+ },
+ "2026-03|JW": {
+  "period": "2026-03",
+  "channel": "JW",
+  "actual_amt_full": 315982.9,
+  "order_cnt_full": 33,
+  "cust_cnt_full": 21
+ },
+ "2026-04|JD": {
+  "period": "2026-04",
+  "channel": "JD",
+  "actual_amt_full": 447219.69,
+  "order_cnt_full": 246,
+  "cust_cnt_full": 246
+ },
+ "2026-04|JW": {
+  "period": "2026-04",
+  "channel": "JW",
+  "actual_amt_full": 626840.74,
+  "order_cnt_full": 55,
+  "cust_cnt_full": 28
+ },
+ "2026-05|JD": {
+  "period": "2026-05",
+  "channel": "JD",
+  "actual_amt_full": 95238.5,
+  "order_cnt_full": 62,
+  "cust_cnt_full": 62
+ },
+ "2026-05|JW": {
+  "period": "2026-05",
+  "channel": "JW",
+  "actual_amt_full": 413847.2,
+  "order_cnt_full": 61,
+  "cust_cnt_full": 24
+ },
+ "2026-06|JD": {
+  "period": "2026-06",
+  "channel": "JD",
+  "actual_amt_full": 231983.96,
+  "order_cnt_full": 189,
+  "cust_cnt_full": 189
+ },
+ "2026-06|JW": {
+  "period": "2026-06",
+  "channel": "JW",
+  "actual_amt_full": 1722471.55,
+  "order_cnt_full": 33,
+  "cust_cnt_full": 19
+ },
+ "2026-07|JD": {
+  "period": "2026-07",
+  "channel": "JD",
+  "actual_amt_full": 912018.65,
+  "order_cnt_full": 164,
+  "cust_cnt_full": 164
+ },
+ "2026-07|JW": {
+  "period": "2026-07",
+  "channel": "JW",
+  "actual_amt_full": 136983.14,
+  "order_cnt_full": 17,
+  "cust_cnt_full": 13
+ },
+ "2026-08|JD": {
+  "period": "2026-08",
+  "channel": "JD",
+  "actual_amt_full": 254720.22,
+  "order_cnt_full": 73,
+  "cust_cnt_full": 73
+ },
+ "2026-08|JW": {
+  "period": "2026-08",
+  "channel": "JW",
+  "actual_amt_full": 1492913.67,
+  "order_cnt_full": 35,
+  "cust_cnt_full": 23
+ },
+ "2026-09|JD": {
+  "period": "2026-09",
+  "channel": "JD",
+  "actual_amt_full": 412364.24,
+  "order_cnt_full": 95,
+  "cust_cnt_full": 95
+ },
+ "2026-09|JW": {
+  "period": "2026-09",
+  "channel": "JW",
+  "actual_amt_full": 1119560.46,
+  "order_cnt_full": 170,
+  "cust_cnt_full": 91
+ },
+ "2026-10|JD": {
+  "period": "2026-10",
+  "channel": "JD",
+  "actual_amt_full": 1103369.1,
+  "order_cnt_full": 110,
+  "cust_cnt_full": 110
+ },
+ "2026-10|JW": {
+  "period": "2026-10",
+  "channel": "JW",
+  "actual_amt_full": 648243.43,
+  "order_cnt_full": 117,
+  "cust_cnt_full": 67
+ },
+ "2026-11|JD": {
+  "period": "2026-11",
+  "channel": "JD",
+  "actual_amt_full": 1764192.22,
+  "order_cnt_full": 307,
+  "cust_cnt_full": 305
+ },
+ "2026-11|JW": {
+  "period": "2026-11",
+  "channel": "JW",
+  "actual_amt_full": 1340306.23,
+  "order_cnt_full": 157,
+  "cust_cnt_full": 91
+ },
+ "_grand_total": {
+  "actual_amt_full": 45356450.97,
+  "order_cnt_full": 6960,
+  "cust_cnt_full": 4818
+ }
+}

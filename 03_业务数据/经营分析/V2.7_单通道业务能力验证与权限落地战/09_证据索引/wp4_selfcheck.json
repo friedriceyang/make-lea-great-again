@@ -1,0 +1,197 @@
+{
+ "check_at": "2026-11-28T16:21:18",
+ "campaign": "V2.7",
+ "wp": "WP4",
+ "sample": "SKU-V26-001",
+ "sku": "SKU-JW-152888899",
+ "checks": [
+  {
+   "item": "file_exists:A_证据路径清单.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "bom:A_证据路径清单.csv",
+   "passed": true,
+   "detail": "BOM=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "item": "file_exists:B_供货证据获取记录.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "bom:B_供货证据获取记录.csv",
+   "passed": true,
+   "detail": "BOM=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "item": "file_exists:C_供货核验阻断报告.md",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:D_供货证据更新机制.md",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:E_下一步核验任务.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "bom:E_下一步核验任务.csv",
+   "passed": true,
+   "detail": "BOM=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "item": "A_numbering_continuous",
+   "passed": true,
+   "detail": "rows=13; range=SUP-V27-001~SUP-V27-013"
+  },
+  {
+   "item": "B_numbering_continuous",
+   "passed": true,
+   "detail": "rows=16"
+  },
+  {
+   "item": "B_fk_evidence",
+   "passed": true,
+   "detail": "悬空=[]"
+  },
+  {
+   "item": "E_numbering_continuous",
+   "passed": true,
+   "detail": "rows=10"
+  },
+  {
+   "item": "E_fk_evidence",
+   "passed": true,
+   "detail": "悬空=[]"
+  },
+  {
+   "item": "foreign_key_scope",
+   "passed": true,
+   "detail": "越界=[]"
+  },
+  {
+   "item": "no_out_of_scope_sku",
+   "passed": true,
+   "detail": "范围外=[]"
+  },
+  {
+   "item": "no_residual_task_prefix",
+   "passed": true,
+   "detail": "残留=[]"
+  },
+  {
+   "item": "no_residual_old_block",
+   "passed": true,
+   "detail": "残留=[]"
+  },
+  {
+   "item": "blk_range_015_022",
+   "passed": true,
+   "detail": "实际=['BLK-V27-015', 'BLK-V27-016', 'BLK-V27-017', 'BLK-V27-018', 'BLK-V27-019', 'BLK-V27-020', 'BLK-V27-021', 'BLK-V27-022']"
+  },
+  {
+   "item": "no_residual_in_scripts",
+   "passed": true,
+   "detail": "残留=[]"
+  },
+  {
+   "item": "no_plaintext_mobile",
+   "passed": true,
+   "detail": "命中=[]"
+  },
+  {
+   "item": "no_plaintext_mobile_in_scripts",
+   "passed": true,
+   "detail": "命中=[]"
+  },
+  {
+   "item": "no_fabrication",
+   "passed": true,
+   "detail": "命中=[]"
+  },
+  {
+   "item": "no_suppliable_conclusion",
+   "passed": true,
+   "detail": "否定语境外命中=[]"
+  },
+  {
+   "item": "metrics_match_recon",
+   "passed": true,
+   "detail": "不符=[]"
+  },
+  {
+   "item": "baseline_hash_unchanged",
+   "passed": true,
+   "detail": "变更=[]; 共0"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "receipt": {
+  "paths": {
+   "A": "04_供货证据验证\\A_证据路径清单.csv",
+   "B": "04_供货证据验证\\B_供货证据获取记录.csv",
+   "C": "04_供货证据验证\\C_供货核验阻断报告.md",
+   "D": "04_供货证据验证\\D_供货证据更新机制.md",
+   "E": "04_供货证据验证\\E_下一步核验任务.csv"
+  },
+  "row_counts": {
+   "A": 13,
+   "B": 16,
+   "E": 10
+  },
+  "path_distribution": {
+   "可用": 5,
+   "待授权": 7,
+   "阻断": 1
+  },
+  "B_obtained": 7,
+  "B_not_obtained": 9,
+  "blocker_list": [
+   "SUP-V27-004"
+  ],
+  "blk_list": [
+   "BLK-V27-015",
+   "BLK-V27-016",
+   "BLK-V27-017",
+   "BLK-V27-018",
+   "BLK-V27-019",
+   "BLK-V27-020",
+   "BLK-V27-021",
+   "BLK-V27-022"
+  ]
+ },
+ "summary": {
+  "A_rows": 13,
+  "B_rows": 16,
+  "E_rows": 10,
+  "path_counts": {
+   "可用": 5,
+   "待授权": 7,
+   "阻断": 1
+  },
+  "B_obtained": 7,
+  "B_not_obtained": 9,
+  "blocker_list": [
+   "SUP-V27-004"
+  ],
+  "blk_list": [
+   "BLK-V27-015",
+   "BLK-V27-016",
+   "BLK-V27-017",
+   "BLK-V27-018",
+   "BLK-V27-019",
+   "BLK-V27-020",
+   "BLK-V27-021",
+   "BLK-V27-022"
+  ],
+  "passed": 25,
+  "failed": 0
+ }
+}

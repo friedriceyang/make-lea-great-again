@@ -1,0 +1,223 @@
+{
+  "fingerprint_current": {
+    "order_total": 2221,
+    "valid_cnt": 2207,
+    "valid_amt": 7028251.08,
+    "neg_cnt": 14,
+    "neg_amt": -123371.48,
+    "incl_red_amt": 6904879.6,
+    "cust_cnt": 77,
+    "months": [
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-09"
+    ]
+  },
+  "fingerprint_backup": {
+    "order_total": 2221,
+    "valid_cnt": 2207,
+    "valid_amt": 7028251.08,
+    "neg_cnt": 14,
+    "neg_amt": -123371.48,
+    "incl_red_amt": 6904879.6,
+    "cust_cnt": 77,
+    "months": [
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-09"
+    ]
+  },
+  "table_counts": {
+    "action_cards": 10,
+    "action_pool": 25,
+    "agent_tasks": 42,
+    "alerts": 9,
+    "approvals": 6,
+    "audit_log": 416,
+    "category_dict": 9,
+    "category_month": 25,
+    "customer_profile": 77,
+    "customer_structure": 77,
+    "customers": 77,
+    "match_rule_versions": 2,
+    "opportunities": 62,
+    "opportunity_products": 18,
+    "orders": 2221,
+    "product_stats": 9,
+    "sku_checks": 9,
+    "sqlite_sequence": 3,
+    "tender_matches": 108,
+    "tenders": 3,
+    "v37_cust_profile": 37,
+    "v37_inquiry": 741,
+    "v37_match": 20,
+    "v37_orders": 2451
+  },
+  "kpi_snapshot": {
+    "valid_amt": 7028251.08,
+    "valid_cnt": 2207,
+    "cust_cnt": 77,
+    "aov": 3184.53,
+    "repurchase_cust": 67,
+    "opp_cnt": 62,
+    "card_cnt": 10,
+    "approval_pending": 3,
+    "check_pending": 9,
+    "alert_open": 4
+  },
+  "checks": [
+    {
+      "item": "指纹一致·order_total",
+      "actual": 2221,
+      "expected": 2221,
+      "pass": true,
+      "note": "当前库与改造前备份库比对"
+    },
+    {
+      "item": "指纹一致·valid_amt",
+      "actual": 7028251.08,
+      "expected": 7028251.08,
+      "pass": true,
+      "note": "当前库与改造前备份库比对"
+    },
+    {
+      "item": "指纹一致·valid_cnt",
+      "actual": 2207,
+      "expected": 2207,
+      "pass": true,
+      "note": "当前库与改造前备份库比对"
+    },
+    {
+      "item": "指纹一致·neg_cnt",
+      "actual": 14,
+      "expected": 14,
+      "pass": true,
+      "note": "当前库与改造前备份库比对"
+    },
+    {
+      "item": "指纹一致·neg_amt",
+      "actual": -123371.48,
+      "expected": -123371.48,
+      "pass": true,
+      "note": "当前库与改造前备份库比对"
+    },
+    {
+      "item": "指纹一致·incl_red_amt",
+      "actual": 6904879.6,
+      "expected": 6904879.6,
+      "pass": true,
+      "note": "当前库与改造前备份库比对"
+    },
+    {
+      "item": "指纹一致·cust_cnt",
+      "actual": 77,
+      "expected": 77,
+      "pass": true,
+      "note": "当前库与改造前备份库比对"
+    },
+    {
+      "item": "指纹一致·months",
+      "actual": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-09"
+      ],
+      "expected": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-09"
+      ],
+      "pass": true,
+      "note": "当前库与改造前备份库比对"
+    },
+    {
+      "item": "KPI·有效销售金额",
+      "actual": 7028251.08,
+      "expected": 7028251.08,
+      "pass": true,
+      "note": "正向订单金额"
+    },
+    {
+      "item": "KPI·有效订单数量",
+      "actual": 2207,
+      "expected": 2207,
+      "pass": true,
+      "note": "正向订单笔数"
+    },
+    {
+      "item": "KPI·成交客户数",
+      "actual": 77,
+      "expected": 77,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "item": "KPI·客单价",
+      "actual": 3184.53,
+      "expected": 3184.53,
+      "pass": true,
+      "note": "有效金额/有效订单"
+    },
+    {
+      "item": "KPI·复购客户数",
+      "actual": 67,
+      "expected": 67,
+      "pass": true,
+      "note": "快照记录值"
+    },
+    {
+      "item": "表计数·customers",
+      "actual": 77,
+      "expected": 77,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "item": "表计数·opportunities",
+      "actual": 62,
+      "expected": 62,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "item": "表计数·action_pool",
+      "actual": 25,
+      "expected": 25,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "item": "表计数·agent_tasks",
+      "actual": 42,
+      "expected": 42,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "item": "表计数·alerts",
+      "actual": 9,
+      "expected": 9,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "item": "表计数·approvals",
+      "actual": 6,
+      "expected": 6,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "item": "表计数·sku_checks",
+      "actual": 9,
+      "expected": 9,
+      "pass": true,
+      "note": ""
+    }
+  ],
+  "all_pass": true
+}

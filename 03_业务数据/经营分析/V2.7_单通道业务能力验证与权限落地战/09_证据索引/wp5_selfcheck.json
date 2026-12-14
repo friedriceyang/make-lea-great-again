@@ -1,0 +1,40 @@
+{
+ "check_at": "2026-11-28T15:49:34",
+ "baseline_date": "2026-11-28",
+ "deliverables": {
+  "A": {
+   "path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.7_单通道业务能力验证与权限落地战\\05_分渠道授权核验\\A_分渠道授权核验表.csv",
+   "rows": 11
+  },
+  "B": {
+   "path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.7_单通道业务能力验证与权限落地战\\05_分渠道授权核验\\B_权限边界报告.md",
+   "rows": null
+  },
+  "C": {
+   "path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.7_单通道业务能力验证与权限落地战\\05_分渠道授权核验\\C_待审批清单.csv",
+   "rows": 11
+  },
+  "D": {
+   "path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.7_单通道业务能力验证与权限落地战\\05_分渠道授权核验\\D_下一步审批任务.csv",
+   "rows": 11
+  }
+ },
+ "category_distribution": {
+  "可内部准备": 0,
+  "待审批": 1,
+  "待授权": 5,
+  "禁止执行": 4,
+  "待核验": 1
+ },
+ "baseline": {
+  "snapshot_files": 386,
+  "current_files": 386,
+  "changed": [],
+  "missing": [],
+  "added": [],
+  "unchanged": true
+ },
+ "errors": [],
+ "warnings": [],
+ "passed": true
+}

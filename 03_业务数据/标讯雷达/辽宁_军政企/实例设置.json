@@ -1,0 +1,34 @@
+{
+ "province": "辽宁省",
+ "short": "辽",
+ "industry": "军政企",
+ "cities": [
+  "沈阳",
+  "大连",
+  "鞍山",
+  "抚顺",
+  "本溪",
+  "丹东",
+  "锦州",
+  "营口",
+  "阜新",
+  "辽阳",
+  "盘锦",
+  "铁岭",
+  "朝阳",
+  "葫芦岛"
+ ],
+ "created": "2026-12-01",
+ "roster_imported": false,
+ "last_rollup": "",
+ "channels_bootstrapped": "2026-12-01",
+ "channels_verified": 8,
+ "first_run": {
+  "date": "2026-12-01",
+  "verdict": "ok",
+  "fetched": 326,
+  "candidates": 31,
+  "pool": 11,
+  "digest": 0
+ }
+}

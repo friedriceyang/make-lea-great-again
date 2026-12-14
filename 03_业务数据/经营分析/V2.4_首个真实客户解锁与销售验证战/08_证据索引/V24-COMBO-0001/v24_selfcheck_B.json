@@ -1,0 +1,33 @@
+{
+  "bom_present": true,
+  "header_match": true,
+  "row_count": 9,
+  "id_continuous": true,
+  "id_unique": true,
+  "concl_enum_valid": true,
+  "no_verified": true,
+  "all_pending": true,
+  "evidence_nonempty": true,
+  "cust_id_consistent": true,
+  "concl_evidence_consistent": true,
+  "md_sections": {
+    "核验对象与任务来源": true,
+    "内部档案证据": true,
+    "逐项核验结论表": true,
+    "综合主体状态判定": true,
+    "联系方式合法性与权限判定": true,
+    "阻断项与疑点": true,
+    "补证清单与放行条件": true,
+    "证据索引": true,
+    "自检回执": true
+  },
+  "md_all_sections": true,
+  "md_no_frozen_writeback_claim": true,
+  "baseline_readable": true,
+  "artifacts": {
+    "md": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.4_首个真实客户解锁与销售验证战\\02_主体核验\\B_客户主体核验报告.md",
+    "csv": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.4_首个真实客户解锁与销售验证战\\02_主体核验\\B_主体核验回执.csv"
+  },
+  "timestamp": "2026-11-28 12:52:07",
+  "overall_pass": true
+}

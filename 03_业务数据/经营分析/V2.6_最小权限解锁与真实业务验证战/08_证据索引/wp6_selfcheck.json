@@ -1,0 +1,364 @@
+{
+ "summary": {
+  "generated_at": "2026-11-28T15:24:59",
+  "battle": "V2.6 WP6 解锁进度复盘",
+  "deliverables": {
+   "A": "A_V2.6解锁进度仪表数据.csv",
+   "B": "B_解锁阻断分析.md",
+   "C": "C_任务优先级建议.csv",
+   "D": "D_下一阶段执行建议.md"
+  },
+  "dashboard_rows": 22,
+  "priority_rows": 7,
+  "status_counts": {
+   "WP1_permission": {
+    "阻断": 2,
+    "待授权": 6,
+    "待审批": 1
+   },
+   "WP2_candidate": {
+    "待核验": 3
+   },
+   "WP3_sku": {
+    "待核验": 5
+   },
+   "WP4_approval": {
+    "待审批": 5
+   },
+   "WP5_gate": {
+    "待核验": 11,
+    "不满足": 1,
+    "待审批": 7,
+    "不适用": 1
+   }
+  },
+  "real_execution_records": 0,
+  "real_receipts": 0,
+  "real_feedback": 0,
+  "real_orders_or_deals": 0,
+  "fictional_hits": 0,
+  "baseline_mismatch": 0,
+  "baseline_missing": 0,
+  "checks_total": 60,
+  "checks_passed": 60,
+  "all_passed": true
+ },
+ "hits": [],
+ "checks": [
+  {
+   "check": "文件存在:A_V2.6解锁进度仪表数据.csv",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "BOM(utf-8-sig):A_V2.6解锁进度仪表数据.csv",
+   "ok": true,
+   "detail": "带 BOM"
+  },
+  {
+   "check": "文件存在:B_解锁阻断分析.md",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "文件存在:C_任务优先级建议.csv",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "BOM(utf-8-sig):C_任务优先级建议.csv",
+   "ok": true,
+   "detail": "带 BOM"
+  },
+  {
+   "check": "文件存在:D_下一阶段执行建议.md",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "源行数 WP1_A=9",
+   "ok": true,
+   "detail": "实际 9 行"
+  },
+  {
+   "check": "源行数 WP1_B=10",
+   "ok": true,
+   "detail": "实际 10 行"
+  },
+  {
+   "check": "源行数 WP2_A=3",
+   "ok": true,
+   "detail": "实际 3 行"
+  },
+  {
+   "check": "源行数 WP2_B=27",
+   "ok": true,
+   "detail": "实际 27 行"
+  },
+  {
+   "check": "源行数 WP2_D=10",
+   "ok": true,
+   "detail": "实际 10 行"
+  },
+  {
+   "check": "源行数 WP3_A=5",
+   "ok": true,
+   "detail": "实际 5 行"
+  },
+  {
+   "check": "源行数 WP3_B=35",
+   "ok": true,
+   "detail": "实际 35 行"
+  },
+  {
+   "check": "源行数 WP4_B=5",
+   "ok": true,
+   "detail": "实际 5 行"
+  },
+  {
+   "check": "源行数 WP4_D=19",
+   "ok": true,
+   "detail": "实际 19 行"
+  },
+  {
+   "check": "源行数 WP4_E=18",
+   "ok": true,
+   "detail": "实际 18 行"
+  },
+  {
+   "check": "源行数 WP5_A=1",
+   "ok": true,
+   "detail": "实际 1 行"
+  },
+  {
+   "check": "源行数 WP5_B=20",
+   "ok": true,
+   "detail": "实际 20 行"
+  },
+  {
+   "check": "源行数 WP5_C=1",
+   "ok": true,
+   "detail": "实际 1 行"
+  },
+  {
+   "check": "源行数 WP5_E=20",
+   "ok": true,
+   "detail": "实际 20 行"
+  },
+  {
+   "check": "A 仪表数据=22 行",
+   "ok": true,
+   "detail": "实际 22 行"
+  },
+  {
+   "check": "C 优先级建议=7 行",
+   "ok": true,
+   "detail": "实际 7 行"
+  },
+  {
+   "check": "PER-V26-001~009 全覆盖",
+   "ok": true,
+   "detail": "PER-V26-001,PER-V26-002,PER-V26-003,PER-V26-004,PER-V26-005,PER-V26-006,PER-V26-007,PER-V26-008,PER-V26-009"
+  },
+  {
+   "check": "A 表引用 PER-V26-001",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A 表引用 PER-V26-002",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A 表引用 PER-V26-003",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A 表引用 PER-V26-004",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A 表引用 PER-V26-005",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A 表引用 PER-V26-006",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A 表引用 PER-V26-007",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A 表引用 PER-V26-008",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A 表引用 PER-V26-009",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "WP2 候选 EV-V26-001~003",
+   "ok": true,
+   "detail": "EV-V26-001,EV-V26-002,EV-V26-003"
+  },
+  {
+   "check": "WP2 证据 EV-V26-004~030 连续",
+   "ok": true,
+   "detail": "27 条"
+  },
+  {
+   "check": "WP2 裁决 EV-V26-031~040 连续",
+   "ok": true,
+   "detail": "10 条"
+  },
+  {
+   "check": "WP3 SKU-V26-001~005",
+   "ok": true,
+   "detail": "SKU-V26-001,SKU-V26-002,SKU-V26-003,SKU-V26-004,SKU-V26-005"
+  },
+  {
+   "check": "WP3 EV-SUP-V26-001~035 连续",
+   "ok": true,
+   "detail": "35 条"
+  },
+  {
+   "check": "WP4 APR-V26-001~005",
+   "ok": true,
+   "detail": "APR-V26-001,APR-V26-002,APR-V26-003,APR-V26-004,APR-V26-005"
+  },
+  {
+   "check": "WP5 CHK-V26-01~20 连续",
+   "ok": true,
+   "detail": "20 条"
+  },
+  {
+   "check": "WP5 BLK-V26-001~020 连续",
+   "ok": true,
+   "detail": "20 条"
+  },
+  {
+   "check": "WP5 任务 TASK-V26-001",
+   "ok": true,
+   "detail": "TASK-V26-001"
+  },
+  {
+   "check": "C 表 WP6-01~07 连续",
+   "ok": true,
+   "detail": "WP6-01,WP6-02,WP6-03,WP6-04,WP6-05,WP6-06,WP6-07"
+  },
+  {
+   "check": "C 表优先级枚举 P1/P2/P3",
+   "ok": true,
+   "detail": "全部合法"
+  },
+  {
+   "check": "C 表 WP6-01 阻断项可溯源",
+   "ok": true,
+   "detail": "3 项在档"
+  },
+  {
+   "check": "C 表 WP6-02 阻断项可溯源",
+   "ok": true,
+   "detail": "0 项在档"
+  },
+  {
+   "check": "C 表 WP6-03 阻断项可溯源",
+   "ok": true,
+   "detail": "1 项在档"
+  },
+  {
+   "check": "C 表 WP6-04 阻断项可溯源",
+   "ok": true,
+   "detail": "1 项在档"
+  },
+  {
+   "check": "C 表 WP6-05 阻断项可溯源",
+   "ok": true,
+   "detail": "1 项在档"
+  },
+  {
+   "check": "C 表 WP6-06 阻断项可溯源",
+   "ok": true,
+   "detail": "1 项在档"
+  },
+  {
+   "check": "C 表 WP6-07 阻断项可溯源",
+   "ok": true,
+   "detail": "1 项在档"
+  },
+  {
+   "check": "A 表状态枚举合法",
+   "ok": true,
+   "detail": "全部含合法枚举词，无废止档位"
+  },
+  {
+   "check": "WP1 权限分布 阻断2/待审批1/待授权6",
+   "ok": true,
+   "detail": {
+    "阻断": 2,
+    "待授权": 6,
+    "待审批": 1
+   }
+  },
+  {
+   "check": "WP2 候选全待核验",
+   "ok": true,
+   "detail": {
+    "待核验": 3
+   }
+  },
+  {
+   "check": "WP3 样本全待核验",
+   "ok": true,
+   "detail": {
+    "待核验": 5
+   }
+  },
+  {
+   "check": "WP4 审批全待审批",
+   "ok": true,
+   "detail": {
+    "待审批": 5
+   }
+  },
+  {
+   "check": "WP5 闸门分布 满足0/不满足1/待核验11/待审批7/不适用1",
+   "ok": true,
+   "detail": {
+    "待核验": 11,
+    "不满足": 1,
+    "待审批": 7,
+    "不适用": 1
+   }
+  },
+  {
+   "check": "WP5 台账执行/反馈/结果字段空态",
+   "ok": true,
+   "detail": "全部空态"
+  },
+  {
+   "check": "WP5 台账回填状态=未回填",
+   "ok": true,
+   "detail": "未回填"
+  },
+  {
+   "check": "虚构扫描零命中",
+   "ok": true,
+   "detail": "库存/交期/供应商/授权资质编号/成交/反馈/可供货 0 命中"
+  },
+  {
+   "check": "基线文件哈希未变",
+   "ok": true,
+   "detail": "316 个基线文件一致"
+  }
+ ]
+}

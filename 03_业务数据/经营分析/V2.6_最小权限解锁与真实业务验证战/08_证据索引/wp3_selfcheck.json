@@ -1,0 +1,124 @@
+{
+ "check_at": "2026-11-28T15:15:16",
+ "campaign": "V2.6",
+ "wp": "WP3",
+ "checks": [
+  {
+   "item": "file_exists:A_供货验证清单.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "bom:A_供货验证清单.csv",
+   "passed": true,
+   "detail": "BOM=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "item": "file_exists:B_供货证据索引.csv",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "bom:B_供货证据索引.csv",
+   "passed": true,
+   "detail": "BOM=b'\\xef\\xbb\\xbf'"
+  },
+  {
+   "item": "file_exists:C_SKU核验结果.md",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:D_供货阻断报告.md",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:E_供货能力更新机制.md",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "file_exists:F_供货能力操作手册.md",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "item": "A_numbering_continuous",
+   "passed": true,
+   "detail": "SKU-V26-001,SKU-V26-002,SKU-V26-003,SKU-V26-004,SKU-V26-005"
+  },
+  {
+   "item": "A_row_limit",
+   "passed": true,
+   "detail": "rows=5"
+  },
+  {
+   "item": "B_numbering_continuous",
+   "passed": true,
+   "detail": "rows=35; range=EV-SUP-V26-001~EV-SUP-V26-035"
+  },
+  {
+   "item": "no_cross_table_collision",
+   "passed": true,
+   "detail": "供货证据 35 条；其他 WP EV 编号 40 个；重号=[]"
+  },
+  {
+   "item": "all_pending",
+   "passed": true,
+   "detail": "分布={'待核验': 5}"
+  },
+  {
+   "item": "none_suppliable",
+   "passed": true,
+   "detail": "未出现可供货"
+  },
+  {
+   "item": "placeholder_excluded",
+   "passed": true,
+   "detail": "样本=SKU-JW-152888899,SKU-JD-100382092840,SKU-JD-100148659078,SKU-JW-1070601060000000000,SKU-JW-100000687"
+  },
+  {
+   "item": "no_fabrication",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "metrics_match_recon",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "item": "B_evidence_classes",
+   "passed": true,
+   "detail": "{}"
+  },
+  {
+   "item": "baseline_hash_unchanged",
+   "passed": true,
+   "detail": "[]"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "status_distribution": {
+  "待核验": 5
+ },
+ "unavailable_skus": [],
+ "unverifiable_skus": [
+  "SKU-JW-152888899",
+  "SKU-JD-100382092840",
+  "SKU-JD-100148659078",
+  "SKU-JW-1070601060000000000",
+  "SKU-JW-100000687"
+ ],
+ "summary": {
+  "A_rows": 5,
+  "B_rows": 35,
+  "status_distribution": {
+   "待核验": 5
+  },
+  "passed": 19,
+  "failed": 0
+ }
+}

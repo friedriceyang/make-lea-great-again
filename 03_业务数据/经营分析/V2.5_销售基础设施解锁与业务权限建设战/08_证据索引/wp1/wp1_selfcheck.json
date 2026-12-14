@@ -1,0 +1,287 @@
+{
+ "base_date": "2026-11-28",
+ "entity_rows": 4819,
+ "relation_rows": 4819,
+ "c_list_rows": 96,
+ "merge_rows": 908,
+ "entity_status": {
+  "待核验": 4819
+ },
+ "relation_status": {
+  "待核验": 4819
+ },
+ "c_conclusion": {
+  "待核验": 96
+ },
+ "merge_verdict": {
+  "待裁决": 584,
+  "不得归并": 322,
+  "存疑": 2
+ },
+ "merge_type": {
+  "同名": 568,
+  "同号": 9,
+  "掩码": 322,
+  "跨渠道": 9
+ },
+ "tag_dist": {
+  "重名": 4112,
+  "称谓暂定名": 983,
+  "城市前缀残留": 453,
+  "疑似机构/部队名": 33,
+  "同号线索": 18,
+  "无明细": 640,
+  "名称夹带备注": 75,
+  "无标注": 364,
+  "掩码电话": 322,
+  "名称掩码": 148
+ },
+ "valid_orders": 6834,
+ "valid_amount": 42179813.42,
+ "output_files": {
+  "customer_entity.csv": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.5_销售基础设施解锁与业务权限建设战\\01_客户主体主数据\\customer_entity.csv",
+  "customer_contact_relation.csv": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.5_销售基础设施解锁与业务权限建设战\\01_客户主体主数据\\customer_contact_relation.csv",
+  "C_客户主体核验清单.csv": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.5_销售基础设施解锁与业务权限建设战\\01_客户主体主数据\\C_客户主体核验清单.csv",
+  "归并裁决清单.csv": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.5_销售基础设施解锁与业务权限建设战\\01_客户主体主数据\\归并裁决清单.csv"
+ },
+ "base_dirs_readonly": [
+  "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.1_单源真实订单数据接入突破战",
+  "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.2_真实经营诊断与增长作战战役",
+  "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.3_真实销售执行闭环战",
+  "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V2.4_首个真实客户解锁与销售验证战"
+ ],
+ "all_checks_ok": true,
+ "checks": [
+  {
+   "check": "customer_entity.csv BOM(utf-8-sig)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "customer_entity.csv 表头与规格一致",
+   "ok": true,
+   "detail": "actual=['entity_id', '主体名称', '主体性质', '主体标识类型', '主体标识号', '主体来源', '核验状态', '核验依据', '核验时间', '核验人员', '关联联系人', '关联渠道', '关联历史订单数', '关联历史订单金额', '风险状态', '备注']"
+  },
+  {
+   "check": "customer_contact_relation.csv BOM(utf-8-sig)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "customer_contact_relation.csv 表头与规格一致",
+   "ok": true,
+   "detail": "actual=['contact_id', 'entity_id', '关联依据', '关联状态', '来源渠道', '核验状态', '核验时间', '备注']"
+  },
+  {
+   "check": "C_客户主体核验清单.csv BOM(utf-8-sig)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "C_客户主体核验清单.csv 表头与规格一致",
+   "ok": true,
+   "detail": "actual=['核验编号', 'contact_id', '暂定名称', '渠道', '核验项', '现状证据', '核验结论', '阻断或疑点', '补证要求', '责任岗位', '证据索引']"
+  },
+  {
+   "check": "归并裁决清单.csv BOM(utf-8-sig)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "归并裁决清单.csv 表头与规格一致",
+   "ok": true,
+   "detail": "actual=['组编号', '接触名称', '涉及contact_id清单', '记录数', '疑似类型', '区分证据现状', '裁决结论', '待补证据', '责任岗位', '备注']"
+  },
+  {
+   "check": "entity 行数=4819",
+   "ok": true,
+   "detail": "4819"
+  },
+  {
+   "check": "relation 行数=4819",
+   "ok": true,
+   "detail": "4819"
+  },
+  {
+   "check": "entity_id 无重复",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "relation contact_id 无重复",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "核验编号无重复且连续",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "归并组编号无重复且连续",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "entity 核验状态枚举合法",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "relation 关联状态枚举合法",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "relation 核验状态枚举合法",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "C清单 核验结论枚举合法",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "归并 裁决结论枚举合法",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "归并 疑似类型枚举合法",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "relation.entity_id 与 entity 一一对应",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "entity 编号规则 ENT-PROV-<cust_id>",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "主体标识号无推测值（全空）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "主体标识类型全空",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "主体性质全为待核验",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "底座 dim_customer=4819",
+   "ok": true,
+   "detail": "4819"
+  },
+  {
+   "check": "底座掩码电话=322",
+   "ok": true,
+   "detail": "322"
+  },
+  {
+   "check": "底座重名组=568",
+   "ok": true,
+   "detail": "568"
+  },
+  {
+   "check": "底座重名成员=4112",
+   "ok": true,
+   "detail": "4112"
+  },
+  {
+   "check": "底座有效订单=6834",
+   "ok": true,
+   "detail": "6834"
+  },
+  {
+   "check": "底座有效金额=42179813.42",
+   "ok": true,
+   "detail": "42179813.42"
+  },
+  {
+   "check": "entity 订单数/金额按有效口径复算一致",
+   "ok": true,
+   "detail": "mismatch=0"
+  },
+  {
+   "check": "entity 订单数合计=6834",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "entity 金额合计=42179813.42",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "重名标签=4112",
+   "ok": true,
+   "detail": "4112"
+  },
+  {
+   "check": "掩码电话标签=322",
+   "ok": true,
+   "detail": "322"
+  },
+  {
+   "check": "无明细标签=640",
+   "ok": true,
+   "detail": "tag=640 base=640"
+  },
+  {
+   "check": "归并 同名组=568",
+   "ok": true,
+   "detail": "568"
+  },
+  {
+   "check": "归并 掩码记录=322",
+   "ok": true,
+   "detail": "322"
+  },
+  {
+   "check": "归并 同号组=9",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "check": "C清单 10户逐户核验项=90",
+   "ok": true,
+   "detail": "90"
+  },
+  {
+   "check": "10户每户9项",
+   "ok": true,
+   "detail": {
+    "CUST-V2-0001": 9,
+    "CUST-V2-0002": 9,
+    "CUST-V2-0057": 9,
+    "CUST-V2-0177": 9,
+    "CUST-V2-0052": 9,
+    "CUST-V2-0042": 9,
+    "CUST-V2-0110": 9,
+    "CUST-V2-0027": 9,
+    "CUST-V2-0126": 9,
+    "CUST-V2-0092": 9
+   }
+  },
+  {
+   "check": "C清单 分组行=6",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "check": "核验项覆盖 V2.4 B 口径 9 项",
+   "ok": true,
+   "detail": "{'主体性质', '编号一致性', '历史订单归属', '数据来源', '联系人与主体关系', '联系方式来源', '数据质量', '联系方式使用权限', '主体名称'}"
+  }
+ ]
+}

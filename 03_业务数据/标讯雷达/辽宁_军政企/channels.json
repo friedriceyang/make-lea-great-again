@@ -1,0 +1,400 @@
+{
+  "_说明": "本部门渠道清单：实查网址 + 实抓拿到标讯才 enabled=true；enabled=false 的站不会被搜标抓取。可随时追加。",
+  "gmgitc": {
+    "name": "国义招标",
+    "parser": "json_list",
+    "tier": "mid",
+    "channels": [
+      {
+        "chan": "招标公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.gmgitc.com/Handlers/Default/Notice_BidInfo_List.ashx?categoryA=&categoryB=&categoryC=&wd=&thisPage={page}&rowsEachPage=50",
+      "headers": {
+        "Referer": "https://www.gmgitc.com/Bid/BidList.aspx"
+      },
+      "page_start": 1,
+      "page_max": 2
+    },
+    "items_path": "data",
+    "fields": {
+      "date": "ShowDate",
+      "title": "Title",
+      "buyer": "",
+      "area": "",
+      "id": "SNID",
+      "code": "Code"
+    },
+    "date_format": "plain",
+    "url_template": "https://www.gmgitc.com/Bid/BidInfoDetail.aspx?SNID={id}",
+    "scope": "cross_region",
+    "industry": "generic",
+    "tag_to_space": true,
+    "enabled": true,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 100
+  },
+  "cailian": {
+    "name": "采联集团",
+    "parser": "json_list",
+    "tier": "mid",
+    "scope": "national",
+    "channels": [
+      {
+        "chan": "招标公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.choicelink.cn:8444/cailian/abpArticles/filter/getPaged2?filter={filter}&order=a.creationTime+desc&pageSize=50&pageNum={page}",
+      "headers": {
+        "Referer": "https://www.chinapsp.cn/"
+      },
+      "page_start": 1,
+      "page_max": 8,
+      "url_filter": "a.isDispaly == \"true\" && a.creationTime >= \"{floor}\" && a.areas like \"{region}\" && a.ext2 == \"74166\""
+    },
+    "items_path": "result.items",
+    "fields": {
+      "date": "creationTime",
+      "title": "title",
+      "buyer": "",
+      "area": "areas",
+      "id": "id"
+    },
+    "date_format": "plain",
+    "url_template": "https://www.chinapsp.cn/notice_content.html?itemid={id}",
+    "area_take_last": true,
+    "industry": "generic",
+    "tag_to_space": true,
+    "enabled": false,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 0,
+    "verify_note": "实抓未拿到标讯，未生效；请复核网址或择期重试"
+  },
+  "cfcpn": {
+    "name": "金采网",
+    "parser": "json_list",
+    "tier": "mid",
+    "scope": "cross_region",
+    "channels": [
+      {
+        "chan": "公开公告"
+      }
+    ],
+    "request": {
+      "method": "POST_FORM",
+      "body_type": "form",
+      "url": "http://www.cfcpn.com/jcw/noticeinfo/noticeInfo/indexNoticeGKList",
+      "headers": {
+        "Referer": "http://www.cfcpn.com/",
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      "body": {
+        "pageNo": "{page}",
+        "pageSize": 50
+      },
+      "page_start": 1,
+      "page_max": 8
+    },
+    "items_path": "rows",
+    "fields": {
+      "date": "publishTime",
+      "title": "noticeTitle",
+      "buyer": "user_name",
+      "area": "",
+      "id": "id",
+      "type": "noticeType"
+    },
+    "date_format": "timestamp_ms",
+    "url_template": "http://www.cfcpn.com/jcw/noticeinfo/noticeInfo/detail?id={id}",
+    "industry": "generic",
+    "tag_to_space": false,
+    "enabled": true,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 66
+  },
+  "eebidding": {
+    "name": "南方招标与采购交易平台",
+    "parser": "html_list",
+    "tier": "low",
+    "scope": "cross_region",
+    "channels": [
+      {
+        "chan": "采购公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.eebidding.com/",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "href=\"(?P<link>/f/view-\\d+-[0-9a-f]{20,}\\.html)\"[^>]*>\\s*(?P<title>[^<]{10,120})",
+    "link_prefix": "https://www.eebidding.com",
+    "buyer_fixed": "",
+    "area_fixed": "",
+    "url_fixed": "https://www.eebidding.com",
+    "type_fixed": "采购公告",
+    "industry": "generic",
+    "tag_to_space": false,
+    "enabled": false,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 0,
+    "verify_note": "实抓未拿到标讯，未生效；请复核网址或择期重试"
+  },
+  "cecbid": {
+    "name": "中国招标投标网",
+    "parser": "html_list",
+    "tier": "low",
+    "scope": "national",
+    "channels": [
+      {
+        "chan": "招标公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.cecbid.org.cn/tenders",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "href=\"(?P<link>https://www\\.cecbid\\.org\\.cn/[a-z]+/details/[0-9A-F]+)\"[^>]*>\\s*(?P<title>[^<]{10,120})",
+    "type_fixed": "招标公告",
+    "date_by_position": true,
+    "date_list_pattern": "20\\d{2}-\\d{2}-\\d{2}",
+    "skip_date_filter": true,
+    "industry": "generic",
+    "tag_to_space": false,
+    "enabled": true,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 28
+  },
+  "chengezhao": {
+    "name": "诚E招",
+    "parser": "html_list",
+    "tier": "low",
+    "scope": "national",
+    "channels": [
+      {
+        "chan": "首页公告流"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.chengezhao.com/",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "<h2 class=\"cez-home-business-notice__content-item-header\">\\s*<a href=\"(?P<link>[^\"]+)\">(?P<title>[\\s\\S]*?)</a>[\\s\\S]{0,300}?发布时间[：:]\\s*(?P<date>\\d{4}-\\d{2}-\\d{2})",
+    "link_prefix": "https://www.chengezhao.com",
+    "type_fixed": "采购公告",
+    "industry": "generic",
+    "tag_to_space": true,
+    "enabled": true,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 30
+  },
+  "szecp": {
+    "name": "华润守正",
+    "parser": "html_list",
+    "tier": "mid",
+    "scope": "national",
+    "channels": [
+      {
+        "chan": "最新公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.szecp.com.cn/",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "<a[^>]+href=\"(?P<link>[^\"]+)\"[^>]*>(?P<title>[^<]{8,140})</a>\\s*<span class=\"szb-homeRhc-block-listDesc3-time\">(?P<date>\\d{4}-\\d{2}-\\d{2})</span>",
+    "type_fixed": "采购公告",
+    "industry": "generic",
+    "tag_to_space": true,
+    "enabled": true,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 30
+  },
+  "ggzy_nat": {
+    "name": "全国公共资源交易平台",
+    "parser": "html_list",
+    "tier": "high",
+    "scope": "national",
+    "industry": "generic",
+    "channels": [
+      {
+        "chan": "交易公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.ggzy.gov.cn/",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "<a[^>]+href=\"(?P<link>/information/deal/html/[^\"]+\\.html)\"[^>]*>\\s*(?P<title>[^<]{12,120})</a>\\s*(?:<img[^>]*>)?\\s*<span>\\s*(?P<date>20\\d{2}-\\d{2}-\\d{2})\\s*</span>",
+    "date_format": "plain",
+    "link_prefix": "https://www.ggzy.gov.cn",
+    "type_fixed": "交易公告",
+    "tag_to_space": false,
+    "enabled": true,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 22
+  },
+  "youezhao": {
+    "name": "邮E招电子招标采购平台",
+    "parser": "html_list",
+    "tier": "mid",
+    "scope": "national",
+    "industry": "generic",
+    "channels": [
+      {
+        "chan": "采招公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.youezhao.cn/",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "<span class=\"Right Gray\">\\s*(?P<date>20\\d{2}/\\d{2}/\\d{2})</span>\\s*<span[^>]*>[^<]*</span>\\s*<a href=\"(?P<link>/cmsgcggg/[^\"]+\\.html)\"[^>]*>\\s*(?P<title>[^<]{8,120})</a>",
+    "date_format": "plain",
+    "link_prefix": "https://www.youezhao.cn",
+    "type_fixed": "采购公告",
+    "tag_to_space": false,
+    "enabled": true,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 8
+  },
+  "youzhicai": {
+    "name": "优质采云采购平台",
+    "parser": "html_list",
+    "tier": "mid",
+    "scope": "national",
+    "industry": "generic",
+    "channels": [
+      {
+        "chan": "最新采购公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.youzhicai.com/",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "<a href=\"(?P<link>/nd/[^\"]+\\.html)\"[^>]*>(?:(?!</li>).)*?<p class=\"cloud-project-name\"[^>]*title=\"(?P<title>[^\"]{10,150})\"[^>]*>(?:(?!</li>).)*?<p class=\"project-time\">\\s*发布时间[：:]\\s*(?P<date>20\\d{2}-\\d{2}-\\d{2})",
+    "date_format": "plain",
+    "link_prefix": "https://www.youzhicai.com",
+    "type_fixed": "采购公告",
+    "tag_to_space": false,
+    "enabled": true,
+    "origin": "初始化自动第一批",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 42
+  },
+  "ccgp_liaoning_gov_cn": {
+    "name": "辽宁政府采购网",
+    "parser": "html_list",
+    "tier": "mid",
+    "scope": "local",
+    "industry": "generic",
+    "channels": [
+      {
+        "chan": "公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "http://www.ccgp-liaoning.gov.cn/",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "<a[^>]+href=\"(?P<link>[^\"]+)\"[^>]*>(?P<title>[^<]{6,80})</a>",
+    "date_pattern": "(?P<date>20\\d{2}-\\d{2}-\\d{2})",
+    "enabled": false,
+    "origin": "WorkBuddy 实查登记",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 0,
+    "verify_note": "实抓未拿到标讯，未生效；请复核网址或择期重试"
+  },
+  "ggzy_ln_gov_cn": {
+    "name": "辽宁省公共资源交易网·政府采购公告",
+    "parser": "html_list",
+    "tier": "mid",
+    "scope": "local",
+    "industry": "generic",
+    "channels": [
+      {
+        "chan": "公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://ggzy.ln.gov.cn/jyfb/lns/zfcg/cggg/",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "<a[^>]+href=\"(?P<link>[^\"]+)\"[^>]*>(?P<title>[^<]{6,80})</a>",
+    "date_pattern": "(?P<date>20\\d{2}-\\d{2}-\\d{2})",
+    "enabled": false,
+    "origin": "WorkBuddy 实查登记",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 0,
+    "verify_note": "实抓未拿到标讯，未生效；请复核网址或择期重试"
+  },
+  "plap_mil_cn": {
+    "name": "军队采购网·采购公告",
+    "parser": "html_list",
+    "tier": "mid",
+    "scope": "local",
+    "industry": "generic",
+    "channels": [
+      {
+        "chan": "公告"
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "url": "https://www.plap.mil.cn/freecms/site/juncai/cggg/index.html",
+      "page_start": 1,
+      "page_max": 1
+    },
+    "title_pattern": "<a[^>]+href=\"(?P<link>[^\"]+)\"[^>]*>(?P<title>[^<]{6,80})</a>",
+    "date_pattern": "(?P<date>20\\d{2}-\\d{2}-\\d{2})",
+    "enabled": false,
+    "origin": "WorkBuddy 实查登记",
+    "added_at": "2026-12-01",
+    "verified_at": "2026-12-01",
+    "verified_count": 0,
+    "verify_note": "实抓未拿到标讯，未生效；请复核网址或择期重试"
+  }
+}

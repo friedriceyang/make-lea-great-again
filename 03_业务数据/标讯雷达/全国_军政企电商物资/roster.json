@@ -1,0 +1,20 @@
+{
+ "_说明": "通用精简版：不含任何地域或行业专属名单；两条监管名册路径均关闭，甲方一律由标讯反推。",
+ "region": {},
+ "path_a": {
+  "enabled": false,
+  "sources": []
+ },
+ "path_b": {
+  "enabled": false,
+  "sources": []
+ },
+ "output_prefix": "全国军政企电商物资",
+ "name_prefix_strip": "全国",
+ "city_order": [],
+ "bank_types": {},
+ "drop_types": [],
+ "local_bank_brands": [],
+ "private_bank_brands": [],
+ "nonbank_sources": {}
+}

@@ -1,0 +1,29 @@
+{
+ "复算时间": "2026-11-28T15:45:45",
+ "底座来源": "V2.1_单源真实订单数据接入突破战\\02_迁入数据表（只读）",
+ "在线可达性": "本轮未发起登录会话，未代登录；在线可达性未验证，证据仅限本地快照与 V2.6 台账登记口径",
+ "锚点": {
+  "fact_order": 6961,
+  "fact_order_jw": 2601,
+  "fact_order_jd": 4360,
+  "fact_order_valid": 6834,
+  "fact_order_valid_amt": 42179813.42,
+  "jd_orders": 4360,
+  "jd_amt": 18029663.7,
+  "jd_lines": 5407,
+  "jw_lines": 2297,
+  "fact_order_line": 7704,
+  "dim_sku": 4901,
+  "dim_customer": 4819,
+  "line_unit_empty": 7054,
+  "sku_unit_empty": 4463,
+  "sku_brand_undisclosed": 4901,
+  "sku_spec_empty": 4901,
+  "sku_supply_price_empty": 4901,
+  "sku_price_ceiling_empty": 4901,
+  "jw_no_detail_all": 2150,
+  "jw_valid_no_detail": 2044,
+  "customer_pending": 4819
+ },
+ "口径说明": "有效口径剔除已取消单；JD 约 200 条为接入登记估值（登记 total 4,560 / 入库 4,360），底座内不可复算精确缺口；成本/价格字段全空，本轮不算毛利；联系人层级不等于交易主体。"
+}

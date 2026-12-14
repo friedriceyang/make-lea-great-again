@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "bom_present": true,
+    "header_match": true,
+    "row_count": 18,
+    "ids_continuous": true,
+    "ids_unique": true,
+    "csv_sku_all_in_dim": true,
+    "csv_sku_match_recon": true,
+    "recon_missing_in_dim": [],
+    "no_fabricated_fields": true,
+    "fabrication_hits": [],
+    "price_note_present": true,
+    "cited_sku_all_traceable": true,
+    "cited_sku_count": 18,
+    "deliverables_exist": {
+      "03_客户销售策略\\C_客户销售策略报告.md": true,
+      "03_客户销售策略\\D_客户行动卡V2.4.md": true,
+      "04_供货核验\\E_商品供货核验报告.md": true,
+      "04_供货核验\\E_商品供货核验清单.csv": true
+    },
+    "conclusion_dist": {
+      "待核验": 18
+    }
+  },
+  "recon_summary": {
+    "valid_orders": 16,
+    "valid_amount": 75393.63,
+    "repurchase": 15,
+    "last_deal": "2026-11-26",
+    "detail_orders": 14,
+    "nodetail_orders": 2,
+    "distinct_sku": 18,
+    "avg_interval": 9.0
+  }
+}

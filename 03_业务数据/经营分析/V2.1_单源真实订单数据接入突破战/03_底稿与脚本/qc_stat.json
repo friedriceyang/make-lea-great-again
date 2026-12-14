@@ -1,0 +1,233 @@
+{
+ "base_date": "2026-11-28",
+ "tables": {
+  "dim_customer": 4819,
+  "fact_order": 6961,
+  "fact_order_line": 7704,
+  "dim_sku": 4901,
+  "fact_sales_perf": 65,
+  "fact_opportunity": 0,
+  "fact_follow_task": 0,
+  "fact_alert": 0,
+  "fact_data_quality": 10,
+  "fact_hist_purchase": 0
+ },
+ "empty_tables": [
+  "fact_opportunity",
+  "fact_follow_task",
+  "fact_alert",
+  "fact_hist_purchase"
+ ],
+ "header_all_match": true,
+ "header_detail": {
+  "dim_customer": {
+   "match": true,
+   "cols": 24
+  },
+  "fact_order": {
+   "match": true,
+   "cols": 21
+  },
+  "fact_order_line": {
+   "match": true,
+   "cols": 11
+  },
+  "dim_sku": {
+   "match": true,
+   "cols": 15
+  },
+  "fact_sales_perf": {
+   "match": true,
+   "cols": 15
+  },
+  "fact_opportunity": {
+   "match": true,
+   "cols": 26
+  },
+  "fact_follow_task": {
+   "match": true,
+   "cols": 12
+  },
+  "fact_alert": {
+   "match": true,
+   "cols": 15
+  },
+  "fact_data_quality": {
+   "match": true,
+   "cols": 13
+  },
+  "fact_hist_purchase": {
+   "match": true,
+   "cols": 15
+  }
+ },
+ "rule_total": 73,
+ "rules_with_hits": 9,
+ "rules_passed": 64,
+ "hit_groups": 11,
+ "hit_records": 20514,
+ "by_severity": {
+  "严重": 13327,
+  "致命": 80,
+  "一般": 252,
+  "提示": 6855
+ },
+ "by_issue_type": {
+  "缺失字段": 9332,
+  "重复风险": 4192,
+  "截止时间异常": 6856,
+  "真实性风险": 133,
+  "口径混用": 1
+ },
+ "by_domain": {
+  "CMP": 1,
+  "UNI": 4192,
+  "CON": 2278,
+  "VAL": 7188,
+  "TIM": 6855
+ },
+ "pending_mapping_fields": 81,
+ "no_import_fields": 69,
+ "source_unknown_count": 0,
+ "pending_verify": {
+  "deliver_status_待核实": 8,
+  "evidence_level_待核实": 11780,
+  "sku_status_待核": 4901
+ },
+ "anchor_expected": {
+  "jw_full": {
+   "orders": 2601,
+   "amt": 27694787.27,
+   "cancel_orders": 127,
+   "noncancel_amt": 24150149.72
+  },
+  "jw_window": {
+   "orders": 451,
+   "amt": 3119197.07,
+   "s50": 357,
+   "s20": 73,
+   "s_10": 21,
+   "cancel_amt": 408097.53,
+   "noncancel_orders": 430,
+   "noncancel_amt": 2711099.54,
+   "returnState_0": 268,
+   "returnState_1": 2,
+   "returnState_2": 181
+  },
+  "jd_full": {
+   "orders": 4360,
+   "amt": 18029663.7,
+   "lines": 5407,
+   "skus": 4260
+  },
+  "jd_window": {
+   "orders": 525,
+   "amt": 3307347.58,
+   "s50": 409,
+   "s40": 104,
+   "s20": 6,
+   "s30": 6,
+   "lines": 983,
+   "skus": 806
+  },
+  "contacts": {
+   "jw": 869,
+   "jd": 3950,
+   "union": 4819
+  }
+ },
+ "anchor_actual": {
+  "jw_full": {
+   "orders": 2601,
+   "amt": 27694787.27,
+   "cancel_orders": 127,
+   "noncancel_amt": 24150149.72
+  },
+  "jw_window": {
+   "orders": 451,
+   "amt": 3119197.07,
+   "s50": 357,
+   "s20": 73,
+   "s_10": 21,
+   "cancel_amt": 408097.53,
+   "noncancel_orders": 430,
+   "noncancel_amt": 2711099.54,
+   "returnState_0": 268,
+   "returnState_1": 2,
+   "returnState_2": 181
+  },
+  "jd_full": {
+   "orders": 4360,
+   "amt": 18029663.7,
+   "lines": 5407,
+   "skus": 4260
+  },
+  "jd_window": {
+   "orders": 525,
+   "amt": 3307347.58,
+   "s50": 409,
+   "s40": 104,
+   "s20": 6,
+   "s30": 6,
+   "lines": 983,
+   "skus": 806
+  },
+  "contacts": {
+   "jw": 869,
+   "jd": 3950,
+   "union": 4819
+  }
+ },
+ "anchor_diff": {
+  "jw_full": {
+   "orders": 0,
+   "amt": 0.0,
+   "cancel_orders": 0,
+   "noncancel_amt": 0.0
+  },
+  "jw_window": {
+   "orders": 0,
+   "amt": 0.0,
+   "s50": 0,
+   "s20": 0,
+   "s_10": 0,
+   "cancel_amt": 0.0,
+   "noncancel_orders": 0,
+   "noncancel_amt": 0.0,
+   "returnState_0": 0,
+   "returnState_1": 0,
+   "returnState_2": 0
+  },
+  "jd_full": {
+   "orders": 0,
+   "amt": 0.0,
+   "lines": 0,
+   "skus": 0
+  },
+  "jd_window": {
+   "orders": 0,
+   "amt": 0.0,
+   "s50": 0,
+   "s40": 0,
+   "s20": 0,
+   "s30": 0,
+   "lines": 0,
+   "skus": 0
+  },
+  "contacts": {
+   "jw": 0,
+   "jd": 0,
+   "union": 0
+  }
+ },
+ "anchor_diff_total": 0.0,
+ "perf_reconciliation": {
+  "perf_valid_amt": 41811813.42,
+  "perf_valid_order_cnt": 6833,
+  "undated_order_cnt": 1,
+  "undated_valid_amt": 368000.0,
+  "valid_caliber_amt_total": 42179813.42,
+  "note": "1 条 JW 订单 orderTime 为空（ORD-JW-180601，已签收 368,000.00），无法归月，未进 fact_sales_perf；补日期后归月。perf cust_cnt 为月×渠道去重之和，跨月重复客户不代表去重客户数。"
+ },
+ "new_dq_issues": 10
+}

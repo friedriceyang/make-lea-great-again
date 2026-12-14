@@ -1,0 +1,445 @@
+{
+ "order_total": 6961,
+ "order_channel": {
+  "JW": 2601,
+  "JD": 4360
+ },
+ "deliver_status": {
+  "在途": 200,
+  "已签收": 6620,
+  "已取消": 127,
+  "待发货": 6,
+  "待核实": 8
+ },
+ "valid_total": 6834,
+ "cancel_total": 127,
+ "valid_amt": 42179813.42,
+ "order_date_empty": [
+  "ORD-JW-180601"
+ ],
+ "cancel_reason_empty": 127,
+ "cancel_amt": 3544637.55,
+ "sign_anomaly": [
+  [
+   "ORD-JW-163790",
+   "2024-07-25",
+   "2024-05-22",
+   "JW"
+  ]
+ ],
+ "dup_platform_no_groups": 39,
+ "dup_platform_no_rows": 80,
+ "pending_verify": [
+  "ORD-JD-99337",
+  "ORD-JD-99215",
+  "ORD-JD-90833",
+  "ORD-JD-87227",
+  "ORD-JD-87226",
+  "ORD-JD-87225",
+  "ORD-JD-87224",
+  "ORD-JD-85555"
+ ],
+ "pending_verify_channel": {
+  "JD": 8
+ },
+ "line_total": 7704,
+ "line_unit_empty": 7054,
+ "line_unit_values": {
+  "PCS": 417,
+  "BX1": 35,
+  "套": 25,
+  "箱": 17,
+  "个": 29,
+  "盒": 17,
+  "把": 36,
+  "台": 20,
+  "根": 4,
+  "包": 20,
+  "卷": 2,
+  "瓶": 4,
+  "卡": 1,
+  "CAR": 10,
+  "件": 1,
+  "只": 3,
+  "支": 3,
+  "本": 1,
+  "组": 1,
+  "桶": 2,
+  "条": 1,
+  "袋": 1
+ },
+ "line_by_channel": {
+  "JD": 5407,
+  "JW": 2297
+ },
+ "missing_all": 2150,
+ "missing_all_channel": {
+  "JW": 2150
+ },
+ "missing_valid": 2044,
+ "missing_valid_channel": {
+  "JW": 2044
+ },
+ "line_jw": 2297,
+ "line_jd": 5407,
+ "line_jw_valid": 1802,
+ "line_jd_valid": 5407,
+ "sku_total": 4901,
+ "sku_unit_empty": 4463,
+ "sku_unit_values": {
+  "PCS": 252,
+  "CAR": 5,
+  "BX1": 14,
+  "盒": 16,
+  "支": 3,
+  "箱": 7,
+  "个": 25,
+  "套": 25,
+  "把": 36,
+  "根": 4,
+  "台": 19,
+  "瓶": 4,
+  "包": 17,
+  "卡": 1,
+  "只": 2,
+  "本": 1,
+  "组": 1,
+  "卷": 1,
+  "袋": 1,
+  "件": 1,
+  "桶": 2,
+  "条": 1
+ },
+ "sku_cat_name": {
+  "其他不匹配": 4901
+ },
+ "sku_cat_id": {
+  "未分类": 4901
+ },
+ "sku_brand": {
+  "未披露": 4901
+ },
+ "sku_spec_empty": 4901,
+ "sku_supply_price_empty": 4901,
+ "sku_price_ceiling_empty": 4901,
+ "sku_channel": {
+  "JD": 4260,
+  "JW": 641
+ },
+ "sku_status": {
+  "待核": 4901
+ },
+ "unit_union": [
+  "BX1",
+  "CAR",
+  "PCS",
+  "个",
+  "件",
+  "包",
+  "卡",
+  "卷",
+  "只",
+  "台",
+  "套",
+  "把",
+  "支",
+  "本",
+  "条",
+  "根",
+  "桶",
+  "瓶",
+  "盒",
+  "箱",
+  "组",
+  "袋"
+ ],
+ "unit_line_only": [],
+ "unit_sku_only": [],
+ "raw_finishflag": {
+  "finish_total": 0,
+  "finish_by_channel": {
+   "JW": 0,
+   "JD": 0
+  },
+  "files": {
+   "jd_orders_raw.json": 4,
+   "jd_orders_raw.jsonl": 72,
+   "jw_90d_ids.json": 0,
+   "jw_details.jsonl": 0,
+   "jw_orders_raw.json": 75
+  }
+ },
+ "missing_all_amt": 24575590.2,
+ "missing_valid_amt": 21439050.18,
+ "missing_all_cancel": 106,
+ "missing_valid_top_cust": [
+  [
+   "CUST-V2-0503",
+   178
+  ],
+  [
+   "CUST-V2-0495",
+   103
+  ],
+  [
+   "CUST-V2-0196",
+   74
+  ],
+  [
+   "CUST-V2-0406",
+   34
+  ],
+  [
+   "CUST-V2-0369",
+   29
+  ],
+  [
+   "CUST-V2-0500",
+   27
+  ],
+  [
+   "CUST-V2-0473",
+   26
+  ],
+  [
+   "CUST-V2-0545",
+   25
+  ],
+  [
+   "CUST-V2-0027",
+   24
+  ],
+  [
+   "CUST-V2-0781",
+   24
+  ],
+  [
+   "CUST-V2-0026",
+   20
+  ],
+  [
+   "CUST-V2-0092",
+   20
+  ],
+  [
+   "CUST-V2-0661",
+   18
+  ],
+  [
+   "CUST-V2-0221",
+   17
+  ],
+  [
+   "CUST-V2-0012",
+   17
+  ]
+ ],
+ "missing_valid_by_month": {
+  "2024-03": 1,
+  "2024-04": 2,
+  "2024-05": 8,
+  "2024-06": 23,
+  "2024-07": 63,
+  "2024-08": 52,
+  "2024-09": 108,
+  "2024-10": 143,
+  "2024-11": 130,
+  "2024-12": 103,
+  "2025-01": 28,
+  "2025-02": 65,
+  "2025-03": 167,
+  "2025-04": 158,
+  "2025-05": 80,
+  "2025-06": 65,
+  "2025-07": 134,
+  "2025-08": 83,
+  "2025-09": 96,
+  "2025-10": 85,
+  "2025-11": 84,
+  "2025-12": 100,
+  "2026-01": 40,
+  "2026-02": 21,
+  "2026-03": 30,
+  "2026-04": 50,
+  "2026-05": 56,
+  "2026-06": 27,
+  "2026-07": 15,
+  "2026-08": 26,
+  "日期空": 1
+ },
+ "missing_all_top_cust": [
+  [
+   "CUST-V2-0503",
+   183
+  ],
+  [
+   "CUST-V2-0495",
+   106
+  ],
+  [
+   "CUST-V2-0196",
+   76
+  ],
+  [
+   "CUST-V2-0406",
+   34
+  ],
+  [
+   "CUST-V2-0369",
+   29
+  ],
+  [
+   "CUST-V2-0027",
+   28
+  ],
+  [
+   "CUST-V2-0500",
+   27
+  ],
+  [
+   "CUST-V2-0473",
+   26
+  ],
+  [
+   "CUST-V2-0545",
+   25
+  ],
+  [
+   "CUST-V2-0781",
+   25
+  ],
+  [
+   "CUST-V2-0026",
+   20
+  ],
+  [
+   "CUST-V2-0092",
+   20
+  ],
+  [
+   "CUST-V2-0012",
+   20
+  ],
+  [
+   "CUST-V2-0661",
+   18
+  ],
+  [
+   "CUST-V2-0221",
+   17
+  ]
+ ],
+ "missing_valid_amt_band": {
+  "0-1000": 876,
+  "1000-5000": 617,
+  "5000-10000": 218,
+  "10000-50000": 259,
+  "50000+": 74
+ },
+ "jd_order_total": 4360,
+ "jd_line_total": 5407,
+ "jd_order_amt": 18029663.7,
+ "jd_line_amt": 18029663.7,
+ "dq": [
+  {
+   "issue_id": "ISS-V2-001",
+   "table_name": "fact_order",
+   "field_name": "order_date",
+   "rule_id": "QC-CMP-06",
+   "issue_type": "缺失字段",
+   "severity": "严重",
+   "error_count": "1",
+   "issue_status": "待处理"
+  },
+  {
+   "issue_id": "ISS-V2-002",
+   "table_name": "fact_order",
+   "field_name": "明细",
+   "rule_id": "QC-CON-09",
+   "issue_type": "缺失字段",
+   "severity": "严重",
+   "error_count": "2150",
+   "issue_status": "待处理"
+  },
+  {
+   "issue_id": "ISS-V2-003",
+   "table_name": "fact_order",
+   "field_name": "cancel_reason",
+   "rule_id": "QC-CON-10",
+   "issue_type": "缺失字段",
+   "severity": "一般",
+   "error_count": "127",
+   "issue_status": "待处理"
+  },
+  {
+   "issue_id": "ISS-V2-004",
+   "table_name": "fact_order",
+   "field_name": "sign_date",
+   "rule_id": "QC-CON-14",
+   "issue_type": "截止时间异常",
+   "severity": "严重",
+   "error_count": "1",
+   "issue_status": "待处理"
+  },
+  {
+   "issue_id": "ISS-V2-005",
+   "table_name": "dim_customer",
+   "field_name": "cust_name",
+   "rule_id": "QC-UNI-02",
+   "issue_type": "重复风险",
+   "severity": "严重",
+   "error_count": "4112",
+   "issue_status": "待处理"
+  },
+  {
+   "issue_id": "ISS-V2-006",
+   "table_name": "fact_order",
+   "field_name": "order_no_platform",
+   "rule_id": "QC-UNI-03",
+   "issue_type": "重复风险",
+   "severity": "致命",
+   "error_count": "80",
+   "issue_status": "待处理"
+  },
+  {
+   "issue_id": "ISS-V2-007",
+   "table_name": "fact_order",
+   "field_name": "deliver_status",
+   "rule_id": "QC-VAL-03",
+   "issue_type": "真实性风险",
+   "severity": "严重",
+   "error_count": "8",
+   "issue_status": "待处理"
+  },
+  {
+   "issue_id": "ISS-V2-008",
+   "table_name": "fact_order_line",
+   "field_name": "unit",
+   "rule_id": "QC-VAL-14",
+   "issue_type": "口径混用",
+   "severity": "严重",
+   "error_count": "1",
+   "issue_status": "待处理"
+  },
+  {
+   "issue_id": "ISS-V2-009",
+   "table_name": "fact_order_line",
+   "field_name": "unit",
+   "rule_id": "QC-VAL-14",
+   "issue_type": "缺失字段",
+   "severity": "严重",
+   "error_count": "7054",
+   "issue_status": "待处理"
+  },
+  {
+   "issue_id": "ISS-V2-010",
+   "table_name": "fact_order",
+   "field_name": "salesReturnFinishFlag",
+   "rule_id": "QC-VAL-03",
+   "issue_type": "真实性风险",
+   "severity": "一般",
+   "error_count": "125",
+   "issue_status": "待处理"
+  }
+ ]
+}

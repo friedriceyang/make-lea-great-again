@@ -1,0 +1,187 @@
+{
+ "summary": {
+  "generated_at": "2026-11-28T15:05:22",
+  "battle": "V2.6 WP5 首个真实销售执行闭环准备",
+  "candidate_task": "TASK-V26-001",
+  "customer": "CUST-V2-0001",
+  "gate_result": {
+   "闸门一": "不通过",
+   "闸门二": "不通过",
+   "闸门三": "不通过",
+   "整体": "阻断，不得进入真实外部执行"
+  },
+  "real_execution_records": 0,
+  "real_receipts": 0,
+  "real_feedback": 0,
+  "real_orders_or_deals": 0,
+  "fictional_hits": 0,
+  "baseline_mismatch": 0,
+  "baseline_missing": 0,
+  "checks_total": 32,
+  "checks_passed": 32,
+  "all_passed": true
+ },
+ "hits": [],
+ "checks": [
+  {
+   "check": "文件存在:A_首个试点候选任务.csv",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "BOM(utf-8-sig):A_首个试点候选任务.csv",
+   "ok": true,
+   "detail": "带 BOM"
+  },
+  {
+   "check": "文件存在:B_三闸门检查表.csv",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "BOM(utf-8-sig):B_三闸门检查表.csv",
+   "ok": true,
+   "detail": "带 BOM"
+  },
+  {
+   "check": "文件存在:C_销售执行任务台账.csv",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "BOM(utf-8-sig):C_销售执行任务台账.csv",
+   "ok": true,
+   "detail": "带 BOM"
+  },
+  {
+   "check": "文件存在:D_执行回执模板.csv",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "BOM(utf-8-sig):D_执行回执模板.csv",
+   "ok": true,
+   "detail": "带 BOM"
+  },
+  {
+   "check": "文件存在:E_试点阻断清单.csv",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "BOM(utf-8-sig):E_试点阻断清单.csv",
+   "ok": true,
+   "detail": "带 BOM"
+  },
+  {
+   "check": "文件存在:F_人工执行操作手册.md",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "文件存在:G_执行闭环测试报告.md",
+   "ok": true,
+   "detail": "在档"
+  },
+  {
+   "check": "A 候选任务=1 行",
+   "ok": true,
+   "detail": "实际 1 行"
+  },
+  {
+   "check": "B 检查表=20 行",
+   "ok": true,
+   "detail": "实际 20 行"
+  },
+  {
+   "check": "C 台账=1 行",
+   "ok": true,
+   "detail": "实际 1 行"
+  },
+  {
+   "check": "D 模板=1 行(占位示例)",
+   "ok": true,
+   "detail": "实际 1 行"
+  },
+  {
+   "check": "E 阻断=20 行",
+   "ok": true,
+   "detail": "实际 20 行"
+  },
+  {
+   "check": "B 检查编号 CHK-V26-01~20 连续",
+   "ok": true,
+   "detail": "CHK-V26-01,CHK-V26-02,CHK-V26-03...CHK-V26-20"
+  },
+  {
+   "check": "E 阻断编号 BLK-V26-001~020 连续",
+   "ok": true,
+   "detail": "BLK-V26-001,BLK-V26-002,BLK-V26-003...BLK-V26-020"
+  },
+  {
+   "check": "任务编号 TASK-V26-001",
+   "ok": true,
+   "detail": "TASK-V26-001"
+  },
+  {
+   "check": "B 结论枚举合法",
+   "ok": true,
+   "detail": "全部合法"
+  },
+  {
+   "check": "E 阻断状态枚举合法",
+   "ok": true,
+   "detail": "全部合法"
+  },
+  {
+   "check": "外键溯源一致(客户/主体/联系人/商机)",
+   "ok": true,
+   "detail": "客户=CUST-V2-0001 主体=ENT-PROV-CUST-V2-0001 联系人=CUST-V2-0001 商机=OPP22-C-016"
+  },
+  {
+   "check": "C 台账 SKU 共 18 个且前缀合法",
+   "ok": true,
+   "detail": "数量=18"
+  },
+  {
+   "check": "C 台账执行/反馈/结果/复盘字段空态",
+   "ok": true,
+   "detail": "全部空态"
+  },
+  {
+   "check": "C 台账回填状态=未回填",
+   "ok": true,
+   "detail": "未回填"
+  },
+  {
+   "check": "C 台账执行动作标注未执行",
+   "ok": true,
+   "detail": "未执行：三闸门均未通过，本轮为内部候选登记与闸门核对；未发起"
+  },
+  {
+   "check": "D 示例行标注「示例·占位，非真实记录」",
+   "ok": true,
+   "detail": "REC-V26-000（示例·占位，非真实记录，归档时删除本行）"
+  },
+  {
+   "check": "真实回执 0 条",
+   "ok": true,
+   "detail": "0 条"
+  },
+  {
+   "check": "虚构扫描零命中",
+   "ok": true,
+   "detail": "库存/交期/供应商/资质/价格/成交/反馈/订单结论 0 命中"
+  },
+  {
+   "check": "基线文件哈希未变",
+   "ok": true,
+   "detail": "316 个基线文件一致"
+  },
+  {
+   "check": "历史编号进追溯列 / V2.6 编号未混号",
+   "ok": true,
+   "detail": "历史 APR/TASK 编号仅作溯源；APR-V26 待 WP4 登记"
+  }
+ ]
+}

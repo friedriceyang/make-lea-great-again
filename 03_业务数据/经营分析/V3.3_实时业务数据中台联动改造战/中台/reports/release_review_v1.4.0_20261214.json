@@ -1,0 +1,98 @@
+{
+  "version": "v1.4.0",
+  "since": "72623db",
+  "generated_at": "2026-12-14 17:34:06",
+  "files": {
+    "added": [
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/口径核实_20261214.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/sql/口径视图.sql",
+      "skills/炒饭看板_v1.4.0_20261214/references/guardrails.md"
+    ],
+    "modified": [
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/data/snapshot.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/index.html",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/nightcity/data/snapshot.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/nightcity/dist/index.html",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/nightcity/src/template.html",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/build_nightcity.py",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/publish_role.py",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/verify_nightcity.py",
+      "README.md"
+    ],
+    "deleted": [],
+    "renamed": [
+      [
+        "skills/炒饭看板_v1.3.0_20261214/SKILL.md",
+        "skills/炒饭看板_v1.4.0_20261214/SKILL.md"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/references/pipeline.md",
+        "skills/炒饭看板_v1.4.0_20261214/references/pipeline.md"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/references/portability.md",
+        "skills/炒饭看板_v1.4.0_20261214/references/portability.md"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/references/redlines.md",
+        "skills/炒饭看板_v1.4.0_20261214/references/redlines.md"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/audit_freshness.py",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/audit_freshness.py"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/auto_refresh.py",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/auto_refresh.py"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/autorefresh.ps1",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/autorefresh.ps1"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/autostart.ps1",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/autostart.ps1"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/dashboard_refresh.py",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/dashboard_refresh.py"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/deploy.ps1",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/deploy.ps1"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/doctor.py",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/doctor.py"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/mlga_root.py",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/mlga_root.py"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/pack_kit.ps1",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/pack_kit.ps1"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/publish_role.py",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/publish_role.py"
+      ],
+      [
+        "skills/炒饭看板_v1.3.0_20261214/scripts/serve_launch.ps1",
+        "skills/炒饭看板_v1.4.0_20261214/scripts/serve_launch.ps1"
+      ]
+    ]
+  },
+  "assert_delta": [
+    {
+      "file": "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/scripts/verify_nightcity.py",
+      "before": 1,
+      "after": 20,
+      "delta": 19
+    }
+  ],
+  "assert_net": 19,
+  "new_flags": [],
+  "danger_switches": [],
+  "deleted_lines": 52
+}

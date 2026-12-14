@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/33f0700d-eeec-4f70-9f32-cc114e391095
 | 包 | 版本 | 内容 | 谁用 |
 |---|---|---|---|
 | [skills/炒炒军团岗位职责技能包_v2.2.0_20261214](skills/炒炒军团岗位职责技能包_v2.2.0_20261214) | v2.2.0 | 七岗 SKILL + references + agents，岗位口径与上屏纪律 | 任何 Agent 平台接手炒炒军团 |
-| [skills/炒饭看板_v1.3.0_20261214](skills/炒饭看板_v1.3.0_20261214) | v1.3.0 | 中台运维：`doctor` 自检、`dashboard_refresh` 三连重建、`publish_role` 自助发布、`auto_refresh` 兜底刷新、`deploy`/`pack_kit`/`autostart` | 中台部署与看板运维 |
+| [skills/炒饭看板_v1.4.0_20261214](skills/炒饭看板_v1.4.0_20261214) | v1.4.0 | 中台运维 + 三道硬护栏：`doctor` 自检、`dashboard_refresh` 三连重建、`publish_role` 自助发布（失败回滚）、`auto_refresh` 兜底刷新、G1–G4 验收闸、`deploy`/`pack_kit`/`autostart` | 中台部署与看板运维 |
 | [skills/炒炒军团技能包_v1.1.0_20261214](skills/炒炒军团技能包_v1.1.0_20261214) | v1.1.0 | 六个业务技能：1查商品、2查借用、3查纸品、4查BI、库存区域、军网京东订单（已改走 `11_资料库`） | 选品、报价、SKU 归属、BI 取数、订单导出 |
 
 **六个业务技能一句话**：`1查商品` 京东商品库选品与授权到期判断；`2查借用` SKU 归属与借用关系核查；`3查纸品` 天章纸品军网/标准库报价（军网价格体系为准）；`4查BI` 抓 SPL05 业务员看板与 SA00 事业部当月看板并黄框标注；`库存区域` 京麦店铺批量加库存与限售区域；`军网京东订单` G采通后台按业务员导出双源订单。
@@ -90,15 +90,15 @@ https://github.com/user-attachments/assets/33f0700d-eeec-4f70-9f32-cc114e391095
 - 只读快照：`中台/data/snapshot.json`
 - 数据源：`中台/data/ops.db`（SQLite，业务库不入 Git）
 
-**一键部署与运维**（详见 [skills/炒饭看板_v1.3.0_20261214](skills/炒饭看板_v1.3.0_20261214)）：
+**一键部署与运维**（详见 [skills/炒饭看板_v1.4.0_20261214](skills/炒饭看板_v1.4.0_20261214)）：
 
 ```powershell
 # 环境自检（这机器能不能跑）
-python skills\炒饭看板_v1.3.0_20261214\scripts\doctor.py
+python skills\炒饭看板_v1.4.0_20261214\scripts\doctor.py
 # 三连重建 + 四道闸验收
-python skills\炒饭看板_v1.3.0_20261214\scripts\dashboard_refresh.py --stage all
+python skills\炒饭看板_v1.4.0_20261214\scripts\dashboard_refresh.py --stage all
 # 换机器：代码走仓库、数据走私有包，一条命令装完
-powershell -ExecutionPolicy Bypass -File skills\炒饭看板_v1.3.0_20261214\scripts\deploy.ps1 -Source "<中台包.zip>" -Root "<新中台根>"
+powershell -ExecutionPolicy Bypass -File skills\炒饭看板_v1.4.0_20261214\scripts\deploy.ps1 -Source "<中台包.zip>" -Root "<新中台根>"
 ```
 
 当前快照口径（`V3.3-2026-12-14`，生成 2026-12-14 13:31:43）：
@@ -124,6 +124,26 @@ python "<中台根>\scripts\publish_role.py" --role 01 --title "全国盘标讯�
 | 兜底刷新 | `scripts\auto_refresh.py` + `autorefresh.ps1` | 计划任务 `MLGA_中台自动刷新` 每 10 分钟比对库与快照，库更新就重建 |
 
 00 杨炒饭改为抽检口径与缺岗，不再代跑重建；当日无动作也要发布一行并写明原因。
+
+### 验收闸：从"打印脚本"改成真闸门（v1.4.0 · 2026-12-14）
+
+改造前 `verify_nightcity.py` 只有 26 行、18 行是 `print`，唯一的断言查隐私，且不判退出码——「验收通过」实际只是「打印完了」。现在 28 项硬断言，失败统一 `exit 2`，发布链路据此判定成败。
+
+| 闸 | 内容 | 破坏后 |
+|---|---|---|
+| G1 注入 | `__D__` `__FY__` `__MAP__` `__STALEBAR__` 必须替换干净 | 残留即失败 |
+| G2 隐私 | 无独立手机号、无 contact/phone 键、无结构化键值 | 出现即失败 |
+| G3 新鲜度 | 标讯 3 天 / 订单 2 天 / 后台 35 天 SLA，超期页面必须出红条 | 缺红条即失败 |
+| G4 口径 | 净额=正向+红冲；`metrics` 全部 `can_sum=false`；未登记复合数字/差额即失败 | 静默并存即失败 |
+
+配套三处代码改动：
+
+- `publish_role.py` 删掉 `--only-db`，重建失败自动回滚本次 `agent_tasks`+`audit_log` 写入并 `exit 3`；
+- `build_nightcity.py` 标讯临期天数一律按 `deadline` 现算（原来读台账旧 `days_left`，导致 724 条假临期）；新增 `freshness` 三源 SLA 与页面红条 `data-stale`；
+- `sql/口径视图.sql` 把净额定义写进视图注释，`v_src_v37_rows`（行金额 20,944,677.96，禁止当净额）× `v_src_orders_neg`（红冲 -123,371.48，14 笔）。
+
+**待核口径分叉**：v37 行金额 20,944,677.96 与 FY 正向聚合 13,226,741.77 差 **7,717,936.19**，已登记为 `fy_net_gap`（`open: true`）并由 G4 断言强制展示，待 05 杨炒锅逐条核实（候选：中铁 571 单剔除 / paper 45 行 / 客户缺失）。
+
 
 ## 五、每日产物：晨报与晚报
 

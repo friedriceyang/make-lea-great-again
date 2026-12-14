@@ -1,0 +1,16 @@
+{
+  "version": "v1.5.0",
+  "since": "f248342",
+  "generated_at": "2026-12-14 21:42:41",
+  "files": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "renamed": []
+  },
+  "assert_delta": [],
+  "assert_net": 0,
+  "new_flags": [],
+  "danger_switches": [],
+  "deleted_lines": 0
+}

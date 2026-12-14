@@ -40,8 +40,91 @@ def latest_ledger(prefix):
     cand.sort()
     return os.path.join(DATA, cand[-1][1]) if cand else None
 
+def write_back(web_valid, web_new, leads, date_str, dry=False):
+    """把当日核验通过的标讯写回 v37_inquiry。
+
+    2026-12-14 加：此前本脚本只出 json、不入库（note 里自己写着「未写 ops.db」），
+    导致天天采、天天不入库，标讯页停在 2026-11-29。这是 pipeline 断点，不是采集能力问题。
+
+    入库规则（宁缺勿滥）：
+    - 只入库 verify_state 为「已核验」且未过期、未被 01 判定淘汰的；
+    - 线索（LEAD-）与「无法核验」一律不入库，留在 json；
+    - 联系人与电话一律不入库（隐私红线）；
+    - inq_id 作主键 INSERT OR REPLACE，天然幂等。
+    """
+    import sqlite3 as _sq
+    from datetime import datetime as _dt
+
+    def _days(deadline):
+        s2 = str(deadline or '')
+        for fmt in ('%Y-%m-%d %H:%M', '%Y-%m-%d'):
+            try:
+                return (_dt.strptime(s2[:len(_dt.now().strftime(fmt))], fmt) - _dt.now()).days
+            except Exception:
+                continue
+        return None
+
+    pool = list(web_valid or []) + list(web_new or [])
+    rows, skips = [], {'过期': 0, '非已核验': 0, '无ID': 0, '淘汰': 0}
+    for it in pool:
+        if it.get('expired'):
+            skips['过期'] += 1; continue
+        if str(it.get('verify_state') or '') != '已核验':
+            skips['非已核验'] += 1; continue
+        note = str(it.get('remark') or '')
+        if '淘汰' in note:
+            skips['淘汰'] += 1; continue
+        iid = str(it.get('inq_id') or '')
+        if not iid:
+            skips['无ID'] += 1; continue
+        remark = '｜'.join(x for x in [
+            '已核验',
+            str(it.get('source_platform') or ''),
+            ('原文 ' + str(it.get('source_url'))) if it.get('source_url') else '',
+            str(it.get('remark') or '')[:160],
+        ] if x)
+        rows.append((iid, '', it.get('name') or '', it.get('buyer') or '',
+                     it.get('province') or '', it.get('city') or '',
+                     str(it.get('pub') or '')[:19], str(it.get('deadline') or ''),
+                     _days(it.get('deadline')), 'web核验',
+                     float(it.get('budget') or 0), '', '', '',      # 联系人与电话不入库
+                     remark, 1 if it.get('paper_flag') else 0,
+                     it.get('paper_kind') or '', it.get('cat_key') or '其他', '进行中'))
+
+    if dry:
+        print('  [dry-run] 待入库 %d 条，跳过 %s' % (len(rows), skips))
+        return {'inserted': len(rows), 'skipped': skips, 'dry': True}
+
+    con = _sq.connect(DB, timeout=30)
+    try:
+        before = con.execute('select count(*), max(pub) from v37_inquiry').fetchone()
+        con.executemany(
+            'insert or replace into v37_inquiry(inq_id,no,name,buyer,province,city,pub,deadline,'
+            'days_left,src,budget,address,contact,phone,remark,paper_flag,paper_kind,cat_key,status)'
+            ' values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', rows)
+        after = con.execute('select count(*), max(pub) from v37_inquiry').fetchone()
+        ts = _dt.now().strftime('%Y-%m-%d %H:%M:%S')
+        con.execute(
+            'insert or replace into audit_log(record_id, table_name, change_type, before_summary,'
+            ' after_summary, role, task, changed_at, basis) values(?,?,?,?,?,?,?,?,?)',
+            ('inquiry-' + date_str, 'v37_inquiry', 'BACKFILL',
+             '入库前 %d 行 / max pub %s' % (before[0], before[1]),
+             '入库后 %d 行 / max pub %s / 本批 %d 条' % (after[0], after[1], len(rows)),
+             '01杨炒面', '标讯采集入库 ' + date_str, ts,
+             'refresh_inquiry_daily.py 写回（此前只出 json 不入库）'))
+        con.commit()
+        print('  入库: 写 %d 条 | %d 行 → %d 行 | max pub %s → %s'
+              % (len(rows), before[0], after[0], before[1], after[1]))
+        return {'inserted': len(rows), 'before': before[0], 'after': after[0],
+                'max_pub_before': before[1], 'max_pub_after': after[1], 'skipped': skips}
+    finally:
+        con.close()
+
+
 def main():
-    date_str = sys.argv[1] if len(sys.argv) > 1 else datetime.now().strftime('%Y%m%d')
+    _args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    no_db = '--no-db' in sys.argv
+    date_str = _args[0] if _args else datetime.now().strftime('%Y%m%d')
     baseline = datetime.strptime(date_str, '%Y%m%d')
     now = datetime.now()  # 过期判定按运行时刻；days_left 按基准日自然日
     today_iso = baseline.strftime('%Y-%m-%d')
@@ -202,7 +285,7 @@ def main():
             'owner': '杨帆',
             'baseline_date': today_iso,
             'scope': '全国盘；办公纸品/耗材、3C数码、居家日用、户外劳保、工业品小件、框架协议',
-            'note': '存量询比继承上一版过滤口径并按基准日重算；web 条目回原文核验；线索层不计入商机数；未写 ops.db',
+            'note': '存量询比继承上一版过滤口径并按基准日重算；web 条目回原文核验；线索层不计入商机数；已核验条目写回 v37_inquiry（写库结果见 meta.db_write）',
             'inherited_from': prev_name,
         },
         'caliber': {
@@ -229,6 +312,22 @@ def main():
           '| 存量有效', len(existing_valid), '存量过期', len(existing_expired),
           '| web有效', len(web_valid), 'web过期', len(web_expired),
           '| 线索', len(leads))
+
+    # ---------- 4b. 写回库（2026-12-14 加：此前只出 json 不入库，标讯页停在 11-29） ----------
+    wb = None
+    if no_db:
+        print('  --no-db：跳过入库（仅出 json）')
+    else:
+        try:
+            wb = write_back(web_valid, web_new, leads, date_str)
+            collect_doc['meta']['db_write'] = wb
+            json.dump(collect_doc, open(out_collect, 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=1)
+        except Exception as e:
+            print('  ! 入库失败:', e)
+            collect_doc['meta']['db_write'] = {'error': str(e)}
+            json.dump(collect_doc, open(out_collect, 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=1)
 
     # ---------- 5. 客户匹配台账：继承上一版，仅刷新 meta（无新增客户研究输入） ----------
     if prev_match and os.path.exists(prev_match):

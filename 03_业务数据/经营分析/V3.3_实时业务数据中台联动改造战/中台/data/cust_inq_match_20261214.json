@@ -6,8 +6,8 @@
   "read_only_db": true,
   "warnings": [],
   "baseline_date": "2026-12-14",
-  "inherited_from": "cust_inq_match_20261213.json",
-  "refresh_note": "本轮无新增客户研究输入，匹配分组沿用 20261203 台账；新增 3 条 web 有效标讯待与客户分组做下一轮匹配（昆明市延安医院、浙大一院无既有客户档案）。",
+  "inherited_from": "cust_inq_match_20261214.json",
+  "refresh_note": "本轮无新增客户研究输入，匹配分组沿用 20261203 台账；已过期标讯在商机视图按过期标记展示。",
   "deadline_aligned_at": "2026-12-14",
   "deadline_fixed_count": 1
  },

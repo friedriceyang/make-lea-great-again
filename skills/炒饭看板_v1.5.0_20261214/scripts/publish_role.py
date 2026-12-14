@@ -27,6 +27,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sqlite3
 import subprocess
 import sys
@@ -162,6 +163,61 @@ def http_ok(port=8899):
         return False
 
 
+PATH_RE = re.compile(r'(?:[A-Za-z]:[\\/][^\s，。；、）)\]"\']+|(?:[\w\u4e00-\u9fa5_.\-]+[\\/]){1,}[\w\u4e00-\u9fa5_.\-]+\.(?:md|json|csv|tsv|xlsx|docx|pptx|txt|html|png|jpg|py|sql))')
+QTY_RE = re.compile(r'(\d[\d,]*)\s*(条|单|户|张|行|项|份|个|批)')
+
+
+def resolve_artifact(token):
+    """把 result 里写的路径解析成真实文件。绝对路径、中台根相对、仓库根相对都试。"""
+    t = token.strip().strip('"').strip("'").replace('/', os.sep)
+    cands = [t]
+    if not os.path.isabs(t):
+        cands += [os.path.join(ROOT, t),
+                  os.path.join(os.path.dirname(ROOT), t),
+                  os.path.join(os.path.dirname(os.path.dirname(ROOT)), t)]
+    for c in cands:
+        try:
+            if os.path.isfile(c) and os.path.getsize(c) > 0:
+                return c
+        except OSError:
+            continue
+    return None
+
+
+def check_quality(title, result, status):
+    """深度作业标准 v2.5.0：从「查有没有数字」升级为「查产物在不在、数字对不对得上」。
+
+    v2.4.0 是黑名单 + any(c.isdigit())：写「完成 999999 条」也能过，这是 lint 不是 test。
+    v2.5.0 换白名单 + 可核验产物：result 必须指向真实存在、非空的产物文件；
+    声明的数量由 reconcile_tasks.py 在 05 回填时与文件实数对账，对不上标 FAIL。
+    文件不会撒谎，词会。依据：土豆姐评审 2026-12-14（黑名单会被 gaming）。
+    """
+    bad, warn = [], []
+    t = (title or '').strip()
+    r = (result or '').strip()
+
+    if len(t) < 8:
+        bad.append('标题过短（%d 字，至少 8 字）：写清对象+动作+数量' % len(t))
+    if not any(c.isdigit() for c in t):
+        bad.append('标题无数量：写成「核验 21 条并入 14 条」这种，别写「标讯巡检」')
+
+    if status in ('已完成', '进行中'):
+        if not r:
+            bad.append('result 为空：已完成的任务必须写数量 + 产物路径 + 证据')
+        else:
+            if len(r) < 40:
+                bad.append('result 过短（%d 字，至少 40 字）' % len(r))
+            if not QTY_RE.search(r):
+                bad.append('result 无数量声明（形如「21 条」「92 单」）：对账时无从复算')
+            # 白名单：必须有真实存在的产物
+            tokens = PATH_RE.findall(r)
+            hit = [x for x in tokens if resolve_artifact(x)]
+            if not hit:
+                bad.append('result 里没有可核验产物：至少给一个真实存在的文件路径'
+                           '（reports/*.md、work/*/*.json、data/*.json），路径必须存在且非空')
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser(description='队员自助发布：写库 + 三连重建 + 验收')
     ap.add_argument('--role', required=True, help='00-06 或 all，也可写岗位名')
@@ -177,6 +233,16 @@ def main():
         print('错误: 无法识别岗位 %r，可用 00-06 / all' % args.role, file=sys.stderr)
         return 2
     codes = list(ROLES) if code == 'all' else [code]
+
+    # 深度作业标准闸门：不合格直接拒发（exit 2），不允许「发个巡检糊弄过去」
+    probs = check_quality(args.title, args.result, args.status)
+    if probs:
+        print('发布被拒（深度作业标准 v2.4.0）：', file=sys.stderr)
+        for i, p in enumerate(probs, 1):
+            print('  %d) %s' % (i, p), file=sys.stderr)
+        print('\n示例 · 不合格: --title "标讯巡检" --result "已完成"', file=sys.stderr)
+        print('示例 · 合格  : --title "核验21条公告并入库3条" --result "通过16/需更正1/无法核验4；库内741→755行"', file=sys.stderr)
+        return 2
 
     if not acquire_lock():
         print('已有发布任务正在进行（锁 %s），本次跳过' % LOCK, file=sys.stderr)

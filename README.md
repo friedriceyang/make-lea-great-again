@@ -43,8 +43,8 @@ https://github.com/user-attachments/assets/33f0700d-eeec-4f70-9f32-cc114e391095
 
 | 包 | 版本 | 内容 | 谁用 |
 |---|---|---|---|
-| [skills/炒炒军团岗位职责技能包_v2.4.0_20261214](skills/炒炒军团岗位职责技能包_v2.4.0_20261214) | **v2.4.0（七岗统一）** | 七岗 SKILL + references + agents；岗位口径、收工即上屏、版本评审门、**深度作业标准（盘点≠干活）** | 任何 Agent 平台接手炒炒军团 |
-| [skills/炒饭看板_v1.4.1_20261214](skills/炒饭看板_v1.4.1_20261214) | v1.4.1 | 中台运维 + 三道硬护栏 + 版本评审门：`doctor` 自检、`dashboard_refresh` 三连重建、`publish_role` 自助发布（失败回滚）、`auto_refresh` 兜底刷新、G1–G4 验收闸、`deploy`/`pack_kit`/`autostart` | 中台部署与看板运维 |
+| [skills/炒炒军团岗位职责技能包_v2.5.0_20261214](skills/炒炒军团岗位职责技能包_v2.5.0_20261214) | **v2.5.0（七岗统一）** | 七岗 SKILL + references + agents；岗位口径、收工即上屏、版本评审门、**深度作业标准（盘点≠干活）+ **产物白名单闸门**** | 任何 Agent 平台接手炒炒军团 |
+| [skills/炒饭看板_v1.5.0_20261214](skills/炒饭看板_v1.5.0_20261214) | v1.5.0 | 中台运维 + 三道硬护栏 + 版本评审门 + **数字对账**：`doctor` 自检、`dashboard_refresh` 三连重建、`publish_role` 自助发布（失败回滚）、`reconcile_tasks` 数字对账、`auto_refresh` 兜底刷新、G1–G6 验收闸、`deploy`/`pack_kit`/`autostart` | 中台部署与看板运维 |
 | [skills/炒炒军团技能包_v1.1.0_20261214](skills/炒炒军团技能包_v1.1.0_20261214) | v1.1.0 | 六个业务技能：1查商品、2查借用、3查纸品、4查BI、库存区域、军网京东订单（已改走 `11_资料库`） | 选品、报价、SKU 归属、BI 取数、订单导出 |
 
 **六个业务技能一句话**：`1查商品` 京东商品库选品与授权到期判断；`2查借用` SKU 归属与借用关系核查；`3查纸品` 天章纸品军网/标准库报价（军网价格体系为准）；`4查BI` 抓 SPL05 业务员看板与 SA00 事业部当月看板并黄框标注；`库存区域` 京麦店铺批量加库存与限售区域；`军网京东订单` G采通后台按业务员导出双源订单。
@@ -90,15 +90,15 @@ https://github.com/user-attachments/assets/33f0700d-eeec-4f70-9f32-cc114e391095
 - 只读快照：`中台/data/snapshot.json`
 - 数据源：`中台/data/ops.db`（SQLite，业务库不入 Git）
 
-**一键部署与运维**（详见 [skills/炒饭看板_v1.4.1_20261214](skills/炒饭看板_v1.4.1_20261214)）：
+**一键部署与运维**（详见 [skills/炒饭看板_v1.5.0_20261214](skills/炒饭看板_v1.5.0_20261214)）：
 
 ```powershell
 # 环境自检（这机器能不能跑）
-python skills\炒饭看板_v1.4.1_20261214\scripts\doctor.py
+python skills\炒饭看板_v1.5.0_20261214\scripts\doctor.py
 # 三连重建 + 四道闸验收
-python skills\炒饭看板_v1.4.1_20261214\scripts\dashboard_refresh.py --stage all
+python skills\炒饭看板_v1.5.0_20261214\scripts\dashboard_refresh.py --stage all
 # 换机器：代码走仓库、数据走私有包，一条命令装完
-powershell -ExecutionPolicy Bypass -File skills\炒饭看板_v1.4.1_20261214\scripts\deploy.ps1 -Source "<中台包.zip>" -Root "<新中台根>"
+powershell -ExecutionPolicy Bypass -File skills\炒饭看板_v1.5.0_20261214\scripts\deploy.ps1 -Source "<中台包.zip>" -Root "<新中台根>"
 ```
 
 当前快照口径（`V3.3-2026-12-14`，生成 2026-12-14 13:31:43）：

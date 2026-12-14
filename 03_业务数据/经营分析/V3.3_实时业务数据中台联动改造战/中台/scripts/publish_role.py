@@ -27,6 +27,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sqlite3
 import subprocess
 import sys
@@ -162,32 +163,58 @@ def http_ok(port=8899):
         return False
 
 
+PATH_RE = re.compile(r'(?:[A-Za-z]:[\\/][^\s，。；、）)\]"\']+|(?:[\w\u4e00-\u9fa5_.\-]+[\\/]){1,}[\w\u4e00-\u9fa5_.\-]+\.(?:md|json|csv|tsv|xlsx|docx|pptx|txt|html|png|jpg|py|sql))')
+QTY_RE = re.compile(r'(\d[\d,]*)\s*(条|单|户|张|行|项|份|个|批)')
+
+
+def resolve_artifact(token):
+    """把 result 里写的路径解析成真实文件。绝对路径、中台根相对、仓库根相对都试。"""
+    t = token.strip().strip('"').strip("'").replace('/', os.sep)
+    cands = [t]
+    if not os.path.isabs(t):
+        cands += [os.path.join(ROOT, t),
+                  os.path.join(os.path.dirname(ROOT), t),
+                  os.path.join(os.path.dirname(os.path.dirname(ROOT)), t)]
+    for c in cands:
+        try:
+            if os.path.isfile(c) and os.path.getsize(c) > 0:
+                return c
+        except OSError:
+            continue
+    return None
+
+
 def check_quality(title, result, status):
-    """深度作业标准 v2.4.0 的机制化：标题必须是动作、result 必须带数字与细节。
-    返回 [(问题描述)]，空列表表示通过。这不是建议，是闸门——过不了就拒发。
-    依据：2026-12-14 首轮六岗 17 条任务卡全写「盘点/巡检/复算/快照」，无一条带证据。"""
-    bad = []
+    """深度作业标准 v2.5.0：从「查有没有数字」升级为「查产物在不在、数字对不对得上」。
+
+    v2.4.0 是黑名单 + any(c.isdigit())：写「完成 999999 条」也能过，这是 lint 不是 test。
+    v2.5.0 换白名单 + 可核验产物：result 必须指向真实存在、非空的产物文件；
+    声明的数量由 reconcile_tasks.py 在 05 回填时与文件实数对账，对不上标 FAIL。
+    文件不会撒谎，词会。依据：土豆姐评审 2026-12-14（黑名单会被 gaming）。
+    """
+    bad, warn = [], []
     t = (title or '').strip()
     r = (result or '').strip()
 
-    # 1) 标题：不得以状态词结尾/独立成句（巡检、盘点、复算、快照、检查、完成、核对）
-    STATE_TAIL = ('巡检', '盘点', '复算', '快照', '检查', '核对', '完成', '梳理', '跟踪')
     if len(t) < 8:
         bad.append('标题过短（%d 字，至少 8 字）：写清对象+动作+数量' % len(t))
-    if t.endswith(STATE_TAIL) and not any(c.isdigit() for c in t):
-        bad.append('标题是状态词不是动作（「%s」）：改成「核验 21 条并入库 14 条」这种带对象和数量的写法' % t)
+    if not any(c.isdigit() for c in t):
+        bad.append('标题无数量：写成「核验 21 条并入 14 条」这种，别写「标讯巡检」')
 
-    # 2) result：必须含数字（数量/金额/行数/条数/时间之一）
     if status in ('已完成', '进行中'):
         if not r:
-            bad.append('result 为空：已完成的任务必须写关键数字与证据')
+            bad.append('result 为空：已完成的任务必须写数量 + 产物路径 + 证据')
         else:
-            if not any(c.isdigit() for c in r):
-                bad.append('result 无任何数字：至少写条数/金额/行数/耗时之一')
             if len(r) < 40:
-                bad.append('result 过短（%d 字，至少 40 字）：补证据（URL/路径/断言数/快照时间）' % len(r))
-            if not any(k in r for k in ('http', 'HTTP', '行', '条', '单', '元', 'PASS', '项', '%', '路径', '\\', '/')):
-                bad.append('result 无证据痕迹：补 URL / 文件路径 / 断言数 / 快照时间')
+                bad.append('result 过短（%d 字，至少 40 字）' % len(r))
+            if not QTY_RE.search(r):
+                bad.append('result 无数量声明（形如「21 条」「92 单」）：对账时无从复算')
+            # 白名单：必须有真实存在的产物
+            tokens = PATH_RE.findall(r)
+            hit = [x for x in tokens if resolve_artifact(x)]
+            if not hit:
+                bad.append('result 里没有可核验产物：至少给一个真实存在的文件路径'
+                           '（reports/*.md、work/*/*.json、data/*.json），路径必须存在且非空')
     return bad
 
 

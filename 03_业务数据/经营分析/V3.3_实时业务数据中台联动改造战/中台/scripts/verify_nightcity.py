@@ -142,6 +142,27 @@ try:
 except Exception as e:
     ok('G5 上屏完整性', False, '查询失败 %s' % e)
 
+# G6 数字对账：任务卡声明的数量必须与它指向的产物对得上（v2.5.0 加）
+# 为什么单列一组：G5 只能证明「卡上屏了」，证明不了「卡上写的是真的」。
+# 旧闸门查「有没有数字」，写「完成 999999 条」也过；G6 到产物里数一遍，对不上就红。
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import reconcile_tasks as RT  # noqa: E402
+    _items = RT.reconcile(_today.replace('-', ''))
+    _nf = [i for i in _items if i['verdict'] == 'FAIL']
+    _nm = [i for i in _items if i['verdict'] == 'MISMATCH']
+    _np = [i for i in _items if i['verdict'] == 'PASS']
+    ok('G6 每岗最新卡都有可核验产物', not _nf,
+       '；'.join('%s %s' % (i['role'], i['title'][:18]) for i in _nf) or '全部有产物')
+    ok('G6 声明数量与产物实测一致', not _nm,
+       '；'.join('%s %s' % (i['role'], i['detail']) for i in _nm) or '无不一致')
+    ok('G6 对账覆盖七岗', len(_items) >= 7,
+       '只对账到 %d 张（PASS %d）' % (len(_items), len(_np)))
+    ok('G6 至少一张做过精确对账', any('实测' in i['detail'] for i in _items),
+       '七张卡都只能验存在、没有一张能数出条目数')
+except Exception as e:
+    ok('G6 数字对账', False, '对账失败 %s' % e)
+
 # 汇总
 for name, st, detail in checks:
     print('%-5s %s %s' % (st, name, ('— ' + detail) if (st == 'FAIL' and detail) else ''))

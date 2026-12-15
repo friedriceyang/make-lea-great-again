@@ -27,7 +27,14 @@ UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) mlga-sales-grid',
       'Accept': 'text/html,application/json'}
 TOP_N = 20
 
-# 仓库名 -> 中文描述（人工译校；新增未命中条目 desc_zh 留空，前端回退英文原文）
+EN_OVERRIDE = {}
+EN_OVERRIDE.update({
+    "twobirdsfly/Hentai-Park": "Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+})
+EN_OVERRIDE.update({'ccch1mneyyy/dsh-Go': 'dsh-go — DeepSeek Harness in your pocket: runs natively on your phone, and can remote-control your PC.'})
+
+# INNOVBI-V1 中英对照硬规范：每条必须有 desc（英文原文）+ desc_zh（中文译校）。
+# 新条目未命中 ZH 时，采集脚本会打印『缺中文』告警并在 payload.missing_zh 留痕，须在下一轮补齐。
 ZH = {
     "elementalsouls/Claude-BugHunter": "面向漏洞挖掘与外部红队工作的 Claude Code 技能包：含 85 个技能、16 条斜杠命令，精选 24 类核心漏洞的 681 个已披露报告模式，并附带企业身份与基础设施攻击矩阵。",
     "obra/superpowers": "一套可落地的智能体技能框架与软件开发方法论。",
@@ -49,6 +56,22 @@ ZH = {
     "storytold/photocraft": "PhotoCraft：用纯 Rust 从零编写的开源图片编辑器。",
     "eternity4719/HowToLiveBetter": "高性价比人生指南：长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与平台合规、出国与技能；每条标注成本、收益、证据等级与原始出处，仅引用期刊论文与官方文件。",
     "Gathin23/cleanyourtv": "通过 Wi-Fi 为任意安卓/Google TV 精简预装应用，打造 Apple TV 风格桌面。",
+    "heygen-com/hyperframes": "开源 AI 视频编辑器：剪辑自有素材，或用 Claude Code、Codex 与免费 Studio 应用生成、重制任意视频。写 HTML、渲 MP4，出自 HeyGen。",
+    "mksglu/context-mode": "免费的本地插件：把工具输出挡在编码智能体的上下文窗口之外，内置沙箱与 SQLite FTS5 检索，上下文占用减少 99%。适配 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 等 11 种智能体，零遥测。",
+    "abhinavxd/libredesk": "开源、可自托管的客服工单台，单二进制部署；Intercom、Zendesk、Chatwoot 的轻量替代品。",
+    "horizon-rust/horizon": "用 Rust 重写的 Minecraft 26.3。",
+    "openai/skills": "Codex 官方技能目录（Skills Catalog）。",
+    "Alishahryar1/free-claude-code": "免费使用 Claude Code、Codex、Antigravity、VSCode、Pi、OpenCode 等 11 种 harness（13 亿+ 免费 token）：终端、应用、IDE、手机，并新增浏览器原生会话（多 harness × 多模型），支持语音且不违反服务条款。",
+    "AlexsJones/llmfit": "覆盖数百个模型与厂商，一条命令测出你的硬件能跑哪些。",
+    "KeygraphHQ/shannon": "面向 Web 应用与 API 的 AI 渗透测试工具：读源码、定位攻击面、执行真实利用，在上线前证明漏洞存在。",
+    "NousResearch/hermes-agent": "随你一起成长的智能体。",
+    "qbittorrent/qBittorrent": "qBittorrent 官方 BitTorrent 客户端。",
+    "openai/openai-cookbook": "OpenAI API 的示例与使用指南。",
+    "Genymobile/scrcpy": "投屏并控制你的安卓设备。",
+    "Niko1221/Strata": "在任意消费级硬件上跑大模型：Windows / Linux / macOS 一键安装；Strata 推理引擎覆盖 Intel、AMD、NVIDIA 与 Apple 全系硬件。",
+    "ccch1mneyyy/dsh-Go": "dsh-go —— DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
+    "storytold/craft-anything": "Craft Anything：看清任何软件怎么运作，再造一个属于你的。",
+    "twobirdsfly/Hentai-Park": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。",
 }
 
 
@@ -171,13 +194,21 @@ def main():
             print('Search API 兜底也失败：', repr(e))
 
     items = items[:TOP_N]
+    # 中文原文条目补英文译写，保证英文在上字段、中文进 desc_zh
     for it in items:
         it['desc_zh'] = ZH.get(it['repo'], '')
+        if it['repo'] in EN_OVERRIDE:
+            it['desc_original'] = it.get('desc', '')
+            it['desc'] = EN_OVERRIDE[it['repo']]
+    missing = [i['repo'] for i in items if not i.get('desc_zh')]
+    if missing:
+        print('!! 缺中文译校 %d 条（须补齐 ZH 后重跑）：%s' % (len(missing), ', '.join(missing)))
     payload = {
         'fetched_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         'source': source,
         'note': 'GitHub 公开仓库元数据；今日新增=Trending 当日榜新增 star；不代表采购推荐或我方立场。',
         'items': items,
+        'missing_zh': missing,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:

@@ -3,8 +3,7 @@ name: 炒饭看板
 description: 00杨炒饭·销售作战指挥官视角的中台看板重建与验收编排。当需要把 01-06 各岗已落库/已落台账的产出汇总刷新到经营数据中台（夜城看板）、导出快照、构建单文件看板、跑验收四道闸、浏览器实读核对、归档日报留痕并提交 Git 时使用；触发词：炒饭看板、重建看板、中台刷新、导出快照、构建夜城、验收看板、看板上屏、中台流水线、各岗数据汇总、换机部署、开机自启、环境自检。本 skill 只做归集→重建→验收→留痕，不做各岗自己的采集、报价、外联任务；标讯采集走 01 杨炒面 / bid-radar，客户研究走 02，策略走 03，订单交付走 04，数据统计走 05 杨炒锅，复盘走 06。
 ---
 
-> 版本 v1.5.0 ｜ 2026-12-14 ｜ 闸门从「查有没有数字」升级为「查产物在不在、数量对不对得上」：新增 scripts/reconcile_tasks.py，验收加 G6 数字对账（此前写「完成 999999 条」也能过）
-> 前版 v1.4.2 ｜ 修上屏链路：任务卡直读 agent_tasks + G5 断言（此前只读 audit_log，写了不显示）
+> 版本 v1.5.0 ｜ 2026-12-15 ｜ 新增 G5 中英对照闸（创新项目 `desc_zh` 全覆盖）；上屏链路仍为任务卡直读 agent_tasks
 > 前版 v1.4.1 ｜ 新增版本评审门（references/release-review.md + scripts/release_review.py），打回不得推送
 
 # 炒饭看板：中台看板重建与验收编排
@@ -147,7 +146,7 @@ powershell -ExecutionPolicy Bypass -File <skill>\scripts\autostart.ps1 -Action i
 4. **四道闸验收**：`verify_nightcity.py` 校验占位符清零、手机号/`contact`/`phone` 字段为零、七岗 role 键齐全、KPI/feed/FY 净额对平。任一闸不过，不得同步根首页、不得推 Git。
 5. **浏览器实读 + 归档**：起 `serve.py` 后用浏览器读页面真文本，把关键数字回台账逐项核对；归档 `reports\晨间扫描_YYYYMMDD.md`、`reports\商机更新_YYYYMMDD.md`，再跑 `render_report_html.py --date YYYYMMDD` 出配套 html；验收通过才按 redlines.md 的纪律提交。
 
-## 四道闸（验收红线）
+## 四道闸 + G5 附加闸（验收红线）
 
 | 闸 | 标准 | 不通过处置 |
 |---|---|---|
@@ -155,6 +154,7 @@ powershell -ExecutionPolicy Bypass -File <skill>\scripts\autostart.ps1 -Action i
 | 隐私 | `feed` 内无 contact/phone 键；真实联系人姓名/电话字段零出现。宽手机号正则命中须人工甄别（公告编号、URL 路径数字常见误报）；脚注与说明文案中的“联系人”不是字段 | 确认真实隐私后剥离重建，禁止带联系人上屏 |
 | 岗位齐全 | 七岗 role 键齐全；联岗按主责归并；状态归一一致 | 回查 `agent_tasks` 写入 |
 | 口径对平 | KPI 商机数、feed 条数、FY 正负净额与台账一致；三套业绩口径并列不相加 | 定位口径差异，不接受构建日志自证 |
+| **G5 中英对照** | 「创新项目」20 条卡片必须 `desc`(英文) + `desc_zh`(中文) 双行齐备；`innov.json` 的 `missing_zh` 为空数组 | 缺中文视为数据缺陷，退回 01 杨炒面补 `fetch_innov.py` 的 ZH 字典后重跑，不许前端回退英文当交付 |
 
 ## 红线与入库纪律（详见 references/redlines.md）
 

@@ -18,6 +18,13 @@ NC = ROOT + r'\nightcity_edit'
 DATA = NC + r'\data'
 os.makedirs(DATA, exist_ok=True)
 
+# INNOVBI-V1 分支数据回退：先读本分支 data，缺文件回读原版 nightcity\data
+def _data_json(name, default):
+    for _p in (os.path.join(DATA, name), os.path.join(ROOT, 'nightcity', 'data', name)):
+        if os.path.exists(_p):
+            return json.load(open(_p, encoding='utf-8'))
+    return default
+
 snap = json.load(open(SNAP, encoding='utf-8'))
 
 
@@ -550,8 +557,8 @@ D = {
     "jd": snap["v37_summary"]["jd"],
     "jw": snap["v37_summary"]["jw"],
     "feed": feed,
-    "frontier": (lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else [])(DATA + r'\frontier.json'),
-    "innov": (lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {"fetched_at": "", "source": "", "items": []})(DATA + r'\innov.json'),
+    "frontier": _data_json('frontier.json', []),
+    "innov": _data_json('innov.json', {"fetched_at": "", "source": "", "items": []}),
     "inq_n": len(feed),
     "inq_prov": inq_prov,
     "inq_cat": inq_cat_list,

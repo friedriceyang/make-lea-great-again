@@ -1,0 +1,8 @@
+---
+interface:
+  display_name: "02_客户研究队员"
+  short_description: "军政企客户背景、采购历史与价值判断"
+  default_prompt: "使用 $02_客户研究队员 帮我研究这个客户"
+
+policy:
+  allow_implicit_invocation: true

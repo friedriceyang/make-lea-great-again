@@ -1,0 +1,128 @@
+{
+  "ledger": "public_bid_scan",
+  "date": "2026-12-15",
+  "weekday": "周二",
+  "generated_at": "2026-12-15 08:40 (Asia/Shanghai)",
+  "owner_role": "01杨炒面（本轮由定时单执行器实跑，未拉起独立子Agent，见晨间报告执行说明）",
+  "scope": "全国盘，不限省/东北；军政企、电商/电子卖场、物资、框架协议/集采全覆盖",
+  "authorization": "仅公开公告与内部只读台账；未外联客户/代理，未报价，未投标，未承诺供货/价格/交期；公告未列资质一律记待核，不记符合",
+  "dedup_keys": ["url", "buyer", "project_name"],
+  "data_cutoff": {
+    "ops_db_last_write": "2026-12-14 21:40:32",
+    "v37_inquiry_max_pub": "2026-12-11",
+    "v37_orders_max_order_date": "2026-12-11",
+    "note": "12-12 至 12-15 订单未取数；公开标讯为本次实时联网检索结果，不依赖库内 pub"
+  },
+  "search_rounds": [
+    "复印纸/办公耗材采购公告+报名截止（近7日）",
+    "办公用品框架协议/征集/入围（近7日）",
+    "劳保用品/办公物资集中采购框架（近7日）",
+    "军队/党政机关复印纸打印纸（近7日）",
+    "军队采购网/军队自采平台电子卖场竞价（近7日）"
+  ],
+  "new_verified": [
+    {
+      "key": "ZYCG-FP26121110126820",
+      "project_name": "中国民用航空局机关服务中心复印纸（框采）反拍采购",
+      "buyer": "中国民用航空局机关服务中心（机关服务局）",
+      "platform": "中央国家机关政府采购中心·电子卖场反拍",
+      "notice_id": "835944",
+      "reverse_auction_no": "FP26121110126820",
+      "published_at": "2026-12-11 14:57:17",
+      "quote_deadline": "2026-12-16 14:58:00",
+      "qty": 86,
+      "budget_cny": 9632,
+      "item": "高品乐(GOLDEN COLOR) A4 80g 5包/箱（SKU 2589526）",
+      "delivery": "合同签订后3个日历日到货；收货地北京东城区东四西大街155号",
+      "rules": "反拍单商品在售供应商可报价；有效报价不足3家自动废标；满3家最低价成交；成交后72小时未确认视为放弃顺延",
+      "access_gates_unverified": [
+        "是否为央采复印纸框架协议在册/可反拍供应商",
+        "高品乐该SKU是否在我方卖场在售目录",
+        "供应商CA数字证书是否在有效期"
+      ],
+      "classification": "有效公告·准入待核（非可投，不记资质符合）；金额不足1万元，仅在已入围且有现货时由杨帆另行授权报价",
+      "url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=835944",
+      "source_level": "L1官方平台原文（已web_fetch核验）"
+    },
+    {
+      "key": "ZYCG-FP26121410025620",
+      "project_name": "中华人民共和国商务部复印纸（框采）反拍采购",
+      "buyer": "中华人民共和国商务部",
+      "platform": "中央国家机关政府采购中心·电子卖场反拍",
+      "notice_id": "836790",
+      "reverse_auction_no": "FP26121410025620",
+      "published_at": "2026-12-14 09:02:27",
+      "quote_deadline": "2026-12-18 00:00:00",
+      "qty": 60,
+      "budget_cny": 6300,
+      "item": "高品乐(GOLDEN COLOR) A4 80g 5包/箱（SKU 2589526）",
+      "delivery": "合同签订后7个日历日到货；收货地北京东城区东长安街2号商务部",
+      "rules": "同央采反拍统一规则（在售+CA；不足3家废标；最低价成交）",
+      "access_gates_unverified": [
+        "是否为央采复印纸框架协议在册/可反拍供应商",
+        "高品乐该SKU是否在我方卖场在售目录",
+        "供应商CA数字证书是否在有效期"
+      ],
+      "classification": "有效公告·准入待核（非可投，不记资质符合）；金额不足1万元，报价须另走P-05授权，Agent不自主报价",
+      "url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=836790",
+      "source_level": "L1官方平台原文（已web_fetch核验）"
+    }
+  ],
+  "window_closed_or_expired": [
+    {
+      "project_name": "2026年荆州市直预算单位复印纸封闭式框架协议采购项目",
+      "project_no": "JZSJ-202611-JZ007",
+      "buyer": "荆州市公共资源交易中心（政府采购中心）",
+      "bid_deadline": "2026-12-22 09:00",
+      "file_acquisition_window": "2026-11-20 至 2026-12-09（已截止）",
+      "specific_qualification": "响应供应商为生产厂家须提供厂家承诺函；非生产厂家须提供厂家针对本项目的唯一授权",
+      "verdict": "购标/获取文件窗口已关闭且需厂家唯一授权；无已购标与授权证据，本轮不计有效可投，仅作框架情报与授权门槛留证",
+      "url": "https://www.ccgp-hubei.gov.cn/notice/202611/notice_1283282937919086592.html",
+      "source_level": "L1官方原文（已web_fetch核验）"
+    },
+    {
+      "project_name": "重庆市涪陵城区第六小学校复印纸框架协议二次竞价",
+      "project_no": "FLQ26A00773",
+      "quote_window": "2026-12-04 09:00-11:00（已截止）",
+      "verdict": "过期，仅留证",
+      "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202611/t20261130_27785133.htm"
+    },
+    {
+      "project_name": "办公复印纸配送服务采购项目（机电设备采购平台转载）",
+      "signup_window": "2026-12-09 至 2026-12-11 17:00（已截止）",
+      "verdict": "过期；转载源关键字段打码，非核验源，标转载待复核",
+      "url": "https://www.chinamae.com/purchases/8df8034f50f3edd7ba497089c36bac49.html"
+    }
+  ],
+  "carried_open_from_db_not_reverified_this_run": [
+    {"inq_id": "WEB-20261211-001", "buyer": "重庆工商大学", "summary": "复印纸框架二次竞价 A4/B4/A…，约48.00万元，截止2026-12-16 11:00（库内台账，本轮未回原文）"},
+    {"inq_id": "WEB-20261210-002 / WEB-20261214-002", "buyer": "重庆理工大学", "summary": "复印纸框架二次竞价约22.00万元，获取采购文件节点2026-12-15；两条同pub=2026-12-09疑似重复，待05按URL+单位+项目名合并"},
+    {"inq_id": "WEB-20261212-002", "buyer": "江门市机关事务管理局", "summary": "市直办公用品带量集中采购3包（卫生用纸/饮品等）约289.70万元，2026-12-18 09:00；品类需与产品目录对碰"},
+    {"inq_id": "WEB-20261213-005", "buyer": "青海大学附属医院", "summary": "后勤办公耗材供应商遴选（第二次）约40.00万元，2026-12-22 09:00"},
+    {"inq_id": "WEB-20261203-001", "buyer": "国家税务总局", "summary": "税务系统2026复印纸批量集采入围 ZB2026-ZXKJ-A0062-B00，2026-12-23 09:00；仅生产厂家，经销主体须唯一授权，授权未取得"},
+    {"inq_id": "WEB-20261203-008/009", "buyer": "河北应急管理厅/国家消防救援局", "summary": "个人防护装备类 2026-12-17，金额大但属专业装备，品类与资质待核，大概率目录外，不抬档"},
+    {"inq_id": "WEB-20261203-010", "buyer": "国家邮政局发展研究中心", "summary": "视频会议设备约2289.97万元，2026-12-15 09:00；品类不符，不建议投入"}
+  ],
+  "leads_not_counted": [
+    {"id": "LEAD-20261215-001", "layer": "L3框架/政策", "text": "国机采〔2026〕27号：中央国家机关打印机/复印机/多功能一体机框架入围执行通知，入围有效期至2027-11-23；未入围则无新成交入口。", "url": "https://www.zycg.gov.cn/freecms/site/zygjjgzfcgzx/tzgg/info/2026/8698433.html"},
+    {"id": "LEAD-20261215-002", "layer": "L4成交价格情报", "text": "上海徐汇区军休中心框架合同：印爽A4 80g 100包单价27元/包（2026-11-20至12-15履约）；新余国动办电子卖场合同复印纸37.5元/包。仅作价格参照，非可投商机。", "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1035IC/21d67568-3046-4116-952e-0f7c8ffd409f.pdf"},
+    {"id": "LEAD-20261212-001", "layer": "L3框架征集", "text": "广西2027年度复印纸框架协议联合征集（33包）征求意见期截至2026-12-15 18:00；正式征集公告未发，今日盯正式公告与包组。"},
+    {"id": "LEAD-ARMY-LOGIN", "layer": "L1待登录", "text": "军队采购网/军队自采平台公开列表可访问，反拍与明细需供应商登录；延续登录态阻断，未取得明细前不升级为商机。"}
+  ],
+  "dedup_issues": [
+    "重庆理工大学同一项目在库内存在 WEB-20261210-002 与 WEB-20261214-002 两条（pub、截止备注相同），需05按URL+采购单位+项目名合并并保留最早编号。"
+  ],
+  "counts": {
+    "new_verified_open": 2,
+    "new_verified_investable": 0,
+    "note": "2条均为准入/CA待核的小额电子卖场反拍，不记可投；线索层不计商机数；过期与购标窗口关闭单列。",
+    "db_v37_inquiry_total": 762,
+    "db_expired_still_in_progress_as_of_20261215": 733,
+    "db_web_rows": 21
+  },
+  "blocked": [
+    "军队自采平台/电子卖场登录态与CA：无法核我方可售SKU与报价资格。",
+    "05未执行 inquiry_collect 当日滚动与回填：本文件为独立公开标讯台账（public_bid_ledger前缀），不会被 build_nightcity 的 inquiry_collect_* 自动拾取；合并入 inquiry_collect_20261215.json、重算 days_left、修重庆理工重复需05在具备采集脚本运行条件时完成。",
+    "订单12-12至12-15未取数（v37_orders max order_date=2026-12-11），04后台取数需登录/授权。"
+  ]
+}

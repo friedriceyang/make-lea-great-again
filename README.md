@@ -1,18 +1,29 @@
-<div align="center">
+<p align="center"><img src="docs/readme/banner.png" alt="炒炒军团 · 军政企电商采购的 AI 作战团队" /></p>
 
-# Make Lea Great Again
+<p align="center">
+ <a href="#sec4"><img src="https://img.shields.io/badge/%E4%B8%AD%E5%8F%B0-V3.4-00E5FF" alt="中台 V3.4" /></a>
+ <a href="#sec1"><img src="https://img.shields.io/badge/%E7%BC%96%E5%88%B6-%E4%B8%83%E5%B2%97-FF2D95" alt="七岗编制" /></a>
+ <a href="#sec4"><img src="https://img.shields.io/badge/%E5%BF%AB%E7%85%A7-2026.12.15-3DDC97" alt="快照 2026.12.15" /></a>
+ <a href="#sec5"><img src="https://img.shields.io/badge/%E6%95%B0%E6%8D%AE%E6%BA%90-%E5%86%9B%E7%BD%91%20JW%20%EF%BD%9C%20%E4%BA%AC%E4%B8%9C%20JD-7B5CFF" alt="数据源 JW 京东" /></a>
+ <a href="#sec4"><img src="https://img.shields.io/badge/FY26%20%E7%B4%AF%E8%AE%A1-1345%20%E4%B8%87-2EA44F" alt="FY26 累计 1345 万" /></a>
+ <a href="#sec2"><img src="https://img.shields.io/badge/%E7%8A%B6%E6%80%81-%E5%AE%9E%E6%88%98%E8%BF%90%E8%A1%8C%E4%B8%AD-1F6FEB" alt="实战运行中" /></a>
+</p>
+
+<p align="center">
+ <a href="#sec1">编制</a> · <a href="#sec2">职责与技能</a> · <a href="#sec3">协作流程</a> · <a href="#sec4">中控看板</a> · <a href="#sec5">晨报与晚报</a> · <a href="#sec6">目录结构</a> · <a href="#sec7">使用边界</a> · <a href="#chg">更新日志</a>
+</p>
+
+<div align="center">
 
 **炒炒军团 · 七岗经营数据中台**
 
-七个岗位 · 一个实时看板 · 每天一份晨报与晚报
+七个岗位 · 一个实时看板 · 每天一份晨报与晚报 · 全国盘军政企电商采购
 
-<sub>快照 `V3.3-2026-12-15` · 重建于 2026-12-15 11:38:47 · 订单截至 2026-12-14 · 标讯截至 2026-12-14</sub>
+<sub>快照 `V3.4-2026-12-15` · 重建于 2026-12-15 17:14 · 订单截至 2026-12-15 · 标讯截至 2026-12-14</sub>
 
 </div>
 
 ---
-
-**导读**　[1 编制](#sec1) ｜ [2 职责与技能](#sec2) ｜ [3 协作流程](#sec3) ｜ [4 中控看板](#sec4) ｜ [5 晨报与晚报](#sec5) ｜ [6 目录结构](#sec6) ｜ [7 使用边界](#sec7) ｜ [更新日志](#chg)
 
 > 本仓库放编制、职责档案、共享知识库与中台看板工程。**数字以中台快照为准**，这里只做入口索引，不复述会过期的金额。
 

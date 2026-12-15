@@ -177,6 +177,9 @@ const n0=v=>Number(v).toLocaleString('zh-CN');
 const TC={A:'#fcee0a',B:'#00f0ff',C:'#8a5cff',D:'#6b7280',待评定:'#39ff88'},PAL=['#00f0ff','#fcee0a','#ff2a6d','#8a5cff','#39ff88','#ff7a2f'];
 const TC_COLOR=t=>TC[t]||'#6b7280';
 const tierLabel=t=>t==='待评定'?'待评定':(t?t+' 类':'—');
+/* CUSTVOL-V1 客户体量档：只看台账累计金额，风险标记不参与评估 */
+const volLabel=a=>a>=100?'大体量':a>=50?'中大':a>=10?'中量':a>0?'小量':'未成交';
+const volCls=a=>a>=100?'tg-a':a>=50?'tg-b':a>=10?'tg-c':'tg-d';
 const SB={};D.cust.forEach(c=>SB[c.n]=c);
 const GEO=D.fy_geo||{};
 const MON=D.monthly,K=D.kpi,B=D.backend,fyData=FY.months.filter(m=>m.status==='data');
@@ -286,8 +289,8 @@ P.perf=()=>{const v=B.monthly,mom=v.map((m,k)=>k?(m.amt/v[k-1].amt-1)*100:null);
  <div class="note"><b>口径提示：</b>本页总额、月度趋势、渠道占比为 G采通后台实取订单级口径（历史月 2026-04-01 至 2026-11 为 2026-12-02 重算批次；当月一行按 V3.7 台账 order_code 去重日更，绿色柱标识，非月末值）。客户清单与主营品类拆分使用本地交易明细口径，来源不同，金额不相加、不相减。</div>`}};
 P.cust=()=>({h:`<div class="grid g12">${panel('分层分布','A/B/C/D/待评定',donut(D.tier.map(t=>({l:tierLabel(t.name),v:t.value,c:TC_COLOR(t.name)})),{u:'CUSTOMERS'}),'pp')}
 ${panel('客户清单','本地台账明细 · 按金额排序 · 万元',`<div class="ctl"><input id="cq" placeholder="搜索客户 / 省份…"><select id="ct"><option value="">全部分层</option><option>A</option><option>B</option><option>C</option><option>D</option><option>待评定</option></select></div><div id="ctab"></div>`)}</div>
- <div class="note"><b>口径提示：</b>本页每户金额、订单数为本地台账与交易明细口径，非后台实取总额口径，不与首页成交总额相加；分层、主体类型待 P-02 核验，历史购买不等于当前需求。</div>`,i:()=>{const f=()=>{const q=$('#cq').value.trim(),t=$('#ct').value;const r=D.cust.filter(c=>(!t||c.t===t)&&(!q||(c.n+(c.p||'')).includes(q))).sort((a,b)=>b.a-a.a);
- $('#ctab').innerHTML=table([['客户'],['分层'],['省份'],['金额（万）','r'],['订单','r'],['风险']],r.map(c=>`<tr class="cust-row" data-n="${esc(c.n)}"><td title="${esc(c.n)}">${esc(c.n)}</td><td><span class="tag" style="color:${TC_COLOR(c.t)}">${esc(c.t)}</span></td><td>${esc(c.p||'—')}</td><td class="r">${c.a.toFixed(2)}</td><td class="r">${c.o}</td><td><span class="tag ${riskTag(c.r||'')}">${esc(c.r||'—')}</span></td></tr>`));
+ <div class="note"><b>口径提示：</b>本页每户金额、订单数为本地台账与交易明细口径，非后台实取总额口径，不与首页成交总额相加；分层、主体类型待 P-02 核验，历史购买不等于当前需求；风险标记已不纳入客户评估，客户价值改按体量（累计金额 / 订单数）+ 分层判断。</div>`,i:()=>{const f=()=>{const q=$('#cq').value.trim(),t=$('#ct').value;const r=D.cust.filter(c=>(!t||c.t===t)&&(!q||(c.n+(c.p||'')).includes(q))).sort((a,b)=>b.a-a.a);
+ $('#ctab').innerHTML=table([['客户'],['分层'],['省份'],['金额（万）','r'],['订单','r'],['体量']],r.map(c=>`<tr class="cust-row" data-n="${esc(c.n)}"><td title="${esc(c.n)}">${esc(c.n)}</td><td><span class="tag" style="color:${TC_COLOR(c.t)}">${esc(c.t)}</span></td><td>${esc(c.p||'—')}</td><td class="r">${c.a.toFixed(2)}</td><td class="r">${c.o}</td><td><span class="tag ${volCls(c.a)}">${volLabel(c.a)}</span></td></tr>`));
  $('#ctab').querySelectorAll('.cust-row').forEach(tr=>tr.onclick=()=>openCust(tr.dataset.n))};
  $('#cq').oninput=f;$('#ct').onchange=f;f()}});
 const MC=['#22657a','#2d9aa0','#2dc1b8','#b1de6a','#f4c049'],MN='#141c28';let mapScope='FY',mapSel=null;
@@ -378,10 +381,10 @@ P.risk=()=>{const rc={};D.cust.forEach(c=>{const k=/高/.test(c.r)?'高':/中/.t
  const stCl=s=>/完成|通过|闭环/.test(s)?'tg-g':/已提交|待权限|待开通|待申请/.test(s)?'tg-o':'tg-r';
  const apr=D.approvals.map(p=>`<div class="rk appr"><div class="rk-head"><span class="id">${esc(p.id)}</span><span class="tag ${stCl(p.s)}">${esc(p.s)}</span></div><div class="tt">${esc(p.obj)}</div><div class="dd">${esc(p.act)}</div><div class="rk-grid"><div class="f"><b>审批人</b><span>${esc(p.apr)||'—'}</span></div><div class="f"><b>来源</b><span>${esc(p.src)||'—'}</span></div><div class="f"><b>前置条件</b><span>${esc(p.period)||'—'}</span></div><div class="f"><b>回执</b><span>${esc(p.receipt)||'—'}</span></div></div></div>`).join('');
  const al=D.alerts.map(a=>`<div class="rk"><div class="rk-head"><span class="id">${esc(a.id)}</span><span class="tag ${stCl(a.s)}">${esc(a.s)}</span><span class="at">${esc(a.at)||''}</span></div><div class="tt">${esc(a.t)}</div><div class="dd">${esc(a.d)||''}</div><div class="rk-grid"><div class="f"><b>来源</b><span>${esc(a.src)||'—'}</span></div><div class="f"><b>影响范围</b><span>${esc(a.scope)||'—'}</span></div><div class="f"><b>负责人</b><span>${esc(a.o)||'—'}</span></div><div class="f"><b>处置方法</b><span>${esc(a.method)||'—'}</span></div></div><div class="rul">处置口径：${esc(a.rul)||'—'}</div></div>`).join('');
- return {h:`<div class="grid g12">${panel('客户风险分布','基于台账风险标记',donut([{l:'高',v:rc['高']||0,c:'#ff2a6d'},{l:'中',v:rc['中']||0,c:'#ff7a2f'},{l:'低',v:rc['低']||0,c:'#39ff88'}],{u:'CUSTOMERS'}),'m')}
+ return {h:`<div class="grid g12">${panel('客户风险分布','台账风险标记 · 仅风控视图，不参与客户分层与评级',donut([{l:'高',v:rc['高']||0,c:'#ff2a6d'},{l:'中',v:rc['中']||0,c:'#ff7a2f'},{l:'低',v:rc['低']||0,c:'#39ff88'}],{u:'CUSTOMERS'}),'m')}
  ${panel('审批中心 · 待决策','共 '+D.approvals.length+' 项 · 外部动作均须人工授权',apr,'c')}</div>
  <div class="grid g12">${panel('待核告警','共 '+D.alerts.length+' 项 · 无显式等级与影响金额字段，未补造',al,'m')}
- ${panel('高风险客户 TOP12','台账风险标记 · 按金额',table([['客户'],['分层'],['金额（万）','r'],['订单','r'],['风险']],hi.map(c=>`<tr><td>${esc(c.n)}</td><td><span class="tag" style="color:${TC_COLOR(c.t)}">${esc(c.t)}</span></td><td class="r">${c.a.toFixed(2)}</td><td class="r">${c.o}</td><td><span class="tag tg-r">${esc(c.r)}</span></td></tr>`)))}`}};
+ ${panel('高风险客户 TOP12','台账风险标记 · 仅风控视图 · 不参与客户评级',table([['客户'],['分层'],['金额（万）','r'],['订单','r'],['风险']],hi.map(c=>`<tr><td>${esc(c.n)}</td><td><span class="tag" style="color:${TC_COLOR(c.t)}">${esc(c.t)}</span></td><td class="r">${c.a.toFixed(2)}</td><td class="r">${c.o}</td><td><span class="tag tg-r">${esc(c.r)}</span></td></tr>`)))}`}};
 P.innov=()=>{
  const IN=(D.innov&&D.innov.items)||[];
  const langs=new Set(IN.map(x=>x.lang).filter(Boolean));
@@ -467,7 +470,7 @@ function renderCust(c){
   ${blk('② 历史业绩（台账口径）',[['累计金额',c.a.toFixed(2)+' 万'],['订单数',n0(c.o)+' 笔'],['活跃月数',c.m+' 个月'],['最近成交',cv(c.ld)],['品类数',c.ctg+' 类']],histNote)}
   ${blk('③ 采购偏好',[['主营品类',cv(c.mp)],['Top 一级',cv(c.t1)],['Top 二级',cv(c.t2)]])}
   ${blk('④ 复购分析',[['复购笔数',n0(c.rp)+' 笔'],['复购品类',cv(c.rl2)],['交叉品类',cv(c.cb)],['结构类型',cv(c.st)]],'复购率待同源订单重算后确认。')}
-  ${blk('⑤ 风险记录',[['风险标记',cv(c.r)],['风险标签',cv(c.rt)]],'风险标签来自台账待核标记，不表述为已认定事实风险。')}
+  ${blk('⑤ 交易体量',[['体量档',volLabel(c.a)],['累计金额',c.a.toFixed(2)+' 万'],['订单数',n0(c.o)+' 笔'],['户均单值',c.o>0?n0(Math.round(c.a*10000/c.o))+' 元':'—']],'体量档按台账累计金额分档：≥100 万 大体量 / 50–100 万 中大 / 10–50 万 中量 / <10 万 小量；风险标记不再纳入客户评估。')}
   ${blk('⑥ 合作策略',[['策略轨道',dv(strat.track)],['切入点',dv(strat.entry)],['下一步',dv(strat.next)],['策略依据',dv(strat.basis)],['证据态',dv(strat.evidence)],['拓展候选',cv(c.ec)]],'拓展候选为内部假设，未经客户确认；无授权不外联、不报价、不承诺供货。')}
   ${blk('⑦ 复盘结论',[['成交稳定性',dv(rev.stability)],['复购质量',dv(rev.repurchase)],['风险提示',dv(rev.risk)],['复盘建议',dv(rev.advice)],['复盘依据',dv(rev.basis)],['证据态',dv(rev.evidence)]],'复盘基于台账与 v37 去重整单两套口径，分别列示、不相加；研究/准备阶段记录不计为成交。')}
  </div>`;

@@ -814,7 +814,7 @@ open(NC + r"\dist\index.html", "w", encoding="utf-8").write(tpl)
 
 # ---------- 仅加“可拖拽编辑布局”的版本 ----------
 import shutil
-out = ROOT + r'\reports\中台_原版加编辑_20261215.html'
+out = ROOT + r'\reports\中台V3.4_20261215.html'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w", encoding="utf-8").write(tpl)
 idx = ROOT + r'\index.html'

@@ -2,6 +2,7 @@
 """V3.3 真实测试 A-E。测试记录隔离标注；业务测试数据验证后清理，变更日志保留；原始订单全程不修改。"""
 import os, sys, json, sqlite3, hashlib, datetime
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,"..","lib"))
+os.environ.setdefault("MLGA_RISK_COLLECT", "1")  # V34R 隔离测试放行告警/审批写入
 from store import Store, DB_PATH, now
 
 results=[]

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-炒炒军团经营中台 · 统一数据层（V3.3）
+炒炒军团经营中台 · 统一数据层（V3.4）
 单一可信数据源：SQLite（本地持久化，Python 标准库，无额外依赖）。
 职责：建表、校验、增量写入/更新、关联校验、变更日志、备份、快照导出。
 纪律：原始订单只读；无证据字段留空/标待核验；不虚构成交、反馈、审批与供货。
@@ -13,6 +13,11 @@ SNAPSHOT_PATH = os.path.join(BASE, "data", "snapshot.json")
 BACKUP_DIR = os.path.join(BASE, "backup")
 
 ROLES = ["00杨炒饭", "01杨炒面", "02杨炒粉", "03杨炒饼", "04杨炒蛋", "05杨炒锅", "06杨炒勺"]
+
+# V34R 采集开关：V3.4 起风险告警 / 审批数据停采（默认不写）
+# 只有显式设 MLGA_RISK_COLLECT=1 才写（隔离测试、历史回溯导入用）
+RISK_COLLECT = os.environ.get("MLGA_RISK_COLLECT", "0") == "1"
+DATA_VERSION_PREFIX = "V3.4"
 
 DDL = """
 CREATE TABLE IF NOT EXISTS customers(
@@ -264,6 +269,11 @@ class Store:
 
     # ---------- 异常 / 审批 ----------
     def upsert_alert(self, d, role, task, basis):
+        # V34R 停采：默认不落库，仅留一条跳过审计，便于追溯
+        if not RISK_COLLECT:
+            self._log(d.get("alert_id"), "alerts", "SKIP(risk_collect=off)", None, d, role, task, basis)
+            self.conn.commit()
+            return {"skipped": True, "alert_id": d.get("alert_id"), "reason": "V3.4 起风险告警停采"}
         old = self._get("alerts", d["alert_id"], "alert_id")
         cols = ["alert_id","type","description","source","scope","method","owner","status","ruling"]
         vals = [d.get(c) for c in cols]
@@ -275,6 +285,11 @@ class Store:
         self.conn.commit()
 
     def upsert_approval(self, d, role, task, basis):
+        # V34R 停采：默认不落库
+        if not RISK_COLLECT:
+            self._log(d.get("apr_id"), "approvals", "SKIP(risk_collect=off)", None, d, role, task, basis)
+            self.conn.commit()
+            return {"skipped": True, "apr_id": d.get("apr_id"), "reason": "V3.4 起审批队列停采"}
         cols = ["apr_id","obj","action","status","approver","period","receipt","source"]
         vals = [d.get(c) for c in cols]
         self.conn.execute(f"INSERT OR REPLACE INTO approvals({','.join(cols)}) VALUES({','.join('?'*len(cols))})", vals)
@@ -368,8 +383,8 @@ class Store:
         cards = rows("action_cards")
         skus = rows("sku_checks")
         tasks = rows("agent_tasks")
-        alerts = rows("alerts")
-        approvals = rows("approvals")
+        alerts = rows("alerts") if RISK_COLLECT else []
+        approvals = rows("approvals") if RISK_COLLECT else []
         log = rows("audit_log ORDER BY log_id DESC LIMIT 200")
         category_dict = rows("category_dict ORDER BY l1,l2")
         product_stats = rows("product_stats ORDER BY amt DESC")
@@ -576,7 +591,8 @@ class Store:
                 "category": categories, "top_customers": dash_top}
 
         snapshot = {
-            "meta": {"generated_at": now(), "data_version": "V3.3-" + now()[:10],
+            "meta": {"generated_at": now(), "data_version": DATA_VERSION_PREFIX + "-" + now()[:10],
+                     "risk_collect": RISK_COLLECT,
                      "source": "V3.1/V3.2 真实明细迁入 SQLite；原始订单只读；成本/毛利/库存未授权接入保持空态",
                      "deploy": "本地单用户中台；SQLite 为唯一可信数据源，snapshot.json 为只读展示导出"},
             "kpi": kpi, "series": series, "channels": channels, "categories": categories,

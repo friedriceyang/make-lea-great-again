@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜之城数据中台</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06060b;--bg2:#0d0d16;--pan:rgba(15,15,25,.88);--y:#fcee0a;--c:#00f0ff;--m:#ff2a6d;--p:#8a5cff;--g:#39ff88;--o:#ff7a2f;--tx:#e9e9f2;--dim:#7d7d95;--line:#262638;
+--hd:'Rajdhani','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;--mono:'Share Tech Mono','JetBrains Mono',ui-monospace,Menlo,Consolas,'Noto Sans Mono CJK SC',monospace}
+*{box-sizing:border-box;margin:0;scrollbar-width:none;scrollbar-color:transparent transparent}html{background:var(--bg)}::-webkit-scrollbar{width:0;height:0;background:transparent}
+body{background:linear-gradient(rgba(5,5,12,.74),rgba(5,5,12,.74)),radial-gradient(1200px 600px at 85% -10%,rgba(255,42,109,.12),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(0,240,255,.09),transparent 60%),url('/nightcity/data/bg-cyber.jpg') center/cover fixed no-repeat,var(--bg);color:var(--tx);font:500 14px/1.45 var(--hd);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(138,92,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(138,92,255,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{position:relative;z-index:1;zoom:1.07;max-width:1450px;margin:0 auto;padding:14px 18px 40px}
+/* header */
+.site-head{position:sticky;top:0;z-index:30;padding:12px 0 2px;margin-bottom:12px;background:linear-gradient(rgba(5,5,12,.94),rgba(5,5,12,.88));border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.logo{width:46px;height:46px;background:var(--y);color:#000;font:700 20px/46px var(--hd);text-align:center;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));letter-spacing:-1px}
+.ttl{position:relative;font:700 30px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase}
+.ttl b{color:var(--y)}
+.ttl:before,.ttl:after{content:attr(data-t);position:absolute;left:0;top:0;opacity:.0}
+.ttl:before{color:var(--c);animation:gl1 6s infinite steps(1)}.ttl:after{color:var(--m);animation:gl2 6s infinite steps(1)}
+@keyframes gl1{0%,92%,100%{opacity:0}93%{opacity:.9;transform:translate(-3px,0);clip-path:inset(10% 0 55% 0)}95%{opacity:.9;transform:translate(3px,0);clip-path:inset(60% 0 8% 0)}97%{opacity:0}}
+@keyframes gl2{0%,93%,100%{opacity:0}94%{opacity:.9;transform:translate(3px,0);clip-path:inset(50% 0 20% 0)}96%{opacity:.9;transform:translate(-3px,0);clip-path:inset(5% 0 70% 0)}98%{opacity:0}}
+.sub{font:12px var(--mono);color:var(--dim);letter-spacing:.14em;margin-top:5px}
+.sp{flex:1}
+.chip{font:12px var(--mono);padding:5px 12px;border:1px solid var(--line);color:var(--dim);background:rgba(0,0,0,.4);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.chip b{color:var(--c);font-weight:400}.chip.y b{color:var(--y)}.chip.m b{color:var(--m)}
+.dot{display:inline-block;width:7px;height:7px;background:var(--g);box-shadow:0 0 8px var(--g);margin-right:6px;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.25}}
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px;scrollbar-width:none}
+.tab{flex:none;border:1px solid var(--line);background:rgba(10,10,18,.9);padding:7px 16px 7px 12px;transform:skewX(-14deg);color:var(--dim);font-weight:600;letter-spacing:.06em;transition:.15s;position:relative}
+.tab>span{display:inline-block;transform:skewX(14deg);white-space:nowrap}.tab i{font:normal 10px var(--mono);color:var(--m);margin-right:7px}
+.tab:hover{color:#fff;border-color:var(--c);box-shadow:0 0 14px rgba(0,240,255,.3)}
+.tab.on{background:var(--y);color:#000;border-color:var(--y);box-shadow:0 0 22px rgba(252,238,10,.45),3px 3px 0 var(--m)}.tab.on i{color:#000}
+/* panels */
+.view{animation:boot .45s steps(8)}@keyframes boot{0%{opacity:0;transform:translateX(-8px);filter:hue-rotate(90deg)}60%{opacity:.8}100%{opacity:1;transform:none;filter:none}}
+.grid{display:grid;gap:12px;margin-bottom:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.g12{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.g8{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:1100px){.g4,.g8{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g21,.g12{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.g2,.g3,.g4,.g21,.g12{grid-template-columns:1fr}.ttl{font-size:23px}.wrap{padding:10px}}
+.p{position:relative;background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--y);padding:0;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));min-width:0}
+.p.c{border-left-color:var(--c)}.p.m{border-left-color:var(--m)}.p.pp{border-left-color:var(--p)}
+.p:after{content:"";position:absolute;right:0;top:0;width:16px;height:16px;background:linear-gradient(225deg,var(--y) 0 1px,transparent 1px)}
+.ph{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-weight:700;letter-spacing:.1em;font-size:15px}
+.ph:before{content:"";width:8px;height:8px;background:var(--y);transform:rotate(45deg);box-shadow:0 0 8px var(--y)}.p.c .ph:before{background:var(--c);box-shadow:0 0 8px var(--c)}.p.m .ph:before{background:var(--m);box-shadow:0 0 8px var(--m)}
+.ph em{margin-left:auto;font:normal 11px var(--mono);color:var(--dim);letter-spacing:.04em;padding-right:10px}
+.pb{padding:14px}
+/* kpi */
+.k{padding:12px 14px}.k .l{font:11px var(--mono);color:var(--dim);letter-spacing:.12em}.k .v{font:700 36px/1.05 var(--hd);margin:4px 0 2px;color:var(--y);text-shadow:0 0 18px rgba(252,238,10,.35);font-variant-numeric:tabular-nums}.k .v small{font-size:14px;color:var(--dim);margin-left:4px;text-shadow:none}.k .s{font:11px var(--mono);color:var(--dim)}
+.k.c .v{color:var(--c);text-shadow:0 0 18px rgba(0,240,255,.4)}.k.m .v{color:var(--m);text-shadow:0 0 18px rgba(255,42,109,.45)}.k.g .v{color:var(--g);text-shadow:0 0 18px rgba(57,255,136,.4)}.k.pp .v{color:#b79cff;text-shadow:0 0 18px rgba(138,92,255,.5)}
+.kpi-go{cursor:pointer;transition:.15s}.kpi-go:hover{border-color:var(--y);box-shadow:0 0 14px rgba(252,238,10,.25)}
+/* bars */
+.hb{display:grid;grid-template-columns:minmax(70px,1.1fr) 3fr auto;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.hb .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .t{height:10px;background:rgba(255,255,255,.05);position:relative;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.hb .t i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--bc,var(--c)),color-mix(in srgb,var(--bc,var(--c)) 40%,#fff));box-shadow:0 0 12px var(--bc,var(--c));transform-origin:left;animation:gr .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gr{from{transform:scaleX(0)}}.hb .v{font:13px var(--mono);color:var(--y);min-width:62px;text-align:right}
+svg text{font-family:var(--mono)}.vb rect.b{transform-box:fill-box;transform-origin:bottom;animation:gv .8s cubic-bezier(.2,.8,.2,1) both}@keyframes gv{from{transform:scaleY(0)}}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--dim);margin-top:8px}.lg i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+/* table */
+.tw{overflow:auto;max-height:520px}table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:#12121d;text-align:left;font:11px var(--mono);color:var(--c);letter-spacing:.1em;padding:7px 10px;border-bottom:1px solid var(--c);white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #1b1b29;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}tr:hover td{background:rgba(0,240,255,.06)}td.r,th.r{text-align:right;font-family:var(--mono)}
+.tag{font:11px var(--mono);padding:1px 7px;border:1px solid currentColor;display:inline-block}
+.tg-a{color:var(--y)}.tg-b{color:var(--c)}.tg-c{color:#b79cff}.tg-d{color:var(--dim)}.tg-r{color:var(--m)}.tg-o{color:var(--o)}.tg-g{color:var(--g)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.ctl input,.ctl select,.ctl button{background:#0a0a12;border:1px solid var(--line);padding:5px 10px;font:12px var(--mono);outline:0}.ctl input:focus,.ctl select:focus{border-color:var(--c)}.ctl button.on{border-color:var(--y);color:var(--y)}
+/* misc */
+.tick{overflow:hidden;white-space:nowrap;border:1px solid var(--line);border-left:3px solid var(--m);background:rgba(255,42,109,.06);font:12px var(--mono);padding:7px 0;margin-bottom:12px}
+.tick div{display:inline-block;padding-left:100%;animation:tk 90s linear infinite}.tick span{margin-right:44px}.tick b{color:var(--m);font-weight:400}@keyframes tk{to{transform:translateX(-100%)}}
+.sc{height:420px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}.sc .in{animation:up var(--d,100s) linear infinite}.sc:hover .in{animation-play-state:paused}@keyframes up{to{transform:translateY(-50%)}}
+.news{height:420px;overflow-y:auto;overflow-x:hidden;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+.ni{padding:9px 12px;border-bottom:1px dashed #20202f;cursor:pointer;transition:background .15s}.ni:hover{background:rgba(0,240,255,.06)}
+.ni .tt{font-weight:600;font-size:13px;line-height:1.35;color:#e9e9f2}
+.ni .meta{display:flex;gap:9px;margin-top:4px;font:11px var(--mono);color:var(--dim);flex-wrap:wrap}
+.ni .meta .src{color:var(--c)}
+.ni .cat{padding:0 6px;border:1px solid currentColor}
+.ni .cat.c-m{color:var(--m)}.ni .cat.c-pp{color:#b79cff}.ni .cat.c-c{color:var(--c)}.ni .cat.c-o{color:var(--o)}.ni .cat.c-g{color:var(--g)}.ni .cat.c-y{color:var(--y)}
+.news-empty{padding:26px 16px;color:var(--dim);font:12px var(--mono);line-height:1.7}
+.news-summary{font-size:13px;color:#c9c9da;line-height:1.7}
+.news-body{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);max-height:52vh;overflow-y:auto;line-height:1.8;font-size:13.5px;color:#d8d8e6}
+.news-body p{margin:0 0 10px}
+.news-empty-body{margin-top:12px;color:var(--dim);font:12px var(--mono);line-height:1.7}
+.lr{display:grid;grid-template-columns:96px 120px 70px 1fr;gap:10px;font:12px var(--mono);padding:5px 0;border-bottom:1px dashed #20202f}.lr b{font-weight:400;color:var(--y)}.lr span:nth-child(2){color:var(--dim)}
+.role{padding:12px 14px}.role h4{font:700 16px var(--hd);letter-spacing:.06em;margin-bottom:6px}.seg{display:flex;height:8px;gap:2px;margin:8px 0}.seg i{display:block;height:100%}
+.alert{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #262638}.alert .id{font:700 18px var(--hd);color:var(--m)}.alert .o{font:11px var(--mono);color:var(--dim);margin-top:2px}
+.rk{border:1px solid var(--line);border-left:3px solid var(--m);padding:10px 12px;margin-bottom:10px;background:rgba(10,10,18,.4)}.rk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.rk-head .id{font:700 15px var(--hd);color:var(--m)}.rk-head .at{margin-left:auto;font:11px var(--mono);color:var(--dim)}.rk .tt{font-weight:700;font-size:13px;margin:3px 0}.rk .dd{font-size:12px;color:#c8c8d8;margin:4px 0}.rk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:6px}.rk-grid .f{font:11px var(--mono)}.rk-grid .f b{color:var(--dim);font-weight:400;margin-right:5px}.rk-grid .f span{color:#c8c8d8}.rk .rul{margin-top:6px;font-size:11px var(--mono);color:var(--o);border-top:1px dashed #262638;padding-top:6px}.rk.appr{border-left-color:var(--c)}.rk.appr .rk-head .id{color:var(--c)}
+.iv-repo{color:var(--c);font-weight:700;letter-spacing:.02em;text-decoration:none}.iv-repo:hover{color:#fff;text-decoration:underline}
+.innov-desc{color:#c8c8d8;line-height:1.6}
+.innov-desc-zh{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.innov-desc-en{color:var(--dim);font-size:11px;line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fun{display:flex;flex-direction:column;gap:6px;align-items:center}.fun div{height:54px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:16px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,22px 100%);color:#000}.fun small{font:12px var(--mono);font-weight:400}
+.al{display:flex;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px dashed #20202f}.al .at{flex:0 0 78px;color:var(--dim);font:11px var(--mono)}.al .t{color:#c8c8d8}.al.dim{color:var(--dim)}.al-wrap{margin-top:8px;max-height:180px;overflow:auto}
+.mchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mchips button{background:#0a0a12;border:1px solid var(--line);padding:3px 12px;font:12px var(--mono);color:var(--dim)}.mchips button.on{border-color:var(--y);color:var(--y)}
+.mwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:14px}@media(max-width:860px){.mwrap{grid-template-columns:1fr}}
+.mbox{position:relative}#msvg{width:100%;height:auto;display:block}#msvg path{stroke:#10101a;stroke-width:1;transition:fill .2s}#msvg path.has{cursor:pointer}#msvg path:hover,#msvg path.sel{stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 0 5px #fff)}
+#msvg text{font:700 10px var(--hd);text-anchor:middle;pointer-events:none;paint-order:stroke}
+.mtip{position:absolute;display:none;pointer-events:none;background:#06060b;border:1px solid var(--y);padding:7px 10px;font:12px/1.6 var(--mono);z-index:6;white-space:nowrap}.mtip b{color:var(--y);font-weight:400}
+/* 模块数据来源悬停提示 */
+.srctip{position:fixed;right:16px;bottom:16px;z-index:90;display:none;pointer-events:none;background:#0a0a12;border:1px solid var(--c);border-left:3px solid var(--y);padding:8px 10px;font:12px/1.6 var(--mono);max-width:320px;box-shadow:0 6px 22px rgba(0,0,0,.55)}
+.srctip .sr-lab{color:var(--c);font-size:10px;letter-spacing:.16em;margin-bottom:2px}
+.srctip .sr-r{color:var(--y);font-weight:700;letter-spacing:.04em}
+.srctip .sr-s{color:var(--dim);margin-top:3px}
+.p[data-src-r],.k[data-src-r]{cursor:default}
+.p[data-src-r]:hover,.k[data-src-r]:hover{border-color:var(--y)}
+.pr{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #262638;cursor:pointer;font:600 13px var(--hd);color:var(--tx)}.pr:hover{color:#fff;background:rgba(255,255,255,.03)}.pr .sw{width:10px;height:10px;border-radius:2px}.pr .v{font:700 13px var(--mono)}.pr .s{grid-column:2/-1;font:11px var(--mono);color:var(--dim);margin-top:-3px}
+.mh{display:flex;justify-content:space-between;font:600 12px var(--hd);color:var(--c);letter-spacing:.06em;margin-bottom:6px}.mh button{background:none;border:0;color:var(--dim)}
+.note{font:12px/1.7 var(--mono);color:var(--dim);border:1px dashed #333;padding:10px 14px;margin-top:6px}.note b{color:var(--c);font-weight:400}
+.empty{color:var(--dim);font:12px var(--mono);padding:20px;text-align:center}
+.mgroup{border:1px solid var(--line);border-left:3px solid var(--p);padding:10px 12px;margin-bottom:12px;background:rgba(10,10,18,.4)}
+.mg-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mg-name{font-weight:700;font-size:14px;min-width:0}
+.mg-cnt{margin-left:auto;font:11px var(--mono);color:var(--dim)}
+.dl-type{font-size:10px;color:var(--dim)}
+@media(max-width:760px){.mgroup{padding:8px}}
+.stage{position:relative;height:740px;overflow:hidden}#cv{position:absolute;inset:0;width:100%;height:100%}
+.sh{position:absolute;left:14px;top:10px;right:14px;display:flex;justify-content:space-between;pointer-events:none;z-index:3;font:11px var(--mono);color:var(--dim)}.sh b{color:var(--y);font-weight:400;letter-spacing:.16em}
+.core{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:2}.core .au{position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,42,109,calc(.10 + var(--glow,.3)*.3)) 0,rgba(138,92,255,calc(.04 + var(--glow,.3)*.1)) 36%,transparent 66%)}
+.core svg{position:relative;display:block;height:100%;width:auto;opacity:.5;filter:drop-shadow(0 0 calc(8px + var(--glow,.3)*26px) rgba(255,42,109,calc(.35 + var(--glow,.3)*.5)))}
+.node{position:absolute;transform:translate(-50%,-50%);width:104px;padding:5px 8px;background:rgba(8,8,14,.94);border:1px solid var(--line);border-left:2px solid var(--c);text-align:left;z-index:4;transition:.15s}
+.node:hover,.node.hov{border-color:var(--y);box-shadow:0 0 14px rgba(252,238,10,.3)}.node .mo{font:700 14px var(--hd)}.node .cd{float:right;font:10px var(--mono);color:var(--dim)}.node .v{font:700 14px var(--mono);color:var(--c)}.node .f{font:10px var(--mono);color:var(--dim);white-space:nowrap}
+.node.empty{border-left-color:#555}.node.empty .v{color:var(--dim);font-size:11px}.node.uncovered{border-style:dashed;border-left-color:var(--o)}.node.uncovered .v{color:var(--o);font-size:11px}.node.peak{border-left-color:var(--y)}.node.peak:after{content:"MAX";position:absolute;right:-1px;top:-9px;background:var(--y);color:#000;font:700 9px var(--mono);padding:0 5px}
+.big{position:absolute;left:0;right:0;bottom:12px;text-align:center;pointer-events:none;z-index:3}.big .lvl{font:11px var(--mono);letter-spacing:.3em;color:var(--m);margin-bottom:5px}.big .num{font:700 62px/1.05 var(--hd);color:#fff;text-shadow:0 0 24px rgba(255,42,109,.7),2px 0 var(--c),-2px 0 var(--m);font-variant-numeric:tabular-nums;margin-bottom:7px}.big .num small{font-size:15px;color:var(--dim);margin-left:8px;text-shadow:none}.big .sb{font:12px var(--mono);color:var(--dim)}.big .sb b{color:var(--g);font-weight:400}.big .sb .r{color:var(--m)}
+.lv{width:min(420px,70%);margin:8px auto 0;font:11px var(--mono);color:var(--dim)}.lv .t{display:flex;justify-content:space-between}.lv .bar{height:5px;background:#1b1b29;margin-top:3px}.lv .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--y),var(--m));box-shadow:0 0 10px var(--y)}
+.mdl{position:fixed;inset:0;z-index:80;background:rgba(3,3,8,.82);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 14px}.mdl.open{display:flex}
+.mdl .box{width:min(1040px,100%);background:#0a0a12;border:1px solid var(--y);box-shadow:0 0 40px rgba(252,238,10,.2),8px 8px 0 rgba(255,42,109,.5);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));animation:boot .35s steps(7)}
+.mdl .hd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(252,238,10,.12),transparent)}.mdl .hd h3{font:700 24px var(--hd);letter-spacing:.06em}.mdl .hd small{display:block;font:11px var(--mono);color:var(--dim)}.mdl .hd button{background:#0a0a12;border:1px solid var(--line);padding:5px 12px;font:12px var(--mono)}.mdl .hd button:hover:not(:disabled){border-color:var(--y);color:var(--y)}.mdl .hd button:disabled{opacity:.3}
+.mdl .bd{padding:16px 18px}.mk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}@media(max-width:760px){.mk{grid-template-columns:repeat(2,1fr)}}.mk div{border:1px solid var(--line);border-left:2px solid var(--c);padding:8px 10px}.mk span{display:block;font:11px var(--mono);color:var(--dim)}.mk strong{font:700 22px var(--hd);color:var(--c)}.mk .y{color:var(--y)}.mk .r{color:var(--m)}.mk .g{color:var(--g)}
+.cmpb{font:12px/1.8 var(--mono);color:var(--dim);border:1px dashed #333;padding:9px 12px;margin-bottom:14px}.cmpb b{color:var(--c);font-weight:400}.cmpb .up{color:var(--g)}.cmpb .dn{color:var(--m)}
+.mdl h5{font:700 14px var(--hd);letter-spacing:.14em;color:var(--y);margin:14px 0 8px}
+.cb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:760px){.cb{grid-template-columns:1fr}}
+.cb .blk{border:1px solid var(--line);padding:12px 14px;background:rgba(10,10,18,.5)}
+.cb .blk h6{font:700 13px var(--hd);letter-spacing:.1em;color:var(--c);margin-bottom:8px}
+.cb .row{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:3px 0;font:12px/1.6 var(--mono)}
+.cb .row .k{color:var(--dim)}.cb .row .val{color:var(--tx)}
+.cb .note2{font:11px var(--mono);color:var(--dim);margin-top:8px;line-height:1.6}
+.cust-row{cursor:pointer}
+.foot{margin-top:16px;display:flex;gap:14px;flex-wrap:wrap;font:11px var(--mono);color:#55556b;border-top:1px solid var(--line);padding-top:10px}
+#stale-bar{margin:10px 0 0;padding:8px 12px;border:1px solid #ff4d6d;background:rgba(255,77,109,.10);color:#ff8fa3;font:12px var(--mono);letter-spacing:.2px;line-height:1.5}
+
+/* ===== 仅新增：编辑布局（其余样式不动） ===== */
+#btnEdit{cursor:pointer;display:flex;align-items:center;justify-content:center;width:32px;height:30px;padding:0;
+ border:1px solid var(--c);background:rgba(0,240,255,.07);color:var(--c);margin-left:10px}
+#btnEdit svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:square}
+#btnEdit:hover{background:rgba(0,240,255,.16);box-shadow:0 0 14px rgba(0,240,255,.35)}
+#btnEdit.on{background:var(--g);border-color:var(--g);color:#04120a;box-shadow:3px 3px 0 rgba(255,42,109,.7)}
+body.editing #view section.p{outline:1.5px dashed rgba(0,240,255,.55);outline-offset:2px;cursor:grab;position:relative}
+body.editing #view section.p:hover{outline-color:var(--y)}
+body.editing #view section.p.dragging{opacity:.45;outline:2px solid var(--g);box-shadow:0 0 26px rgba(57,255,136,.45)}
+body.editing #view .p:before{content:"⠿";position:absolute;right:6px;top:4px;font:12px var(--mono);color:var(--c);z-index:5}
+#editTip{display:none;margin:8px 0 0;padding:6px 11px;border:1px dashed rgba(57,255,136,.55);
+ background:rgba(57,255,136,.07);font:11.5px var(--mono);color:#8effc0;align-items:center;gap:12px}
+body.editing #editTip{display:flex}
+#editTip button{cursor:pointer;font:11px var(--mono);padding:2px 8px;border:1px solid var(--m);background:transparent;color:#ff8fa3}
+#editTip button:hover{background:rgba(255,42,109,.14)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="wrap">
+<header class="site-head"><div class="top"><div class="logo">NC</div><div><div class="ttl" data-t="NIGHT CITY · 数据中台">NIGHT CITY · <b>数据中台</b></div><div class="sub">// 军网 × 京东慧采 · 炒炒军团 DATA GRID</div></div><div class="sp"></div>
+<div class="chip"><span class="dot"></span>LINK <b id="ver"></b></div><div class="chip y">SNAPSHOT <b id="gen"></b></div><div class="chip m">NET-TIME <b id="clk"></b></div><button id="btnEdit" title="编辑布局 · 按住模块拖动换位置" aria-label="编辑布局"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
+__STALEBAR__
+<nav class="tabs" id="tabs"></nav><div id="editTip">编辑模式：按住模块拖动换位置，同组内可换　<button id="btnReset">恢复本页默认</button></div></header>
+<main id="view"></main><div class="mdl" id="mdl"><div class="box"><div class="hd"><div style="flex:1"><h3 id="mT"></h3><small id="mS"></small></div><button id="mP">‹ 上月</button><button id="mN">下月 ›</button><button id="mX">关闭 ✕</button></div><div class="bd" id="mB"></div></div></div>
+<div class="mdl" id="custMdl"><div class="box"><div class="hd"><div style="flex:1"><h3 id="cT"></h3><small id="cS"></small></div><button id="cX">关闭 ✕</button></div><div class="bd" id="cB"></div></div></div>
+<div class="mdl" id="newsMdl"><div class="box"><div class="hd"><div style="flex:1"><h3 id="nT"></h3><small id="nS"></small></div><button id="nX">关闭 ✕</button></div><div class="bd" id="nB"></div></div></div>
+<div class="foot"><span>口径：历史累计快照，非实时订单；动效仅为演示，不改动任何数值</span><span>成本 / 毛利 / 库存未接入，保持空态</span><span>净额已扣除红冲调整</span><span>不展示标讯联系人与电话</span><span>← → 切换页面</span></div>
+</div>
+<script type="application/json" id="ncD">__D__</script>
+<script type="application/json" id="ncFY">__FY__</script>
+<script type="application/json" id="ncMAP">__MAP__</script>
+<script>
+/* 数据走 JSON.parse（原生解析器），比把 70 万字符写成对象字面量交给 JS 解析器快数倍；
+   浏览器对 type=application/json 的 script 只做原文存储，不参与 JS 语法分析。 */
+const D=JSON.parse(document.getElementById('ncD').textContent),FY=JSON.parse(document.getElementById('ncFY').textContent),MAP=JSON.parse(document.getElementById('ncMAP').textContent);
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wan=v=>(v/1e4).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+'万';
+const n0=v=>Number(v).toLocaleString('zh-CN');
+const TC={A:'#fcee0a',B:'#00f0ff',C:'#8a5cff',D:'#6b7280',待评定:'#39ff88'},PAL=['#00f0ff','#fcee0a','#ff2a6d','#8a5cff','#39ff88','#ff7a2f'];
+const TC_COLOR=t=>TC[t]||'#6b7280';
+const tierLabel=t=>t==='待评定'?'待评定':(t?t+' 类':'—');
+const SB={};D.cust.forEach(c=>SB[c.n]=c);
+const GEO=D.fy_geo||{};
+const MON=D.monthly,K=D.kpi,B=D.backend,fyData=FY.months.filter(m=>m.status==='data');
+/* ---- 模块数据来源：标题 → {r: 责任岗(子Agent), s: 数据源/口径} ----
+   口径纪律：backend(后台实取) 与 orders/v37(本地明细) 两套口径并列，不相加不相减；
+   同一指标跨模块复用同一聚合字段，不重复造数。 */
+const SRC={
+  /* 经营总览 */
+  '成交总额':{r:'04杨炒蛋',s:'backend_monthly 后台实取订单级 · FY 累计'},
+  '订单总数':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 完成/在途/取消'},
+  '成交客户':{r:'02杨炒粉',s:'customers 客户台账 · 复购户为台账标记'},
+  '待核告警':{r:'05杨炒锅',s:'sku_checks/alerts 台账核验汇总'},
+  '前5客户集中度':{r:'05杨炒锅',s:'v37_orders 去重整单 · 仅有名客户分母'},
+  '月度销售额':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 月度销售额/订单量'},
+  '客户分层':{r:'02杨炒粉',s:'customers + 策略台账 · A/B/C/D/待评定'},
+  '前沿资讯':{r:'01杨炒面',s:'全网公开资讯检索 · 军事/政策/科技/影视/游戏/AI · 出处与原文链接随条目标注'},
+  '产品线金额':{r:'05杨炒锅',s:'orders 本地交易明细 · 品类拆分（正向金额）'},
+  '标讯省份 TOP10':{r:'01杨炒面',s:'v37_inquiry/采集清单 · 过滤后公开标讯'},
+  /* 业绩视图 */
+  '后台实取累计':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 2026-04 至 2026-12'},
+  '单月峰值':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 单月最高销售额'},
+  '月均订单':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 按月平均订单笔数'},
+  '财年月度业绩 · 销售额与订单量':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 月度业绩'},
+  '渠道占比':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 京东慧采 vs 军网'},
+  '月度明细':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 环比仅相邻月'},
+  /* 客户视图 */
+  '分层分布':{r:'02杨炒粉',s:'customers + 策略台账 · 分层计数'},
+  '客户清单':{r:'02杨炒粉',s:'customers/profile/structure + 策略·复盘台账（策略 03 / 复盘 06）'},
+  /* 商机视图 */
+  '公开标讯':{r:'01杨炒面',s:'采集清单 · 过滤后库内 + 联网核验'},
+  '已匹配':{r:'01杨炒面',s:'cust_inq_match 匹配台账 · M1/M2'},
+  '线索':{r:'01杨炒面',s:'opportunities 既有商机池 · 线索层不计入商机数'},
+  '商机漏斗':{r:'01杨炒面',s:'库内口径 · 标讯→匹配→线索（赢单/金额未接入）'},
+  '匹配等级':{r:'01杨炒面',s:'v37_match 标讯×客户能力匹配等级'},
+  '标讯品类':{r:'01杨炒面',s:'v37_inquiry/采集清单 · 标讯品类分布'},
+  '预算规模 TOP10 省份':{r:'01杨炒面',s:'采集清单 · 标讯预算合计（正向）'},
+  '最新匹配池 · 预算 TOP12':{r:'01杨炒面',s:'采集清单 · 预算降序'},
+  '按客户分组 Top5 匹配标讯':{r:'01杨炒面',s:'cust_inq_match 按户分组匹配台账'},
+  '匹配理由明细':{r:'01杨炒面',s:'v37_match · 地域/品类/历史三维可解释'},
+  '商机线索清单':{r:'01杨炒面',s:'opportunities 既有商机池 · 均待验证'},
+  /* Agent 监控 */
+  '军团成员':{r:'00杨炒饭',s:'agent_tasks 岗位编制汇总'},
+  '台账已完成':{r:'00杨炒饭',s:'agent_tasks 任务台账状态汇总'},
+  '阻断待授权':{r:'00杨炒饭',s:'agent_tasks 阻断/待授权岗位汇总'},
+  '有留痕岗位':{r:'00杨炒饭',s:'audit_log 审计日志岗位覆盖'},
+  /* 风险与决策 */
+  '客户风险分布':{r:'02杨炒粉',s:'customers 台账风险标记（高/中/低）'},
+  '审批中心 · 待决策':{r:'00杨炒饭',s:'approvals 审批闸门 · 外部动作须人工授权'},
+  '待核告警':{r:'05杨炒锅',s:'alerts 告警台账 · 无显式等级/金额字段'},
+  '高风险客户 TOP12':{r:'02杨炒粉',s:'customers 风险标记 · 按金额排序'},
+  /* 商品情报 */
+  '商品大类订单数':{r:'05杨炒锅',s:'v37_orders 商品行 · 大类订单笔数'},
+  '京东慧采':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 京东慧采渠道'},
+  '军网':{r:'04杨炒蛋',s:'backend_monthly 后台实取 · 军网渠道'},
+  '商品情报字段框架':{r:'05杨炒锅',s:'待商品主数据接入 · 当前空态不估算'},
+  /* 主营分析 */
+  'G采通占比':{r:'05杨炒锅',s:'orders 快照口径 · 主营核心占比'},
+  '产品线':{r:'05杨炒锅',s:'orders 本地明细 · 品类条数'},
+  '渠道':{r:'05杨炒锅',s:'orders 本地明细 · 渠道个数'},
+  '财年各月产品线结构':{r:'05杨炒锅',s:'v37_orders main_products · 月度品类结构'},
+  '产品线占比':{r:'05杨炒锅',s:'orders 快照口径 · 品类金额占比'},
+  '品类体系明细':{r:'05杨炒锅',s:'product_stats + category_dict · 方向映射/置信度'},
+  /* 财年晶体舞台 */
+  'FY26 正向交易额':{r:'05杨炒锅',s:'v37_orders 去重整单 · 正向交易额'},
+  '净交易额':{r:'05杨炒锅',s:'v37_orders · 正向 + 红冲净额'},
+  '有成交客户':{r:'02杨炒粉',s:'v37_orders 客户去重 · 有成交户数'},
+  '客户地域 · 业绩分布':{r:'02杨炒粉',s:'customers/profile + 名称地名推断 · 地域待主体核验'}
+};
+/* ---- components ---- */
+const panel=(t,tag,body,cls='')=>{const src=SRC[t]||{};return `<section class="p ${cls}" data-src-r="${esc(src.r||'')}" data-src-s="${esc(src.s||'')}"><div class="ph">${t}<em>${tag||''}</em></div><div class="pb">${body}</div></section>`;};
+const kpi=(l,v,u,s,c='',goTo='')=>{const src=SRC[l]||{};return `<section class="p ${c==='m'?'m':c==='c'?'c':c==='pp'?'pp':''}${goTo?' kpi-go':''}" ${goTo?`data-go="${goTo}"`:''} data-src-r="${esc(src.r||'')}" data-src-s="${esc(src.s||'')}"><div class="k ${c}"><div class="l">${l}</div><div class="v">${v}<small>${u||''}</small></div><div class="s">${s||'&nbsp;'}</div></div></section>`;};
+function hbars(items,o={}){const mx=Math.max(...items.map(i=>i.v),1e-9);return items.map((i,k)=>`<div class="hb" ${i.click?`data-i="${k}" style="cursor:pointer"`:''}><span class="n" title="${esc(i.l)}">${esc(i.l)}</span><span class="t"><i style="width:${Math.max(1.5,i.v/mx*100)}%;--bc:${i.c||o.c||'var(--c)'};animation-delay:${k*.05}s"></i></span><span class="v">${i.t??(o.f?o.f(i.v):i.v)}</span></div>`).join('')}
+function vbars(items,o={}){const n=items.length,W=Math.max(n*64,400),H=210,pt=24,pb=34,bw=Math.min(34,W/n*.55),mx=Math.max(...items.map(i=>i.v),1e-9),cm=o.line?Math.max(...items.map(i=>i.l2||0),1):1;
+ let s=`<svg class="vb" viewBox="0 0 ${W} ${H}" width="100%" role="img">`;for(let g=0;g<=3;g++){const y=pt+(H-pt-pb)*g/3;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#262638" stroke-dasharray="2 4"/>`}
+ let pts=[];items.forEach((i,k)=>{const cx=W/n*(k+.5),h=i.v>0?Math.max(3,(H-pt-pb)*i.v/mx):0,y=H-pb-h;
+  if(i.off)s+=`<rect x="${cx-bw/2}" y="${H-pb-14}" width="${bw}" height="14" fill="none" stroke="#444" stroke-dasharray="3 3"/><text x="${cx}" y="${H-pb-18}" fill="#555" font-size="10" text-anchor="middle">${i.off}</text>`;
+  else{s+=`<rect class="b" x="${cx-bw/2}" y="${y}" width="${bw}" height="${h}" fill="${i.c||'#00f0ff'}" style="filter:drop-shadow(0 0 6px ${i.c||'#00f0ff'});animation-delay:${k*.05}s"/><text x="${cx}" y="${y-6}" fill="#fcee0a" font-size="11" text-anchor="middle">${o.f?o.f(i.v):i.v}</text>`;if(o.line&&i.l2!=null)pts.push([cx,H-pb-(H-pt-pb)*i.l2/cm,i.l2])}
+  s+=`<text x="${cx}" y="${H-12}" fill="#7d7d95" font-size="11" text-anchor="middle">${i.l}</text>`});
+ if(pts.length){s+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#ff2a6d" stroke-width="2" style="filter:drop-shadow(0 0 5px #ff2a6d)"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#06060b" stroke="#ff2a6d" stroke-width="2"/>`).join('')}
+ return s+'</svg>'}
+function donut(items,o={}){const tot=items.reduce((a,i)=>a+i.v,0)||1,R=42,C=2*Math.PI*R;let off=0,s=`<svg viewBox="0 0 120 120" width="100%" style="max-width:220px;display:block;margin:0 auto"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#14141f" stroke-width="14"/>`;
+ items.forEach((i,k)=>{const L=i.v/tot*C;s+=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${i.c||PAL[k%6]}" stroke-width="14" stroke-dasharray="${Math.max(0,L-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)" style="filter:drop-shadow(0 0 4px ${i.c||PAL[k%6]})"/>`;off+=L});
+ s+=`<text x="60" y="60" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">${o.c||n0(tot)}</text><text x="60" y="74" text-anchor="middle" fill="#7d7d95" font-size="7">${o.u||'TOTAL'}</text></svg>`;
+ return s+`<div class="lg">${items.map((i,k)=>`<span><i style="background:${i.c||PAL[k%6]}"></i>${esc(i.l)} ${n0(i.v)}${o.pct===false?'':' · '+(i.v/tot*100).toFixed(1)+'%'}</span>`).join('')}</div>`}
+const table=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th class="${x[1]||''}">${x[0]}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const feedTick=()=>{const f=D.feed.slice(0,30).map(x=>`<span><b>[${esc(x.p)}]</b> ${esc(x.n)} · ¥${n0(Math.round(x.bg))}</span>`).join('');return `<div class="tick"><div>${f}${f}</div></div>`};
+const NEWS_CAT={m:['军事','c-m'],pp:['政策','c-pp'],c:['科技','c-c'],o:['影视','c-o'],g:['游戏','c-g'],y:['AI','c-y']};
+const newsFeed=()=>{const items=D.frontier||[];if(!items.length){return '<div class="news-empty">前沿资讯待 01杨炒面 联网回填 · 军事 / 政策 / 科技 / 影视 / 游戏 / AI 分类入库后，在此缓慢向上滚动播放。</div>'}
+const rows=items.map((x,i)=>{const cc=(NEWS_CAT[x.cat]||['资讯','c-pp'])[1];const cl=(NEWS_CAT[x.cat]||['资讯','c-pp'])[0];return `<div class="ni" data-ni="${i}"><div class="tt">${esc(x.title)}</div><div class="meta"><span class="cat ${cc}">${cl}</span><span class="src">${esc(x.source||'未知来源')}</span><span>${esc(x.time||'')}</span></div></div>`}).join('');
+return `<div class="news">${rows}</div>`};
+const riskTag=r=>/高/.test(r)?'tg-r':/中/.test(r)?'tg-o':'tg-g';
+const dlTag=d=>d<0?'tg-d':d<=3?'tg-r':d<=7?'tg-a':'tg-b';
+/* ---- pages ---- */
+const P={};
+P.ov=()=>({h:`<div class="grid g4">${kpi('成交总额',(B.total.amt/1e4).toFixed(2),'万','后台实取重算 · FY 累计','','perf')+kpi('订单总数',n0(B.total.cnt),'单','完成 '+n0(B.total.finished_cnt)+' · 在途 '+n0(B.total.intransit_cnt),'c','perf')+kpi('成交客户',K.cust_cnt,'户','台账客户 · 复购 '+K.repurchase_cust,'g','cust')+kpi('前5客户集中度',D.concentration.top5_pct.toFixed(1),'%','v37 去重整单口径 · '+D.concentration.named+' 户','pp','cust')}</div>
+<div class="grid g21">${panel('月度销售额','后台实取口径 · 万元（04–11月为后台批次；当月按 V3.7 台账日更，非月末值）',vbars(B.monthly.map(m=>({l:m.period.slice(5)+'月',v:m.amt/1e4,l2:m.cnt,c:m.src==='v37_live'?'#39ff88':'#00f0ff'})),{f:v=>v.toFixed(0),line:1})+'<div class="lg"><span><i style="background:#00f0ff"></i>历史月（后台批次）</span><span><i style="background:#39ff88"></i>当月（台账日更）</span><span><i style="background:#ff2a6d"></i>订单量（单）</span></div>')}
+${panel('前沿资讯','01杨炒面 · 全网公开资讯',newsFeed(),'pp')}</div>
+<div class="grid g3">${panel('产品线金额','本地交易明细 · 万元',hbars(D.category.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt),c:PAL[k%6]}))))}
+${panel('标讯省份 TOP10',D.inq_n+' 条过滤后公开标讯',hbars(D.inq_prov.map(p=>({l:p[0],v:p[1],c:'#ff2a6d'}))),'m')}
+${panel('客户分层','A/B/C/D/待评定',donut(D.tier.map(t=>({l:tierLabel(t.name),v:t.value,c:TC_COLOR(t.name)})),{u:'CUSTOMERS'}),'pp')}</div>`});
+P.perf=()=>{const v=B.monthly,mom=v.map((m,k)=>k?(m.amt/v[k-1].amt-1)*100:null);
+ const chB=B.channels,chTot=chB.reduce((a,c)=>a+c.amt,0);
+ return {h:`<div class="grid g3">${kpi('后台实取累计',(B.total.amt/1e4).toFixed(2),'万','2026-04 至 2026-12 · '+v.length+' 个月')+kpi('单月峰值',(Math.max(...v.map(m=>m.amt))/1e4).toFixed(2),'万',v.reduce((a,b)=>b.amt>a.amt?b:a).period,'c')+kpi('月均订单',Math.round(B.total.cnt/v.length),'笔','按月平均','g')}</div>
+ <div class="grid g21">${panel('财年月度业绩 · 销售额与订单量','后台实取口径 · 万元',vbars(v.map(m=>({l:m.period.slice(5)+'月',v:m.amt/1e4,l2:m.cnt,c:m.amt===Math.max(...v.map(x=>x.amt))?'#fcee0a':'#00f0ff'})),{f:x=>x.toFixed(0),line:1}))}
+ ${panel('渠道占比','后台实取 · 京东慧采 vs 军网',donut(chB.map(c=>({l:c.name,v:c.amt/1e4,c:c.name==='京东慧采'?'#fcee0a':'#00f0ff'})),{u:'万元',c:(chTot/1e4).toFixed(0)}),'pp')}</div>
+ ${panel('月度明细','环比仅在相邻月份间计算',table([['月份'],['销售额（万）','r'],['订单','r'],['环比','r']],v.map((m,k)=>`<tr><td>${m.period}</td><td class="r">${(m.amt/1e4).toFixed(2)}</td><td class="r">${m.cnt}</td><td class="r" style="color:${mom[k]==null?'#666':mom[k]>=0?'var(--g)':'var(--m)'}">${mom[k]==null?'—':(mom[k]>=0?'+':'')+mom[k].toFixed(1)+'%'}</td></tr>`)),'c')}
+ <div class="note"><b>口径提示：</b>本页总额、月度趋势、渠道占比为 G采通后台实取订单级口径（历史月 2026-04-01 至 2026-11 为 2026-12-02 重算批次；当月一行按 V3.7 台账 order_code 去重日更，绿色柱标识，非月末值）。客户清单与主营品类拆分使用本地交易明细口径，来源不同，金额不相加、不相减。</div>`}};
+P.cust=()=>({h:`<div class="grid g12">${panel('分层分布','A/B/C/D/待评定',donut(D.tier.map(t=>({l:tierLabel(t.name),v:t.value,c:TC_COLOR(t.name)})),{u:'CUSTOMERS'}),'pp')}
+${panel('客户清单','本地台账明细 · 按金额排序 · 万元',`<div class="ctl"><input id="cq" placeholder="搜索客户 / 省份…"><select id="ct"><option value="">全部分层</option><option>A</option><option>B</option><option>C</option><option>D</option><option>待评定</option></select></div><div id="ctab"></div>`)}</div>
+ <div class="note"><b>口径提示：</b>本页每户金额、订单数为本地台账与交易明细口径，非后台实取总额口径，不与首页成交总额相加；分层、主体类型待 P-02 核验，历史购买不等于当前需求。</div>`,i:()=>{const f=()=>{const q=$('#cq').value.trim(),t=$('#ct').value;const r=D.cust.filter(c=>(!t||c.t===t)&&(!q||(c.n+(c.p||'')).includes(q))).sort((a,b)=>b.a-a.a);
+ $('#ctab').innerHTML=table([['客户'],['分层'],['省份'],['金额（万）','r'],['订单','r'],['风险']],r.map(c=>`<tr class="cust-row" data-n="${esc(c.n)}"><td title="${esc(c.n)}">${esc(c.n)}</td><td><span class="tag" style="color:${TC_COLOR(c.t)}">${esc(c.t)}</span></td><td>${esc(c.p||'—')}</td><td class="r">${c.a.toFixed(2)}</td><td class="r">${c.o}</td><td><span class="tag ${riskTag(c.r||'')}">${esc(c.r||'—')}</span></td></tr>`));
+ $('#ctab').querySelectorAll('.cust-row').forEach(tr=>tr.onclick=()=>openCust(tr.dataset.n))};
+ $('#cq').oninput=f;$('#ct').onchange=f;f()}});
+const MC=['#22657a','#2d9aa0','#2dc1b8','#b1de6a','#f4c049'],MN='#141c28';let mapScope='FY',mapSel=null;
+function provData(sc){const agg={};(sc==='FY'?fyData:fyData.filter(m=>m.key===sc)).forEach(m=>m.customers.forEach(c=>{agg[c.n]=(agg[c.n]||0)+c.v}));
+ const o={};let tot=0;Object.entries(agg).filter(e=>e[1]>0).forEach(([n,v])=>{const s=SB[n],g=GEO[n];const p=(s&&s.p&&s.p!=='未知')?s.p:(g?g.p:'未匹配');const inf=!!(g&&g.basis&&g.basis.indexOf('推断')>=0&&!(s&&s.p&&s.p!=='未知'));const e=o[p]||(o[p]={n:p,v:0,cs:[]});e.v+=v;e.cs.push({n,v,t:(s||{t:'D'}).t||'D',inf});tot+=v});return{o,tot}}
+function renderMap(){const {o,tot}=provData(mapScope);const rk=Object.values(o).filter(e=>e.n!=='未匹配').sort((a,b)=>b.v-a.v),per=Math.max(1,Math.ceil(rk.length/5));rk.forEach((e,i)=>{e.rank=i+1;e.tier=4-Math.min(4,Math.floor(i/per))});
+ $('#msvg').innerHTML=MAP.p.map(p=>{const e=o[p.n];return `<path class="${e?'has':''}${mapSel===p.n?' sel':''}" data-n="${p.n}" d="${p.d}" fill="${e&&e.rank?MC[e.tier]:MN}"/>`}).join('')+MAP.p.filter(p=>o[p.n]&&o[p.n].rank&&p.w>=20).map(p=>{const e=o[p.n],lt=e.tier>=3;return `<text x="${p.cx}" y="${p.cy+3}" fill="${lt?'#111111':'#ffffff'}" stroke="${lt?'rgba(255,255,255,.15)':'#0a0a12'}" stroke-width="${lt?1:1.6}">${p.n}</text>`}).join('');
+ const nm=Object.values(o).reduce((a,e)=>a+e.cs.length,0);$('#mtag').textContent=rk.length+' 省 · '+nm+' 户';
+ $('#mleg').innerHTML=[4,3,2,1,0].map(k=>{const t=rk.filter(e=>e.tier===k);if(!t.length)return'';return `<span><i style="background:${MC[k]}"></i>${wan(Math.min(...t.map(e=>e.v)))}${t.length>1?' – '+wan(Math.max(...t.map(e=>e.v))):''}</span>`}).join('')+`<span><i style="background:${MN};border:1px solid #333"></i>无成交</span>`+(o['未匹配']?`<span style="color:var(--o)">${o['未匹配'].cs.length} 户未匹配省份 ${wan(o['未匹配'].v)} 未上图</span>`:'')+`<span style="color:#8a93a6">* 名称地名推断·待主体核验；收货地址分散，未作为归属依据</span>`;
+ const box=$('#mbox'),tip=$('#mtip');$('#msvg').querySelectorAll('path').forEach(pa=>{const n=pa.dataset.n,e=o[n];pa.onmousemove=ev=>{const r=box.getBoundingClientRect();tip.style.display='block';tip.style.left=Math.min(r.width-190,ev.clientX-r.left+12)+'px';tip.style.top=(ev.clientY-r.top+12)+'px';tip.innerHTML=e&&e.rank?`<b>${n}</b> · 第 ${e.rank} 名<br>${wan(e.v)} · ${(e.v/tot*100).toFixed(1)}%<br>${e.cs.length} 户`:`<b>${n}</b><br>无成交`};pa.onmouseleave=()=>tip.style.display='none';if(e&&e.rank)pa.onclick=()=>{mapSel=n;renderMap()}});
+ const sd=$('#mside');if(mapSel&&o[mapSel]){const e=o[mapSel];sd.innerHTML=`<div class="mh"><span>${mapSel} · ${e.cs.length} 户 · ${wan(e.v)}</span><button id="mb">‹ 返回</button></div>`+e.cs.sort((a,b)=>b.v-a.v).map(c=>`<div class="pr" style="cursor:default"><i class="sw" style="background:${TC_COLOR(c.t)}"></i><span>${esc(c.n)}${c.inf?'<span style="color:var(--o)">*</span>':''}</span><span class="v">${wan(c.v)}</span><span class="s">占该省 ${(c.v/e.v*100).toFixed(1)}%</span></div>`).join('');$('#mb').onclick=()=>{mapSel=null;renderMap()}}
+ else{sd.innerHTML=`<div class="mh"><span>省份排名 TOP10</span><span>点击省份看客户</span></div>`+rk.slice(0,10).map(e=>`<div class="pr" data-n="${e.n}"><i class="sw" style="background:${MC[e.tier]}"></i><span>${e.rank}. ${e.n}</span><span class="v" style="color:${MC[e.tier]}">${wan(e.v)}</span><span class="s">${e.cs.length} 户 · 占 ${(e.v/tot*100).toFixed(1)}%</span></div>`).join('');sd.querySelectorAll('.pr').forEach(r=>r.onclick=()=>{mapSel=r.dataset.n;renderMap()})}}
+P.fy=()=>{const tot=FY.positive,mx=Math.max(...FY.months.map(m=>m.positive||0));
+ return {h:`<div class="grid g3">${kpi(FY.fiscalYear+' 正向交易额',(tot/1e4).toFixed(2),'万','明细覆盖至 '+FY.sourceCutoff)+kpi('净交易额',(FY.net/1e4).toFixed(2),'万','扣除红冲调整后','c')+kpi('有成交客户',FY.customerCount,'户',fyData.length+' / 12 个月有明细','g')}</div>
+ <section class="p m stage" id="stage"><canvas id="cv"></canvas><div class="sh"><b>FISCAL ENERGY MATRIX</b><span>12 条月份线 · 线宽 = √正向交易额 · 点击月份查看详情</span></div>
+ <div class="core" id="core"><div class="au"></div><svg viewBox="0 0 140 180"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7c2"/><stop offset=".4" stop-color="#fcee0a"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7ffbff"/><stop offset=".5" stop-color="#00a8d8"/><stop offset="1" stop-color="#3a2a9a"/></linearGradient><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9bc0"/><stop offset=".5" stop-color="#ff2a6d"/><stop offset="1" stop-color="#5a1a8a"/></linearGradient></defs>
+ <polygon points="70,5 119,38 132,105 70,173 8,105 21,38" fill="#3a1048" stroke="#fff" stroke-width="1.2"/><polygon points="70,5 119,38 70,84 21,38" fill="url(#gA)" opacity=".95"/><polygon points="21,38 70,84 70,173 8,105" fill="url(#gB)" opacity=".92"/><polygon points="119,38 70,84 70,173 132,105" fill="url(#gC)" opacity=".92"/><polygon points="70,5 70,84 119,38" fill="#fff" opacity=".3"/><path d="M21 38 L70 84 L119 38 M8 105 L70 84 L132 105 M70 5 L70 173" fill="none" stroke="#fff" stroke-opacity=".55"/><path d="M35 47 L68 22 L104 43" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></svg></div>
+ <div class="big"><div class="lvl" id="lvl"></div><div class="num"><span id="big">0</span><small>万 正向交易额</small></div><div class="sb" id="sbb"></div><div class="lv"><div class="t"><span id="lvN"></span><b id="lvX" style="font-weight:400"></b></div><div class="bar"><i id="lvB" style="width:0"></i></div></div></div></section><div style="height:12px"></div><div style="height:12px"></div>${panel('客户地域 · 业绩分布','<span id="mtag"></span>',`<div class="mchips" id="mch"></div><div class="mwrap"><div class="mbox" id="mbox"><svg id="msvg" viewBox="0 0 620 520"></svg><div class="mtip" id="mtip"></div></div><div id="mside"></div></div><div class="lg" id="mleg"></div>`,'m')}`,
+ i:()=>{initStage();const ch=()=>{$('#mch').innerHTML=[['FY',FY.fiscalYear+' 累计']].concat(fyData.map(m=>[m.key,m.label])).map(([k,l])=>`<button class="${k===mapScope?'on':''}" data-k="${k}">${l}</button>`).join('');$('#mch').querySelectorAll('button').forEach(b=>b.onclick=()=>{mapScope=b.dataset.k;mapSel=null;ch();renderMap()})};ch();renderMap()}}};
+P.opp=()=>{const cal=D.inq_caliber||{public:D.inq_n,existing:0,web:0,leads:0,matched_items:0,matched_customers:0,m1:0,m2:0};
+ const lead=D.opp[0].value;
+ const prov={};D.feed.forEach(f=>prov[f.p]=(prov[f.p]||0)+f.bg);const top=Object.entries(prov).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const mt=cal.matched_items,mtCust=cal.matched_customers;
+ const evTag=e=>e==='事实'?'tg-g':e==='推断'?'tg-o':e==='待核实'?'tg-c':'tg-d';
+ const budgetCell=b=>b>0?n0(Math.round(b)):'按包限价/据实结算';
+ const CG=D.inq_match_groups||[];
+ const mc={M1:'#fcee0a',M2:'#00f0ff',M3:'#8a5cff'};
+ const feedTop=D.feed.slice().sort((a,b)=>b.bg-a.bg).slice(0,12);
+ const reasonRows=D.match_reason.map(m=>`<tr><td>${esc(m.inq).slice(5)}</td><td>${esc(m.geo)||'—'}</td><td>${esc(m.cat)||'—'}</td><td>${esc(m.hist)||'—'}</td><td><span class="tag">${esc(m.level)}</span></td><td><span class="tag ${m.status==='阻断'?'tg-o':'tg-r'}">${esc(m.status)}</span></td><td title="${esc(m.reason)}">${esc(m.reason).slice(0,30)}</td><td title="${esc(m.note)}">${esc(m.note).slice(0,24)}</td></tr>`);
+ const grpBody=CG.map(g=>`<div class="mgroup">
+  <div class="mg-head"><span class="mg-name">${esc(g.name)}</span><span class="tag" style="color:${TC_COLOR(g.grade)}">${tierLabel(g.grade)}</span><span class="tag ${g.state==='已匹配'?'tg-g':'tg-o'}">${esc(g.state)}</span><span class="mg-cnt">${g.items.length} 条</span></div>
+  ${table([['标讯'],['采购方'],['省份'],['品类'],['预算（元）','r'],['截止'],['等级'],['证据态'],['匹配理由'],['下一步']],g.items.map(it=>`<tr>
+   <td title="${esc(it.title)}">${esc(it.title).slice(0,30)}</td>
+   <td title="${esc(it.buyer)}">${esc(it.buyer).slice(0,18)}</td>
+   <td>${esc(it.province)}</td>
+   <td>${esc(it.cat)}</td>
+   <td class="r">${budgetCell(it.budget)}</td>
+   <td>${esc(it.deadline)}<div class="dl-type">${esc(it.deadline_type)}</div></td>
+   <td><span class="tag ${it.level==='M1'?'tg-a':'tg-b'}">${esc(it.level)}</span></td>
+   <td><span class="tag ${evTag(it.evidence)}">${esc(it.evidence)}</span></td>
+   <td title="${esc(it.reason)}">${esc(it.reason).slice(0,36)}</td>
+   <td title="${esc(it.next)}">${esc(it.next).slice(0,36)}</td></tr>`))}
+ </div>`).join('')+`<div class="note">89 户无匹配证据，仅作观察验证；未授权不外联、不报价、不承诺供货/交期。</div>`;
+ return {h:`<div class="grid g3">${kpi('公开标讯',D.inq_n,'条','过滤后 · 库内 '+cal.existing+' + 联网核验 '+cal.web)+kpi('已匹配',mt,'条 · '+mtCust+' 户','M1 '+cal.m1+' · M2 '+cal.m2,'c')+kpi('线索',lead,'条','既有商机池 · 线索层 '+cal.leads+' 条不计入','m')}</div>
+ <div class="grid g3">${panel('商机漏斗','数据库口径 · 未接入赢单 / 金额预测',`<div class="fun">${[['公开标讯',D.inq_n,'#8a5cff','100%'],['已匹配',mt,'#00f0ff',Math.max(34,mt/D.inq_n*100+34)+'%'],['线索',lead,'#fcee0a',Math.max(26,lead/D.inq_n*100+26)+'%']].map(([l,v,c,w])=>`<div style="background:${c};width:${w}">${l}<small>${v}</small></div>`).join('')}</div><div class="note"><b>转化：</b>标讯→匹配 ${(mt/D.inq_n*100).toFixed(1)}% · 匹配→线索 ${(lead/Math.max(1,mt)*100).toFixed(1)}%。赢单 / 预计金额尚未接入，不做估算；线索层 ${cal.leads} 条为联网线索，不计入商机数。</div>`,'c')}
+ ${panel('匹配等级','标讯 × 客户能力',donut(D.match.map(x=>({l:x.name,v:x.value,c:mc[x.name]})),{u:'MATCHED'}),'c')}
+ ${panel('标讯品类',D.inq_n+' 条过滤后公开标讯',donut(D.inq_cat.map((x,k)=>({l:x.name,v:x.value,c:PAL[k+2]})),{u:'INQUIRIES'}),'m')}</div>
+ <div class="grid g2">${panel('预算规模 TOP10 省份',D.inq_n+' 条过滤后公开标讯 · 预算合计 · 万元',hbars(top.map(([p,v])=>({l:p,v,t:wan(v),c:'#fcee0a'}))))}
+ ${panel('最新匹配池 · 预算 TOP12','过滤后公开标讯 · 预算降序',table([['项目'],['省份'],['预算（元）','r'],['剩余','r']],feedTop.map(x=>`<tr><td title="${esc(x.n)}">${esc(x.n)}</td><td>${esc(x.p)}</td><td class="r">${n0(Math.round(x.bg))}</td><td class="r"><span class="tag ${dlTag(x.dl)}">${x.dl<0?'已过期':(x.dl_raw&&x.dl_raw.includes('待核'))?'待核':x.dl+' 天'}</span></td></tr>`)))}</div>
+ ${panel('按客户分组 Top5 匹配标讯',CG.length+' 户 · '+cal.matched_items+' 条 · M1 '+cal.m1+' / M2 '+cal.m2,grpBody,'pp')}
+ ${panel('匹配理由明细','共 '+D.match_reason.length+' 条 · 旧版 v37 匹配记录 · 地域/品类/历史三维度可解释',`<div id="mreason">${table([['标讯'],['地域'],['品类'],['历史采购'],['等级'],['状态'],['匹配理由'],['备注']],reasonRows)}</div>`)}
+ ${panel('商机线索清单','共 '+D.opp_list.length+' 条 · 既有商机池口径 · 均待验证 · 未进入审批流程',`<div class="ctl"><input id="oq" placeholder="搜索需求 / 客户编码…"></div><div id="otab"></div>`)}
+ <div class="note"><b>口径：</b>本页合并「商机视图」与「标讯匹配」。公开标讯=库内 ${cal.existing}（有效 ${cal.existing_valid??0} / 已过期 ${cal.existing_expired??0}）+ 联网核验 ${cal.web}（过期 ${cal.web_expired??0}）；线索层 ${cal.leads} 条为联网线索，不计入商机数。本批为平台询比单与现有客户能力的内部匹配结论，不匹配 / 阻断项不纳入投标候选；隔离测试标讯（tender_matches 全 is_test=1）不计入真实经营。理由与维度来自订单与名称推断，未核实前不代表真实需求、授权或可投标；未授权不外联、不报价、不承诺供货 / 价格 / 交期。</div>`,
+ i:()=>{const f=()=>{const q=$('#oq').value.trim();const r=D.opp_list.filter(o=>!q||(o.demand+o.cust+o.src).includes(q));
+  $('#otab').innerHTML=table([['需求'],['预算'],['风险'],['负责人'],['下一步'],['来源'],['日期']],r.map(o=>`<tr><td title="${esc(o.demand)}">${esc(o.demand).slice(0,42)}</td><td>${esc(o.budget)}</td><td><span class="tag tg-r">${esc(o.risk).slice(0,12)}</span></td><td>${esc(o.owner)}</td><td>${esc(o.next).slice(0,24)}</td><td>${esc(o.src)}</td><td>${esc(o.date)}</td></tr>`));};
+ $('#oq').oninput=f;f()}}};
+P.agent=()=>{const SC={'已完成':'#39ff88','进行中':'#00f0ff','待启动':'#fcee0a','阻断-待授权':'#ff2a6d','阻断':'#ff2a6d','待核实':'#ff7a2f'};
+ const ORDER=['00杨炒饭','01杨炒面','02杨炒粉','03杨炒饼','04杨炒蛋','05杨炒锅','06杨炒勺'];
+ const roles=Object.entries(D.roles);const TB=D.task_board||{};const TODAY=(D.tasks_today||'').slice(5);
+ let tot=0,done=0;roles.forEach(([,s])=>Object.entries(s).forEach(([k,v])=>{tot+=v;if(k==='已完成')done+=v}));
+ const cards=ORDER.map(n=>{
+   const s=D.roles[n]||{};const b=TB[n]||{items:[],today_n:0,total_n:0,last_at:''};
+   const it=(b.items||[]).map(t=>`<div class="al" style="flex-direction:column;align-items:flex-start;gap:2px"><div><span class="at">${(t.at||'').slice(5,16)}</span> <b style="color:${SC[t.status]||'#9aa'};font-size:11px">${esc(t.status||'')}</b></div><div class="t">${esc(t.title)}</div>${t.result?`<div style="color:#7f8fa6;font-size:11px;line-height:1.5">${esc(t.result)}</div>`:''}</div>`).join('');
+   const empty=(b.items||[]).length===0?'<div class="al dim">今日台账无记录</div>':'';
+   const st=Object.entries(s).map(([k,v])=>`<i style="width:${v/(Object.values(s).reduce((a,b)=>a+b,0)||1)*100}%;background:${SC[k]||'#888'}"></i>`).join('');
+   const flag=b.today_n===0?'<span class="tag tg-r">今日无动作</span>':`<span class="tag tg-g">今日 ${b.today_n} 条</span>`;
+   return `<section class="p c"><div class="role"><h4>${esc(n)} ${flag}</h4><div class="tk-meta" style="color:#7f8fa6;font-size:11px;margin:2px 0 4px">累计 ${b.total_n||0} 条 · 最后 ${(b.last_at||'').slice(5,16)||'—'}</div><div class="seg">${st}</div><div class="al-wrap">${it}${empty}</div></div></section>`;
+ }).join('');
+ const nodo=ORDER.filter(n=>!((TB[n]||{}).today_n));
+ const tsum=ORDER.reduce((a,n)=>a+(((TB[n]||{}).today_n)||0),0);
+ return {h:`<div class="grid g4">${kpi('军团成员',ORDER.length,'岗','按岗位归档')+kpi('今日有动作',(ORDER.length-nodo.length)+' / '+ORDER.length,'岗','任务台账 '+TODAY,'g')+kpi('今日任务条数',tsum,'条','agent_tasks 表','m')+kpi('台账已完成',done+' / '+tot,'','审计口径','pp')}</div>
+ <div class="grid g2">${cards}</div>
+ <div class="note"><b>口径说明：</b>任务卡直接读 agent_tasks 表（各岗收工用 publish_role.py 自助发布），与审计日志分开计数；研究/准备类记录不计为销售成果；系统无实时执行心跳，不显示在线状态，今日无记录的岗位不代表未工作，但标红提示。</div>`}};
+P.risk=()=>{const rc={};D.cust.forEach(c=>{const k=/高/.test(c.r)?'高':/中/.test(c.r)?'中':'低';rc[k]=(rc[k]||0)+1});const hi=D.cust.filter(c=>/高/.test(c.r)).sort((a,b)=>b.a-a.a).slice(0,12);
+ const stCl=s=>/完成|通过|闭环/.test(s)?'tg-g':/已提交|待权限|待开通|待申请/.test(s)?'tg-o':'tg-r';
+ const apr=D.approvals.map(p=>`<div class="rk appr"><div class="rk-head"><span class="id">${esc(p.id)}</span><span class="tag ${stCl(p.s)}">${esc(p.s)}</span></div><div class="tt">${esc(p.obj)}</div><div class="dd">${esc(p.act)}</div><div class="rk-grid"><div class="f"><b>审批人</b><span>${esc(p.apr)||'—'}</span></div><div class="f"><b>来源</b><span>${esc(p.src)||'—'}</span></div><div class="f"><b>前置条件</b><span>${esc(p.period)||'—'}</span></div><div class="f"><b>回执</b><span>${esc(p.receipt)||'—'}</span></div></div></div>`).join('');
+ const al=D.alerts.map(a=>`<div class="rk"><div class="rk-head"><span class="id">${esc(a.id)}</span><span class="tag ${stCl(a.s)}">${esc(a.s)}</span><span class="at">${esc(a.at)||''}</span></div><div class="tt">${esc(a.t)}</div><div class="dd">${esc(a.d)||''}</div><div class="rk-grid"><div class="f"><b>来源</b><span>${esc(a.src)||'—'}</span></div><div class="f"><b>影响范围</b><span>${esc(a.scope)||'—'}</span></div><div class="f"><b>负责人</b><span>${esc(a.o)||'—'}</span></div><div class="f"><b>处置方法</b><span>${esc(a.method)||'—'}</span></div></div><div class="rul">处置口径：${esc(a.rul)||'—'}</div></div>`).join('');
+ return {h:`<div class="grid g12">${panel('客户风险分布','基于台账风险标记',donut([{l:'高',v:rc['高']||0,c:'#ff2a6d'},{l:'中',v:rc['中']||0,c:'#ff7a2f'},{l:'低',v:rc['低']||0,c:'#39ff88'}],{u:'CUSTOMERS'}),'m')}
+ ${panel('审批中心 · 待决策','共 '+D.approvals.length+' 项 · 外部动作均须人工授权',apr,'c')}</div>
+ <div class="grid g12">${panel('待核告警','共 '+D.alerts.length+' 项 · 无显式等级与影响金额字段，未补造',al,'m')}
+ ${panel('高风险客户 TOP12','台账风险标记 · 按金额',table([['客户'],['分层'],['金额（万）','r'],['订单','r'],['风险']],hi.map(c=>`<tr><td>${esc(c.n)}</td><td><span class="tag" style="color:${TC_COLOR(c.t)}">${esc(c.t)}</span></td><td class="r">${c.a.toFixed(2)}</td><td class="r">${c.o}</td><td><span class="tag tg-r">${esc(c.r)}</span></td></tr>`)))}`}};
+P.innov=()=>{
+ const IN=(D.innov&&D.innov.items)||[];
+ const langs=new Set(IN.map(x=>x.lang).filter(Boolean));
+ const todaySum=IN.reduce((a,x)=>a+(x.today||0),0);
+ const src=(D.innov&&D.innov.source)||'';
+ const cards=IN.map((x,i)=>`<div class="rk innov-card">
+   <div class="rk-head"><span class="id">${String(i+1).padStart(2,'0')}</span><a class="iv-repo" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.repo)}</a>${x.lang?`<span class="tag tg-b">${esc(x.lang)}</span>`:''}</div>
+   <div class="dd innov-desc"><div class="innov-desc-zh">${esc(x.desc_zh)||esc(x.desc)||'—'}</div>${x.desc_zh&&x.desc?`<div class="innov-desc-en">${esc(x.desc)}</div>`:''}</div>
+   <div class="rk-grid">
+     <div class="f"><b>★ 星标</b><span>${n0(x.stars||0)}</span></div>
+     <div class="f"><b>🍴 分叉</b><span>${n0(x.forks||0)}</span></div>
+     <div class="f"><b>今日新增</b><span style="color:var(--g)">+${n0(x.today||0)}</span></div>
+   </div></div>`).join('');
+ const body=IN.length?`<div class="grid g2">${cards}</div>`:'<div class="news-empty">创新项目待 01杨炒面 每日联网回填 GitHub 高速上升仓库。</div>';
+ return {h:`<div class="grid g4">${kpi('上榜项目',IN.length,'个','GitHub Trending · 每日更新','','innov')+kpi('覆盖语言',langs.size,'种','按仓库主语言去重','c','innov')+kpi('今日新增 Star',n0(todaySum),'颗','当日榜增量合计','g','innov')+kpi('采集来源',src?'公开榜单':'—','',src||'今日 Trending 榜','pp')}</div>
+ <div class="note"><b>口径：</b>本页为 GitHub 公开仓库趋势情报，仅展示仓库元数据（名称/描述/语言/星标/分叉/当日增量），不代表采购推荐或我方立场；今日新增取自 Trending 当日榜，API 补齐条目当日增量记 0。数据由 01杨炒面 每日复跑采集脚本刷新。</div>
+ ${body}`}};
+P.goods=()=>{const FRAMEWORK=[['品牌','待商品主数据品牌字段回填'],['SKU 编码','待商品主数据 SKU 字段回填'],['规格型号','待商品主数据规格字段回填'],['单价 · 控价','待价格体系表授权只读'],['授权资质','待资质核验与授权清单'],['库存','待库存接口接入'],['供货周期','待供应商供货周期数据'],['供应商','待供应商主数据接入']];const vc=Object.entries(D.v37cats).sort((a,b)=>b[1]-a[1]);const jdB=(B.channels.find(c=>c.name==='京东慧采')||{amt:0,cnt:0}),jwB=(B.channels.find(c=>c.name==='军网')||{amt:0,cnt:0});return {h:`<div class="grid g2">${panel('产品线金额','本地交易明细口径 · 万元',hbars(D.category.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt)+' · '+c.cnt+'笔',c:PAL[k%6]}))),'c')}
+ ${panel('商品大类订单数','V3.7 口径 · 笔',hbars(vc.map(([l,v],k)=>({l,v,c:PAL[k%6]}))))}</div>
+ <div class="grid g2">${kpi('京东慧采',(jdB.amt/1e4).toFixed(2),'万','后台实取 · '+jdB.cnt+' 笔','c')}${kpi('军网',(jwB.amt/1e4).toFixed(2),'万','后台实取 · '+jwB.cnt+' 笔')}</div>
+ ${panel('商品情报字段框架','待商品主数据接入 · 当前不展示估算值',table([['字段维度'],['现状'],['接入前提']],FRAMEWORK.map(f=>`<tr><td><b>${f[0]}</b></td><td><span class="tag tg-d">暂无来源</span></td><td>${f[1]}</td></tr>`)))}
+ <div class="note"><b>空态：</b>成本、毛利、库存、SKU 级价格情报尚未接入，不展示、不估算；上表字段为后续商品主数据接入预留框架，现状未核实前不作为可供货或报价依据。</div>`}};
+P.main=()=>{const cats=['G采通','后保物资','B采通'],cc=['#00f0ff','#fcee0a','#ff2a6d'];const rows=fyData.map(m=>{const g=l=>((m.products.find(p=>p.label===l)||{}).value)||0;return {m,g}});
+ const mx=Math.max(...rows.map(r=>r.m.positive));const W=400,H=210,slot=W/rows.length,bw=Math.min(50,slot*0.74);let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+ rows.forEach((r,k)=>{const cx=W/rows.length*(k+.5);let y=H-34;cats.concat(['其他']).forEach((c,j)=>{const v=Math.max(0,c==='其他'?r.m.positive-cats.reduce((a,x)=>a+r.g(x),0):r.g(c)),h=Math.max(0,(H-78)*v/mx);y-=h;s+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${h}" fill="${cc[j]||'#8a5cff'}" opacity=".9"/>`});s+=`<text x="${cx}" y="${H-14}" fill="#7d7d95" font-size="11" text-anchor="middle">${r.m.label}</text><text x="${cx}" y="${Math.max(12,y-6)}" fill="#fcee0a" font-size="11" text-anchor="middle">${(r.m.positive/1e4).toFixed(0)}</text>`});s+='</svg>';
+ const sh=D.category[0].amt/D.category.reduce((a,c)=>a+c.amt,0)*100;
+ return {h:`<div class="grid g3">${kpi('G采通占比',sh.toFixed(1),'%','快照口径 · 主营核心')+kpi('产品线',D.category.length,'条','G / B / 后保 / 行业 …','c')+kpi('渠道',D.channel.length,'个','委托订单 / B店 / EAS','pp')}</div>
+ <div class="grid g21">${panel('财年各月产品线结构','交易明细口径 · 万元',s+`<div class="lg">${['G采通','后保物资','B采通','其他'].map((l,j)=>`<span><i style="background:${cc[j]||'#8a5cff'}"></i>${l}</span>`).join('')}</div>`)}
+ ${panel('产品线占比','快照口径',donut(D.category.map((c,k)=>({l:c.name,v:c.amt/1e4,c:PAL[k%6]})),{u:'万元',c:(D.category.reduce((a,c)=>a+c.amt,0)/1e4).toFixed(0)}),'pp')}
+ <div class="note"><b>口径：</b>品类金额为正向订单金额（不含红冲冲抵），非利润；无成本数据不计毛利。仅品类级统计，商品名 / SKU / 规格 / 品牌 / 数量 / 价格 / 库存 / 供货周期 / 供应商暂无来源，留空待商品主数据补全；方向映射置信度多为「低」，未核实前不作为供货承诺。</div>
+ ${panel('品类体系明细','共 '+D.cat_stats.length+' 类 · 按金额排序',table([['品类'],['方向映射'],['金额（万）','r'],['笔数','r'],['客户','r'],['复购','r'],['覆盖率','r'],['置信度'],['定位']],D.cat_stats.map(s=>{const tag=s.amt_share>=20?'核心':s.amt_share>=5?'主力':'观察';return `<tr><td><b>${esc(s.l1)}</b> / ${esc(s.l2)}</td><td>${esc(s.biz)||'—'}</td><td class="r">${(s.amt/1e4).toFixed(1)}</td><td class="r">${s.order_cnt}</td><td class="r">${s.cust_cnt}</td><td class="r">${s.repeat_cust_cnt}</td><td class="r">${s.cust_coverage}%</td><td><span class="tag" style="color:${s.conf==='中'?'var(--g)':'var(--dim)'}">${esc(s.conf)||'—'}</span></td><td><span class="tag ${tag==='核心'?'tg-b':tag==='主力'?'tg-g':'tg-r'}">${tag}</span></td></tr>`})))}</div>`}};
+
+/* ---- 能量晶体 ---- */
+const TH=[1e6,3e6,5e6,8e6],LN=['侦察','班组','连队','营部','军团'],LV=a=>a<TH[0]?1:a<TH[1]?2:a<TH[2]?3:a<TH[3]?4:5,FM=FY.months,MAXP=Math.max(...FM.map(m=>m.positive||0),1),PEAK=fyData.reduce((a,b)=>b.positive>a.positive?b:a,fyData[0]);
+const redu=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let SG=0;
+function initStage(){const my=++SG,cv=$('#cv'),ctx=cv.getContext('2d'),stage=$('#stage'),core=$('#core');let G={},rays=[],hover=-1,beat={t:-9,k:0},rings=[];
+ const lv=LV(FY.positive);$('#big').textContent=(FY.positive/1e4).toFixed(2);$('#lvl').textContent='FY ENERGY CORE';
+ $('#sbb').innerHTML=`净 <b>${wan(FY.net)}</b> · ${FY.customerCount} 户`;
+ $('#lvN').textContent='财年军衔 Lv.'+lv+' · '+LN[lv-1];if(lv<5){const lo=lv===1?0:TH[lv-2],hi=TH[lv-1];$('#lvB').style.width=Math.min(100,(FY.positive-lo)/(hi-lo)*100)+'%';$('#lvX').textContent='距 Lv.'+(lv+1)+' '+LN[lv]+' 还差 '+Math.max(0,(hi-FY.positive)/1e4).toFixed(0)+' 万'}else{$('#lvB').style.width='100%';$('#lvX').textContent='MAX'}
+ function layout(){G.small=innerWidth<=760;G.dpr=Math.min(2,devicePixelRatio||1);G.w=stage.clientWidth;G.h=stage.clientHeight;cv.width=G.w*G.dpr;cv.height=G.h*G.dpr;
+  const aH=G.h-(G.small?170:140);G.cx=G.w/2;G.cy=aH/2+(G.small?30:26);const prog=Math.min(1,FY.positive/TH[3]),ch=(G.small?80:110)+(G.small?30:70)*prog;core.style.height=ch+'px';core.style.left=G.cx+'px';core.style.top=G.cy+'px';
+  G.rIn=ch*.5+14;G.rNode=G.small?0:Math.min(G.w/2-76,aH/2-40,G.h-150-31-G.cy);G.rOut=G.small?Math.min(G.w/2-16,aH/2-26):G.rNode-42;
+  rays=FM.map((m,i)=>{const a=(-90+i*30)*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a),act=m.status==='data';return {m,i,ux,uy,nx:-uy,ny:ux,act,w:act?1.8+6.4*Math.sqrt(m.positive/MAXP):1.2,share:act?m.positive/MAXP:0,p0:null,dur:2,next:performance.now()/1000+.8+i*.55+Math.random()*2.5}});
+  stage.querySelectorAll('.node').forEach(n=>n.remove());const o=$('#nl');if(o)o.remove();
+  const mk=(m,i,css)=>{const b=document.createElement('button');b.className='node '+m.status+(m===PEAK?' peak':'');if(css)b.style.cssText=css;
+   b.innerHTML=`<div><span class="mo">${m.label}</span><span class="cd">${m.key.slice(0,4)}</span></div><div class="v">${m.status==='data'?wan(m.positive):m.status==='empty'?'无交易记录':'文件未覆盖'}</div><div class="f">${m.status==='data'?m.customerCount+' 户':m.status==='empty'?'区间内未见明细':'不按 0 处理'}</div>`;
+   b.onclick=()=>openM(i);b.onmouseenter=()=>hover=i;b.onmouseleave=()=>hover=-1;return b};
+  if(!G.small)FM.forEach((m,i)=>{const rr=rays[i],b=mk(m,i);b.style.left=G.cx+rr.ux*G.rNode+'px';b.style.top=G.cy+rr.uy*G.rNode+'px';stage.appendChild(b)});
+  else{const l=document.createElement('div');l.id='nl';l.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px';FM.forEach((m,i)=>l.appendChild(mk(m,i,'position:relative;transform:none;width:auto;left:auto;top:auto')));stage.insertAdjacentElement('afterend',l)}}
+ function pulse(c,r,p,al){const ox=G.cx+r.ux*G.rOut,oy=G.cy+r.uy*G.rOut,len=G.rOut-G.rIn,N=24,head=Math.min(1,Math.max(0,p)),tail=.22,s0=Math.max(0,head-tail);let px=null,py=null;
+  for(let j=0;j<=N;j++){const s=s0+(head-s0)*j/N,x=ox-r.ux*len*s,y=oy-r.uy*len*s;if(px!==null){const k=(s-s0)/Math.max(1e-6,head-s0);c.strokeStyle=`rgba(190,248,255,${(.06+.94*k)*al})`;c.lineWidth=Math.max(1,r.w*.55)*(.6+.7*k);c.beginPath();c.moveTo(px,py);c.lineTo(x,y);c.stroke()}px=x;py=y}
+  c.fillStyle=`rgba(255,255,255,${.85*al})`;c.beginPath();c.arc(px,py,Math.max(1.6,r.w*.35),0,7);c.fill()}
+ function frame(){if(my!==SG||!document.body.contains(cv))return;const now=performance.now()/1000,c=ctx;c.setTransform(G.dpr,0,0,G.dpr,0,0);c.clearRect(0,0,G.w,G.h);
+  c.lineWidth=1;[G.rIn+30,(G.rIn+G.rOut)/2,G.rOut].forEach((r,k)=>{c.strokeStyle='rgba(138,92,255,'+(.16+k*.03)+')';c.setLineDash(k===1?[3,6]:[]);c.beginPath();c.arc(G.cx,G.cy,r,0,7);c.stroke()});c.setLineDash([]);
+  for(const r of rays){const x0=G.cx+r.ux*G.rOut,y0=G.cy+r.uy*G.rOut,x1=G.cx+r.ux*G.rIn,y1=G.cy+r.uy*G.rIn,hv=hover===r.i,col=r.act?'0,240,255':r.m.status==='empty'?'110,110,130':'255,122,47';
+   const gr=c.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,`rgba(${col},${r.act?.3:.2})`);gr.addColorStop(1,r.act?`rgba(255,42,109,${hv?1:.9})`:`rgba(${col},.3)`);c.strokeStyle=gr;c.lineWidth=r.w*(hv?1.15:1);c.setLineDash(r.act?[]:[4,6]);
+   if(r.act){c.shadowColor='rgba(0,240,255,.6)';c.shadowBlur=4+r.w*2}c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.shadowBlur=0;c.setLineDash([]);
+   if(r.m===PEAK){c.fillStyle='#fcee0a';c.beginPath();c.arc(G.cx+r.ux*(G.rOut+G.rIn)/2,G.cy+r.uy*(G.rOut+G.rIn)/2,2.5+r.w*.25,0,7);c.fill()}
+   if(!r.act)continue;if(redu){pulse(c,r,.5,.7);continue}
+   if(r.p0===null&&now>=r.next){r.p0=now;r.dur=1.7+r.w*.05}
+   if(r.p0!==null){const p=(now-r.p0)/r.dur;if(p>=1){r.p0=null;r.next=now+(3.6+Math.random()*5.5)/(.55+.9*r.share);beat.t=now;beat.k=.35+.65*r.share;rings.push({t:now,k:beat.k})}else pulse(c,r,p,1)}}
+  for(let i=rings.length-1;i>=0;i--){const q=rings[i],a=(now-q.t)/1.1;if(a>=1){rings.splice(i,1);continue}c.strokeStyle=`rgba(255,42,109,${(1-a)*.6*q.k})`;c.lineWidth=1.5;c.beginPath();c.arc(G.cx,G.cy,G.rIn-6+a*26,0,7);c.stroke()}
+  core.style.setProperty('--glow',(.28+beat.k*Math.exp(-(now-beat.t)/.6)).toFixed(3));requestAnimationFrame(frame)}
+ layout();requestAnimationFrame(frame);let rt;addEventListener('resize',()=>{if(my===SG){clearTimeout(rt);rt=setTimeout(layout,120)}})}
+/* ---- 月份弹窗 ---- */
+let selM=null,tierF='ALL';const mdl=$('#mdl');
+const prevData=m=>{let r=null;for(const x of FM){if(x.key>=m.key)break;if(x.status==='data')r=x}return r};
+function openM(i){selM=FM[i];tierF='ALL';mdl.classList.add('open');renderM()}
+const closeM=()=>mdl.classList.remove('open');$('#mX').onclick=closeM;mdl.onclick=e=>{if(e.target===mdl)closeM()};
+/* ---- 客户档案弹窗 ---- */
+const custMdl=$('#custMdl'),cv=x=>x?esc(x):'—';
+const dv=x=>{const s=(x==null?'':String(x)).trim();return s?esc(s):'—/待核实'};
+const _emptyCust=c=>c.t==='待评定'||/暂无成交|薄样本/.test(c.rs||'');
+function renderCust(c){
+ $('#cT').innerHTML=`${esc(c.n)} <span class="tag" style="color:${TC_COLOR(c.t)}">${tierLabel(c.t)}</span>`;
+ $('#cS').textContent=[c.p,c.city].filter(Boolean).join(' / ')||'地区未知';
+ const blk=(t,rows,note)=>`<section class="blk"><h6>${t}</h6>${rows.map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="val">${r[1]}</span></div>`).join('')}${note?`<div class="note2">${note}</div>`:''}</section>`;
+ const strat=c.strat||{},rev=c.rev||{};
+ const histNote=_emptyCust(c)?'该户不在成交台账内，业绩字段为空态；无成交记录不评级、不推断需求品类。':'台账口径·待与订单主表同源重算；本月业绩、客单价尚未接入，不估算。';
+ $('#cB').innerHTML=`<div class="cb">
+  ${blk('① 客户画像',[['分层',tierLabel(c.t)],['地区',[c.p,c.city].filter(Boolean).join(' / ')||'—'],['行业',cv(c.ind)],['关键词',cv(c.kw)],['证据等级',cv(c.ev)],['核验状态',cv(c.vs)]])}
+  ${blk('② 历史业绩（台账口径）',[['累计金额',c.a.toFixed(2)+' 万'],['订单数',n0(c.o)+' 笔'],['活跃月数',c.m+' 个月'],['最近成交',cv(c.ld)],['品类数',c.ctg+' 类']],histNote)}
+  ${blk('③ 采购偏好',[['主营品类',cv(c.mp)],['Top 一级',cv(c.t1)],['Top 二级',cv(c.t2)]])}
+  ${blk('④ 复购分析',[['复购笔数',n0(c.rp)+' 笔'],['复购品类',cv(c.rl2)],['交叉品类',cv(c.cb)],['结构类型',cv(c.st)]],'复购率待同源订单重算后确认。')}
+  ${blk('⑤ 风险记录',[['风险标记',cv(c.r)],['风险标签',cv(c.rt)]],'风险标签来自台账待核标记，不表述为已认定事实风险。')}
+  ${blk('⑥ 合作策略',[['策略轨道',dv(strat.track)],['切入点',dv(strat.entry)],['下一步',dv(strat.next)],['策略依据',dv(strat.basis)],['证据态',dv(strat.evidence)],['拓展候选',cv(c.ec)]],'拓展候选为内部假设，未经客户确认；无授权不外联、不报价、不承诺供货。')}
+  ${blk('⑦ 复盘结论',[['成交稳定性',dv(rev.stability)],['复购质量',dv(rev.repurchase)],['风险提示',dv(rev.risk)],['复盘建议',dv(rev.advice)],['复盘依据',dv(rev.basis)],['证据态',dv(rev.evidence)]],'复盘基于台账与 v37 去重整单两套口径，分别列示、不相加；研究/准备阶段记录不计为成交。')}
+ </div>`;
+}
+function openCust(name){const c=SB[name];if(!c)return;renderCust(c);custMdl.classList.add('open')}
+const closeCust=()=>custMdl.classList.remove('open');
+$('#cX').onclick=closeCust;custMdl.onclick=e=>{if(e.target===custMdl)closeCust()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&custMdl.classList.contains('open')){closeCust();e.stopPropagation()}},true);
+const newsMdl=$('#newsMdl');
+function openNews(i){const x=(D.frontier||[])[i];if(!x)return;const nc=NEWS_CAT[x.cat]||['资讯','c-pp'];
+$('#nT').innerHTML=esc(x.title);
+$('#nS').innerHTML=`<span class="cat ${nc[1]}">${nc[0]}</span> · ${esc(x.source||'未知来源')} · ${esc(x.time||'')}`;
+const body=`<div class="news-summary">${esc(x.summary||'暂无摘要。')}</div>`+(x.content?`<div class="news-body">${x.content.split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:`<div class="news-empty-body">该条目暂未抓取到正文全文，详情请访问原文查看。</div>`)+(x.url?`<div class="rul" style="margin-top:12px"><a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:var(--c)">打开原文 ↗</a></div>`:'');
+$('#nB').innerHTML=body;
+newsMdl.classList.add('open')}
+const closeNews=()=>newsMdl.classList.remove('open');
+$('#nX').onclick=closeNews;newsMdl.onclick=e=>{if(e.target===newsMdl)closeNews()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&newsMdl.classList.contains('open')){closeNews();e.stopPropagation()}},true);
+$('#mP').onclick=()=>{const i=FM.indexOf(selM);if(i>0){selM=FM[i-1];tierF='ALL';renderM()}};$('#mN').onclick=()=>{const i=FM.indexOf(selM);if(i<11){selM=FM[i+1];tierF='ALL';renderM()}};
+addEventListener('keydown',e=>{if(!mdl.classList.contains('open'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowLeft')$('#mP').click();if(e.key==='ArrowRight')$('#mN').click();e.stopPropagation()},true);
+function renderM(){const m=selM,i=FM.indexOf(m);$('#mT').textContent=m.key.replace('-','年')+'月 · 月度经营舱';$('#mS').textContent=m.status==='data'?'FY26 / '+m.key+' / 来源数据截止 '+FY.sourceCutoff:'无数据';$('#mP').disabled=i<=0;$('#mN').disabled=i>=11;
+ if(m.status!=='data'){$('#mB').innerHTML=`<div class="empty" style="padding:50px 10px;font-size:14px;line-height:2">${m.status==='empty'?'当前数据源内暂无交易明细':'当前工作簿未覆盖该月份'}<br>此处不按 0 处理，也不生成虚构客户或业绩。补入真实订单明细后会按同一口径刷新。</div>`;return}
+ const p=prevData(m),cur=new Set(m.customers.map(c=>c.n)),pre=p?new Set(p.customers.map(c=>c.n)):new Set(),added=m.customers.filter(c=>!pre.has(c.n)),lost=p?p.customers.filter(c=>!cur.has(c.n)):[];
+ const cs=m.customers.slice().sort((a,b)=>b.v-a.v).filter(c=>tierF==='ALL'||((SB[c.n]||{t:'?'}).t===tierF));
+ const dl=p?(m.positive/p.positive-1)*100:null,top5=m.customers.slice().sort((a,b)=>b.v-a.v).slice(0,5).reduce((a,c)=>a+c.v,0)/m.positive*100;
+ $('#mB').innerHTML=`<div class="mk"><div><span>正向交易额</span><strong>${wan(m.positive)}</strong></div><div><span>净交易额</span><strong class="g">${wan(m.positive+m.negative)}</strong></div><div><span>有交易客户</span><strong class="y">${m.customerCount}</strong></div><div><span>前5客户集中度</span><strong>${top5.toFixed(1)}%</strong></div></div>
+ ${p?`<div class="cmpb"><b>对比 ${p.key}${p.key.slice(5)*1===m.key.slice(5)*1-1?'':'（中间月份无数据，非相邻月）'}：</b>正向 <span class="${dl>=0?'up':'dn'}">${dl>=0?'+':''}${dl.toFixed(1)}%</span>（${wan(m.positive-p.positive)}） · 新增客户 <b>${added.length}</b> · 流失客户 <b>${lost.length}</b> · 延续 <b>${m.customers.length-added.length}</b></div>`:'<div class="cmpb">这是第一个有数据的月份，无可对比月份。</div>'}
+ ${m.key==='2026-09'?`<div class="cmpb" style="border-color:var(--o);color:var(--o)">该月数据仅到 ${FY.sourceCutoff}，不能与完整自然月直接比较。</div>`:''}
+ <h5>产品结构</h5>${hbars(m.products.map((x,k)=>({l:x.label,v:x.value,t:wan(x.value)+' · '+(x.value/m.positive*100).toFixed(1)+'%',c:PAL[k%6]})))}
+ <h5>客户贡献 · ${cs.length} 户</h5><div class="ctl">${['ALL','A','B','C','D'].map(t=>`<button class="${t===tierF?'on':''}" data-t="${t}">${t==='ALL'?'全部':t+' 类'}</button>`).join('')}</div>
+ ${table([['#','r'],['客户'],['分层'],['省份'],['正向（万）','r'],['占比','r'],['笔数','r'],['活跃日期'],['主产品'],['变动']],cs.map((c,k)=>{const s=SB[c.n];return `<tr><td class="r">${k+1}</td><td title="${esc(c.n)}">${esc(c.n)}</td><td>${s?`<span class="tag" style="color:${TC_COLOR(s.t)}">${esc(s.t)}</span>`:'—'}</td><td>${s?esc(s.p):'—'}</td><td class="r">${(c.v/1e4).toFixed(2)}</td><td class="r">${(c.v/m.positive*100).toFixed(1)}%</td><td class="r">${c.rows}</td><td>${c.first.slice(5)} → ${c.last.slice(5)}</td><td>${esc((c.pr[0]||['—'])[0])}</td><td>${p?(pre.has(c.n)?'<span class="tag tg-b">延续</span>':'<span class="tag tg-g">新增</span>'):'—'}</td></tr>`}))}
+ ${lost.length?`<h5>上月有、本月无成交（${lost.length} 户）</h5><div class="note" style="margin:0">${lost.sort((a,b)=>b.v-a.v).map(c=>esc(c.n)+'（上月 '+(c.v/1e4).toFixed(2)+'万）').join('　')}</div>`:''}`;
+ $('#mB').querySelectorAll('.ctl button').forEach(b=>b.onclick=()=>{tierF=b.dataset.t;renderM()})}
+const _ov=P.ov,_fy=P.fy;
+P.ov=()=>{const a=_ov(),b=_fy(),s=b.h.indexOf('<section class="p m stage"');const k=a.h.indexOf('<div class="grid g21">');return {h:a.h.slice(0,k)+b.h.slice(s)+'<div style="height:12px"></div>'+a.h.slice(k),i:b.i}};delete P.fy;
+/* ---- router ---- */
+const TABS=[['ov','经营总览'],['perf','业绩视图'],['main','主营分析'],['opp','商机视图'],['goods','商品情报'],['cust','客户视图'],['risk','风险与决策'],['agent','Agent监控'],['innov','创新项目']];
+$('#tabs').innerHTML=TABS.map(([k,l],i)=>`<button class="tab" data-k="${k}"><span><i>${String(i+1).padStart(2,'0')}</i>${l}</span></button>`).join('');
+let newsTimer=null,newsManual=0;
+function autoNews(){clearInterval(newsTimer);const box=document.querySelector('.news');if(!box)return;box.onwheel=()=>{newsManual=Date.now()};newsTimer=setInterval(()=>{if(!document.body.contains(box)){clearInterval(newsTimer);return}if(Date.now()-newsManual<2500)return;if(box.scrollTop+box.clientHeight>=box.scrollHeight-2){box.scrollTop=0}else{box.scrollTop+=1}},120)};
+function go(k){if(!P[k])k='ov';const r=P[k]();$('#view').innerHTML=`<div class="view">${r.h}</div>`;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));if(r.i)r.i();autoNews();try{history.replaceState(null,'','#'+k)}catch(e){}scrollTo(0,0)}
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.k)};
+$('#view').addEventListener('click',e=>{const k=e.target.closest('.kpi-go');if(k){go(k.dataset.go);return}const n=e.target.closest('.ni');if(n)openNews(+n.dataset.ni)});
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;const ks=TABS.map(t=>t[0]),i=ks.indexOf(location.hash.slice(1)||'ov');if(e.key==='ArrowRight')go(ks[(i+1)%ks.length]);if(e.key==='ArrowLeft')go(ks[(i+ks.length-1)%ks.length])});
+/* 模块数据来源悬停提示（全局委托，跟随鼠标） */
+const srctip=document.createElement('div');srctip.className='srctip';document.body.appendChild(srctip);
+document.addEventListener('mouseover',e=>{
+  const el=e.target.closest('[data-src-r]');
+  if(!el||!el.dataset.srcR){srctip.style.display='none';return}
+  srctip.innerHTML=`<div class="sr-lab">数据来源 · 子 Agent</div><div class="sr-r">${esc(el.dataset.srcR)}</div><div class="sr-s">${esc(el.dataset.srcS||'')}</div>`;
+  srctip.style.display='block';
+});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('[data-src-r]'))srctip.style.display='none'});
+$('#ver').textContent=D.meta.data_version;$('#gen').textContent=D.gen.slice(0,16);
+const tk=()=>{$('#clk').textContent=new Date().toLocaleTimeString('zh-CN',{hour12:false})};tk();setInterval(tk,1000);
+go(location.hash.slice(1)||'ov');
+
+/* ===== 仅新增：编辑布局 ===== */
+const LSK='mlga.edit.layout.';
+let editing=false,dragEl=null;
+const bE=document.getElementById('btnEdit'),bR=document.getElementById('btnReset');
+function containers(){return [...document.querySelectorAll('#view > .view, #view .grid')]}
+function assignPanels(){document.querySelectorAll('#view section.p').forEach((p,i)=>p.dataset.oi=i)}
+function saveLayout(){const cur=location.hash.slice(1)||'ov',map={};
+ containers().forEach((c,ci)=>{const kids=[...c.children].filter(x=>x.classList&&x.classList.contains('p')&&x.dataset.oi!=null);
+  if(kids.length)map[ci]=kids.map(x=>+x.dataset.oi)});
+ try{localStorage.setItem(LSK+cur,JSON.stringify(map))}catch(e){}}
+function restoreLayout(k){let m=null;try{m=JSON.parse(localStorage.getItem(LSK+k)||'null')}catch(e){}if(!m)return;
+ containers().forEach((c,ci)=>{const ord=m[ci];if(!ord)return;
+  const kids=[...c.children].filter(x=>x.classList&&x.classList.contains('p')&&x.dataset.oi!=null);if(kids.length<2)return;
+  kids.sort((a,b)=>{const ia=ord.indexOf(+a.dataset.oi),ib=ord.indexOf(+b.dataset.oi);return (ia<0?999:ia)-(ib<0?999:ib)});
+  kids.forEach(x=>c.appendChild(x))})}
+function setEdit(v){editing=v;document.body.classList.toggle('editing',v);bE.classList.toggle('on',v);
+ bE.title=v?'完成布局 · 保存到本机':'编辑布局 · 按住模块拖动换位置';
+ document.querySelectorAll('#view section.p').forEach(p=>p.draggable=!!v);
+ if(!v)saveLayout()}
+bE.onclick=()=>setEdit(!editing);
+bR.onclick=()=>{try{localStorage.removeItem(LSK+(location.hash.slice(1)||'ov'))}catch(e){}location.reload()};
+document.addEventListener('dragstart',e=>{const p=e.target.closest&&e.target.closest('section.p');
+ if(!editing||!p){e.preventDefault();return}dragEl=p;p.classList.add('dragging');try{e.dataTransfer.setData('text/plain','p')}catch(_){}});
+document.addEventListener('dragover',e=>{if(!editing||!dragEl)return;const t=e.target.closest&&e.target.closest('section.p');
+ if(!t||t===dragEl||t.parentElement!==dragEl.parentElement)return;e.preventDefault();
+ const r=t.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const before=(Math.abs(e.clientY-cy)>r.height*.5)?(e.clientY<cy):(e.clientX<cx);
+ dragEl.parentElement.insertBefore(dragEl,before?t:t.nextSibling)});
+document.addEventListener('drop',e=>{if(editing)e.preventDefault()});
+document.addEventListener('dragend',()=>{if(dragEl){dragEl.classList.remove('dragging');dragEl=null;saveLayout()}});
+const _origGo=go;
+go=function(k){_origGo(k);assignPanels();restoreLayout(location.hash.slice(1)||'ov');
+ if(editing)document.querySelectorAll('#view section.p').forEach(p=>p.draggable=true)};
+assignPanels();restoreLayout(location.hash.slice(1)||'ov');
+
+</script></body></html>

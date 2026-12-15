@@ -213,8 +213,8 @@ const SRC={
   '匹配等级':{r:'01杨炒面',s:'v37_match 标讯×客户能力匹配等级'},
   '标讯品类':{r:'01杨炒面',s:'v37_inquiry/采集清单 · 标讯品类分布'},
   '预算规模 TOP10 省份':{r:'01杨炒面',s:'采集清单 · 标讯预算合计（正向）'},
-  '最新匹配池 · 预算 TOP12':{r:'01杨炒面',s:'采集清单 · 预算降序'},
-  '按客户分组 Top5 匹配标讯':{r:'01杨炒面',s:'cust_inq_match 按户分组匹配台账'},
+  '最新匹配池 · 剩余天数 TOP12':{r:'01杨炒面',s:'采集清单 · 剩余天数降序（未过期优先，已过期沉底）'},
+  '按客户分组 Top5 匹配标讯':{r:'01杨炒面',s:'cust_inq_match 按户分组匹配台账 · 强匹配置顶'},
   '匹配理由明细':{r:'01杨炒面',s:'v37_match · 地域/品类/历史三维可解释'},
   '商机线索清单':{r:'01杨炒面',s:'opportunities 既有商机池 · 均待验证'},
   /* Agent 监控 */
@@ -313,12 +313,25 @@ P.opp=()=>{const cal=D.inq_caliber||{public:D.inq_n,existing:0,web:0,leads:0,mat
  const mt=cal.matched_items,mtCust=cal.matched_customers;
  const evTag=e=>e==='事实'?'tg-g':e==='推断'?'tg-o':e==='待核实'?'tg-c':'tg-d';
  const budgetCell=b=>b>0?n0(Math.round(b)):'按包限价/据实结算';
- const CG=D.inq_match_groups||[];
+ /* OPPSORT-V1 匹配强度：M1 强 > M2 > M3 > M0 不匹配 */
+ const lvRank=l=>{const m=/M(\d)/.exec(String(l||''));return m?(+m[1]===0?0:4-(+m[1])):0};
+ const dlOf=x=>typeof x.dl==='number'?x.dl:-9999;
+ const dTs=s=>{const v=Date.parse(String(s||'').replace(' ','T'));return isNaN(v)?9e15:v};
+ const CG=(D.inq_match_groups||[]).slice().map(g=>Object.assign({},g,{items:(g.items||[]).slice().sort((a,b)=>lvRank(b.level)-lvRank(a.level)||dTs(a.deadline)-dTs(b.deadline))})).sort((a,b)=>{
+   const sa=a.state==='强匹配'?2:(a.state==='已匹配'?1:0), sb=b.state==='强匹配'?2:(b.state==='已匹配'?1:0);
+   if(sa!==sb)return sb-sa;
+   const ga=({A:4,B:3,C:2,D:1})[a.grade]||0, gb=({A:4,B:3,C:2,D:1})[b.grade]||0;
+   if(ga!==gb)return gb-ga;
+   const ma=Math.max(0,...a.items.map(i=>lvRank(i.level))), mb=Math.max(0,...b.items.map(i=>lvRank(i.level)));
+   if(ma!==mb)return mb-ma;
+   return b.items.length-a.items.length;
+ });
  const mc={M1:'#fcee0a',M2:'#00f0ff',M3:'#8a5cff'};
- const feedTop=D.feed.slice().sort((a,b)=>b.bg-a.bg).slice(0,12);
+ /* 剩余天数优先：未过期按剩余天数降序，已过期沉底 */
+ const feedTop=D.feed.slice().sort((a,b)=>{const ea=dlOf(a)<0,eb=dlOf(b)<0;if(ea!==eb)return ea?1:-1;return dlOf(b)-dlOf(a)}).slice(0,12);
  const reasonRows=D.match_reason.map(m=>`<tr><td>${esc(m.inq).slice(5)}</td><td>${esc(m.geo)||'—'}</td><td>${esc(m.cat)||'—'}</td><td>${esc(m.hist)||'—'}</td><td><span class="tag">${esc(m.level)}</span></td><td><span class="tag ${m.status==='阻断'?'tg-o':'tg-r'}">${esc(m.status)}</span></td><td title="${esc(m.reason)}">${esc(m.reason).slice(0,30)}</td><td title="${esc(m.note)}">${esc(m.note).slice(0,24)}</td></tr>`);
  const grpBody=CG.map(g=>`<div class="mgroup">
-  <div class="mg-head"><span class="mg-name">${esc(g.name)}</span><span class="tag" style="color:${TC_COLOR(g.grade)}">${tierLabel(g.grade)}</span><span class="tag ${g.state==='已匹配'?'tg-g':'tg-o'}">${esc(g.state)}</span><span class="mg-cnt">${g.items.length} 条</span></div>
+  <div class="mg-head"><span class="mg-name">${esc(g.name)}</span><span class="tag" style="color:${TC_COLOR(g.grade)}">${tierLabel(g.grade)}</span><span class="tag ${(g.state==='已匹配'||g.state==='强匹配')?'tg-g':'tg-o'}">${esc(g.state)}</span><span class="mg-cnt">${g.items.length} 条</span></div>
   ${table([['标讯'],['采购方'],['省份'],['品类'],['预算（元）','r'],['截止'],['等级'],['证据态'],['匹配理由'],['下一步']],g.items.map(it=>`<tr>
    <td title="${esc(it.title)}">${esc(it.title).slice(0,30)}</td>
    <td title="${esc(it.buyer)}">${esc(it.buyer).slice(0,18)}</td>
@@ -336,8 +349,8 @@ P.opp=()=>{const cal=D.inq_caliber||{public:D.inq_n,existing:0,web:0,leads:0,mat
  ${panel('匹配等级','标讯 × 客户能力',donut(D.match.map(x=>({l:x.name,v:x.value,c:mc[x.name]})),{u:'MATCHED'}),'c')}
  ${panel('标讯品类',D.inq_n+' 条过滤后公开标讯',donut(D.inq_cat.map((x,k)=>({l:x.name,v:x.value,c:PAL[k+2]})),{u:'INQUIRIES'}),'m')}</div>
  <div class="grid g2">${panel('预算规模 TOP10 省份',D.inq_n+' 条过滤后公开标讯 · 预算合计 · 万元',hbars(top.map(([p,v])=>({l:p,v,t:wan(v),c:'#fcee0a'}))))}
- ${panel('最新匹配池 · 预算 TOP12','过滤后公开标讯 · 预算降序',table([['项目'],['省份'],['预算（元）','r'],['剩余','r']],feedTop.map(x=>`<tr><td title="${esc(x.n)}">${esc(x.n)}</td><td>${esc(x.p)}</td><td class="r">${n0(Math.round(x.bg))}</td><td class="r"><span class="tag ${dlTag(x.dl)}">${x.dl<0?'已过期':(x.dl_raw&&x.dl_raw.includes('待核'))?'待核':x.dl+' 天'}</span></td></tr>`)))}</div>
- ${panel('按客户分组 Top5 匹配标讯',CG.length+' 户 · '+cal.matched_items+' 条 · M1 '+cal.m1+' / M2 '+cal.m2,grpBody,'pp')}
+ ${panel('最新匹配池 · 剩余天数 TOP12','过滤后公开标讯 · 剩余天数降序 · 已过期沉底',table([['项目'],['省份'],['预算（元）','r'],['剩余','r']],feedTop.map(x=>`<tr><td title="${esc(x.n)}">${esc(x.n)}</td><td>${esc(x.p)}</td><td class="r">${n0(Math.round(x.bg))}</td><td class="r"><span class="tag ${dlTag(x.dl)}">${x.dl<0?'已过期':(x.dl_raw&&x.dl_raw.includes('待核'))?'待核':x.dl+' 天'}</span></td></tr>`)))}</div>
+ ${panel('按客户分组 Top5 匹配标讯',CG.length+' 户 · '+cal.matched_items+' 条 · M1 '+cal.m1+' / M2 '+cal.m2+' · 强匹配置顶',grpBody,'pp')}
  ${panel('匹配理由明细','共 '+D.match_reason.length+' 条 · 旧版 v37 匹配记录 · 地域/品类/历史三维度可解释',`<div id="mreason">${table([['标讯'],['地域'],['品类'],['历史采购'],['等级'],['状态'],['匹配理由'],['备注']],reasonRows)}</div>`)}
  ${panel('商机线索清单','共 '+D.opp_list.length+' 条 · 既有商机池口径 · 均待验证 · 未进入审批流程',`<div class="ctl"><input id="oq" placeholder="搜索需求 / 客户编码…"></div><div id="otab"></div>`)}
  <div class="note"><b>口径：</b>本页合并「商机视图」与「标讯匹配」。公开标讯=库内 ${cal.existing}（有效 ${cal.existing_valid??0} / 已过期 ${cal.existing_expired??0}）+ 联网核验 ${cal.web}（过期 ${cal.web_expired??0}）；线索层 ${cal.leads} 条为联网线索，不计入商机数。本批为平台询比单与现有客户能力的内部匹配结论，不匹配 / 阻断项不纳入投标候选；隔离测试标讯（tender_matches 全 is_test=1）不计入真实经营。理由与维度来自订单与名称推断，未核实前不代表真实需求、授权或可投标；未授权不外联、不报价、不承诺供货 / 价格 / 交期。</div>`,

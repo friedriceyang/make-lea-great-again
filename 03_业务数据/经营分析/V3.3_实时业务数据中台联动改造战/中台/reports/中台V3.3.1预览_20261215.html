@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>炒炒军团 · 中台 V3.3.1 预览 2026-12-15</title>
+<style>
+:root{
+ --bg:#070b13;--bg2:#0a101c;--pnl:#0f1728;--pnl2:#131d31;--bd:#1e2c46;--bd2:#2a3d5e;
+ --tx:#e6edfa;--tx2:#93a4c2;--tx3:#64748f;
+ --ac:#4da3ff;--ac2:#22d3a6;--warn:#ffb020;--bad:#ff5d6c;--vio:#a78bfa;
+ --r:14px;--mono:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{overflow-x:hidden;background:
+ radial-gradient(1100px 520px at 12% -8%,rgba(77,163,255,.16),transparent 60%),
+ radial-gradient(900px 480px at 92% -12%,rgba(167,139,250,.13),transparent 62%),
+ var(--bg);
+ color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ font-size:14px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--ac);text-decoration:none}
+/* ---------- topbar ---------- */
+.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+ padding:12px 20px;background:rgba(7,11,19,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+ background:linear-gradient(135deg,var(--ac),var(--vio));display:grid;place-items:center;font-weight:800;font-size:13px;color:#04101f}
+.brand b{display:block;font-size:15px;letter-spacing:.2px}
+.brand span{display:block;font-size:11.5px;color:var(--tx3)}
+.tmeta{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--tx2)}
+.tmeta em{font-style:normal;padding:3px 9px;border:1px solid var(--bd);border-radius:999px;background:var(--pnl)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{cursor:pointer;font:inherit;font-size:12.5px;padding:7px 13px;border-radius:9px;border:1px solid var(--bd2);
+ background:var(--pnl2);color:var(--tx);transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--ac);color:#fff;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--ac),#2f7fe0);border-color:transparent;color:#04101f;font-weight:700}
+.btn.on{background:linear-gradient(135deg,var(--ac2),#12a884);border-color:transparent;color:#04161a;font-weight:700}
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:60px;z-index:55;display:flex;gap:6px;overflow-x:auto;padding:9px 20px;
+ background:rgba(8,13,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;cursor:pointer;font:inherit;font-size:13px;padding:8px 15px;border-radius:10px;
+ border:1px solid transparent;background:transparent;color:var(--tx2);display:flex;align-items:center;gap:7px}
+.tab .n{font-size:10.5px;padding:1px 6px;border-radius:999px;background:var(--bd);color:var(--tx2)}
+.tab:hover{background:var(--pnl);color:var(--tx)}
+.tab.act{background:linear-gradient(135deg,rgba(77,163,255,.2),rgba(167,139,250,.14));border-color:rgba(77,163,255,.46);color:#fff}
+.tab.act .n{background:var(--ac);color:#04101f;font-weight:700}
+main{padding:16px 20px 80px;max-width:1680px;margin:0 auto}
+.page{display:none}
+.page.act{display:block}
+.pgh{display:flex;align-items:baseline;gap:10px;margin:4px 0 12px;flex-wrap:wrap}
+.pgh h2{margin:0;font-size:17px;letter-spacing:.3px}
+.pgh p{margin:0;font-size:12.5px;color:var(--tx3)}
+/* ---------- grid & card ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{grid-column:span 12;background:linear-gradient(180deg,rgba(19,29,49,.92),rgba(13,20,34,.94));
+ border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;min-width:0;
+ box-shadow:0 10px 26px -20px rgba(0,0,0,.9)}
+.card[data-w="4"]{grid-column:span 4}
+.card[data-w="6"]{grid-column:span 6}
+.card[data-w="8"]{grid-column:span 8}
+.card[data-w="12"]{grid-column:span 12}
+.card .ch{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--bd);
+ background:rgba(10,16,28,.6)}
+.card .ttl{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;min-width:0}
+.card h3{margin:0;font-size:13.5px;letter-spacing:.2px}
+.card .sub{font-size:11.5px;color:var(--tx3)}
+.card .ct{display:flex;align-items:center;gap:6px;margin-left:auto;opacity:0;transition:.15s}
+body.editing .card .ct{opacity:1}
+.grip{cursor:grab;font-size:11.5px;color:var(--tx3);border:1px dashed var(--bd2);border-radius:7px;padding:2px 7px;user-select:none}
+.grip:active{cursor:grabbing}
+.wbtn{cursor:pointer;font:inherit;font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--bd2);background:transparent;color:var(--tx2)}
+.wbtn:hover{border-color:var(--ac);color:#fff}
+.card .cb{padding:13px 14px;min-width:0;overflow-x:auto}
+body.editing .card{outline:1.5px dashed rgba(77,163,255,.55);outline-offset:2px;cursor:grab}
+body.editing .card.dragging{opacity:.5;outline:2px solid var(--ac2)}
+body.editing .card .cb{pointer-events:none;user-select:none}
+/* ---------- tables ---------- */
+table.tb{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+table.tb th{text-align:left;font-weight:600;color:var(--tx3);font-size:11.5px;padding:6px 8px;border-bottom:1px solid var(--bd2);white-space:nowrap}
+table.tb td{padding:7px 8px;border-bottom:1px solid rgba(30,44,70,.55);vertical-align:top;overflow-wrap:anywhere}
+table.tb .tag{white-space:normal;word-break:break-all;max-width:100%}
+table.tb tr:last-child td{border-bottom:0}
+table.tb tr:hover td{background:rgba(77,163,255,.05)}
+.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.mono{font-family:var(--mono);font-size:11.8px;overflow-wrap:anywhere}
+.dim{color:var(--tx2);font-size:12px}
+.nowrap{white-space:nowrap}
+.fs{font-size:11px}
+.miss{font-family:var(--mono);font-size:11px;color:var(--warn)}
+/* ---------- chips / tags ---------- */
+.tag{display:inline-block;font-size:10.5px;line-height:1.5;padding:1px 7px;border-radius:6px;border:1px solid var(--bd2);color:var(--tx2);white-space:nowrap}
+.tag.ok{border-color:rgba(34,211,166,.45);color:#5fe3c0;background:rgba(34,211,166,.09)}
+.tag.warn{border-color:rgba(255,176,32,.45);color:#ffc861;background:rgba(255,176,32,.09)}
+.tag.bad{border-color:rgba(255,93,108,.45);color:#ff8b96;background:rgba(255,93,108,.1)}
+.lv{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px}
+.lv-p0{background:rgba(255,93,108,.16);color:#ff8b96;border:1px solid rgba(255,93,108,.4)}
+.lv-p1{background:rgba(255,176,32,.14);color:#ffc861;border:1px solid rgba(255,176,32,.4)}
+.lv-p2{background:rgba(147,164,194,.14);color:var(--tx2);border:1px solid var(--bd2)}
+.mini{cursor:pointer;font:inherit;font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--bd2);background:var(--pnl2);color:var(--tx2)}
+.mini:disabled{opacity:.45;cursor:not-allowed}
+.mini.ghost:hover{border-color:var(--ac);color:#fff}
+/* ---------- kpi ---------- */
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:rgba(7,11,19,.6);border:1px solid var(--bd);border-radius:11px;padding:10px 11px;min-width:0}
+.kpi .kl{display:block;font-size:11.5px;color:var(--tx3)}
+.kpi .kv{display:block;font-family:var(--mono);font-size:19px;letter-spacing:-.4px;margin:2px 0}
+.kpi .kn{display:block;font-size:10.8px;color:var(--tx3);line-height:1.45}
+/* ---------- level blocks ---------- */
+.lvb{border:1px solid var(--bd);border-radius:11px;padding:10px 12px;margin-bottom:9px;background:rgba(7,11,19,.55)}
+.lvb.red{border-left:3px solid var(--bad)}
+.lvb.amber{border-left:3px solid var(--warn)}
+.lvb.blue{border-left:3px solid var(--tx3)}
+.lbh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.lbh .dot{width:7px;height:7px;border-radius:50%;background:var(--bad)}
+.lvb.amber .dot{background:var(--warn)}
+.lvb.blue .dot{background:var(--tx3)}
+.lbh .num{margin-left:auto;font-family:var(--mono);font-size:15px}
+.lbd{margin:3px 0 6px;font-size:11.5px;color:var(--tx3)}
+.lbl{list-style:none;margin:0;padding:0;font-size:11.8px;color:var(--tx2)}
+.lbl li{display:flex;gap:6px;padding:2px 0;overflow-wrap:anywhere}
+.lbl b{font-family:var(--mono);font-size:11px;color:var(--tx3);flex:0 0 auto}
+.lbl .rc{margin-left:auto;flex:0 0 auto;font-size:10.5px;color:var(--tx3)}
+/* ---------- bars ---------- */
+.bar{height:7px;border-radius:999px;background:rgba(30,44,70,.9);overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),#7cb8ff)}
+.bar.alt i{background:linear-gradient(90deg,var(--vio),#c7b3ff)}
+.bar.fy i{background:linear-gradient(90deg,var(--ac2),#8ef0d5)}
+.crow{display:grid;grid-template-columns:74px 1fr 56px;gap:9px;align-items:center;padding:4px 0;font-size:12px}
+.crow .cv{font-family:var(--mono);text-align:right;color:var(--tx2)}
+.tot4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.tot4 .t{background:rgba(7,11,19,.55);border:1px solid var(--bd);border-radius:10px;padding:9px 10px}
+.tot4 .t span{display:block;font-size:11px;color:var(--tx3)}
+.tot4 .t b{display:block;font-family:var(--mono);font-size:17px;margin:1px 0}
+.tot4 .t i{font-style:normal;font-size:11px;color:var(--tx2)}
+.tot4 .t.ok b{color:#5fe3c0}
+.tot4 .t.warn b{color:#ffc861}
+.tot4 .t.bad b{color:#ff8b96}
+.note{font-size:11.5px;color:var(--tx3);margin:9px 0 0;line-height:1.6}
+/* ---------- tiers ---------- */
+.tierbox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.tier{border:1px solid var(--bd);border-radius:11px;padding:10px;text-align:center;background:rgba(7,11,19,.5)}
+.tier b{display:block;font-family:var(--mono);font-size:22px}
+.tier span{font-size:11.5px;color:var(--tx2)}
+.tier i{display:block;font-style:normal;font-size:10.5px;color:var(--tx3)}
+.tier.tA b{color:#5fe3c0}.tier.tB b{color:#7cb8ff}.tier.tC b{color:#ffc861}.tier.tD b{color:var(--tx3)}
+/* ---------- why row ---------- */
+.wrow{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid rgba(30,44,70,.5);cursor:pointer;border-radius:8px}
+.wrow:hover{background:rgba(77,163,255,.07)}
+.wrow .wn{min-width:0}
+.wrow .wn b{display:block;font-size:12.5px;font-weight:600}
+.wrow .wn .dim{font-size:11px}
+.wrow .wr{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.rs{font-size:10.5px;padding:1px 7px;border-radius:6px;border:1px solid rgba(255,176,32,.4);color:#ffc861;background:rgba(255,176,32,.08);white-space:nowrap}
+/* ---------- timeline ---------- */
+.tl{margin:0;padding:0 0 0 16px;list-style:none;border-left:2px solid var(--bd2)}
+.tl li{position:relative;padding:0 0 12px 12px}
+.tl li:before{content:"";position:absolute;left:-21px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px rgba(77,163,255,.16)}
+.tl li.ghost:before{background:var(--tx3);box-shadow:none}
+.tl time{font-family:var(--mono);font-size:11px;color:var(--tx3);display:block}
+.tl b{font-size:12.5px;font-weight:600}
+.tl p{margin:2px 0 0;font-size:11.8px;color:var(--tx2)}
+/* ---------- funnel ---------- */
+.fwrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.fstep{border:1px solid var(--bd);border-radius:11px;padding:10px;background:rgba(7,11,19,.5)}
+.fstep .fh{display:flex;flex-direction:column;gap:1px;margin-bottom:6px}
+.fstep .fh b{font-family:var(--mono);font-size:19px}
+.fstep .fh span{font-size:11.5px;color:var(--tx2)}
+.fstep .na{font-size:11px;color:var(--warn);border:1px dashed rgba(255,176,32,.4);border-radius:7px;padding:3px 6px;text-align:center}
+/* ---------- agent ---------- */
+.arow{display:flex;align-items:center;gap:9px;padding:6px 4px;border-bottom:1px solid rgba(30,44,70,.5);font-size:12px}
+.arow b{flex:0 0 150px;font-weight:600;font-size:11.8px;line-height:1.35;overflow-wrap:anywhere}
+.arow div{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+.arow i{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--tx3)}
+/* ---------- misc ---------- */
+.kv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:12px}
+.kv2 div{display:flex;gap:8px;min-width:0}
+.kv2 span{color:var(--tx3);flex:0 0 auto}
+.kv2 b{font-weight:500;overflow-wrap:anywhere}
+.empty{border:1px dashed var(--bd2);border-radius:10px;padding:16px;text-align:center;color:var(--tx3);font-size:12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+ background:#0e1a2c;border:1px solid var(--ac);color:#fff;font-size:12.5px;padding:9px 16px;border-radius:10px;transition:.22s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.editbar{display:none;align-items:center;gap:10px;margin:0 0 12px;padding:9px 13px;border-radius:11px;
+ border:1px dashed rgba(34,211,166,.5);background:rgba(34,211,166,.07);font-size:12.5px;color:#8ef0d5}
+body.editing .editbar{display:flex}
+footer{border-top:1px solid var(--bd);padding:16px 20px 34px;color:var(--tx3);font-size:11.5px;text-align:center;line-height:1.9}
+@media(max-width:1240px){.card[data-w="4"]{grid-column:span 6}}
+@media(max-width:760px){
+ .card .cb{overflow-x:auto}
+ table.tb{min-width:620px}
+ .tmeta{display:none}
+ .acts{width:100%;justify-content:flex-end}
+ .brand b{font-size:13.5px}
+ .btn{padding:6px 10px;font-size:12px}
+}
+@media(max-width:920px){
+ .card,.card[data-w="4"],.card[data-w="6"],.card[data-w="8"]{grid-column:span 12}
+ .kgrid,.tot4,.tierbox{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fwrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main{padding:12px 12px 70px}
+ .tmeta{order:3;width:100%;margin-left:0}
+ .acts{margin-left:auto}
+}
+</style>
+</head><body>
+<header class="top">
+  <div class="brand"><div class="logo">MLGA</div><div><b>炒炒军团 · 数据中台 V3.3.1</b><span>六视角圆桌改造落地版 · 预览（不写库）</span></div></div>
+  <div class="tmeta"><em>快照 2026-12-15 11:38:47</em><em>V3.3-2026-12-15</em><em>订单至 2026-12-14</em><em>标讯 766 条</em></div>
+  <div class="acts">
+    <a class="btn" href="../index.html" target="_blank" rel="noopener">旧版看板</a>
+    <button class="btn" id="btnEdit">编辑布局</button>
+    <button class="btn" id="btnReset" hidden>恢复默认</button>
+    <button class="btn primary" id="btnDone" hidden>完成并保存</button>
+  </div>
+</header>
+<nav class="tabs"><button class="tab" data-p="today">今日<span class="n">14</span></button><button class="tab" data-p="perf">业绩<span class="n">9</span></button><button class="tab" data-p="cust">客户与交付<span class="n">77</span></button><button class="tab" data-p="opp">商机库<span class="n">766</span></button><button class="tab" data-p="sys">系统<span class="n">14</span></button></nav>
+<main><section class="page" id="page-today"><div class="pgh"><h2>今日 · 先看该干的</h2><p>决策队列 → 红条级别 → 数据是否新鲜，三屏之内给结论</p></div><div class="editbar">编辑模式：按住卡片上的「⠿ 拖动」可任意换位置，点「窄/半/宽/满」改占宽；完成后自动存本机浏览器，不改服务器模板。</div><div class="grid" data-page="today"><article class="card" data-id="kpi" data-w="12">
+  <header class="ch">
+    <div class="ttl"><h3>关键指标</h3><span class="sub">2026-12-15 · 全部现取快照，无手填</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="kgrid"><div class="kpi"><span class="kl">客户</span><b class="kv">77</b><span class="kn">有交易/已建档客户</span></div><div class="kpi"><span class="kl">订单</span><b class="kv">2,221</b><span class="kn">V3.7 台账 order_code 去重</span></div><div class="kpi"><span class="kl">业绩（去重口径）</span><b class="kv">702.83 万</b><span class="kn">整单额 1,352.06 万 ≠ 业绩，不可相加</span></div><div class="kpi"><span class="kl">商机</span><b class="kv">62</b><span class="kn">全部处于「线索·待验证」</span></div><div class="kpi"><span class="kl">行动卡</span><b class="kv">10</b><span class="kn">完成 0 / 待办 10</span></div><div class="kpi"><span class="kl">审批待批</span><b class="kv">3</b><span class="kn">未授权不得对外联系</span></div><div class="kpi"><span class="kl">核验待办</span><b class="kv">9</b><span class="kn">SKU/资质/主体核验</span></div><div class="kpi"><span class="kl">告警未闭环</span><b class="kv">12</b><span class="kn">红 5 / 橙 7，见红条分级</span></div></div></div>
+</article><article class="card" data-id="queue" data-w="12">
+  <header class="ch">
+    <div class="ttl"><h3>今日决策队列</h3><span class="sub">14 条 · 今天必须有人动的</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><colgroup><col style="width:52px"><col style="width:52px"><col style="width:260px"><col style="width:250px"><col style="width:220px"><col style="width:92px"><col style="width:104px"></colgroup>
+<thead><tr><th>优先</th><th>类型</th><th>对象</th><th>为什么现在</th><th>下一步</th><th>责任岗</th><th>动作</th></tr></thead>
+<tbody><tr><td><span class="lv lv-p1">P1</span></td><td>商机</td>
+<td class="obj">长春RDC · OPP-V31-001</td><td class="dim">客户累计 120.17 万；沉默 88 天；商机仍为待验证</td><td class="dim">结合客户当前预算、采购计划与公开信息核验</td><td class="nowrap">01杨炒面</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="OPP-V31-001 | 商机核验 | 长春RDC">复制</button></td></tr><tr><td><span class="lv lv-p1">P1</span></td><td>商机</td>
+<td class="obj">北京浩元优量科技有限公司 · OPP-V31-002</td><td class="dim">客户累计 64.46 万；沉默 90 天；商机仍为待验证</td><td class="dim">结合客户当前预算、采购计划与公开信息核验</td><td class="nowrap">01杨炒面</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="OPP-V31-002 | 商机核验 | 北京浩元优量科技有限公司">复制</button></td></tr><tr><td><span class="lv lv-p1">P1</span></td><td>商机</td>
+<td class="obj">中创智信（武汉）科技有限公司 · OPP-V31-003</td><td class="dim">客户累计 48.93 万；沉默 174 天；商机仍为待验证</td><td class="dim">结合客户当前预算、采购计划与公开信息核验</td><td class="nowrap">01杨炒面</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="OPP-V31-003 | 商机核验 | 中创智信（武汉）科技有限公司">复制</button></td></tr><tr><td><span class="lv lv-p1">P1</span></td><td>商机</td>
+<td class="obj">云南佰仟亿实业贸易有限公司 · OPP-V31-004</td><td class="dim">客户累计 39.04 万；沉默 88 天；商机仍为待验证</td><td class="dim">结合客户当前预算、采购计划与公开信息核验</td><td class="nowrap">01杨炒面</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="OPP-V31-004 | 商机核验 | 云南佰仟亿实业贸易有限公司">复制</button></td></tr><tr><td><span class="lv lv-p1">P1</span></td><td>商机</td>
+<td class="obj">中林科创茂源实业有限公司 · OPP-V31-005</td><td class="dim">客户累计 38.68 万；沉默 88 天；商机仍为待验证</td><td class="dim">结合客户当前预算、采购计划与公开信息核验</td><td class="nowrap">01杨炒面</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="OPP-V31-005 | 商机核验 | 中林科创茂源实业有限公司">复制</button></td></tr><tr><td><span class="lv lv-p1">P1</span></td><td>商机</td>
+<td class="obj">江苏明之远安防网络智能科技有限公司 · OPP-V31-006</td><td class="dim">客户累计 36.45 万；沉默 99 天；商机仍为待验证</td><td class="dim">结合客户当前预算、采购计划与公开信息核验</td><td class="nowrap">01杨炒面</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="OPP-V31-006 | 商机核验 | 江苏明之远安防网络智能科技有限公司">复制</button></td></tr><tr><td><span class="lv lv-p2">P2</span></td><td>授权</td>
+<td class="obj">P-01 · 9户A1候选客户的外部联系授权</td><td class="dim">状态「待申请」，未授权不得对外</td><td class="dim">首轮业务回顾/需求探询，不含报价与承诺</td><td class="nowrap">00杨炒饭 / 杨帆</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="P-01 | 申请审批 | 9户A1候选客户的外部联系授权">复制</button></td></tr><tr><td><span class="lv lv-p2">P2</span></td><td>授权</td>
+<td class="obj">P-02 · 客户主体与联系人主数据核验（资源库2.0）</td><td class="dim">状态「已提交申请·待权限开通」，未授权不得对外</td><td class="dim">内部主数据核对</td><td class="nowrap">05杨炒锅 / 02杨炒粉</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="P-02 | 申请审批 | 客户主体与联系人主数据核验（资源库2.0）">复制</button></td></tr><tr><td><span class="lv lv-p2">P2</span></td><td>授权</td>
+<td class="obj">P-03 · SKU/准入/库存/价格/资质核验（04杨炒蛋）</td><td class="dim">状态「已提交申请·待权限开通」，未授权不得对外</td><td class="dim">内部核验；核验通过前不对外报价</td><td class="nowrap">04杨炒蛋</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="P-03 | 申请审批 | SKU/准入/库存/价格/资质核验（04杨炒蛋）">复制</button></td></tr><tr><td><span class="lv lv-p2">P2</span></td><td>授权</td>
+<td class="obj">P-04 · 军需/专项品类公开采购信息检索</td><td class="dim">状态「待申请」，未授权不得对外</td><td class="dim">公开信息检索，不接触客户</td><td class="nowrap">01杨炒面</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="P-04 | 申请审批 | 军需/专项品类公开采购信息检索">复制</button></td></tr><tr><td><span class="lv lv-p0">P0</span></td><td>异常</td>
+<td class="obj">A-01 · 19家零交易客户未出现在本批文件（名单口</td><td class="dim">状态「待核（缺资源库导出名单）」</td><td class="dim">无名单证据前不补造客户，不臆测其需求</td><td class="nowrap">05杨炒锅 / 杨帆</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="A-01 | 告警处置 | 19家零交易客户未出现在本批文件（名单口">复制</button></td></tr><tr><td><span class="lv lv-p0">P0</span></td><td>异常</td>
+<td class="obj">A-02 · 2026-07、2026-08 全局无交</td><td class="dim">状态「待核」</td><td class="dim">缺口原因查明前，9月无交易只记待复核沉默，不判定流失</td><td class="nowrap">05杨炒锅 / 后台数据支持</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="A-02 | 告警处置 | 2026-07、2026-08 全局无交">复制</button></td></tr><tr><td><span class="lv lv-p0">P0</span></td><td>异常</td>
+<td class="obj">A-03 · 跨客户同号订单 3 组：XCZP2026</td><td class="dim">状态「待核」</td><td class="dim">未核实前不合并、不调整客户业绩</td><td class="nowrap">05杨炒锅 / 后台订单管理</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="A-03 | 告警处置 | 跨客户同号订单 3 组：XCZP2026">复制</button></td></tr><tr><td><span class="lv lv-p0">P0</span></td><td>异常</td>
+<td class="obj">A-04 · 负金额 14 行（红冲/退款性质），无空</td><td class="dim">状态「部分待核（14行逐笔背景未核）」</td><td class="dim">不冲抵后再汇总；明细总额 690.49 万为含红冲口径</td><td class="nowrap">05杨炒锅 / 04杨炒蛋</td>
+<td class="nowrap"><button class="mini" disabled title="写回端点未建，实装后开放">决</button>
+<button class="mini ghost" data-copy="A-04 | 告警处置 | 负金额 14 行（红冲/退款性质），无空">复制</button></td></tr></tbody></table>
+<p class="note">共 14 条：商机 6 · 授权 4 · 异常 4。「决/批/救」需写回端点，实装后开放；当前可点「复制」把带 ID 的指令粘给对应岗位。</p></div>
+</article><article class="card" data-id="level" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>红条分级</h3><span class="sub">阻断红 / 需核橙 / 说明灰蓝</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="lvb red"><div class="lbh"><span class="dot"></span>阻断 · 必须今天处理<b class="num">5</b></div>
+<p class="lbd">不处置则数据或授权不可信，看板结论禁止对外引用</p><ul class="lbl"><li><b>A-02</b> 2026-07、2026-08 全局无交<span class="rc">待核</span></li><li><b>A-03</b> 跨客户同号订单 3 组：XCZP2026<span class="rc">待核</span></li><li><b>A-05</b> 7家含红冲记录客户：长春RDC 7笔/-<span class="rc">待核</span></li><li><b>A-08</b> 客户归属杨帆名下，但部分订单由其他销售员<span class="rc">待核</span></li><li><b>A-09</b> P-04公开采购信息检索授权阻断<span class="rc">阻断（待授权）</span></li></ul></div><div class="lvb amber"><div class="lbh"><span class="dot"></span>需核 · 本周闭环<b class="num">7</b></div>
+<p class="lbd">证据缺口已登记，先补证再动结论</p><ul class="lbl"><li><b>A-01</b> 19家零交易客户未出现在本批文件（名单口<span class="rc">待核（缺资源库导出名</span></li><li><b>A-04</b> 负金额 14 行（红冲/退款性质），无空<span class="rc">部分待核（14行逐笔</span></li><li><b>A-14-D1</b> 交付风险·12月在途<span class="rc">待跟进</span></li><li><b>A-14-D2</b> 交付风险·12月在途<span class="rc">待跟进</span></li><li><b>A-14-D3</b> 交付风险·12月在途<span class="rc">待跟进</span></li><li><b>A-14-D4</b> 交付风险·12月在途<span class="rc">待跟进</span></li></ul></div><div class="lvb blue"><div class="lbh"><span class="dot"></span>说明 · 只作口径提示<b class="num">2</b></div>
+<p class="lbd">不影响结论，但新接手的人必须先读</p><ul class="lbl"><li><b>A-06</b> 品类/渠道口径复核：链路 465.77万<span class="rc">已复核（闭环100%</span></li><li><b>A-07</b> 交易汇总末行为合计行，若计入客户级求和会<span class="rc">已处置</span></li></ul></div></div>
+</article><article class="card" data-id="fresh" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>数据新鲜度</h3><span class="sub">陈旧即黄，不假装新鲜</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><colgroup><col style="width:150px"><col style="width:130px"><col style="width:210px"><col style="width:60px"><col></colgroup>
+<thead><tr><th>模块</th><th>最新时间</th><th>行数/口径</th><th>状态</th><th>来源</th></tr></thead><tbody><tr><td>订单台账 v37_orders</td><td class="mono">2026-12-14</td><td class="dim">2,705 行 · 近7天 75 单</td><td><span class="tag ok">新鲜</span></td><td class="dim">G采通接口直连拉取</td></tr><tr><td>标讯 v37_inquiry</td><td class="mono">2026-12-14 09:02:27</td><td class="dim">766 条 · 未截止 33 · 7天内截止 11</td><td><span class="tag ok">新鲜</span></td><td class="dim">全国盘公开采集</td></tr><tr><td>快照 snapshot.json</td><td class="mono">2026-12-15 11:38:47</td><td class="dim">V3.3-2026-12-15</td><td><span class="tag ok">新鲜</span></td><td class="dim">build 时导出</td></tr><tr><td>客户画像</td><td class="mono">2026-12-14 18:51</td><td class="dim">77 户全部有画像字段</td><td><span class="tag ok">新鲜</span></td><td class="dim">02 岗更新</td></tr><tr><td>前沿资讯 frontier</td><td class="mono"></td><td class="dim">85 条</td><td><span class="tag ok">新鲜</span></td><td class="dim">ingest_frontier 幂等回写</td></tr><tr><td>商品统计 product_stats</td><td class="mono">2026-11-29</td><td class="dim">9 行，已停更 16 天</td><td><span class="tag warn">陈旧</span></td><td class="dim">缺商品主数据，禁止手搓</td></tr><tr><td>品类月度 category_month</td><td class="mono">2026-09</td><td class="dim">25 行，已停更 3 个月</td><td><span class="tag warn">陈旧</span></td><td class="dim">口径未定，先空着</td></tr></tbody></table></div>
+</article></div></section><section class="page" id="page-perf"><div class="pgh"><h2>业绩 · 数字要能对上账</h2><p>整单额与去重业绩永远并列显示，不合并、不相加</p></div><div class="editbar">编辑模式：按住卡片上的「⠿ 拖动」可任意换位置，点「窄/半/宽/满」改占宽；完成后自动存本机浏览器，不改服务器模板。</div><div class="grid" data-page="perf"><article class="card" data-id="month" data-w="12">
+  <header class="ch">
+    <div class="ttl"><h3>月度业绩走势</h3><span class="sub">9 个月 · 含 2026-12 当月</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><colgroup><col style="width:90px"><col style="width:110px"><col style="width:76px"><col><col style="width:76px"></colgroup>
+<thead><tr><th>月份</th><th class="num">整单额(万)</th><th class="num">单量</th><th>走势</th><th>来源</th></tr></thead><tbody><tr><td class="mono">2026-04</td><td class="num">110.23</td><td class="num">306</td><td style="width:46%"><div class="bar "><i style="width:35.8%"></i></div></td><td class="dim">batch</td></tr><tr><td class="mono">2026-05</td><td class="num">61.77</td><td class="num">210</td><td style="width:46%"><div class="bar "><i style="width:20.0%"></i></div></td><td class="dim">batch</td></tr><tr><td class="mono">2026-06</td><td class="num">149.78</td><td class="num">219</td><td style="width:46%"><div class="bar "><i style="width:48.6%"></i></div></td><td class="dim">batch</td></tr><tr><td class="mono">2026-07</td><td class="num">103.94</td><td class="num">179</td><td style="width:46%"><div class="bar "><i style="width:33.7%"></i></div></td><td class="dim">batch</td></tr><tr><td class="mono">2026-08</td><td class="num">173.48</td><td class="num">107</td><td style="width:46%"><div class="bar "><i style="width:56.3%"></i></div></td><td class="dim">batch</td></tr><tr><td class="mono">2026-09</td><td class="num">144.04</td><td class="num">262</td><td style="width:46%"><div class="bar "><i style="width:46.7%"></i></div></td><td class="dim">batch</td></tr><tr><td class="mono">2026-10</td><td class="num">174.69</td><td class="num">225</td><td style="width:46%"><div class="bar "><i style="width:56.7%"></i></div></td><td class="dim">batch</td></tr><tr><td class="mono">2026-11</td><td class="num">308.29</td><td class="num">513</td><td style="width:46%"><div class="bar "><i style="width:100.0%"></i></div></td><td class="dim">batch</td></tr><tr><td class="mono">2026-12</td><td class="num">125.85</td><td class="num">200</td><td style="width:46%"><div class="bar "><i style="width:40.8%"></i></div></td><td class="dim">v37_live</td></tr></tbody></table>
+<p class="note">整单额口径，不等于业绩；业绩请用 order_code 去重口径（702.83 万）。两套金额不可相加。</p></div>
+</article><article class="card" data-id="tot" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>后端总账</h3><span class="sub">全部 / 完成 / 在途 / 取消</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="tot4">
+<div class="t"><span>全部订单</span><b>2,221</b><i>1,352.06 万</i></div>
+<div class="t ok"><span>已完成</span><b>1,986</b><i>1,107.36 万</i></div>
+<div class="t warn"><span>在途</span><b>217</b><i>130.91 万</i></div>
+<div class="t bad"><span>已取消</span><b>18</b><i>113.79 万</i></div>
+</div><p class="note">口径：G采通后台订单级实取（2026-04-01 至今，历史月为 2026-12-02 重算批次），当月行按 V3.7 台账去重日更。此表为整单额，与「业绩去重口径」不可相加。</p></div>
+</article><article class="card" data-id="ch" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>渠道结构</h3><span class="sub">两套来源并列，不合并</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><thead><tr><th>渠道</th><th class="num">单量</th><th class="num">金额(万)</th><th style="width:34%">占比</th></tr></thead><tbody><tr><td>军网</td><td class="num">689</td><td class="num">727.51</td><td><div class="bar "><i style="width:100.0%"></i></div></td></tr><tr><td>京东慧采</td><td class="num">1,520</td><td class="num">611.25</td><td><div class="bar "><i style="width:84.0%"></i></div></td></tr><tr class="sep"><td>V3.7 京东（jd）</td><td class="num">1,423</td><td class="num">597.02</td><td><div class="bar alt"><i style="width:82.1%"></i></div></td></tr><tr><td>V3.7 军网（jw）</td><td class="num">697</td><td class="num">738.96</td><td><div class="bar alt"><i style="width:100.0%"></i></div></td></tr></tbody></table></div>
+</article><article class="card" data-id="cat" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>品类结构</h3><span class="sub">7 类 · 单量</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div><div class="crow"><span class="cn">居家</span><div class="bar "><i style="width:100.0%"></i></div><span class="cv">881</span></div><div class="crow"><span class="cn">军网渠道</span><div class="bar "><i style="width:73.9%"></i></div><span class="cv">651</span></div><div class="crow"><span class="cn">3C数码</span><div class="bar "><i style="width:51.9%"></i></div><span class="cv">457</span></div><div class="crow"><span class="cn">工业品</span><div class="bar "><i style="width:36.3%"></i></div><span class="cv">320</span></div><div class="crow"><span class="cn">未知</span><div class="bar "><i style="width:22.7%"></i></div><span class="cv">200</span></div><div class="crow"><span class="cn">户外</span><div class="bar "><i style="width:20.4%"></i></div><span class="cv">180</span></div><div class="crow"><span class="cn">消费品</span><div class="bar "><i style="width:2.0%"></i></div><span class="cv">16</span></div></div><p class="note">V3.7 台账品类计数（单量），「军网渠道 / 未知」为未映射项，共 851 条待品类主数据补全。</p></div>
+</article><article class="card" data-id="fy" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>FY 月度舞台</h3><span class="sub">近 6 个月</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><thead><tr><th>月份</th><th class="num">整单额(万)</th><th class="num">单量</th><th style="width:38%">规模</th></tr></thead><tbody><tr><td class="mono">2026-07</td><td class="num">103.94</td><td class="num">179</td><td><div class="bar fy"><i style="width:33.7%"></i></div></td></tr><tr><td class="mono">2026-08</td><td class="num">173.48</td><td class="num">107</td><td><div class="bar fy"><i style="width:56.3%"></i></div></td></tr><tr><td class="mono">2026-09</td><td class="num">144.04</td><td class="num">262</td><td><div class="bar fy"><i style="width:46.7%"></i></div></td></tr><tr><td class="mono">2026-10</td><td class="num">174.69</td><td class="num">225</td><td><div class="bar fy"><i style="width:56.7%"></i></div></td></tr><tr><td class="mono">2026-11</td><td class="num">308.29</td><td class="num">513</td><td><div class="bar fy"><i style="width:100.0%"></i></div></td></tr><tr><td class="mono">2026-12</td><td class="num">125.85</td><td class="num">200</td><td><div class="bar fy"><i style="width:40.8%"></i></div></td></tr></tbody></table>
+<p class="note">2026-11 头部客户（含「未署名客户」122.68 万 / 151 单，需 02 岗认领编码后再进业绩）：</p>
+<ul class="lbl"><li><span>未署名客户</span><b>122.68 万</b><i>151 单</i></li><li><span>宁波臻庆信息技术有限公司</span><b>66.08 万</b><i>9 单</i></li><li><span>博思创伟（黑龙江）商贸有限责任公司</span><b>24.93 万</b><i>56 单</i></li><li><span>哈尔滨天章纸品经销有限公司</span><b>21.98 万</b><i>129 单</i></li><li><span>中林科创茂源实业有限公司</span><b>11.12 万</b><i>4 单</i></li></ul></div>
+</article></div></section><section class="page" id="page-cust"><div class="pgh"><h2>客户与交付</h2><p>每户都要有「今天为什么找他」，找不到理由就不上榜</p></div><div class="editbar">编辑模式：按住卡片上的「⠿ 拖动」可任意换位置，点「窄/半/宽/满」改占宽；完成后自动存本机浏览器，不改服务器模板。</div><div class="grid" data-page="cust"><article class="card" data-id="tier" data-w="4">
+  <header class="ch">
+    <div class="ttl"><h3>客户分层</h3><span class="sub">77 户</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="tierbox"><div class="tier tA"><b>13</b><span>A 层</span><i>17%</i></div><div class="tier tB"><b>18</b><span>B 层</span><i>23%</i></div><div class="tier tC"><b>23</b><span>C 层</span><i>30%</i></div><div class="tier tD"><b>23</b><span>D 层</span><i>30%</i></div></div><p class="note">A/B/C/D 按累计金额与复购重排；D 层 23 户为低效客户，先做剔除评估再谈培育。</p></div>
+</article><article class="card" data-id="why" data-w="8">
+  <header class="ch">
+    <div class="ttl"><h3>今天为什么跟进</h3><span class="sub">按理由触发，不按感觉</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div><div class="wrow" data-cust="B0027-JLA001">
+<div class="wn"><b>长春RDC</b><span class="dim">B0027-JLA001 · A 层 · 累计 120.17 万 / 188 单</span></div>
+<div class="wr"><span class="rs">沉默·88 天未下单</span><span class="rs">待核·红冲/退款未核</span><span class="rs">推进·A 层未推进</span></div>
+</div><div class="wrow" data-cust="B2130-BJA195">
+<div class="wn"><b>北京浩元优量科技有限公司</b><span class="dim">B2130-BJA195 · A 层 · 累计 64.46 万 / 499 单</span></div>
+<div class="wr"><span class="rs">沉默·90 天未下单</span><span class="rs">待核·红冲/退款未核</span><span class="rs">推进·A 层未推进</span></div>
+</div><div class="wrow" data-cust="B2317-BJA223">
+<div class="wn"><b>中创智信（武汉）科技有限公司</b><span class="dim">B2317-BJA223 · B 层 · 累计 48.93 万 / 12 单</span></div>
+<div class="wr"><span class="rs">沉默·174 天未下单</span></div>
+</div><div class="wrow" data-cust="B3797-YNA570">
+<div class="wn"><b>云南佰仟亿实业贸易有限公司</b><span class="dim">B3797-YNA570 · A 层 · 累计 39.04 万 / 87 单</span></div>
+<div class="wr"><span class="rs">沉默·88 天未下单</span><span class="rs">扩品·复购 86 次</span></div>
+</div><div class="wrow" data-cust="B2351-BJA227">
+<div class="wn"><b>中林科创茂源实业有限公司</b><span class="dim">B2351-BJA227 · A 层 · 累计 38.68 万 / 78 单</span></div>
+<div class="wr"><span class="rs">沉默·88 天未下单</span><span class="rs">推进·A 层未推进</span><span class="rs">扩品·复购 77 次</span></div>
+</div><div class="wrow" data-cust="B1089-JSB035">
+<div class="wn"><b>江苏明之远安防网络智能科技有限公司</b><span class="dim">B1089-JSB035 · A 层 · 累计 36.45 万 / 358 单</span></div>
+<div class="wr"><span class="rs">沉默·99 天未下单</span><span class="rs">扩品·复购 357 次</span></div>
+</div><div class="wrow" data-cust="B4280-BJA628">
+<div class="wn"><b>北京轻舟行国际旅行社有限公司</b><span class="dim">B4280-BJA628 · A 层 · 累计 24.26 万 / 23 单</span></div>
+<div class="wr"><span class="rs">沉默·173 天未下单</span><span class="rs">待核·红冲/退款未核</span><span class="rs">推进·A 层未推进</span></div>
+</div><div class="wrow" data-cust="B0037-HLA001">
+<div class="wn"><b>哈市RDC</b><span class="dim">B0037-HLA001 · A 层 · 累计 24.24 万 / 146 单</span></div>
+<div class="wr"><span class="rs">沉默·88 天未下单</span><span class="rs">扩品·复购 145 次</span></div>
+</div><div class="wrow" data-cust="B2356-ZJL057">
+<div class="wn"><b>舟山永捷贸易有限公司</b><span class="dim">B2356-ZJL057 · A 层 · 累计 23.67 万 / 57 单</span></div>
+<div class="wr"><span class="rs">沉默·88 天未下单</span><span class="rs">待核·红冲/退款未核</span><span class="rs">推进·A 层未推进</span></div>
+</div><div class="wrow" data-cust="B2699-JSA327">
+<div class="wn"><b>南京菘蓝商贸有限公司</b><span class="dim">B2699-JSA327 · A 层 · 累计 21.03 万 / 18 单</span></div>
+<div class="wr"><span class="rs">沉默·99 天未下单</span><span class="rs">推进·A 层未推进</span></div>
+</div></div><p class="note">每户都有触发理由才上榜：沉默≥60天、红冲待核、A 层未推进、高复购可扩品。点一行看下方主线。</p></div>
+</article><article class="card" data-id="cmain" data-w="12">
+  <header class="ch">
+    <div class="ttl"><h3>客户主线（点左表切换）</h3><span class="sub">档案 → 画像 → 最近订单 → 缺口</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div id="custMain"></div></div>
+</article><article class="card" data-id="deliv" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>交付在途与取消</h3><span class="sub">订单生命周期</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="tot4">
+<div class="t"><span>已交付</span><b>1,986</b><i>1,107.36 万</i></div>
+<div class="t warn"><span>在途</span><b>217</b><i>130.91 万</i></div>
+<div class="t bad"><span>已取消</span><b>18</b><i>113.79 万</i></div>
+<div class="t"><span>取消率</span><b>0.8%</b><i>按单量</i></div>
+</div><p class="note">取消集中在 2026-06（92.36 万），单月异常，需 04 岗出归因。</p></div>
+</article><article class="card" data-id="cnote" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>客户盘口径说明</h3><span class="sub">三条必须写在页面上</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><ul class="lbl">
+<li><b>口径1</b> 77 家为本批有交易客户；名单口径 96 家，缺 19 家零交易客户档案</li>
+<li><b>口径2</b>「未署名客户」为未匹配编码的订单，进金额不进客户数</li>
+<li><b>口径3</b> 复购次数按 order_code 计，不等于复购周期</li>
+<li><b>缺口</b> 联系人、工商主体、沟通记录三项未接入，客户主线必然断点</li>
+</ul></div>
+</article></div></section><section class="page" id="page-opp"><div class="pgh"><h2>商机库</h2><p>默认只显示能真干的那部分：未截止、已核源、非测试</p></div><div class="editbar">编辑模式：按住卡片上的「⠿ 拖动」可任意换位置，点「窄/半/宽/满」改占宽；完成后自动存本机浏览器，不改服务器模板。</div><div class="grid" data-page="opp"><article class="card" data-id="filt" data-w="12">
+  <header class="ch">
+    <div class="ttl"><h3>标讯筛选与库存</h3><span class="sub">默认收口在能真干的那部分</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="kgrid">
+<div class="kpi"><span class="kl">全部标讯</span><b class="kv">766</b><span class="kn">crcc 741 · web核验 25</span></div>
+<div class="kpi"><span class="kl">未截止</span><b class="kv">33</b><span class="kn">默认只看这个</span></div>
+<div class="kpi"><span class="kl">7 天内截止</span><b class="kv">11</b><span class="kn">要投标的今天就得动</span></div>
+<div class="kpi"><span class="kl">测试数据</span><b class="kv">0</b><span class="kn">默认隔离，不计入商机</span></div>
+</div><p class="note">默认视图 = 未截止 + 已核源 + 非测试；要看全量得主动点开。</p></div>
+</article><article class="card" data-id="opp" data-w="7">
+  <header class="ch">
+    <div class="ttl"><h3>商机池</h3><span class="sub">前 15 / 共 62</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><colgroup><col style="width:112px"><col style="width:180px"><col><col style="width:56px"><col style="width:82px"><col style="width:86px"></colgroup>
+<thead><tr><th>商机</th><th>客户</th><th>需求</th><th>阶段</th><th>验证</th><th>责任岗</th></tr></thead><tbody><tr><td class="mono">OPP-V31-001</td><td>长春RDC</td><td class="dim">可验证资质授权/代运营服务类需求；渠道型客户，可跟踪后保物资/办公耗</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-002</td><td>北京浩元优量科技有限公司</td><td class="dim">可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-003</td><td>中创智信（武汉）科技有限公司</td><td class="dim">可验证资质授权/代运营服务类需求</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-004</td><td>云南佰仟亿实业贸易有限公司</td><td class="dim">可验证资质授权/代运营服务类需求</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-005</td><td>中林科创茂源实业有限公司</td><td class="dim">可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-006</td><td>江苏明之远安防网络智能科技有限公司</td><td class="dim">可验证资质授权/代运营服务类需求</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-007</td><td>北京轻舟行国际旅行社有限公司</td><td class="dim">可验证资质授权/代运营服务类需求</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-008</td><td>哈市RDC</td><td class="dim">可验证资质授权/代运营服务类需求；渠道型客户，可跟踪后保物资/办公耗</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-009</td><td>舟山永捷贸易有限公司</td><td class="dim">可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-010</td><td>南京菘蓝商贸有限公司</td><td class="dim">可验证资质授权/代运营服务类需求</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-011</td><td>辽宁雪辰科技有限公司</td><td class="dim">可验证资质授权/代运营服务类需求</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-012</td><td>陵水广纳达实业有限公司</td><td class="dim">可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-013</td><td>沈阳RDC</td><td class="dim">可验证资质授权/代运营服务类需求；渠道型客户，可跟踪后保物资/办公耗</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-014</td><td>东陆装备科技有限公司</td><td class="dim">可验证资质授权/代运营服务类需求</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr><tr><td class="mono">OPP-V31-015</td><td>诚和致远科技集团有限公司</td><td class="dim">可验证资质授权/代运营服务类需求</td><td>线索</td><td><span class="tag warn">待验证</span></td><td class="nowrap">01杨炒面</td></tr></tbody></table>
+<p class="note">62 条全部处于「线索 · 待验证」，没有一条进过报价。按客户金额排序取前 15。</p></div>
+</article><article class="card" data-id="inq" data-w="5">
+  <header class="ch">
+    <div class="ttl"><h3>标讯（未截止 · 按截止日升序）</h3><span class="sub">近 10 条</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><colgroup><col style="width:94px"><col style="width:50px"><col><col style="width:140px"><col style="width:48px"><col style="width:66px"></colgroup>
+<thead><tr><th>截止</th><th>剩</th><th>名称</th><th>采购方</th><th>省</th><th class="num">预算</th></tr></thead><tbody><tr><td class="mono">2026-12-15</td><td class="num">0 天</td><td>国家邮政局发展研究中心邮政管理系统视频会议相关设备购</td><td class="dim">国家邮政局发展研究中心（中央国家机关</td><td>北京</td><td class="num">22,899,700</td></tr><tr><td class="mono">2026-12-15</td><td class="num">0 天</td><td>重庆理工大学复印纸采购项目（框架协议二次竞价）</td><td class="dim">重庆理工大学</td><td>重庆</td><td class="num">220,000</td></tr><tr><td class="mono">2026-12-16</td><td class="num">1 天</td><td>重庆工商大学复印纸采购项目（框架协议二次竞价，A4/</td><td class="dim">重庆工商大学</td><td>重庆</td><td class="num">480,000</td></tr><tr><td class="mono">2026-12-16</td><td class="num">1 天</td><td>中国民用航空局机关服务中心复印纸（框采）反拍采购（F</td><td class="dim">中国民用航空局机关服务中心</td><td>北京</td><td class="num">9,632</td></tr><tr><td class="mono">2026-12-17</td><td class="num">2 天</td><td>中国国际贸易促进委员会机关服务中心复印纸（框采）反拍</td><td class="dim">中国国际贸易促进委员会机关服务中心</td><td>北京</td><td class="num">9,150</td></tr><tr><td class="mono">2026-12-17</td><td class="num">2 天</td><td>国家消防救援局2026年度储备装备物资（个人防护类）</td><td class="dim">国家消防救援局</td><td>北京</td><td class="num">23,020,000</td></tr><tr><td class="mono">2026-12-17</td><td class="num">2 天</td><td>2026年应急管理综合行政执法装备购置项目（1包：安</td><td class="dim">河北省应急管理厅本级</td><td>河北省</td><td class="num">6,299,669</td></tr><tr><td class="mono">2026-12-18</td><td class="num">2 天</td><td>中华人民共和国商务部复印纸（框采）反拍采购（FP26</td><td class="dim">中华人民共和国商务部</td><td>北京</td><td class="num">6,300</td></tr><tr><td class="mono">2026-12-18</td><td class="num">3 天</td><td>江门市直党政机关办公用品带量集中采购项目（3包：卫生</td><td class="dim">江门市机关事务管理局</td><td>广东</td><td class="num">2,897,019</td></tr><tr><td class="mono">2026-12-22</td><td class="num">7 天</td><td>青海大学附属医院遴选后勤办公耗材供应商项目（第二次）</td><td class="dim">青海大学附属医院</td><td>青海</td><td class="num">400,000</td></tr></tbody></table>
+<p class="note">766 条里 733 条已过截止日默认折叠；本批测试数据 0 条；web核验来源需二次核源后才进商机。</p></div>
+</article><article class="card" data-id="fun" data-w="12">
+  <header class="ch">
+    <div class="ttl"><h3>商机漏斗</h3><span class="sub">中标率暂不可算</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="fwrap"><div class="fstep ok"><div class="fh"><b>62</b><span>线索</span></div><div class="bar "><i style="width:100.0%"></i></div></div><div class="fstep gap"><div class="fh"><b>0</b><span>已验证</span></div><div class="na">未埋点</div></div><div class="fstep gap"><div class="fh"><b>0</b><span>报价</span></div><div class="na">未埋点</div></div><div class="fstep gap"><div class="fh"><b>0</b><span>投标</span></div><div class="na">未埋点</div></div><div class="fstep gap"><div class="fh"><b>0</b><span>中标</span></div><div class="na">未埋点</div></div></div><p class="note">报价 / 投标 / 中标三段数据库里没有字段，写 0 会被误读成「一单没中」，所以标「未埋点」，等 4.8 迁移授权后回填。</p></div>
+</article></div></section><section class="page" id="page-sys"><div class="pgh"><h2>系统 · 审批 / 告警 / Agent / 迁移</h2><p>把待授权的事摊开摆桌上，不藏在二级页</p></div><div class="editbar">编辑模式：按住卡片上的「⠿ 拖动」可任意换位置，点「窄/半/宽/满」改占宽；完成后自动存本机浏览器，不改服务器模板。</div><div class="grid" data-page="sys"><article class="card" data-id="apr" data-w="12">
+  <header class="ch">
+    <div class="ttl"><h3>审批摊开（9 条）</h3><span class="sub">一条一行，不折叠</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><colgroup><col style="width:70px"><col style="width:210px"><col style="width:250px"><col style="width:150px"><col style="width:96px"><col style="width:190px"><col style="width:92px"></colgroup>
+<thead><tr><th>编号</th><th>对象</th><th>动作</th><th>状态</th><th>审批人</th><th>前置条件</th><th>缺字段</th></tr></thead><tbody><tr><td class="mono">P-01</td><td>9户A1候选客户的外部联系授权</td><td class="dim">首轮业务回顾/需求探询，不含报价与承诺</td><td><span class="tag warn">待申请</span></td><td class="nowrap">00杨炒饭 / 杨帆</td><td class="dim">主体核验通过、内部资料准备完成</td><td class="miss">3 项</td></tr><tr><td class="mono">P-02</td><td>客户主体与联系人主数据核验（资源库2.0）</td><td class="dim">内部主数据核对</td><td><span class="tag warn">已提交申请·待权限开通</span></td><td class="nowrap">05杨炒锅 / 02杨炒粉</td><td class="dim">主责：主数据管理部门/销售运营协调人</td><td class="miss">3 项</td></tr><tr><td class="mono">P-03</td><td>SKU/准入/库存/价格/资质核验（04杨炒</td><td class="dim">内部核验；核验通过前不对外报价</td><td><span class="tag warn">已提交申请·待权限开通</span></td><td class="nowrap">04杨炒蛋</td><td class="dim">采购：供应商/成本价格/商品信息协调</td><td class="miss">3 项</td></tr><tr><td class="mono">P-04</td><td>军需/专项品类公开采购信息检索</td><td class="dim">公开信息检索，不接触客户</td><td><span class="tag warn">待申请</span></td><td class="nowrap">01杨炒面</td><td class="dim">取得公开信息检索授权；主体核验通过</td><td class="miss">3 项</td></tr><tr><td class="mono">P-05</td><td>报价/投标/承诺专项审批</td><td class="dim">本轮不触发</td><td><span class="tag ok">未进入流程</span></td><td class="nowrap">00杨炒饭 / 管理层</td><td class="dim">商品核验通过、需求明确、客户主体无误</td><td class="miss">3 项</td></tr><tr><td class="mono">P-06</td><td>19家零交易客户名单补入</td><td class="dim">内部建档</td><td><span class="tag warn">待核</span></td><td class="nowrap">05杨炒锅</td><td class="dim">资源库2.0导出</td><td class="miss">3 项</td></tr><tr><td class="mono">APR-V2-001</td><td>B3797-YNA570 云南佰仟亿实业贸易</td><td class="dim">联系目的：业务回顾及纸品规格复购需求探询。拟联系</td><td><span class="tag warn">已提交·待杨帆逐户审核</span></td><td class="nowrap">00杨炒饭 / 杨帆</td><td class="dim">前置：P-02主体核验通过、P-03</td><td class="miss">3 项</td></tr><tr><td class="mono">APR-V2-002</td><td>B1089-JSB035 江苏明之远安防网络</td><td class="dim">联系目的：高频采购业务回顾及配套需求探询；不主动</td><td><span class="tag warn">已提交·待杨帆逐户审核</span></td><td class="nowrap">00杨炒饭 / 杨帆</td><td class="dim">前置：P-02主体核验通过；逐户明确</td><td class="miss">3 项</td></tr><tr><td class="mono">APR-V2-003</td><td>B3703-HLA462 博思创伟（黑龙江）</td><td class="dim">联系目的：纸品历史采购与规格补齐需求探询。拟联系</td><td><span class="tag warn">已提交·待杨帆逐户审核</span></td><td class="nowrap">00杨炒饭 / 杨帆</td><td class="dim">前置：P-02主体核验通过、P-03</td><td class="miss">3 项</td></tr></tbody></table>
+<p class="note">缺字段一栏是真实缺口：库里没有 decided_at / scope / expires_at，所以「批了多久、批到什么时候」都算不出来，只能标待补。</p></div>
+</article><article class="card" data-id="alert" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>告警台账</h3><span class="sub">14 条</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><colgroup><col style="width:60px"><col style="width:180px"><col><col style="width:74px"><col style="width:96px"></colgroup>
+<thead><tr><th>编号</th><th>类型</th><th>影响范围</th><th>状态</th><th>责任岗</th></tr></thead><tbody><tr><td class="mono">A-01</td><td>19家零交易客户未出现在本批文件（名单口</td><td class="dim">零交易客户的培育/观察档案缺失，客户盘不完整</td><td><span class="tag warn" title="待核（缺资源库导出名单）">待核（缺资源</span></td><td class="dim">05杨炒锅 / 杨帆</td></tr><tr><td class="mono">A-02</td><td>2026-07、2026-08 全局无交</td><td class="dim">月度趋势、9月回落幅度、客户沉默/流失判断均不可靠</td><td><span class="tag bad" title="待核">待核</span></td><td class="dim">05杨炒锅 / 后台数据支持</td></tr><tr><td class="mono">A-03</td><td>跨客户同号订单 3 组：XCZP2026</td><td class="dim">订单归属、笔数与客户业绩口径可能串用</td><td><span class="tag bad" title="待核">待核</span></td><td class="dim">05杨炒锅 / 后台订单管理</td></tr><tr><td class="mono">A-04</td><td>负金额 14 行（红冲/退款性质），无空</td><td class="dim">净额与退款识别；若误冲抵汇总将低估成交规模</td><td><span class="tag warn" title="部分待核（14行逐笔背景未核）">部分待核（1</span></td><td class="dim">05杨炒锅 / 04杨炒蛋</td></tr><tr><td class="mono">A-05</td><td>7家含红冲记录客户：长春RDC 7笔/-</td><td class="dim">上述客户在核查完成前不具备外部行动资格</td><td><span class="tag bad" title="待核">待核</span></td><td class="dim">02杨炒粉 / 03杨炒饼 / 05杨炒锅</td></tr><tr><td class="mono">A-06</td><td>品类/渠道口径复核：链路 465.77万</td><td class="dim">客户品类拓展方向与结构判断</td><td><span class="tag ok" title="已复核（闭环100%）">已复核（闭环</span></td><td class="dim">05杨炒锅</td></tr><tr><td class="mono">A-07</td><td>交易汇总末行为合计行，若计入客户级求和会</td><td class="dim">业绩汇总口径</td><td><span class="tag ok" title="已处置">已处置</span></td><td class="dim">05杨炒锅</td></tr><tr><td class="mono">A-08</td><td>客户归属杨帆名下，但部分订单由其他销售员</td><td class="dim">客户关系归属与协作分工</td><td><span class="tag bad" title="待核">待核</span></td><td class="dim">00杨炒饭 / 05杨炒锅</td></tr><tr><td class="mono">A-09</td><td>P-04公开采购信息检索授权阻断</td><td class="dim">公开标讯检索与客户匹配</td><td><span class="tag bad" title="阻断（待授权）">阻断（待授权</span></td><td class="dim">01杨炒面</td></tr><tr><td class="mono">A-14-D1</td><td>交付风险·12月在途</td><td class="dim">LEA-腾果-JD-户外-军采</td><td><span class="tag warn" title="待跟进">待跟进</span></td><td class="dim">04杨炒蛋</td></tr><tr><td class="mono">A-14-D2</td><td>交付风险·12月在途</td><td class="dim">军采-线下投标</td><td><span class="tag warn" title="待跟进">待跟进</span></td><td class="dim">04杨炒蛋</td></tr><tr><td class="mono">A-14-D3</td><td>交付风险·12月在途</td><td class="dim">LEA-腾果-JD-户外-军采</td><td><span class="tag warn" title="待跟进">待跟进</span></td><td class="dim">04杨炒蛋</td></tr><tr><td class="mono">A-14-D4</td><td>交付风险·12月在途</td><td class="dim">LEA-腾果-JD-居家-军采</td><td><span class="tag warn" title="待跟进">待跟进</span></td><td class="dim">04杨炒蛋</td></tr><tr><td class="mono">A-14-D5</td><td>交付风险·12月在途</td><td class="dim">LEA友商军采-得力</td><td><span class="tag warn" title="待跟进">待跟进</span></td><td class="dim">04杨炒蛋</td></tr></tbody></table></div>
+</article><article class="card" data-id="agent" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>Agent 监控</h3><span class="sub">七岗任务分布</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="arow"><b>00杨炒饭</b><div><span class="tag warn">进行中 1</span><span class="tag ok">已完成 11</span><span class="tag warn">跟踪中 1</span></div><i>13 项</i></div><div class="arow"><b>00杨炒饭/01杨炒面/05杨炒锅</b><div><span class="tag ok">已完成 1</span></div><i>1 项</i></div><div class="arow"><b>00杨炒饭/05杨炒锅/06杨炒勺</b><div><span class="tag warn">跟踪中 1</span></div><i>1 项</i></div><div class="arow"><b>01杨炒面</b><div><span class="tag warn">待启动 3</span><span class="tag bad">阻断-待授权 1</span><span class="tag ok">已完成 8</span><span class="tag bad">阻断 1</span></div><i>13 项</i></div><div class="arow"><b>01杨炒面/03杨炒饼</b><div><span class="tag ok">已完成 1</span></div><i>1 项</i></div><div class="arow"><b>02杨炒粉</b><div><span class="tag warn">待启动 1</span><span class="tag ok">已完成 10</span></div><i>11 项</i></div><div class="arow"><b>02杨炒粉/03杨炒饼</b><div><span class="tag ok">已完成 1</span></div><i>1 项</i></div><div class="arow"><b>02杨炒粉/05杨炒锅</b><div><span class="tag warn">待人工处理 1</span></div><i>1 项</i></div><div class="arow"><b>02杨炒粉/06杨炒勺</b><div><span class="tag ok">已完成 1</span></div><i>1 项</i></div><div class="arow"><b>03杨炒饼</b><div><span class="tag warn">待启动 1</span><span class="tag ok">已完成 10</span><span class="tag warn">跟踪中 1</span></div><i>12 项</i></div><div class="arow"><b>04杨炒蛋</b><div><span class="tag warn">待启动 4</span><span class="tag ok">已完成 7</span><span class="tag warn">待核验 1</span><span class="tag bad">阻断 1</span></div><i>13 项</i></div><div class="arow"><b>04杨炒蛋/05杨炒锅/03杨炒饼</b><div><span class="tag warn">部分完成 1</span></div><i>1 项</i></div><div class="arow"><b>05杨炒锅</b><div><span class="tag ok">已完成 16</span></div><i>16 项</i></div><div class="arow"><b>05杨炒锅/00杨炒饭</b><div><span class="tag ok">已完成 1</span></div><i>1 项</i></div><div class="arow"><b>05杨炒锅/06杨炒勺</b><div><span class="tag bad">阻断 1</span></div><i>1 项</i></div><div class="arow"><b>06杨炒勺</b><div><span class="tag warn">待启动 1</span><span class="tag ok">已完成 10</span></div><i>11 项</i></div><p class="note">按 tasks 表实际记录聚合（98 项），只统计有交付记录的任务，不含口头交代。</p></div>
+</article><article class="card" data-id="innov" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>创新项目</h3><span class="sub">空态也要展示</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="empty">0 个项目在跑<br><span class="dim">创新资讯抓取（fetch_innov）不算创新项目；要有立项、责任人、验收才算。</span></div></div>
+</article><article class="card" data-id="mig" data-w="6">
+  <header class="ch">
+    <div class="ttl"><h3>库字段迁移清单（待授权）</h3><span class="sub">5 张表 · 未执行</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><table class="tb"><colgroup><col style="width:96px"><col><col style="width:180px"><col style="width:60px"></colgroup>
+<thead><tr><th>表</th><th>待加字段</th><th>不加的后果</th><th>状态</th></tr></thead><tbody><tr><td class="mono">approvals</td><td class="mono fs">decided_at / scope / expires_at</td><td class="dim">审批三连没落库，队列只能显示“待批”，无法算时效</td><td><span class="tag bad">待授权</span></td></tr><tr><td class="mono">action_cards</td><td class="mono fs">authorized_at / authorization_scope / expires_at / contacted_at / last_feedback_at / next_follow_at / evidence_ref</td><td class="dim">10 张行动卡全阻断，根因是缺授权与反馈时间锚</td><td><span class="tag bad">待授权</span></td></tr><tr><td class="mono">opportunities</td><td class="mono fs">source_inq_id / source_match_doc / stage_entered_at / closed_at / win_status / expected_amount / quote_amount / bid_amount / won_amount / lost_reason</td><td class="dim">漏斗三段未埋点，中标率算不出来</td><td><span class="tag bad">待授权</span></td></tr><tr><td class="mono">alerts</td><td class="mono fs">cust_id / order_code / severity / impact_amount / sla_due_at / resolved_at</td><td class="dim">红条只能按文本猜级别，无法自动分级</td><td><span class="tag bad">待授权</span></td></tr><tr><td class="mono">v37_inquiry</td><td class="mono fs">collected_at / verified_at / source_url / dedup_key</td><td class="dim">标讯去重靠人工，重复编号风险仍在</td><td><span class="tag bad">待授权</span></td></tr></tbody></table>
+<p class="note">本轮一行 SQL 都没跑。授权后按「先备份 → 加列 → 回填 → 验收」四步走。</p></div>
+</article><article class="card" data-id="ver" data-w="12">
+  <header class="ch">
+    <div class="ttl"><h3>版本与口径</h3><span class="sub">谁接手都得先读这段</span></div>
+    <div class="ct">
+      <span class="ws"><button class="wbtn" data-w="4">窄</button><button class="wbtn" data-w="6">半</button><button class="wbtn" data-w="8">宽</button><button class="wbtn" data-w="12">满</button></span>
+      <span class="grip" title="按住拖动换位置">⠿ 拖动</span>
+    </div>
+  </header>
+  <div class="cb"><div class="kv2">
+<div><span>快照</span><b>2026-12-15 11:38:47</b></div>
+<div><span>数据版本</span><b>V3.3-2026-12-15</b></div>
+<div><span>订单区间</span><b>2026-04-01 ~ 2026-12-14</b></div>
+<div><span>标讯最新</span><b>2026-12-14 09:02:27</b></div>
+<div><span>数据源</span><b>SQLite ops.db（唯一可信）</b></div>
+<div><span>导出</span><b>snapshot.json（只读展示）</b></div>
+</div><p class="note">口径红线：全表 SUM(amount) 是整单额重复计数，不得当业绩；业绩走 order_code 去重；两套金额不可相加；商品统计与品类月度陈旧，无新口径不许手搓。</p></div>
+</article></div></section></main>
+<footer>预览版：所有数字现取 data/snapshot.json 与 ops.db（只读），页面不写库、不改模板、不动旧看板。<br>
+确认后再实装进 template.html；旧版 index.html 原样保留，随时可回退。</footer>
+<div class="toast" id="toast"></div>
+<script>
+const LS='mlga.v331.layout.';
+const DASH={cust:[{"id": "B0027-JLA001", "name": "长春RDC", "tier": "A", "amt": 120.17, "orders": 188, "last": "2026-09-18", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "G采通 111.12、后保物资 5.68、B采通 2.43、行业物资 0.95", "note": "20261214 02杨炒粉画像｜可研究-有画像基础｜120.17万/188单、沉默87天未超90天线，后保/行业办公物资有真实成交，渠道型RDC；工商主体与联系人待补。", "demand": "办公耗材存在持续复购：后保物资-办公23单/5.68万、行业物资-办公4单/0.95万，为后续打印/纸品/清洁耗材切入提供场景。；G采通链路153单/111.12万为主，客户偏渠道撮合/分销角色，具体下游与主营未核验。", "risk": "红冲/退款", "status": "待数据补全/待核查"}, {"id": "B2130-BJA195", "name": "北京浩元优量科技有限公司", "tier": "A", "amt": 64.46, "orders": 499, "last": "2026-09-16", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "G采通 64.46", "note": "20261214 02杨炒粉画像｜可研究-有画像基础｜499单高频客户，v37去重511单/52.63万，SKU与纸品线索完整，复印纸/硒鼓具备复购补齐空间。", "demand": "复印纸/打印纸有复购基础：历史10行纸品，品牌含信易安6、得力3、珊瑚海1，存在规格与品牌补齐空间。；打印耗材复购：已购惠普W9170MC原装硒鼓粉盒，同品牌后续耗材可跟进。；居家劳保小件走量：暖脚鞋垫/暖贴/电工胶布/遮光帘等高频复购，需求偏批量补给。", "risk": "红冲/退款、品类集中", "status": "待数据补全/待核查"}, {"id": "B2317-BJA223", "name": "中创智信（武汉）科技有限公司", "tier": "B", "amt": 48.93, "orders": 12, "last": "2026-06-24", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 48.93", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "近期沉默、品类集中", "status": "待数据补全/待核查"}, {"id": "B3797-YNA570", "name": "云南佰仟亿实业贸易有限公司", "tier": "A", "amt": 39.04, "orders": 87, "last": "2026-09-18", "created": "2026-11-29", "updated": "2026-11-29 08:26", "prod": "G采通 38.41、后保物资 0.63", "note": "V3.3迁入时主数据字段缺失，V3.4依据V3.1客户经营主表/画像库补全；订单明细87笔可对账", "demand": "可验证资质授权/代运营服务类需求；渠道型客户，可跟踪后保物资/办公耗材复购", "risk": "无", "status": "内部准备中"}, {"id": "B2351-BJA227", "name": "中林科创茂源实业有限公司", "tier": "A", "amt": 38.68, "orders": 78, "last": "2026-09-18", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "G采通 38.68", "note": "20261214 02杨炒粉画像｜信息不足-需外部补｜金额38.68万/78单，但v37仅13单、SKU明细稀疏、无纸品成交，工商主营与主体未核验，需外部补证后再定打法。", "demand": "保洁餐厨耗材有零星成交：一次性饭盒、黑色垃圾袋、扫把簸箕等，是否持续复购样本不足。；工业品防护/档案装备曾出现（铅衣防护服、档案密集柜），需求场景与频次待核验。", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B1089-JSB035", "name": "江苏明之远安防网络智能科技有限公司", "tier": "A", "amt": 36.45, "orders": 358, "last": "2026-09-07", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "B采通 32.89、G采通 3.24、后保物资 0.32", "note": "20261214 02杨炒粉画像｜可研究-有画像基础｜3C安防监控方向SKU明确（海康系硬盘/摄像头/网线/收发器），但已沉默98天，需先激活再跟进。", "demand": "安防监控3C配套为真实方向：已购海康监控级硬盘、室外摄像头、超五类网线、光纤收发器，后续配套配件可跟进。；办公小件顺带成交：文件铁皮柜、公牛插座等，办公场景需求待核。", "risk": "无", "status": "内部准备中"}, {"id": "B4280-BJA628", "name": "北京轻舟行国际旅行社有限公司", "tier": "A", "amt": 24.26, "orders": 23, "last": "2026-06-25", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "G采通 24.33、F+大G采通 -0.07", "note": "20261214 02杨炒粉画像｜建议放弃-低价值｜沉默172天、无SKU级明细，主体为国际旅行社，与我方办公/物资主业匹配弱，近期无复购信号。", "demand": "现有成交集中在G采通链路21单，另有2单F+大G采通退款-694元；采购用途与下游未知。", "risk": "红冲/退款、近期沉默", "status": "待数据补全/待核查"}, {"id": "B0037-HLA001", "name": "哈市RDC", "tier": "A", "amt": 24.24, "orders": 146, "last": "2026-09-18", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 15.87、B采通 5.33、后保物资 1.76、行业物资 1.28", "note": "", "demand": "可验证资质授权/代运营服务类需求；渠道型客户，可跟踪后保物资/办公耗材复购", "risk": "无", "status": "内部准备中"}, {"id": "B2356-ZJL057", "name": "舟山永捷贸易有限公司", "tier": "A", "amt": 23.67, "orders": 57, "last": "2026-09-18", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "G采通 23.67", "note": "20261214 02杨炒粉画像｜可研究-有画像基础｜已有天章/乐活天章复印纸5行采购，居家餐厨保洁复购线索强，沉默87天未超线，是纸品复购主推户。", "demand": "复印纸/打印纸复购明确：历史5行纸品，品牌含天章2、乐活天章2，属已验证的纸品需求。；餐厨保洁耗材走量：纸杯、厨房餐巾纸、洗洁精、垃圾袋、收纳筐等多SKU各3行，复购频次高。", "risk": "红冲/退款、品类集中", "status": "待数据补全/待核查"}, {"id": "B2699-JSA327", "name": "南京菘蓝商贸有限公司", "tier": "A", "amt": 21.03, "orders": 18, "last": "2026-09-07", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "G采通 21.02、后保物资 0.00", "note": "20261214 02杨炒粉画像｜建议放弃-低价值｜21.03万主要来自2026-04一笔G采通20.98万，近月仅零星清洁用品（v37去重11单/2559元），沉默98天，低活特征明显。", "demand": "现有小额成交为清洁用品：一次性桌布、垃圾袋、保洁毛巾、钢丝球、扫把等，金额小、频次低。", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B2917-LNF450", "name": "辽宁雪辰科技有限公司", "tier": "A", "amt": 19.89, "orders": 7, "last": "2026-06-05", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "G采通 19.89、B采通 0.00", "note": "20261214 02杨炒粉画像｜建议放弃-低价值｜沉默192天、库内证据等级中、v37仅2单/4409元小额，无纸品无复购，价值与活跃度均低。", "demand": "仅见滚筒刷、防蚊门帘2个工业品/居家小额SKU，采购场景与持续性无法判断。", "risk": "近期沉默", "status": "待数据补全/待核查"}, {"id": "B0861-HID041", "name": "陵水广纳达实业有限公司", "tier": "B", "amt": 19.24, "orders": 37, "last": "2026-05-27", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 19.24", "note": "", "demand": "可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间", "risk": "近期沉默、品类集中", "status": "待数据补全/待核查"}, {"id": "B0021-LNA001", "name": "沈阳RDC", "tier": "A", "amt": 18.39, "orders": 67, "last": "2026-09-19", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "G采通 12.20、后保物资 3.26、行业物资 2.93", "note": "20261214 02杨炒粉画像｜可研究-有画像基础｜67单/18.39万，后保办公21单+行业办公10单成交真实，渠道型RDC，沉默86天，可跟办公耗材复购。", "demand": "办公耗材复购基础：后保物资-办公21单/3.26万、行业物资-办公10单/2.93万，办公场景成交明确。；G采通链路36单/12.20万为主，客户偏渠道分销，下游与主营未核验。", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B2048-AHC037", "name": "东陆装备科技有限公司", "tier": "A", "amt": 16.45, "orders": 82, "last": "2026-09-18", "created": "2026-11-29", "updated": "2026-12-14 18:51", "prod": "G采通 8.40、后保物资 7.00、行业物资 0.98、B采通 0.07", "note": "20261214 02杨炒粉画像｜可研究-有画像基础｜82单/16.45万，后保办公19单/7.0万为最大品类，办公/后保物资有复购基础，沉默87天未超线。", "demand": "后保/办公物资为真实主线：后保物资-办公19单/7.00万、行业物资-办公9单/0.98万，办公场景成交占比高。；G采通链路51单/8.40万，客户具体下游与主营未核验。", "risk": "红冲/退款", "status": "待数据补全/待核查"}, {"id": "B2314-BJA220", "name": "诚和致远科技集团有限公司", "tier": "A", "amt": 15.16, "orders": 34, "last": "2026-09-18", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 10.32、后保物资 4.33、行业物资 0.51", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B3703-HLA462", "name": "博思创伟（黑龙江）商贸有限责任公司", "tier": "B", "amt": 13.73, "orders": 82, "last": "2026-09-18", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 13.73", "note": "", "demand": "可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间", "risk": "品类集中", "status": "内部准备中"}, {"id": "B2916-HAA425", "name": "河南戎盛科技有限公司", "tier": "B", "amt": 12.19, "orders": 11, "last": "2026-09-14", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 11.26、行业物资 0.55、B采通 0.38", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "红冲/退款", "status": "待数据补全/待核查"}, {"id": "B4260-SDA601", "name": "济南久恒光电科技有限公司", "tier": "B", "amt": 10.75, "orders": 5, "last": "2026-09-11", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 10.75", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3606-AHL479", "name": "宿州市畅栎信息科技有限公司", "tier": "B", "amt": 10.4, "orders": 19, "last": "2026-09-18", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 7.95、后保物资 2.45", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "内部准备中"}, {"id": "B2915-JSA447", "name": "南京迈正智能科技有限公司", "tier": "B", "amt": 8.66, "orders": 14, "last": "2026-05-29", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 8.66", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "近期沉默、品类集中", "status": "待数据补全/待核查"}, {"id": "B2315-BJA221", "name": "中科飞航（辽宁）信息科技有限公司", "tier": "B", "amt": 8.35, "orders": 18, "last": "2026-06-19", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 7.38、后保物资 0.71、B采通 0.26", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "近期沉默", "status": "待数据补全/待核查"}, {"id": "B3591-SHA476", "name": "上海佰择维供应链科技集团有限公司", "tier": "B", "amt": 7.34, "orders": 31, "last": "2026-09-17", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 7.34", "note": "", "demand": "可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间", "risk": "品类集中", "status": "内部准备中"}, {"id": "B2316-BJA222", "name": "领先未来（舟山定海）科技有限公司", "tier": "B", "amt": 6.96, "orders": 2, "last": "2026-09-02", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 6.96", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2284-SXD035", "name": "山西创世明威商贸有限公司", "tier": "B", "amt": 6.51, "orders": 24, "last": "2026-09-16", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 6.51", "note": "", "demand": "可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间", "risk": "红冲/退款、品类集中", "status": "待数据补全/待核查"}, {"id": "B2887-JLB416", "name": "吉林市聚智商贸有限责任公司", "tier": "B", "amt": 6.29, "orders": 7, "last": "2026-09-11", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 6.29", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B4163-YND582", "name": "寰宇纵横国际旅行社（山东）有限公司曲靖分公司", "tier": "B", "amt": 5.81, "orders": 9, "last": "2026-06-18", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "大G采通 3.15、F+大G采通 2.66", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "近期沉默", "status": "仅内部研究"}, {"id": "B2480-SCQ119", "name": "宜宾元科科技有限公司", "tier": "B", "amt": 4.96, "orders": 9, "last": "2026-06-22", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 4.96", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "近期沉默、品类集中", "status": "待数据补全/待核查"}, {"id": "B4053-HNA467", "name": "长沙舜辰信息科技有限公司", "tier": "B", "amt": 4.38, "orders": 23, "last": "2026-06-26", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 4.38", "note": "", "demand": "可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间", "risk": "近期沉默、品类集中", "status": "待数据补全/待核查"}, {"id": "B3933-GDA624", "name": "广州铭轩文化科技有限公司", "tier": "B", "amt": 3.6, "orders": 14, "last": "2026-06-16", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 3.60", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "近期沉默、品类集中", "status": "待数据补全/待核查"}, {"id": "B4015-SDB585", "name": "青岛晓和恒业贸易有限公司", "tier": "B", "amt": 3.17, "orders": 14, "last": "2026-06-04", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 3.17", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "近期沉默、品类集中", "status": "待数据补全/待核查"}, {"id": "B3551-HNA459", "name": "湖南省三点水科技有限公司", "tier": "B", "amt": 3.11, "orders": 5, "last": "2026-09-11", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 2.64、B采通 0.47", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "内部准备中"}, {"id": "B4370-GSG466", "name": "山丹县驰纳商贸有限公司", "tier": "C", "amt": 2.76, "orders": 2, "last": "2026-09-08", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 2.76", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3903-HEA564", "name": "河北水洵商贸有限公司", "tier": "C", "amt": 2.58, "orders": 6, "last": "2026-09-15", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 1.75、G采通 0.77、行业物资 0.06", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "内部准备中"}, {"id": "B3077-HBH444", "name": "荆门市卓越科技发展有限公司", "tier": "C", "amt": 2.44, "orders": 12, "last": "2026-09-09", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 2.40、后保物资 0.04", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "内部准备中"}, {"id": "B3602-SCA472", "name": "四川外兴科技有限公司", "tier": "D", "amt": 2.37, "orders": 1, "last": "2026-06-02", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 2.37", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2342-HBD093", "name": "湖北远晟商贸有限公司", "tier": "C", "amt": 2.25, "orders": 22, "last": "2026-09-08", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 2.25", "note": "", "demand": "可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B1886-GDJ347", "name": "江门市领先未来科技有限公司", "tier": "C", "amt": 2.2, "orders": 3, "last": "2026-04-01", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 2.20", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B4041-LNA485", "name": "沈阳佰亿佳百货商贸有限公司", "tier": "C", "amt": 2.11, "orders": 4, "last": "2026-06-29", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 2.11", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B4052-LNA487", "name": "沈阳佰信达商贸有限公司", "tier": "D", "amt": 2.0, "orders": 1, "last": "2026-05-29", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 2.00", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3858-HEX561", "name": "河北雄安崇古商贸有限公司", "tier": "C", "amt": 1.97, "orders": 4, "last": "2026-06-04", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 1.97", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3525-HLE459", "name": "大庆市泓皓科技有限公司", "tier": "C", "amt": 1.97, "orders": 5, "last": "2026-09-11", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 1.97", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2569-ZJB208", "name": "宁波臻庆信息技术有限公司", "tier": "C", "amt": 1.83, "orders": 15, "last": "2026-09-04", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 1.83", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3230-BJA465", "name": "北京安天启天科技有限公司", "tier": "C", "amt": 1.78, "orders": 8, "last": "2026-05-29", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 1.78", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3612-GXA560", "name": "广西丰大顺技术服务有限公司", "tier": "C", "amt": 1.77, "orders": 22, "last": "2026-09-15", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 1.77", "note": "", "demand": "可验证资质授权/代运营服务类需求；高频单品类，存在跨品类交叉销售空间", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3707-SCA477", "name": "四川欣益讯建筑有限责任公司", "tier": "C", "amt": 1.71, "orders": 2, "last": "2026-05-18", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 1.71", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3289-TJA348", "name": "领先时代(天津)科技有限公司", "tier": "C", "amt": 1.69, "orders": 12, "last": "2026-09-17", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "行业物资 0.63、G采通 0.52、后保物资 0.34、B采通 0.20", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B3515-BJA562", "name": "北京大秦国科技术有限公司", "tier": "C", "amt": 1.3, "orders": 2, "last": "2026-06-30", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 1.30", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2463-BJA102", "name": "北京嘉禾本源商贸有限公司", "tier": "C", "amt": 1.24, "orders": 6, "last": "2026-06-01", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 1.24", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2567-LNB206", "name": "大连恒春慧烽电子科技有限公司", "tier": "C", "amt": 1.18, "orders": 2, "last": "2026-06-29", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 1.18、后保物资 0.00", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B0512-BJA038", "name": "北京铭邦科技有限公司", "tier": "C", "amt": 1.13, "orders": 10, "last": "2026-09-02", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 0.94、行业物资 0.19", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B2884-TJA339", "name": "天津普瑞云康科技发展有限公司", "tier": "C", "amt": 1.12, "orders": 2, "last": "2026-04-16", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.58、后保物资 0.53", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B3526-TJA351", "name": "天津市茂元电子商务有限公司", "tier": "C", "amt": 0.96, "orders": 13, "last": "2026-06-24", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.96", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3524-SCA470", "name": "四川柯们多科技有限公司", "tier": "C", "amt": 0.81, "orders": 7, "last": "2026-09-01", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.81", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B1729-HIB046", "name": "海南旭壹科技有限公司", "tier": "C", "amt": 0.8, "orders": 2, "last": "2026-06-09", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.80", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3120-LNA458", "name": "山石榴科技（辽宁）有限公司", "tier": "C", "amt": 0.53, "orders": 9, "last": "2026-04-24", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 0.36、B采通 0.17", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B3566-JLE427", "name": "通化兰铭志商贸有限公司", "tier": "C", "amt": 0.51, "orders": 19, "last": "2026-05-08", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.45、B采通 0.06", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B2150-HEF099", "name": "定州市亚兴体育用品有限公司", "tier": "D", "amt": 0.42, "orders": 2, "last": "2026-05-20", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.23、后保物资 0.19", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B3473-GXL469", "name": "百色市五红商贸有限公司", "tier": "D", "amt": 0.4, "orders": 3, "last": "2026-09-16", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.40", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B4021-GDB635", "name": "深圳市葆泉智能科技有限公司", "tier": "D", "amt": 0.39, "orders": 4, "last": "2026-09-09", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "B采通 0.39、后保物资 0.00", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B1466-FJD045", "name": "厦门高誉新能源科技有限公司", "tier": "D", "amt": 0.37, "orders": 3, "last": "2026-05-06", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.37", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B1981-HBD084", "name": "荆州仁聚电子商务有限公司", "tier": "D", "amt": 0.35, "orders": 11, "last": "2026-09-14", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.35", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2759-HEA387", "name": "石家庄点云网络科技有限公司", "tier": "D", "amt": 0.31, "orders": 3, "last": "2026-06-12", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 0.18、G采通 0.13", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "无", "status": "待数据补全/待核查"}, {"id": "B3425-YNA394", "name": "云南飞团商贸有限公司", "tier": "D", "amt": 0.27, "orders": 1, "last": "2026-06-01", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.27", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2821-HLM406", "name": "绥化市领先未来科技有限公司", "tier": "D", "amt": 0.25, "orders": 2, "last": "2026-05-21", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.25", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2867-SDF433", "name": "烟台连归商贸有限公司", "tier": "D", "amt": 0.15, "orders": 1, "last": "2026-06-29", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.15", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B4194-GDC654", "name": "珠海奕源科技有限公司", "tier": "D", "amt": 0.14, "orders": 1, "last": "2026-06-29", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "B采通 0.14", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B1775-HLA036", "name": "哈尔滨合智创达科技发展有限公司", "tier": "D", "amt": 0.08, "orders": 3, "last": "2026-09-14", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "行业物资 0.08", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B1054-JLA013", "name": "吉林省安聚一方商贸有限公司", "tier": "D", "amt": 0.04, "orders": 2, "last": "2026-06-29", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.04", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B0976-HLM024", "name": "黑龙江睿隆贸易有限公司", "tier": "D", "amt": 0.02, "orders": 1, "last": "2026-09-07", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "G采通 0.02", "note": "", "demand": "可验证资质授权/代运营服务类需求", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B4155-JLA440", "name": "吉林省瀚汇高科有限责任公司", "tier": "D", "amt": 0.02, "orders": 1, "last": "2026-06-23", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 0.02", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B4264-HNA476", "name": "湖南金悦科技发展有限公司", "tier": "D", "amt": 0.02, "orders": 1, "last": "2026-09-10", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "行业物资 0.02", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2946-HEJ390", "name": "沧州博畅商贸有限公司", "tier": "D", "amt": 0.01, "orders": 1, "last": "2026-09-10", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "行业物资 0.01", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B2997-LNB455", "name": "大连溢瑞数字科技有限公司", "tier": "D", "amt": 0.0, "orders": 3, "last": "2026-06-26", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 0.00", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B1793-YNA042", "name": "云南阿帕柯蓝科技有限公司", "tier": "D", "amt": 0.0, "orders": 2, "last": "2026-06-26", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 0.00", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3637-LNB475", "name": "荣信源科技(大连)有限公司", "tier": "D", "amt": 0.0, "orders": 2, "last": "2026-06-26", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 0.00", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B4051-HBA486", "name": "武汉步步通商贸", "tier": "D", "amt": 0.0, "orders": 1, "last": "2026-05-28", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 0.00", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}, {"id": "B3605-NXA117", "name": "宁夏浚言智能科技有限责任公司", "tier": "D", "amt": 0.0, "orders": 2, "last": "2026-06-26", "created": "2026-11-29", "updated": "2026-11-29 08:07", "prod": "后保物资 0.00", "note": "", "demand": "暂无已验证需求假设（历史行为仅作线索）", "risk": "品类集中", "status": "待数据补全/待核查"}], apr:[{"apr_id": "P-01", "obj": "9户A1候选客户的外部联系授权", "action": "首轮业务回顾/需求探询，不含报价与承诺", "status": "待申请", "approver": "00杨炒饭 / 杨帆", "period": "主体核验通过、内部资料准备完成", "receipt": "无（未授权执行，未造示例回执）", "source": "V3.2权限审批待办"}, {"apr_id": "P-02", "obj": "客户主体与联系人主数据核验（资源库2.0）", "action": "内部主数据核对", "status": "已提交申请·待权限开通", "approver": "05杨炒锅 / 02杨炒粉", "period": "主责：主数据管理部门/销售运营协调人；协同：IT/系统管理员；第一批B3797/B1089/B3703，第二批P1 11户；预计处理日期2026-12-02（内部目标，非承诺）", "receipt": "申请字段复用V2清单（工商全称/信用代码/注册地/经营范围/经营状态/关联主体，联系人后置）；内部台账已登记；尚未取得部门/IT开通回执；权限开放后实际读取并验证字段，未开通不标记核验完成。", "source": "V3.2权限审批待办"}, {"apr_id": "P-03", "obj": "SKU/准入/库存/价格/资质核验（04杨炒蛋）", "action": "内部核验；核验通过前不对外报价", "status": "已提交申请·待权限开通", "approver": "04杨炒蛋", "period": "采购：供应商/成本价格/商品信息协调；仓储/库存责任人：库存数据；商品管理：SKU映射；采购/合规：资质；首批仅推进B3797、B3703纸品核验，B1089不推纸品；预计2026-12-02（内部目标）", "receipt": "映射底稿复用V2；05杨炒锅记录各数据源实际存在状态/负责人/更新时间/权限状态；不存在的数据源不虚构；未核实库存/价格/供应商/资质/履约条件前不形成报价或供货承诺。", "source": "V3.2权限审批待办"}, {"apr_id": "P-04", "obj": "军需/专项品类公开采购信息检索", "action": "公开信息检索，不接触客户", "status": "待申请", "approver": "01杨炒面", "period": "取得公开信息检索授权；主体核验通过", "receipt": "无（未授权执行，未造示例回执）", "source": "V3.2权限审批待办"}, {"apr_id": "P-05", "obj": "报价/投标/承诺专项审批", "action": "本轮不触发", "status": "未进入流程", "approver": "00杨炒饭 / 管理层", "period": "商品核验通过、需求明确、客户主体无误", "receipt": "无（未授权执行，未造示例回执）", "source": "V3.2权限审批待办"}, {"apr_id": "P-06", "obj": "19家零交易客户名单补入", "action": "内部建档", "status": "待核", "approver": "05杨炒锅", "period": "资源库2.0导出", "receipt": "无（未授权执行，未造示例回执）", "source": "V3.2权限审批待办"}, {"apr_id": "APR-V2-001", "obj": "B3797-YNA570 云南佰仟亿实业贸易有限公司｜历史证据：主库87单/390,385.93元，复购86，最近2026-09-18，无红冲；财年JD55单/166,726.16元，纸品1行（得力珊瑚海A4 70g 500张*10包/箱，1箱169元，2026-05-27）", "action": "联系目的：业务回顾及纸品规格复购需求探询。拟联系对象：客户对接人（未核验，库内无联系人；收货电话不等同主数据）。拟联系渠道：企业微信首选/电话次选（渠道与号码均未核验）。沟通内容见V2交付文档§1.1草稿。次数限制：授权后首轮最多1次探询，未获二次授权不重复跟进。禁止事项：不报价、不承诺供货/价格/交期、不投标报名、不跨品类主动推销、不在外部系统提交信息、不群发。风险：主体未核验；预算收缩/转竞品；配套需求无证据；名称云南但历史收货地湖南郴州，主体归属待核。退出条件：主体核验不通过；候选品类无在售SKU/资质；客户明确无需求；预算收缩/转竞品。", "status": "已提交·待杨帆逐户审核", "approver": "00杨炒饭 / 杨帆", "period": "前置：P-02主体核验通过、P-03商品核验；逐户明确授权后方可触达；审批通过≠发送授权", "receipt": "2026-11-29 13:30 内部中台台账登记提交；审核人杨帆；联系对象/渠道/最终沟通内容待审核确认；尚无批准回执；批准后仍须单独确认具体发送动作，审批不视为发送授权。", "source": "V2业务解锁实战"}, {"apr_id": "APR-V2-002", "obj": "B1089-JSB035 江苏明之远安防网络智能科技有限公司｜历史证据：主库358单/364,468.78元，复购357，最近2026-09-07，无红冲；财年JD5单/18,400.24元，纸品0行", "action": "联系目的：高频采购业务回顾及配套需求探询；不主动推纸品。拟联系对象：客户对接人（未核验）。拟联系渠道：企业微信首选/电话次选（未核验）。沟通内容见V2交付文档§1.2草稿。次数限制：授权后首轮最多1次探询。禁止事项：不报价、不承诺供货/价格/交期、不投标报名、不主动推送纸品（历史无采购）、不在外部系统提交信息、不群发。风险：高频低客单利润有限；军需资质未核验；配套需求可能不存在。退出条件：主体核验不通过；利润不足以支撑跟进；军需资质不通过；客户明确无需求。", "status": "已提交·待杨帆逐户审核", "approver": "00杨炒饭 / 杨帆", "period": "前置：P-02主体核验通过；逐户明确授权后方可触达；审批通过≠发送授权", "receipt": "2026-11-29 13:30 内部中台台账登记提交；审核人杨帆；联系对象/渠道/最终沟通内容待审核确认；尚无批准回执；批准后仍须单独确认具体发送动作，审批不视为发送授权。", "source": "V2业务解锁实战"}, {"apr_id": "APR-V2-003", "obj": "B3703-HLA462 博思创伟（黑龙江）商贸有限责任公司｜历史证据：主库82单/137,259.61元，复购81，最近2026-09-18；财年JD183单/564,031.77元，纸品8行/复印7行（晨光A4 70g、得力木尚A4 80g、天富A4、得力彩纸、信易安A1工程纸）", "action": "联系目的：纸品历史采购与规格补齐需求探询。拟联系对象：客户对接人（未核验）。拟联系渠道：企业微信首选/电话次选（未核验）。沟通内容见V2交付文档§1.3草稿。次数限制：授权后首轮最多1次探询。禁止事项：报价另走P-05专项审批；不承诺供货/价格/交期；不投标报名；不跨品类主动推销；不在外部系统提交信息、不群发。风险：品类集中；配套需求可能不存在；主体未核验。退出条件：主体核验不通过；候选品类无在售SKU/资质；配套需求不存在；客户明确无扩展意愿。", "status": "已提交·待杨帆逐户审核", "approver": "00杨炒饭 / 杨帆", "period": "前置：P-02主体核验通过、P-03商品核验；逐户明确授权后方可触达；审批通过≠发送授权", "receipt": "2026-11-29 13:30 内部中台台账登记提交；审核人杨帆；联系对象/渠道/最终沟通内容待审核确认；尚无批准回执；批准后仍须单独确认具体发送动作，审批不视为发送授权。", "source": "V2业务解锁实战"}]};
+let editing=false, dragEl=null, cur='today';
+
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');
+ clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800);}
+
+function go(p){
+ cur=p;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.dataset.p===p));
+ document.querySelectorAll('.page').forEach(s=>s.classList.toggle('act',s.id==='page-'+p));
+ history.replaceState(null,'','#'+p);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.p));
+
+/* ---- 布局持久化 ---- */
+function grid(p){return document.querySelector('.grid[data-page="'+p+'"]');}
+function save(p){
+ const g=grid(p);if(!g)return;
+ const arr=[...g.querySelectorAll('.card')].map(c=>({id:c.dataset.id,w:c.dataset.w}));
+ try{localStorage.setItem(LS+p,JSON.stringify(arr));}catch(e){}
+}
+function apply(p){
+ let arr=null;
+ try{arr=JSON.parse(localStorage.getItem(LS+p)||'null');}catch(e){}
+ if(!arr)return;
+ const g=grid(p);const map={};[...g.querySelectorAll('.card')].forEach(c=>map[c.dataset.id]=c);
+ arr.forEach(o=>{const c=map[o.id];if(!c)return;if(o.w)c.dataset.w=o.w;g.appendChild(c);});
+}
+['today','perf','cust','opp','sys'].forEach(apply);
+
+/* ---- 编辑模式 ---- */
+const bEdit=document.getElementById('btnEdit'),bDone=document.getElementById('btnDone'),bReset=document.getElementById('btnReset');
+function setEdit(v){
+ editing=v;document.body.classList.toggle('editing',v);
+ bEdit.textContent=v?'编辑中…':'编辑布局';
+ bEdit.classList.toggle('on',v);
+ bDone.hidden=!v;bReset.hidden=!v;
+ if(!v){document.querySelectorAll('.page').forEach(s=>save(s.id.replace('page-','')));toast('布局已保存到本机浏览器');}
+}
+bEdit.onclick=()=>setEdit(!editing);
+bDone.onclick=()=>setEdit(false);
+bReset.onclick=()=>{localStorage.removeItem(LS+cur);location.reload();};
+
+/* ---- 拖动排序 ---- */
+document.addEventListener('dragstart',e=>{
+ const c=e.target.closest&&e.target.closest('.card');
+ if(!editing||!c){e.preventDefault();return;}
+ dragEl=c;c.classList.add('dragging');
+ e.dataTransfer.effectAllowed='move';
+ try{e.dataTransfer.setData('text/plain',c.dataset.id);}catch(_){}
+});
+document.addEventListener('dragend',e=>{
+ if(dragEl){dragEl.classList.remove('dragging');save(cur);dragEl=null;}
+});
+document.addEventListener('dragover',e=>{
+ if(!editing||!dragEl)return;
+ const g=e.target.closest&&e.target.closest('.grid');
+ if(!g||g!==grid(cur))return;
+ e.preventDefault();
+ const cards=[...g.querySelectorAll('.card:not(.dragging)')];
+ if(!cards.length)return;
+ let best=null,bd=1e9,pt=null;
+ for(const c of cards){
+  const r=c.getBoundingClientRect();
+  const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  const dd=Math.hypot(dx,dy);
+  if(dd<bd){bd=dd;best=c;pt={dx,dy};}
+ }
+ if(!best)return;
+ const r=best.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let before;
+ if(Math.abs(e.clientY-cy)>r.height*0.5){before=e.clientY<cy;} else {before=e.clientX<cx;}
+ const ref=before?best:best.nextSibling;
+ if(ref!==dragEl&&ref!==dragEl.nextSibling)g.insertBefore(dragEl,ref);
+});
+document.addEventListener('drop',e=>{if(editing)e.preventDefault();});
+
+/* ---- 宽度切换 ---- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('.wbtn');
+ if(!b||!editing)return;
+ const c=b.closest('.card');c.dataset.w=b.dataset.w;save(cur);toast('已设为 '+b.textContent);
+});
+
+/* ---- 复制决策指令 ---- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('[data-copy]');
+ if(!b)return;
+ const t=b.getAttribute('data-copy');
+ const done=()=>toast('已复制：'+t.slice(0,26)+'…');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>fallback());}else fallback();
+ function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(_){toast('复制失败，请手动选择');}document.body.removeChild(ta);}
+});
+
+/* ---- 客户主线 ---- */
+function renderCust(id){
+ const c=DASH.cust.find(x=>x.id===id)||DASH.cust[0];
+ const box=document.getElementById('custMain');
+ if(!box||!c)return;
+ const li=(t,b,cls)=>'<li class="'+(cls||'')+'"><time>'+t+'</time><b>'+b+'</b></li>';
+ let h='<div class="kv2">'
+  +'<div><span>客户</span><b>'+c.name+'</b></div>'
+  +'<div><span>编码</span><b>'+c.id+'</b></div>'
+  +'<div><span>层级</span><b>'+(c.tier||'-')+' 层</b></div>'
+  +'<div><span>累计</span><b>'+(c.amt||0)+' 万 / '+(c.orders||0)+' 单</b></div>'
+  +'<div><span>最近下单</span><b>'+(c.last||'-')+'</b></div>'
+  +'<div><span>风险标签</span><b>'+(c.risk||'无')+'</b></div>'
+  +'</div>'
+  +'<p class="note">'+(c.demand||'')+'</p>'
+  +'<ul class="tl" style="margin-top:10px">'
+  +[
+    {t:c.last||'—',b:'最近一笔订单',p:(c.prod||'')},
+    {t:c.created||'—',b:'建立客户档案',p:''},
+    {t:c.updated||'—',b:'画像更新',p:(c.status||'')}
+   ].sort((x,y)=>String(x.t).localeCompare(String(y.t)))
+   .map(x=>'<li><time>'+x.t+'</time><b>'+x.b+'</b>'+(x.p?'<p>'+x.p+'</p>':'')+'</li>').join('')
+  +'<li class="ghost"><time>缺失</time><b>联系与跟进记录</b><p>orders 明细与沟通记录未接入，时间线在两次业务动作之间是断的</p></li>'
+  +'</ul>';
+ box.innerHTML=h;
+}
+document.addEventListener('click',e=>{
+ const r=e.target.closest&&e.target.closest('.wrow');
+ if(r){document.querySelectorAll('.wrow').forEach(x=>x.style.background='');
+  r.style.background='rgba(77,163,255,.12)';renderCust(r.dataset.cust);}
+});
+
+/* ---- 初始化 ---- */
+const initHash=(location.hash||'#today').slice(1);
+go(['today','perf','cust','opp','sys'].includes(initHash)?initHash:'today');
+if(DASH.cust.length)renderCust(DASH.cust.slice().sort((a,b)=>(b.amt||0)-(a.amt||0))[0].id);
+</script>
+</body></html>

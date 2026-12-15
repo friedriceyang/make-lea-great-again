@@ -7,7 +7,7 @@ snapshot.json / fy.json，再调用 build.py 注入单文件看板。
 - 净额=正向+红冲；红冲金额不在页面单独上图（数据层保留 negative 仅用于计算净额）；未覆盖月份不填 0、不造客户。
 - 两套口径（v37 去重整单 / orders 交易明细 / backend 后台实取）并列，不相加。
 """
-import json, os, re, glob, sqlite3, subprocess, sys
+import json, os, re, glob, sqlite3, subprocess, sys, shutil
 from collections import Counter, defaultdict
 
 # 中台根：优先环境变量 MLGA_ROOT（换机器/多副本时用），否则从本文件位置推导（中台整体搬迁即可用）
@@ -812,9 +812,39 @@ tpl = (tpl.replace("__D__", _script_json(DATA + r"\snapshot.json"))
 os.makedirs(NC + r"\dist", exist_ok=True)
 open(NC + r"\dist\index.html", "w", encoding="utf-8").write(tpl)
 
-# ---------- V3.3.1 改造版：只写 reports，不动 index.html ----------
+# ---------- V3.3.1 改造版 ----------
 out = ROOT + r'\reports\中台V3.3.1_赛博_20261215.html'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w", encoding="utf-8").write(tpl)
 print("built preview:", out, len(tpl.encode("utf-8")), "bytes")
-print("index.html 未改动（旧版保留）")
+
+# 设为默认首页：先把现有 index.html 备份为 index_old.html（只备份一次，不覆盖已有备份）
+idx = ROOT + r'\index.html'
+old = ROOT + r'\index_old.html'
+if os.path.exists(idx) and not os.path.exists(old):
+    shutil.copyfile(idx, old)
+    print("backup old ->", old)
+shutil.copyfile(out, idx)
+print("default index.html <-", out, os.path.getsize(idx), "bytes")
+
+# gzip 预压缩
+_gz_done = False
+try:
+    import sys as _sys
+    if ROOT not in _sys.path:
+        _sys.path.insert(0, ROOT)
+    import serve as _serve
+    _raw, _gz = _serve.prepress(ROOT, verbose=False)
+    _gz_done = True
+    print("gzip prepress: %d -> %d bytes" % (_raw, _gz))
+except Exception as _e:
+    print("serve.prepress unavailable:", _e)
+if not _gz_done:
+    import gzip as _g
+    for _p in (out, idx):
+        try:
+            _raw = open(_p, "rb").read()
+            open(_p + ".gz", "wb").write(_g.compress(_raw, 9))
+            print("gzip", _p)
+        except Exception as _e2:
+            print("gzip skipped:", _e2)

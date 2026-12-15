@@ -138,8 +138,9 @@ td{padding:7px 10px;border-bottom:1px solid #1b1b29;white-space:nowrap;max-width
 #stale-bar{margin:10px 0 0;padding:8px 12px;border:1px solid #ff4d6d;background:rgba(255,77,109,.10);color:#ff8fa3;font:12px var(--mono);letter-spacing:.2px;line-height:1.5}
 
 /* ===== V3.3.1 改造增量（原样式不动，只追加） ===== */
-#btnEdit{cursor:pointer;font:700 12px var(--hd);letter-spacing:.12em;text-transform:uppercase;
- padding:6px 12px;border:1px solid var(--c);background:rgba(0,240,255,.07);color:var(--c);margin-left:10px}
+#btnEdit{cursor:pointer;display:flex;align-items:center;justify-content:center;
+ width:32px;height:30px;padding:0;border:1px solid var(--c);background:rgba(0,240,255,.07);color:var(--c);margin-left:10px}
+#btnEdit svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:square}
 #btnEdit:hover{background:rgba(0,240,255,.16);box-shadow:0 0 14px rgba(0,240,255,.35)}
 #btnEdit.on{background:var(--g);border-color:var(--g);color:#04120a;box-shadow:3px 3px 0 rgba(255,42,109,.7)}
 .subtabs{display:none;gap:6px;flex-wrap:wrap;padding:7px 0 0}
@@ -172,7 +173,7 @@ body.editing .edit-tip{display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div class="wrap">
 <header class="site-head"><div class="top"><div class="logo">NC</div><div><div class="ttl" data-t="NIGHT CITY · 数据中台">NIGHT CITY · <b>数据中台</b></div><div class="sub">// 军网 × 京东慧采 · 炒炒军团 DATA GRID</div></div><div class="sp"></div>
-<div class="chip"><span class="dot"></span>LINK <b id="ver"></b></div><div class="chip y">SNAPSHOT <b id="gen"></b></div><div class="chip m">NET-TIME <b id="clk"></b></div><button id="btnEdit" title="拖动模块换位置，按页存本机">编辑布局</button></div>
+<div class="chip"><span class="dot"></span>LINK <b id="ver"></b></div><div class="chip y">SNAPSHOT <b id="gen"></b></div><div class="chip m">NET-TIME <b id="clk"></b></div><button id="btnEdit" title="编辑布局 · 按住模块拖动换位置" aria-label="编辑布局"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
 __STALEBAR__
 <nav class="tabs" id="tabs"></nav><div class="subtabs" id="subtabs"></div><div class="edit-tip">编辑模式：按住任一模块拖动即可换位置（同组内可换）；再次点「完成布局」保存到本机浏览器。</div></header>
 <main id="view"></main><div class="mdl" id="mdl"><div class="box"><div class="hd"><div style="flex:1"><h3 id="mT"></h3><small id="mS"></small></div><button id="mP">‹ 上月</button><button id="mN">下月 ›</button><button id="mX">关闭 ✕</button></div><div class="bd" id="mB"></div></div></div>
@@ -579,7 +580,8 @@ function restoreLayout(k){let m=null;try{m=JSON.parse(localStorage.getItem(LSK+k
   kids.sort((a,b)=>{const ia=ord.indexOf(+a.dataset.oi),ib=ord.indexOf(+b.dataset.oi);return (ia<0?999:ia)-(ib<0?999:ib)});
   kids.forEach(x=>c.appendChild(x))})}
 function setEdit(v){editing=v;document.body.classList.toggle('editing',v);
- bE.classList.toggle('on',v);bE.textContent=v?'完成布局':'编辑布局';
+ bE.classList.toggle('on',v);bE.setAttribute('aria-label',v?'完成布局':'编辑布局');
+ bE.title=v?'完成布局 · 保存到本机':'编辑布局 · 按住模块拖动换位置';
  document.querySelectorAll('#view section.p').forEach(p=>p.draggable=!!v);
  if(!v)saveLayout()}
 bE.onclick=()=>setEdit(!editing);

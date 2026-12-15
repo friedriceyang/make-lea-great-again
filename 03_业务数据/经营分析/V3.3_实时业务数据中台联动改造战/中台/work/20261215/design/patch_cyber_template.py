@@ -18,8 +18,9 @@ t = io.open(SRC, encoding="utf-8").read()
 # ---------------------------------------------------------------- 1. CSS
 CSS_ADD = r"""
 /* ===== V3.3.1 改造增量（原样式不动，只追加） ===== */
-#btnEdit{cursor:pointer;font:700 12px var(--hd);letter-spacing:.12em;text-transform:uppercase;
- padding:6px 12px;border:1px solid var(--c);background:rgba(0,240,255,.07);color:var(--c);margin-left:10px}
+#btnEdit{cursor:pointer;display:flex;align-items:center;justify-content:center;
+ width:32px;height:30px;padding:0;border:1px solid var(--c);background:rgba(0,240,255,.07);color:var(--c);margin-left:10px}
+#btnEdit svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:square}
 #btnEdit:hover{background:rgba(0,240,255,.16);box-shadow:0 0 14px rgba(0,240,255,.35)}
 #btnEdit.on{background:var(--g);border-color:var(--g);color:#04120a;box-shadow:3px 3px 0 rgba(255,42,109,.7)}
 .subtabs{display:none;gap:6px;flex-wrap:wrap;padding:7px 0 0}
@@ -58,7 +59,8 @@ t = t.replace("@media(prefers-reduced-motion:reduce){*{animation:none!important}
 # ---------------------------------------------------------------- 2. 顶栏按钮 + 二级页签容器
 t = t.replace('<div class="chip m">NET-TIME <b id="clk"></b></div></div>',
               '<div class="chip m">NET-TIME <b id="clk"></b></div>'
-              '<button id="btnEdit" title="拖动模块换位置，按页存本机">编辑布局</button></div>')
+              '<button id="btnEdit" title="编辑布局 · 按住模块拖动换位置" aria-label="编辑布局">'
+              '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button></div>')
 t = t.replace('<nav class="tabs" id="tabs"></nav></header>',
               '<nav class="tabs" id="tabs"></nav><div class="subtabs" id="subtabs"></div>'
               '<div class="edit-tip">编辑模式：按住任一模块拖动即可换位置（同组内可换）；再次点「完成布局」保存到本机浏览器。</div></header>')
@@ -142,7 +144,8 @@ function restoreLayout(k){let m=null;try{m=JSON.parse(localStorage.getItem(LSK+k
   kids.sort((a,b)=>{const ia=ord.indexOf(+a.dataset.oi),ib=ord.indexOf(+b.dataset.oi);return (ia<0?999:ia)-(ib<0?999:ib)});
   kids.forEach(x=>c.appendChild(x))})}
 function setEdit(v){editing=v;document.body.classList.toggle('editing',v);
- bE.classList.toggle('on',v);bE.textContent=v?'完成布局':'编辑布局';
+ bE.classList.toggle('on',v);bE.setAttribute('aria-label',v?'完成布局':'编辑布局');
+ bE.title=v?'完成布局 · 保存到本机':'编辑布局 · 按住模块拖动换位置';
  document.querySelectorAll('#view section.p').forEach(p=>p.draggable=!!v);
  if(!v)saveLayout()}
 bE.onclick=()=>setEdit(!editing);

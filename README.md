@@ -16,7 +16,11 @@
 
 > 本仓库放编制、职责档案、共享知识库与中台看板工程。**数字以中台快照为准**，这里只做入口索引，不复述会过期的金额。
 
-**项目介绍视频**：https://github.com/user-attachments/assets/33f0700d-eeec-4f70-9f32-cc114e391095
+**项目介绍视频**：
+
+https://github.com/user-attachments/assets/4361812d-5682-4b77-a5bb-ae120fc4cee9
+
+
 
 ---
 

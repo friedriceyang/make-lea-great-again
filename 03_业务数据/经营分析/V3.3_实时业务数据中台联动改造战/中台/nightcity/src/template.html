@@ -357,8 +357,6 @@ P.innov=()=>{
  const langs=new Set(IN.map(x=>x.lang).filter(Boolean));
  const todaySum=IN.reduce((a,x)=>a+(x.today||0),0);
  const src=(D.innov&&D.innov.source)||'';
- const XT=(D.xtrends&&D.xtrends.items)||[];
- const XTnote=(D.xtrends&&D.xtrends.note)||'';
  const cards=IN.map((x,i)=>`<div class="rk innov-card">
    <div class="rk-head"><span class="id">${String(i+1).padStart(2,'0')}</span><a class="iv-repo" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.repo)}</a>${x.lang?`<span class="tag tg-b">${esc(x.lang)}</span>`:''}</div>
    <div class="dd innov-desc"><div class="innov-desc-zh">${esc(x.desc_zh)||esc(x.desc)||'—'}</div>${x.desc_zh&&x.desc?`<div class="innov-desc-en">${esc(x.desc)}</div>`:''}</div>
@@ -368,14 +366,9 @@ P.innov=()=>{
      <div class="f"><b>今日新增</b><span style="color:var(--g)">+${n0(x.today||0)}</span></div>
    </div></div>`).join('');
  const body=IN.length?`<div class="grid g2">${cards}</div>`:'<div class="news-empty">创新项目待 01杨炒面 每日联网回填 GitHub 高速上升仓库。</div>';
- const xtBody=XT.length?`<div class="grid g2">${XT.map((x,i)=>`<div class="rk innov-card">
-   <div class="rk-head"><span class="id">${String(i+1).padStart(2,'0')}</span><a class="iv-repo" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></div>
-   <div class="dd innov-desc"><div class="innov-desc-zh">${esc(x.desc)||'—'}</div></div></div>`).join('')}</div>`
- :`<div class="news-empty">${esc(XTnote||'X 热门帖待接入。')}</div>`;
  return {h:`<div class="grid g4">${kpi('上榜项目',IN.length,'个','GitHub Trending · 每日更新','','innov')+kpi('覆盖语言',langs.size,'种','按仓库主语言去重','c','innov')+kpi('今日新增 Star',n0(todaySum),'颗','当日榜增量合计','g','innov')+kpi('采集来源',src?'公开榜单':'—','',src||'今日 Trending 榜','pp')}</div>
  <div class="note"><b>口径：</b>本页为 GitHub 公开仓库趋势情报，仅展示仓库元数据（名称/描述/语言/星标/分叉/当日增量），不代表采购推荐或我方立场；今日新增取自 Trending 当日榜，API 补齐条目当日增量记 0。数据由 01杨炒面 每日复跑采集脚本刷新。</div>
- ${body}
- ${panel('X 热门帖','01杨炒面 · X/Twitter 趋势榜 · 待授权接入',xtBody,'c')}`}};
+ ${body}`}};
 P.goods=()=>{const FRAMEWORK=[['品牌','待商品主数据品牌字段回填'],['SKU 编码','待商品主数据 SKU 字段回填'],['规格型号','待商品主数据规格字段回填'],['单价 · 控价','待价格体系表授权只读'],['授权资质','待资质核验与授权清单'],['库存','待库存接口接入'],['供货周期','待供应商供货周期数据'],['供应商','待供应商主数据接入']];const vc=Object.entries(D.v37cats).sort((a,b)=>b[1]-a[1]);const jdB=(B.channels.find(c=>c.name==='京东慧采')||{amt:0,cnt:0}),jwB=(B.channels.find(c=>c.name==='军网')||{amt:0,cnt:0});return {h:`<div class="grid g2">${panel('产品线金额','本地交易明细口径 · 万元',hbars(D.category.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt)+' · '+c.cnt+'笔',c:PAL[k%6]}))),'c')}
  ${panel('商品大类订单数','V3.7 口径 · 笔',hbars(vc.map(([l,v],k)=>({l,v,c:PAL[k%6]}))))}</div>
  <div class="grid g2">${kpi('京东慧采',(jdB.amt/1e4).toFixed(2),'万','后台实取 · '+jdB.cnt+' 笔','c')}${kpi('军网',(jwB.amt/1e4).toFixed(2),'万','后台实取 · '+jwB.cnt+' 笔')}</div>

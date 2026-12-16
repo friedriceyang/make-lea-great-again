@@ -342,7 +342,7 @@ P.opp=()=>{const cal=D.inq_caliber||{public:D.inq_n,existing:0,web:0,leads:0,mat
    <td><span class="tag ${evTag(it.evidence)}">${esc(it.evidence)}</span></td>
    <td title="${esc(it.reason)}">${esc(it.reason).slice(0,36)}</td>
    <td title="${esc(it.next)}">${esc(it.next).slice(0,36)}</td></tr>`))}
- </div>`).join('')+`<div class="note">89 户无匹配证据，仅作观察验证；未授权不外联、不报价、不承诺供货/交期。</div>`;
+ </div>`).join('')+`<div class="note">未匹配客户仅作观察验证；未授权不外联、不报价、不承诺供货/交期。</div>`;
  return {h:`<div class="grid g3">${kpi('公开标讯',D.inq_n,'条','过滤后 · 库内 '+cal.existing+' + 联网核验 '+cal.web)+kpi('已匹配',mt,'条 · '+mtCust+' 户','M1 '+cal.m1+' · M2 '+cal.m2,'c')+kpi('线索',lead,'条','既有商机池 · 线索层 '+cal.leads+' 条不计入','m')}</div>
  <div class="grid g3">${panel('商机漏斗','数据库口径 · 未接入赢单 / 金额预测',`<div class="fun">${[['公开标讯',D.inq_n,'#8a5cff','100%'],['已匹配',mt,'#00f0ff',Math.max(34,mt/D.inq_n*100+34)+'%'],['线索',lead,'#fcee0a',Math.max(26,lead/D.inq_n*100+26)+'%']].map(([l,v,c,w])=>`<div style="background:${c};width:${w}">${l}<small>${v}</small></div>`).join('')}</div><div class="note"><b>转化：</b>标讯→匹配 ${(mt/D.inq_n*100).toFixed(1)}% · 匹配→线索 ${(lead/Math.max(1,mt)*100).toFixed(1)}%。赢单 / 预计金额尚未接入，不做估算；线索层 ${cal.leads} 条为联网线索，不计入商机数。</div>`,'c')}
  ${panel('匹配等级','标讯 × 客户能力',donut(D.match.map(x=>({l:x.name,v:x.value,c:mc[x.name]})),{u:'MATCHED'}),'c')}
@@ -352,7 +352,7 @@ P.opp=()=>{const cal=D.inq_caliber||{public:D.inq_n,existing:0,web:0,leads:0,mat
  ${panel('按客户分组 Top5 匹配标讯',CG.length+' 户 · '+cal.matched_items+' 条 · M1 '+cal.m1+' / M2 '+cal.m2+' · 强匹配置顶',grpBody,'pp')}
  ${panel('匹配理由明细','共 '+D.match_reason.length+' 条 · 旧版 v37 匹配记录 · 地域/品类/历史三维度可解释',`<div id="mreason">${table([['标讯'],['地域'],['品类'],['历史采购'],['等级'],['状态'],['匹配理由'],['备注']],reasonRows)}</div>`)}
  ${panel('商机线索清单','共 '+D.opp_list.length+' 条 · 既有商机池口径 · 均待验证 · 未进入审批流程',`<div class="ctl"><input id="oq" placeholder="搜索需求 / 客户编码…"></div><div id="otab"></div>`)}
- <div class="note"><b>口径：</b>本页合并「商机视图」与「标讯匹配」。公开标讯=库内 ${cal.existing}（有效 ${cal.existing_valid??0} / 已过期 ${cal.existing_expired??0}）+ 联网核验 ${cal.web}（过期 ${cal.web_expired??0}）；线索层 ${cal.leads} 条为联网线索，不计入商机数。本批为平台询比单与现有客户能力的内部匹配结论，不匹配 / 阻断项不纳入投标候选；隔离测试标讯（tender_matches 全 is_test=1）不计入真实经营。理由与维度来自订单与名称推断，未核实前不代表真实需求、授权或可投标；未授权不外联、不报价、不承诺供货 / 价格 / 交期。</div>`,
+ <div class="note"><b>口径：</b>本页合并「商机视图」与「标讯匹配」。公开标讯=库内 ${cal.existing}（有效 ${cal.existing_valid??0} / 已过期 ${cal.existing_expired??0}）+ 联网核验 ${cal.web}（过期 ${cal.web_expired??0}）；线索层 ${cal.leads} 条为联网线索，不计入商机数。客户分组只展示尚未开标（投标 / 报价截止晚于当前时刻）的标讯，已截止项目不再匹配客户、已剔除；本批为平台询比单与现有客户能力的内部匹配结论，不匹配 / 阻断项不纳入投标候选；隔离测试标讯（tender_matches 全 is_test=1）不计入真实经营。理由与维度来自订单与名称推断，未核实前不代表真实需求、授权或可投标；未授权不外联、不报价、不承诺供货 / 价格 / 交期。</div>`,
  i:()=>{const f=()=>{const q=$('#oq').value.trim();const r=D.opp_list.filter(o=>!q||(o.demand+o.cust+o.src).includes(q));
   $('#otab').innerHTML=table([['需求'],['预算'],['风险'],['负责人'],['下一步'],['来源'],['日期']],r.map(o=>`<tr><td title="${esc(o.demand)}">${esc(o.demand).slice(0,42)}</td><td>${esc(o.budget)}</td><td><span class="tag tg-r">${esc(o.risk).slice(0,12)}</span></td><td>${esc(o.owner)}</td><td>${esc(o.next).slice(0,24)}</td><td>${esc(o.src)}</td><td>${esc(o.date)}</td></tr>`));};
  $('#oq').oninput=f;f()}}};

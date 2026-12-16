@@ -349,10 +349,23 @@ inq_prov = [[p, n] for p, n in prov_cnt.most_common(10)]
 inq_cat_list = [{"name": k, "value": v} for k, v in inq_cat.most_common()]
 
 # ---------- 第二轮客户匹配：按户分组（仅 items 非空）+ 口径台账 ----------
+# 2026-12-16 口径修复：投标截止已过（已开标）的标讯不再匹配客户，只保留截止时间晚于当前时刻的在期标讯
+_MATCH_NOW = datetime.now()
+def _match_deadline_open(deadline):
+    s = str(deadline or '').strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s[:19], fmt) > _MATCH_NOW
+        except ValueError:
+            continue
+    return False
 inq_match_groups = []
 _m1 = _m2 = 0
+_match_pruned = 0
 for cname, rec in matchdoc.get("matches", {}).items():
-    items = rec.get("items") or []
+    _all_items = rec.get("items") or []
+    items = [it for it in _all_items if _match_deadline_open(it.get("deadline"))]
+    _match_pruned += len(_all_items) - len(items)
     if not items:
         continue
     grp_items = []
@@ -405,9 +418,10 @@ inq_caliber = {
     "matched_customers": len(inq_match_groups),
     "m1": _m1,
     "m2": _m2,
+    "match_pruned_expired": _match_pruned,
     "residual_tiejian": _mcal.get("residual_tiejian", 83),
     "alternative_filtered": _mcal.get("alternative_filtered", 87),
-    "note": "公开标讯=库内存量+联网已核验；过期标讯按 expired 标记单列，线索层不计入；与台账/v37/后台三套业绩口径不相加",
+    "note": "公开标讯=库内存量+联网已核验；过期标讯按 expired 标记单列，线索层不计入；客户分组只匹配未开标（截止时间晚于当前时刻）标讯，本轮剔除已截止匹配 %d 条；与台账/v37/后台三套业绩口径不相加" % _match_pruned,
 }
 
 # ---------- 匹配等级 / 商机 ----------

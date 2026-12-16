@@ -329,14 +329,33 @@ def main():
             json.dump(collect_doc, open(out_collect, 'w', encoding='utf-8'),
                       ensure_ascii=False, indent=1)
 
-    # ---------- 5. 客户匹配台账：继承上一版，仅刷新 meta（无新增客户研究输入） ----------
+    # ---------- 5. 客户匹配台账：继承上一版，过期匹配剔除，仅保留未开标项目 ----------
     if prev_match and os.path.exists(prev_match):
         mdoc = json.load(open(prev_match, encoding='utf-8'))
+        _removed = 0
+        for _cname, _rec in mdoc.get('matches', {}).items():
+            _items = _rec.get('items') or []
+            if not _items:
+                continue
+            _keep = []
+            for _it in _items:
+                _dt = parse_dt(_it.get('deadline'))
+                if _dt and _dt > now:
+                    _keep.append(_it)
+                else:
+                    _removed += 1
+            if len(_keep) != len(_items):
+                _rec['items'] = _keep
+                if not _keep:
+                    if _rec.get('match_state') in ('已匹配', '强匹配', '弱匹配'):
+                        _rec['match_state'] = '无匹配证据'
+                    _rec['empty_note'] = '原匹配标讯已开标/截止，已按未开标口径移除；待有在期标讯再匹配。'
         mdoc.setdefault('meta', {})
         mdoc['meta']['generated_at'] = today_iso
         mdoc['meta']['baseline_date'] = today_iso
         mdoc['meta']['inherited_from'] = os.path.basename(prev_match)
-        mdoc['meta']['refresh_note'] = '本轮无新增客户研究输入，匹配分组沿用 20261203 台账；已过期标讯在商机视图按过期标记展示。'
+        mdoc['meta']['pruned_expired_matches'] = _removed
+        mdoc['meta']['refresh_note'] = '本轮无新增客户研究输入；按未开标口径剔除已截止匹配 %d 条，只保留截止时间晚于当前时刻的在期标讯。' % _removed
         out_match = os.path.join(DATA, 'cust_inq_match_' + date_str + '.json')
         json.dump(mdoc, open(out_match, 'w', encoding='utf-8'),
                   ensure_ascii=False, indent=1)

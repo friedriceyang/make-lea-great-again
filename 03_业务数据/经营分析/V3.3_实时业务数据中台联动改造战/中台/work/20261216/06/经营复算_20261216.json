@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-16",
+  "role": "06杨炒勺",
+  "generated_at": "2026-12-16 17:19:03",
+  "basis": "ops.db backend_monthly id=9 与 v37_orders 2026-12 实算",
+  "items": [
+    {
+      "metric": "12月累计单量",
+      "value": 248,
+      "unit": "单"
+    },
+    {
+      "metric": "12月累计金额",
+      "value": 1728822.55,
+      "unit": "元"
+    },
+    {
+      "metric": "完成单量与金额",
+      "value": 94,
+      "amount": 453710.59,
+      "unit": "单"
+    },
+    {
+      "metric": "在途单量与金额",
+      "value": 152,
+      "amount": 1274553.96,
+      "unit": "单"
+    },
+    {
+      "metric": "取消单量与金额",
+      "value": 2,
+      "amount": 558.0,
+      "unit": "单"
+    }
+  ],
+  "ratios": {
+    "finished_pct": 26.2,
+    "intransit_pct": 73.7,
+    "canceled_pct": 0.03
+  },
+  "vs_nov": {
+    "nov_total_amt": 3082866.2,
+    "dec_amt_ratio_pct": 56.1,
+    "nov_total_cnt": 513,
+    "dec_cnt_ratio_pct": 48.3
+  }
+}

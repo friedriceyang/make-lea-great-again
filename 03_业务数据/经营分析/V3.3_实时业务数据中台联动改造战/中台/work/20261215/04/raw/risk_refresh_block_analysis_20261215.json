@@ -1,0 +1,796 @@
+{
+  "generated_at": "2026-12-15 10:08:35",
+  "module": "delivery_risk",
+  "decision": "不生成 delivery_risk_20261215.json（阻断）",
+  "source_file_1214": "D:/makeleagreatagain/03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台\\data\\delivery_risk_20261214.json",
+  "source_file_1214_stats": {
+    "as_of": "2026-12-14",
+    "high": 14,
+    "mid": 25,
+    "low_count": 53,
+    "top10": 10,
+    "in_transit": {
+      "cnt": 92,
+      "amt": 671156.55
+    },
+    "reconcile_vs_backend": {
+      "backend_cnt": 92,
+      "backend_amt": 671156.55,
+      "diff": {
+        "cnt": 0,
+        "amt": 0.0
+      },
+      "match": true,
+      "backend_finished": {
+        "cnt": 94,
+        "amt": 453710.59
+      },
+      "backend_canceled": {
+        "cnt": 2,
+        "amt": 558.0
+      }
+    },
+    "by_channel_n": 2,
+    "by_category_n": 9,
+    "auth_table_keys": [
+      "note",
+      "sku_checks",
+      "approvals"
+    ]
+  },
+  "db_readonly_baseline": {
+    "v37_max_order_date": "2026-12-11",
+    "v37_rows": 2693,
+    "dec_status": [
+      {
+        "status": "完成",
+        "cnt": 94,
+        "amt": 453710.59
+      },
+      {
+        "status": "已取消",
+        "cnt": 2,
+        "amt": 558.0
+      },
+      {
+        "status": "进行中",
+        "cnt": 92,
+        "amt": 671156.55
+      }
+    ],
+    "note": "只读 mode=ro 连接；未写库。12-12~12-15 订单状态未取到，92 单是否转完成/已取消不可复核。"
+  },
+  "refresh_simulation_frozen_statuses": {
+    "basis": "沿用 12-11 收盘在途 92 单，仅把账龄基准日从 12-14 推到 12-15，状态/金额/渠道/品类不变",
+    "records": 92,
+    "records_with_score_or_level_change": 44,
+    "level_transition_counts": {
+      "高→高": 3,
+      "中→高": 5,
+      "中→中": 6,
+      "低→中": 28,
+      "低→低": 2
+    },
+    "migration_detail": [
+      {
+        "order_code": "352360864250",
+        "customer": "姜飞",
+        "amount": 47600.0,
+        "source": "JD京东",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "高",
+        "level_if_regraded_1215": "高",
+        "score_1214": 6,
+        "score_if_regraded_1215": 7,
+        "hit_rules_1214": [
+          "R2大额(>2万)",
+          "R3资质/授权待核验",
+          "R5京东链路大额"
+        ]
+      },
+      {
+        "order_code": "3702215008627023",
+        "customer": "钟翰贤",
+        "amount": 23818.75,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "高",
+        "level_if_regraded_1215": "高",
+        "score_1214": 7,
+        "score_if_regraded_1215": 9,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)",
+          "R2大额(>2万)",
+          "R3资质/授权待核验",
+          "R5京东链路大额"
+        ]
+      },
+      {
+        "order_code": "3702256001422716",
+        "customer": "徐先生",
+        "amount": 20686.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "高",
+        "level_if_regraded_1215": "高",
+        "score_1214": 7,
+        "score_if_regraded_1215": 9,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)",
+          "R2大额(>2万)",
+          "R3资质/授权待核验",
+          "R5京东链路大额"
+        ]
+      },
+      {
+        "order_code": "3702256001422717",
+        "customer": "徐先生",
+        "amount": 18583.2,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "中",
+        "level_if_regraded_1215": "高",
+        "score_1214": 4,
+        "score_if_regraded_1215": 6,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)",
+          "R2中额(1-2万)",
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "3691256018370487",
+        "customer": "京东用户",
+        "amount": 16500.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "中",
+        "level_if_regraded_1215": "高",
+        "score_1214": 4,
+        "score_if_regraded_1215": 6,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)",
+          "R2中额(1-2万)",
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "352392708107",
+        "customer": "姜飞",
+        "amount": 13440.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "中",
+        "level_if_regraded_1215": "高",
+        "score_1214": 4,
+        "score_if_regraded_1215": 6,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)",
+          "R2中额(1-2万)",
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "352503649798",
+        "customer": "王泽睿",
+        "amount": 12450.0,
+        "source": "JD京东",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "中",
+        "level_if_regraded_1215": "中",
+        "score_1214": 3,
+        "score_if_regraded_1215": 4,
+        "hit_rules_1214": [
+          "R2中额(1-2万)",
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "20261208185718554001",
+        "customer": "刘先生",
+        "amount": 10320.0,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "中",
+        "level_if_regraded_1215": "高",
+        "score_1214": 3,
+        "score_if_regraded_1215": 5,
+        "hit_rules_1214": [
+          "R2中额(1-2万)",
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "3691256018372554",
+        "customer": "京东用户",
+        "amount": 8360.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "3691256007633698",
+        "customer": "京东用户",
+        "amount": 7600.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "352542124855",
+        "customer": "姜飞",
+        "amount": 6844.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "352319687162",
+        "customer": "姜飞",
+        "amount": 6045.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "20261208102850250001",
+        "customer": "蔡先生",
+        "amount": 5760.0,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 0,
+        "score_if_regraded_1215": 2,
+        "hit_rules_1214": []
+      },
+      {
+        "order_code": "20261208103014612001",
+        "customer": "庄先生",
+        "amount": 5690.0,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 0,
+        "score_if_regraded_1215": 2,
+        "hit_rules_1214": []
+      },
+      {
+        "order_code": "352435444619",
+        "customer": "姜飞",
+        "amount": 5460.0,
+        "source": "JD京东",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "低",
+        "level_if_regraded_1215": "低",
+        "score_1214": 0,
+        "score_if_regraded_1215": 1,
+        "hit_rules_1214": []
+      },
+      {
+        "order_code": "351932604589",
+        "customer": "姜飞",
+        "amount": 5211.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "20261208102928939001",
+        "customer": "蔡先生",
+        "amount": 3645.0,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 0,
+        "score_if_regraded_1215": 2,
+        "hit_rules_1214": []
+      },
+      {
+        "order_code": "3701255001434721",
+        "customer": "刘博",
+        "amount": 3600.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "20261208110757984001",
+        "customer": "江先生",
+        "amount": 3332.53,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "中",
+        "level_if_regraded_1215": "中",
+        "score_1214": 2,
+        "score_if_regraded_1215": 4,
+        "hit_rules_1214": [
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "3701255011554835",
+        "customer": "丛志洵",
+        "amount": 2994.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "3702446007096171",
+        "customer": "邹宝宝",
+        "amount": 2980.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "3691256007641587",
+        "customer": "京东用户",
+        "amount": 2940.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "20261208103023447001",
+        "customer": "蔡先生",
+        "amount": 2910.0,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 0,
+        "score_if_regraded_1215": 2,
+        "hit_rules_1214": []
+      },
+      {
+        "order_code": "3702215017080174",
+        "customer": "钟翰贤",
+        "amount": 2185.21,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "3701255001451548",
+        "customer": "丛志洵",
+        "amount": 1943.6,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "3702256001420762",
+        "customer": "徐先生",
+        "amount": 1719.5,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "3702256001419891",
+        "customer": "徐先生",
+        "amount": 1659.4,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "352174866083",
+        "customer": "姜飞",
+        "amount": 1550.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "352252009362",
+        "customer": "姜飞",
+        "amount": 1450.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "352456454598",
+        "customer": "姜飞",
+        "amount": 1344.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "3702256001421701",
+        "customer": "徐先生",
+        "amount": 1190.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "351932574540",
+        "customer": "姜飞",
+        "amount": 1174.8,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "3701255001435900",
+        "customer": "丛志洵",
+        "amount": 730.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "352257327664",
+        "customer": "姜飞",
+        "amount": 630.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "20261208143702417001",
+        "customer": "邢先生",
+        "amount": 514.6,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "中",
+        "level_if_regraded_1215": "中",
+        "score_1214": 2,
+        "score_if_regraded_1215": 4,
+        "hit_rules_1214": [
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "3702446015899657",
+        "customer": "邹宝宝",
+        "amount": 376.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "352256604433",
+        "customer": "姜飞",
+        "amount": 308.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "352448772711",
+        "customer": "姜飞",
+        "amount": 228.0,
+        "source": "JD京东",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 1,
+        "score_if_regraded_1215": 3,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)"
+        ]
+      },
+      {
+        "order_code": "20261208085418331001",
+        "customer": "宁先生",
+        "amount": 177.0,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "中",
+        "level_if_regraded_1215": "中",
+        "score_1214": 2,
+        "score_if_regraded_1215": 4,
+        "hit_rules_1214": [
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "352485003133",
+        "customer": "叶思雨",
+        "amount": 110.0,
+        "source": "JD京东",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "低",
+        "level_if_regraded_1215": "低",
+        "score_1214": 0,
+        "score_if_regraded_1215": 1,
+        "hit_rules_1214": []
+      },
+      {
+        "order_code": "20261204160706020002",
+        "customer": "徐先生",
+        "amount": 84.0,
+        "source": "JW军网",
+        "order_date": "2026-12-04",
+        "days_as_of_1214": 10,
+        "days_as_of_1215": 11,
+        "level_1214": "中",
+        "level_if_regraded_1215": "高",
+        "score_1214": 4,
+        "score_if_regraded_1215": 6,
+        "hit_rules_1214": [
+          "R1临近超期(7-10天)",
+          "R3资质/授权待核验",
+          "R5军网渠道+在途偏长"
+        ]
+      },
+      {
+        "order_code": "20261208162115141004",
+        "customer": "王女士",
+        "amount": 65.34,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "中",
+        "level_if_regraded_1215": "中",
+        "score_1214": 2,
+        "score_if_regraded_1215": 4,
+        "hit_rules_1214": [
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "20261208091442539003",
+        "customer": "周先生",
+        "amount": 29.8,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "中",
+        "level_if_regraded_1215": "中",
+        "score_1214": 2,
+        "score_if_regraded_1215": 4,
+        "hit_rules_1214": [
+          "R3资质/授权待核验"
+        ]
+      },
+      {
+        "order_code": "100050614050",
+        "customer": "李超",
+        "amount": 13.6,
+        "source": "JW军网",
+        "order_date": "2026-12-08",
+        "days_as_of_1214": 6,
+        "days_as_of_1215": 7,
+        "level_1214": "低",
+        "level_if_regraded_1215": "中",
+        "score_1214": 0,
+        "score_if_regraded_1215": 2,
+        "hit_rules_1214": []
+      }
+    ]
+  },
+  "rationale": [
+    "在途集合本身依赖后台状态，12-12~12-15 的完成/取消流转无新数据可复核；清单中可能混入已关闭订单。",
+    "仅账龄 +1 天即有 44/92 单分数或等级漂移（{\"高→高\": 3, \"中→高\": 5, \"中→中\": 6, \"低→中\": 28, \"低→低\": 2}）；按冻结状态重算等级会把可能已关闭的单推成更高风险，形成虚假紧急度。",
+    "R1 超期/临近超期规则只应对『仍在途』订单计算；状态未刷新前重算账龄等级即误导，符合任务中『风险等级依赖订单状态则不生成』的阻断条件。",
+    "未编造 12-12~12-15 新订单、未编造状态流转；12-14 风险文件继续作为最新留档，不冒充 12-15 当日清单。"
+  ],
+  "generation_logic_found": {
+    "daily_script_in_scripts": "未见每日复用的交付风险生成脚本",
+    "one_off_generator": "work/20261214/04/build.py（12-14 一次性，AS_OF=2026-12-14）",
+    "copier": "scripts/backfill_20261214.py 第 177-202 行：仅把 staging_delivery.json 拷贝为 data/delivery_risk_20261214.json 并写 Top5 alerts"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "source": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\ops.db",
+  "backup": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\backups\\ops.db.bak_20261215_111737",
+  "source_size": 2523136,
+  "backup_size": 2523136,
+  "source_sha256": "a1fa5870bc70ff91bc4dbaef014d03a4717e0e596cff4ecc4f43a5f17cf7ed20",
+  "backup_sha256": "a1fa5870bc70ff91bc4dbaef014d03a4717e0e596cff4ecc4f43a5f17cf7ed20",
+  "hash_match": true,
+  "content_check": {
+    "source": {
+      "orders": 2693,
+      "amount_sum": 20944677.96,
+      "max_date": "2026-12-11",
+      "audit": 554
+    },
+    "backup": {
+      "orders": 2693,
+      "amount_sum": 20944677.96,
+      "max_date": "2026-12-11",
+      "audit": 554
+    },
+    "match": true
+  },
+  "backed_up_at": "2026-12-15 11:17:37"
+}

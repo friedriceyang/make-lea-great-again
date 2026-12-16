@@ -1,0 +1,67 @@
+{
+ "baseline": {
+  "count": 761,
+  "max_pub": "2026-12-11"
+ },
+ "after": {
+  "count": 766,
+  "max_pub": "2026-12-14 09:02:27"
+ },
+ "rows": [
+  {
+   "audit_id": "BF-05-20261215-01",
+   "inq_id": "WEB-20261214-004",
+   "orig_id": "WEB-20261214-001",
+   "name": "2026年昆明市延安医院硒鼓、粉盒、色带、墨水盒等打印机耗材采购项目",
+   "pub": "2026-12-10",
+   "deadline": "2026-12-31 08:30",
+   "budget": 2380712.0,
+   "verify_state": "已核验·待核资质",
+   "source_url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261210_27855029.htm"
+  },
+  {
+   "audit_id": "BF-05-20261215-02",
+   "inq_id": "WEB-20261214-002",
+   "orig_id": "WEB-20261214-002",
+   "name": "浙江大学医学院附属第一医院办公用品配送服务（竞争性磋商）",
+   "pub": "2026-12-10",
+   "deadline": "2026-12-22 09:00",
+   "budget": 300000.0,
+   "verify_state": "已核验·门槛待核",
+   "source_url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxcs/202612/t20261210_27857833.htm"
+  },
+  {
+   "audit_id": "BF-05-20261215-03",
+   "inq_id": "WEB-20261214-005",
+   "orig_id": "WEB-20261214-003",
+   "name": "中共贵州省委办公厅数码印刷机所需耗材及配件采购项目（补录·公告日超7日窗）",
+   "pub": "2026-12-04",
+   "deadline": "2026-12-25 09:30",
+   "budget": 1705585.0,
+   "verify_state": "已核验·门槛待核",
+   "source_url": "https://gz-gov-open-doc.oss-cn-gz-ysgzlt-d01-a.ltops.gzdata.com.cn/1171DL/open/77a46bc4-3e53-4d57-b645-af712866be43.pdf"
+  },
+  {
+   "audit_id": "BF-05-20261215-04",
+   "inq_id": "WEB-20261215-001",
+   "orig_id": "WEB-20261215-001",
+   "name": "中国民用航空局机关服务中心复印纸（框采）反拍采购（FP26121110126820）",
+   "pub": "2026-12-11 14:57:17",
+   "deadline": "2026-12-16 14:58:00",
+   "budget": 9632.0,
+   "verify_state": "准入待核·可投0",
+   "source_url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=835944"
+  },
+  {
+   "audit_id": "BF-05-20261215-05",
+   "inq_id": "WEB-20261215-002",
+   "orig_id": "WEB-20261215-002",
+   "name": "中华人民共和国商务部复印纸（框采）反拍采购（FP26121410025620）",
+   "pub": "2026-12-14 09:02:27",
+   "deadline": "2026-12-18 00:00:00",
+   "budget": 6300.0,
+   "verify_state": "准入待核·可投0",
+   "source_url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=836790"
+  }
+ ]
+}

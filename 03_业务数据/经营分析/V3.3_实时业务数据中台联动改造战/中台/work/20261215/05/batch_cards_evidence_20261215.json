@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-12-15 09:22:07",
+  "role": "05杨炒锅",
+  "backup": {
+    "path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\backups\\ops.db.bak_20261215_092207",
+    "size": 2506752,
+    "sha256": "9ece8607374dc1f8cbbe747609c179ce6dda2b1c7bdbeb2e8177ca4e78733224"
+  },
+  "before": {
+    "today_cards": [
+      {
+        "role": "05杨炒锅",
+        "task_id": "TASK-05-20261215-0910"
+      }
+    ],
+    "inquiry_total": 761,
+    "orders_max": "2026-12-11",
+    "orders_cnt": 2693
+  },
+  "inserted": [
+    {
+      "role": "00杨炒饭",
+      "task_id": "TASK-00-20261215-0922",
+      "record_id": "ROLE-00-20261215-0922",
+      "artifact": "work\\20261215\\00\\调度证据_20261215.md",
+      "sub_agent": "s_000mNz2uwVG"
+    },
+    {
+      "role": "01杨炒面",
+      "task_id": "TASK-01-20261215-0922",
+      "record_id": "ROLE-01-20261215-0922",
+      "artifact": "work\\20261215\\01\\临近节点核验_20261215.md",
+      "sub_agent": "s_000mNz2uwVG"
+    },
+    {
+      "role": "02杨炒粉",
+      "task_id": "TASK-02-20261215-0922",
+      "record_id": "ROLE-02-20261215-0922",
+      "artifact": "work\\20261215\\02\\客户画像与风险初稿_20261215.md",
+      "sub_agent": "s_000mNJ9v4oJ"
+    },
+    {
+      "role": "03杨炒饼",
+      "task_id": "TASK-03-20261215-0922",
+      "record_id": "ROLE-03-20261215-0922",
+      "artifact": "work\\20261215\\03\\授权与切入草稿_20261215.md",
+      "sub_agent": "s_000mNJ9XRcc"
+    },
+    {
+      "role": "04杨炒蛋",
+      "task_id": "TASK-04-20261215-0922",
+      "record_id": "ROLE-04-20261215-0922",
+      "artifact": "work\\20261215\\04\\订单取数_20261215.md",
+      "sub_agent": "s_000mNJ9kP63"
+    },
+    {
+      "role": "06杨炒勺",
+      "task_id": "TASK-06-20261215-0922",
+      "record_id": "ROLE-06-20261215-0922",
+      "artifact": "work\\20261215\\06\\经营复算_20261215.md",
+      "sub_agent": "s_000mNJ9XmI0"
+    }
+  ],
+  "zzd_pair": {
+    "WEB-20261210-001": {
+      "inq_id": "WEB-20261210-001",
+      "no": "",
+      "name": "驻马店市级复印纸集中采购（A4/A3复印纸分包公开招标）",
+      "buyer": "驻马店市行政事业单位国有资产事务中心",
+      "province": "河南",
+      "city": "驻马店",
+      "pub": "2026-12-02",
+      "deadline": "2026-12-24 09:00",
+      "days_left": 9,
+      "src": "web核验",
+      "budget": 1584976.99,
+      "address": "",
+      "contact": "",
+      "phone": "",
+      "remark": "已核验｜河南省政府采购网（驻马店市公共资源交易中心）｜原文 https://zfcg.henan.gov.cn/zhumadian/content?bz=1&channelCode=H780601&infoId=2053983｜编号驻政公开采购-2026-140；公开招标，预算1,584,976.99元、最高限价1,358,750元；A包预算185,230/限价173,475，B包预算1,399,746.99/限价1,185,275；不接受联合体、不接受进口；特定资格要求无；购标窗口12-03至12-09已截止（未购标不可投）；投标截止/开标",
+      "paper_flag": 0,
+      "paper_kind": "",
+      "cat_key": "办公纸品/耗材",
+      "status": "进行中"
+    },
+    "WEB-20261214-001": {
+      "inq_id": "WEB-20261214-001",
+      "no": "",
+      "name": "驻马店市级复印纸集中采购（A4/A3复印纸分包公开招标）",
+      "buyer": "驻马店市行政事业单位国有资产事务中心",
+      "province": "河南",
+      "city": "驻马店",
+      "pub": "2026-12-02",
+      "deadline": "2026-12-24 09:00",
+      "days_left": 9,
+      "src": "web核验",
+      "budget": 1584976.99,
+      "address": "",
+      "contact": "",
+      "phone": "",
+      "remark": "已核验｜河南省政府采购网（驻马店市公共资源交易中心）｜原文 https://zfcg.henan.gov.cn/zhumadian/content?bz=1&channelCode=H780601&infoId=2053983｜编号驻政公开采购-2026-140；公开招标，预算1,584,976.99元、最高限价1,358,750元；A包预算185,230/限价173,475，B包预算1,399,746.99/限价1,185,275；不接受联合体、不接受进口；特定资格要求无；购标窗口12-03至12-09已截止（未购标不可投）；投标截止/开标",
+      "paper_flag": 0,
+      "paper_kind": "",
+      "cat_key": "办公纸品/耗材",
+      "status": "进行中"
+    }
+  },
+  "committed": true,
+  "after": {
+    "today_cards": [
+      {
+        "role": "00杨炒饭",
+        "task_id": "TASK-00-20261215-0922"
+      },
+      {
+        "role": "01杨炒面",
+        "task_id": "TASK-01-20261215-0922"
+      },
+      {
+        "role": "02杨炒粉",
+        "task_id": "TASK-02-20261215-0922"
+      },
+      {
+        "role": "03杨炒饼",
+        "task_id": "TASK-03-20261215-0922"
+      },
+      {
+        "role": "04杨炒蛋",
+        "task_id": "TASK-04-20261215-0922"
+      },
+      {
+        "role": "05杨炒锅",
+        "task_id": "TASK-05-20261215-0910"
+      },
+      {
+        "role": "06杨炒勺",
+        "task_id": "TASK-06-20261215-0922"
+      }
+    ],
+    "inquiry_total": 761,
+    "orders_max": "2026-12-11",
+    "orders_cnt": 2693
+  }
+}

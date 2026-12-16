@@ -1,0 +1,98 @@
+{
+  "pulled_at": "2026-12-15 11:18:32",
+  "salespersonId": 110,
+  "range": [
+    "2026-12-14",
+    "2026-12-14"
+  ],
+  "jw_total_scanned": 2690,
+  "jd_total_scanned": 1200,
+  "jw_api_total": 2690,
+  "jd_api_total": 0,
+  "jw_orders": [
+    {
+      "id": 332242,
+      "orderCode": "20261214154345248001",
+      "project": "LEA友商军采-得力",
+      "price": "1428.00",
+      "orderTime": "2026-12-14 15:43:46",
+      "sales": null,
+      "platform": "得力集团有限公司",
+      "sourceType": 1
+    },
+    {
+      "id": 332158,
+      "orderCode": "20261214105254421001",
+      "project": "TIP军网",
+      "price": "218.00",
+      "orderTime": "2026-12-14 10:52:54",
+      "sales": null,
+      "platform": "军队自行采购网",
+      "sourceType": 3
+    },
+    {
+      "id": 332152,
+      "orderCode": "20261214101658859001",
+      "project": "LEA友商军采-得力",
+      "price": "1460.00",
+      "orderTime": "2026-12-14 10:17:00",
+      "sales": null,
+      "platform": "得力集团有限公司",
+      "sourceType": 1
+    },
+    {
+      "id": 332151,
+      "orderCode": "1TY202411-CG86-11",
+      "project": "企采-线下竞价",
+      "price": "21999.14",
+      "orderTime": "2026-12-14 11:28:00",
+      "sales": "杨帆",
+      "platform": null,
+      "sourceType": 2
+    },
+    {
+      "id": 332150,
+      "orderCode": "TY202411-CG86-10",
+      "project": "企采-线下竞价",
+      "price": "81999.56",
+      "orderTime": "2026-12-14 11:28:00",
+      "sales": "杨帆",
+      "platform": null,
+      "sourceType": 2
+    },
+    {
+      "id": 332115,
+      "orderCode": "TY202411-CG86-9",
+      "project": "企采-线下竞价",
+      "price": "19600.00",
+      "orderTime": "2026-12-14 09:28:00",
+      "sales": "杨帆",
+      "platform": null,
+      "sourceType": 2
+    }
+  ],
+  "jd_orders": [
+    {
+      "jdOrderId": "352380224019",
+      "project": "LEA-腾果-JD-3C-军采",
+      "shop": "珠海腾果3C数码",
+      "price": 1788.6,
+      "orderTimeBJT": "2026-12-14 15:30:11",
+      "orderTimeBJTDate": "2026-12-14",
+      "sales": "杨帆",
+      "serverCompany": "云南佰仟亿实业贸易有限公司",
+      "server": "云南佰仟亿实业贸易有"
+    },
+    {
+      "jdOrderId": "352038807821",
+      "project": "LEA-腾果-JD-3C-军采",
+      "shop": "珠海腾果3C数码",
+      "price": 460.0,
+      "orderTimeBJT": "2026-12-14 11:36:56",
+      "orderTimeBJTDate": "2026-12-14",
+      "sales": "杨帆",
+      "serverCompany": "山西创世明威商贸有限公司",
+      "server": "山西创世明威商贸有限公司"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-15 09:10:50",
+  "role": "05杨炒锅",
+  "before": {
+    "total": 762,
+    "web": 21,
+    "crcc": 741,
+    "expired": 733,
+    "future": 27,
+    "unparsed": 2
+  },
+  "db_before": {
+    "size": 2506752,
+    "mtime": "2026-12-14 21:40:32"
+  },
+  "backup": {
+    "path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\backups\\ops.db.bak_20261215_091050",
+    "size": 2506752,
+    "sha256": "d193c6e2c8ba8cad9e05c845dedd4cd7d28074749f62cd917307f3edcaf4eef6"
+  },
+  "transaction": {
+    "committed": true,
+    "migrated": {},
+    "audit_record_id": "ROLE-05-20261215-0910",
+    "task_id": "TASK-05-20261215-0910",
+    "days_left_keep": 0
+  },
+  "after": {
+    "total": 761,
+    "web": 20,
+    "crcc": 741,
+    "expired": 733,
+    "future": 28,
+    "unparsed": 0
+  },
+  "cqit_rows_after": [
+    "WEB-20261210-002"
+  ],
+  "keep_row_after": {
+    "inq_id": "WEB-20261210-002",
+    "no": "",
+    "name": "重庆理工大学复印纸采购项目（框架协议二次竞价）",
+    "buyer": "重庆理工大学",
+    "province": "重庆",
+    "city": "重庆",
+    "pub": "2026-12-09",
+    "deadline": "2026-12-15 11:00:00",
+    "days_left": 0,
+    "src": "web核验",
+    "budget": 220000.0,
+    "address": "",
+    "contact": "",
+    "phone": "",
+    "remark": "已核验｜中国政府采购网｜原文 http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261209_27843597.htm｜项目号CQS26A06952、竞价号4154238472290305；二次竞价（单轮），仅面向框架协议入围供应商及授权代理商；包1 A4 70g优等品6600包、单价限价22元、包限价145,200元；包2 A4 80g优等品3000包、单价限价25.5元、包限价76,500元；获取文件2026-12-15 09:00-12:00/14:00-18:00；报价截止2026-12-15 11:00；服务期至2027-12-31；24小时内送达；逾期供货/验收不合格每日按批次总价5‰违约金。",
+    "paper_flag": 0,
+    "paper_kind": "",
+    "cat_key": "办公纸品/耗材",
+    "status": "进行中"
+  }
+}

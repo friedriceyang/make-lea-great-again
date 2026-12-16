@@ -1,0 +1,48 @@
+{
+  "probed_at": "2026-12-15 09:22:51",
+  "server": "serve.py 8899 --bind 0.0.0.0 --directory <中台根目录>",
+  "endpoints": [
+    {
+      "host": "127.0.0.1",
+      "path": "/",
+      "status": 200,
+      "bytes": 820228,
+      "generated_at": ""
+    },
+    {
+      "host": "127.0.0.1",
+      "path": "/data/snapshot.json",
+      "status": 200,
+      "bytes": 1192111,
+      "generated_at": "2026-12-15 09:22:32"
+    },
+    {
+      "host": "127.0.0.1",
+      "path": "/nightcity/data/snapshot.json",
+      "status": 200,
+      "bytes": 597652,
+      "generated_at": "2026-12-15 09:22:32"
+    },
+    {
+      "host": "192.168.35.84",
+      "path": "/",
+      "status": 200,
+      "bytes": 820228,
+      "generated_at": ""
+    },
+    {
+      "host": "192.168.35.84",
+      "path": "/data/snapshot.json",
+      "status": 200,
+      "bytes": 1192111,
+      "generated_at": "2026-12-15 09:22:32"
+    },
+    {
+      "host": "192.168.35.84",
+      "path": "/nightcity/data/snapshot.json",
+      "status": 200,
+      "bytes": 597652,
+      "generated_at": "2026-12-15 09:22:32"
+    }
+  ]
+}

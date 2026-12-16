@@ -1,0 +1,309 @@
+{
+  "query_time": "2026-12-15 08:55:36",
+  "db_path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\ops.db",
+  "open_mode": "sqlite3 file:URI mode=ro; PRAGMA query_only=ON; 无写操作",
+  "summary": {
+    "negative_row_count": 14,
+    "negative_sum_amt": -123371.48,
+    "distinct_customer_count": 7,
+    "v37_orders_negative_rows": 0,
+    "v37_orders_negative_sum": null,
+    "note": "负金额仅存在于历史 orders 表（V3.1交易明细口径）；v37_orders 为正向订单口径，无负金额行。"
+  },
+  "customers": [
+    {
+      "cust_id": "B0027-JLA001",
+      "customer_name": "长春RDC",
+      "rows": 7,
+      "sum_amt": -78707.02,
+      "order_ids": [
+        "XXTB20250609003001",
+        "20260402091712775001001",
+        "202601160000003164001",
+        "20260320165850197001001",
+        "XCZP20260408000039",
+        "100046413507001",
+        "202601120000001816002"
+      ],
+      "v37_rows": 0,
+      "v37_amt": null,
+      "v37_last_date": null
+    },
+    {
+      "cust_id": "B2048-AHC037",
+      "customer_name": "东陆装备科技有限公司",
+      "rows": 1,
+      "sum_amt": -19.46,
+      "order_ids": [
+        "XCZP20260422000399"
+      ],
+      "v37_rows": 0,
+      "v37_amt": null,
+      "v37_last_date": null
+    },
+    {
+      "cust_id": "B2130-BJA195",
+      "customer_name": "北京浩元优量科技有限公司",
+      "rows": 2,
+      "sum_amt": -3275.0,
+      "order_ids": [
+        "349059464839001",
+        "349441535714001"
+      ],
+      "v37_rows": 582,
+      "v37_amt": 885902.54,
+      "v37_last_date": "2026-11-26"
+    },
+    {
+      "cust_id": "B2284-SXD035",
+      "customer_name": "山西创世明威商贸有限公司",
+      "rows": 1,
+      "sum_amt": -1280.0,
+      "order_ids": [
+        "348683509345001"
+      ],
+      "v37_rows": 48,
+      "v37_amt": 108434.44,
+      "v37_last_date": "2026-11-27"
+    },
+    {
+      "cust_id": "B2356-ZJL057",
+      "customer_name": "舟山永捷贸易有限公司",
+      "rows": 1,
+      "sum_amt": -18200.0,
+      "order_ids": [
+        "3484285015895277002"
+      ],
+      "v37_rows": 73,
+      "v37_amt": 163380.76,
+      "v37_last_date": "2026-11-25"
+    },
+    {
+      "cust_id": "B2916-HAA425",
+      "customer_name": "河南戎盛科技有限公司",
+      "rows": 1,
+      "sum_amt": -13497.0,
+      "order_ids": [
+        "20260324182940014001001"
+      ],
+      "v37_rows": 0,
+      "v37_amt": null,
+      "v37_last_date": null
+    },
+    {
+      "cust_id": "B4280-BJA628",
+      "customer_name": "北京轻舟行国际旅行社有限公司",
+      "rows": 1,
+      "sum_amt": -8393.0,
+      "order_ids": [
+        "20260527180459968001002"
+      ],
+      "v37_rows": 0,
+      "v37_amt": null,
+      "v37_last_date": null
+    }
+  ],
+  "records": [
+    {
+      "order_id": "XXTB20250609003001",
+      "cust_id": "B0027-JLA001",
+      "customer_name": "长春RDC",
+      "period": "2026-04",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "资质授权",
+      "amt": -52921.8,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "3484285015895277002",
+      "cust_id": "B2356-ZJL057",
+      "customer_name": "舟山永捷贸易有限公司",
+      "period": "2026-05",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -18200.0,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "20260324182940014001001",
+      "cust_id": "B2916-HAA425",
+      "customer_name": "河南戎盛科技有限公司",
+      "period": "2026-04",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -13497.0,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "20260402091712775001001",
+      "cust_id": "B0027-JLA001",
+      "customer_name": "长春RDC",
+      "period": "2026-06",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -12008.4,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "20260527180459968001002",
+      "cust_id": "B4280-BJA628",
+      "customer_name": "北京轻舟行国际旅行社有限公司",
+      "period": "2026-06",
+      "channel": "G采通-委托订单",
+      "product_l1": "F+大G采通",
+      "product_l2": "军需",
+      "amt": -8393.0,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "202601160000003164001",
+      "cust_id": "B0027-JLA001",
+      "customer_name": "长春RDC",
+      "period": "2026-05",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -7840.0,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "349059464839001",
+      "cust_id": "B2130-BJA195",
+      "customer_name": "北京浩元优量科技有限公司",
+      "period": "2026-04",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -3150.0,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "20260320165850197001001",
+      "cust_id": "B0027-JLA001",
+      "customer_name": "长春RDC",
+      "period": "2026-04",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -2260.0,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "XCZP20260408000039",
+      "cust_id": "B0027-JLA001",
+      "customer_name": "长春RDC",
+      "period": "2026-04",
+      "channel": "EAS销售出库单",
+      "product_l1": "后保物资",
+      "product_l2": "办公",
+      "amt": -2064.0,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "348683509345001",
+      "cust_id": "B2284-SXD035",
+      "customer_name": "山西创世明威商贸有限公司",
+      "period": "2026-04",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -1280.0,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "100046413507001",
+      "cust_id": "B0027-JLA001",
+      "customer_name": "长春RDC",
+      "period": "2026-06",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -811.1,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "202601120000001816002",
+      "cust_id": "B0027-JLA001",
+      "customer_name": "长春RDC",
+      "period": "2026-05",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -801.72,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "349441535714001",
+      "cust_id": "B2130-BJA195",
+      "customer_name": "北京浩元优量科技有限公司",
+      "period": "2026-06",
+      "channel": "G采通-委托订单",
+      "product_l1": "G采通",
+      "product_l2": "链路",
+      "amt": -125.0,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    },
+    {
+      "order_id": "XCZP20260422000399",
+      "cust_id": "B2048-AHC037",
+      "customer_name": "东陆装备科技有限公司",
+      "period": "2026-04",
+      "channel": "EAS销售出库单",
+      "product_l1": "后保物资",
+      "product_l2": "办公",
+      "amt": -19.46,
+      "source": "V3.1交易明细",
+      "ro_flag": 1,
+      "table": "orders",
+      "sql": "SELECT o.order_id, o.cust_id, COALESCE(c.name,'(未登记客户名)'), o.period, o.channel,\n       o.product_l1, o.product_l2, o.amt, o.source, o.ro\nFROM orders o LEFT JOIN customers c ON o.cust_id = c.cust_id\nWHERE o.amt < 0\nORDER BY o.amt ASC"
+    }
+  ],
+  "blockers": [
+    "后台红冲/退款凭证（原正向单据关联、退款/折让/跨期红冲背景、责任归属）权限不足，本轮未取得；库内仅 ro 标记=1，无凭证号、原因字段。",
+    "orders 表无独立下单日期字段，仅有 period（月份）；精确日期待后台凭证核对。",
+    "A-05 告警状态仍为「待核」：核查完成前上述 7 户不具备外部行动资格。"
+  ]
+}

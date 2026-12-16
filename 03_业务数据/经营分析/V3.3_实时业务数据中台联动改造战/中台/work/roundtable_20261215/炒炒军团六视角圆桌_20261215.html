@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>炒炒军团 × Night City 六视角圆桌 · 商机获客专题</title>
+<style>
+:root{
+  --bg:#05080f; --ink:#d7deee; --ink-dim:#8b97b3; --line:rgba(148,178,255,.14);
+  --card-grad:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.75; font-size:14px;
+  background-image:
+    radial-gradient(900px 480px at 12% -8%, rgba(34,211,238,.12), transparent 60%),
+    radial-gradient(820px 460px at 100% 0%, rgba(192,132,252,.12), transparent 55%),
+    radial-gradient(700px 500px at 50% 110%, rgba(77,163,255,.10), transparent 60%);
+  background-attachment:fixed;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 13px 90px}
+/* HERO */
+.hero{padding:30px 4px 14px}
+.kicker{font-size:11.5px;letter-spacing:.22em;color:#67e8f9;text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-size:23px;line-height:1.35;margin:0 0 10px;color:#f4f8ff;font-weight:800;letter-spacing:.5px}
+.hero .sub{color:var(--ink-dim);font-size:13px;margin:0 0 14px}
+.notice{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 6px}
+.pill{font-size:11.5px;color:#aebbd6;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  padding:4px 9px;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:28px}}
+.stat{border:1px solid var(--line);background:var(--card-grad);border-radius:14px;padding:12px 13px}
+.stat .num{font-size:21px;font-weight:800;color:#fff;line-height:1.2;
+  background:linear-gradient(90deg,#7dd3fc,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat .lab{font-size:11.5px;color:var(--ink-dim);margin-top:3px}
+/* NAV */
+nav.tabs{position:sticky;top:0;z-index:50;margin:14px -13px 6px;padding:9px 13px;
+  background:rgba(5,8,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.tabs-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs-in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:12.5px;color:var(--ink-dim);text-decoration:none;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);padding:6px 13px;border-radius:999px;transition:.18s}
+.chip.active{color:#04121a;background:linear-gradient(90deg,#67e8f9,#93c5fd);border-color:transparent;font-weight:700}
+/* CARD */
+.card{border:1px solid var(--line);background:var(--card-grad);border-radius:18px;
+  margin:16px 0;overflow:hidden;box-shadow:0 18px 50px -28px rgba(0,0,0,.8)}
+.person-head{display:flex;align-items:center;gap:12px;padding:15px 16px 12px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,var(--soft),transparent 70%)}
+.avatar{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  font-size:19px;font-weight:800;color:var(--accent);
+  background:var(--soft);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.person-meta{min-width:0;flex:1}
+.name-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.name{font-size:16.5px;font-weight:800;color:#f6f9ff}
+.round-tag{font-size:10.5px;letter-spacing:.12em;color:var(--accent);
+  border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+  padding:2px 7px;border-radius:6px;background:var(--soft)}
+.role{font-size:11.5px;color:var(--ink-dim);margin-top:2px}
+.thesis{padding:11px 16px;font-size:13px;color:#eaf1ff;font-weight:600;line-height:1.7;
+  border-bottom:1px dashed var(--line);background:rgba(0,0,0,.18)}
+.thesis:empty{display:none}
+.md{padding:15px 16px 18px;font-size:13.8px}
+.md>:first-child{margin-top:0}
+.md h1{font-size:17px;color:#fff;margin:20px 0 10px;line-height:1.45}
+.md h2{font-size:15.5px;color:#fff;margin:22px 0 9px;padding-left:9px;border-left:3px solid var(--accent);line-height:1.5}
+.md h3{font-size:14.3px;color:#eef3ff;margin:18px 0 7px}
+.md h4{font-size:13.6px;color:#dbe4f7;margin:14px 0 6px}
+.md p{margin:9px 0}
+.md a{color:#7dd3fc;word-break:break-all}
+.md strong{color:#fff;font-weight:700}
+.md em{color:#cdd8f0}
+.md ul,.md ol{margin:8px 0;padding-left:4px}
+.li{display:flex;gap:8px;margin:6px 0;align-items:flex-start}
+.li .mk{flex:0 0 auto;color:var(--accent);font-weight:700;min-width:18px;text-align:right;font-size:13px;line-height:1.75}
+.li .lt{flex:1;min-width:0}
+.md blockquote{margin:11px 0;padding:9px 13px;border-left:3px solid var(--accent);
+  background:rgba(255,255,255,.035);border-radius:0 10px 10px 0;color:#b9c5de}
+.md blockquote p{margin:5px 0}
+.md code{font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+  font-size:12.3px;background:rgba(125,211,252,.12);color:#bfe6ff;padding:1.5px 5px;border-radius:5px;
+  word-break:break-all}
+.md pre.codeblock{background:#070c18;border:1px solid var(--line);border-radius:11px;
+  padding:12px 13px;overflow-x:auto;margin:12px 0}
+.md pre.codeblock code{background:none;color:#cdd9f2;padding:0;font-size:12.3px;line-height:1.65;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px -2px;border:1px solid var(--line);border-radius:11px;-webkit-overflow-scrolling:touch}
+.md table{border-collapse:collapse;width:100%;font-size:12.6px;min-width:420px}
+.md th,.md td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  padding:8px 10px;text-align:left;vertical-align:top}
+.md th{background:rgba(125,211,252,.10);color:#eaf2ff;font-weight:700;white-space:nowrap}
+.md tr:last-child td{border-bottom:none}
+.md td:last-child,.md th:last-child{border-right:none}
+.md hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.missing{color:#fda4af}
+footer{color:var(--ink-dim);font-size:11.5px;text-align:center;padding:26px 10px 0;line-height:1.8}
+#toTop{position:fixed;right:16px;bottom:20px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(10,16,30,.9);color:#9fd8ff;font-size:18px;
+  display:none;place-items:center;z-index:60;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toTop.show{display:grid}
+@media(min-width:640px){.md{font-size:14.3px;padding:18px 22px 24px}.person-head{padding:17px 22px 14px}.thesis{padding:13px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">NIGHT CITY · ROUNDTABLE 2026-12-15</div>
+    <h1>炒炒军团 × Night City 中台<br/>六视角商机获客圆桌实录</h1>
+    <p class="sub">罗永浩 · 花叔 · 张一鸣 · 土豆姐 · 马斯克 · 乔布斯，串行真实子 agent 交锋，主持人收敛。</p>
+    <div class="notice">
+      <span class="pill">按公开思维框架推演，非本人观点</span>
+      <span class="pill">内部数据只读核查</span>
+      <span class="pill">未外联 / 未报价 / 未改库</span>
+      <span class="pill">阈值多为待校准初值</span>
+    </div>
+    <div class="stats"><div class="stat"><div class="num">6</div><div class="lab">位真实子 agent 串行交锋</div></div><div class="stat"><div class="num">6</div><div class="lab">项 P0 共识（主持人收敛）</div></div><div class="stat"><div class="num">3</div><div class="lab">个待杨帆拍板的焦点分歧</div></div><div class="stat"><div class="num">762</div><div class="lab">条在库标讯（最新公告 12-11）</div></div><div class="stat"><div class="num">2108</div><div class="lab">个成交单 · FY 净额 1310.34 万</div></div><div class="stat"><div class="num">10</div><div class="lab">张行动卡全部卡在授权墙</div></div></div>
+  </header>
+
+  <nav class="tabs"><div class="tabs-in"><a class="chip" href="#s-99" data-target="s-99">收敛</a><a class="chip" href="#s-01" data-target="s-01">罗永浩</a><a class="chip" href="#s-02" data-target="s-02">花叔</a><a class="chip" href="#s-03" data-target="s-03">张一鸣</a><a class="chip" href="#s-04" data-target="s-04">土豆姐</a><a class="chip" href="#s-05" data-target="s-05">马斯克</a><a class="chip" href="#s-06" data-target="s-06">乔布斯</a><a class="chip" href="#s-00" data-target="s-00">事实底稿</a></div></nav>
+
+  <main>
+    
+<section class="card" id="s-99" style="--accent:#22d3ee;--soft:rgba(34,211,238,.16)">
+  <div class="person-head">
+    <div class="avatar">汇</div>
+    <div class="person-meta">
+      <div class="name-row">
+        <span class="name">收敛</span>
+        <span class="round-tag">最终建议</span>
+      </div>
+      <div class="role">主持人</div>
+    </div>
+  </div>
+  <div class="thesis">六视角圆桌 · 共识、分歧与 30 天行动收敛</div>
+  <div class="md"><blockquote><p>2026-12-15 ｜ 主持人中立整理，不使用任何一棒的第一人称。 数字来自《00_事实底稿》及六棒对 <code>data/ops.db</code>（只读）、<code>nightcity/src/template.html</code>、<code>scripts/build_nightcity.py</code> 的实查；标【待验证】【待复核】的不得作为定论。内部任务完成率、任务卡数、标讯库存数均不是销售成果；当前无已授权外联、无客户响应、无报价/投标/中标回写。 棒次：1 罗永浩、2 花叔（陈云飞）、3 张一鸣、4 土豆姐（Lauren Tan）、5 马斯克、6 乔布斯。</p></blockquote>
+<hr/>
+<h2>一、六方共识</h2>
+<h3>P0（影响杨帆决策、数据真实性或不可逆证据，优先做）</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>共识动作</th><th>明确支持方</th><th>关键证据（表/字段/文件）</th></tr></thead><tbody><tr><td>P0-1</td><td><strong>把"杨帆的决策"做成最小闭环：每日 ≤3 条已核源候选 + 结构化决策日志（打/不打/再看/已有人跟 + 原因），先人工/JSONL 跑 5 个工作日，不急于建表和改前端。</strong></td><td>1、2、3、4、5、6（1 主张直接进看板队列，2/5 主张先人工，3/4 给事件 schema，6 要求卡片有落点）</td><td><code>v37_inquiry</code> 762 行、<code>status</code> 全为"进行中"，按可解析 <code>deadline</code> 仅约 29–30 行在未来、约 730 行已过期、2 行日期不可解析（UTC 口径，临界日与多标段延期【待复核】）；<code>build_nightcity.py:393-411</code> <code>inq_caliber</code> 已分 existing/web/expired；决策日志字段契约见第 3、4 棒（<code>event_time/actor_role/event_type/decision/evidence_ref</code>、<code>event_id</code> 唯一）</td></tr><tr><td>P0-2</td><td><strong>授权墙显性化，并为"首次授权触达"预置证据与时间戳；Agent 不得自主外联、报价、投标、承诺交期/账期。</strong></td><td>1、2、3、4、5、6</td><td><code>action_cards</code> 10 张（P1×8/P2×2）全部停在内部状态，<code>feedback</code> 10 行中 9 行为"待填"模板（第 4 棒实查）；<code>approvals</code> 9 行（P-01～P-06、APR-V2-001～003），<code>receipt</code> 为"无（未授权执行，未造示例回执）"，DDL 仅 <code>apr_id/obj/action/status/approver/period/receipt/source</code>，缺 <code>decided_at/scope/expires_at</code>；<code>action_cards</code> 缺 <code>authorized_at/contacted_at/last_feedback_at/next_follow_at/evidence_ref</code>；前端 <code>template.html:349-352</code> 审批中心、<code>build_nightcity.py:457-462</code> <code>approvals</code> 组装</td></tr><tr><td>P0-3</td><td><strong>商机页去伪：测试数据不进真实漏斗，删除最小条宽，分子分母同口径同同期群，零分母保护；未埋点阶段显式空态。</strong></td><td>1、2、3、4、5、6</td><td><code>tenders</code> 3 行均 <code>is_test=1</code>；<code>tender_matches</code> 108 行全部挂在这 3 条测试公告；另有 <code>v37_match</code> 20 行（<code>cust_id</code> 全 NULL、1 行 <code>inq_id</code> 孤儿）；<code>opportunities</code> 62 行 <code>stage</code> 全为"线索"、<code>approval_status</code> 全为"未进入流程"、<code>created_at</code> 集中在 2026-11-29 同一十秒（批量种子）；<code>template.html:318</code> <code>Math.max(34,…+34)</code>/<code>Math.max(26,…+26)</code>，且分子 <code>matched_items</code> 与分母 <code>D.inq_n</code> 来自不同隔离世界；<code>build_nightcity.py:418-425</code> <code>opp_list</code> 无金额/阶段时间戳字段</td></tr><tr><td>P0-4</td><td><strong>新鲜度分因治理：公告自然断供、采集失败、日期不可解析、订单 STALE、授权取数未开通分开显示；不得为消红条凑公告或改日期。</strong></td><td>1、2、3、4、5、6</td><td><code>build_nightcity.py:659-693</code> <code>_SLA</code> 对 inquiry 用 <code>max(pub)</code>（SLA 3 天）、orders 用 <code>max(order_date)</code>（2 天）、backend 用 <code>max(period)</code>（35 天），<code>age=None</code> 即永久 STALE；<code>v37_inquiry</code> 无逐行 <code>collected_at/verified_at/source_url</code> 列（链接仅混在 <code>remark</code>，底稿称 23 行含链接【待逐行复核】）；<code>audit_log</code> 中该表仅 1 条 BACKFILL（2026-12-14 21:38，log_id=531）；<code>refresh_inquiry_daily.py</code> <code>write_back()</code> 未写逐行核验时间；订单数据停在 2026-12-11；<code>days_left</code> 是入库时点快照，741 行与当前日期重算相差 &gt;1 天属预期，不能写成错误不变量（第 4 棒）</td></tr><tr><td>P0-5</td><td><strong>指标分层与反虚荣：任务数、标讯库存、客户总数、种子商机、测试匹配、内部完成率不进销售成果区；所有比率带分子分母与窗口，n&lt;30 只给计数。</strong></td><td>1、2、3、4、5、6</td><td><code>agent_tasks</code> 85 行（12-14 当天 31 条：00:5/01:4/02:4/03:4/04:4/05:6/06:4；第 4 棒查 65 行"已完成"）；<code>v37_inquiry</code> 762、<code>customers</code> 77（A13/B18/C23/D23；58 户未研究、67 户行动状态待补全/核查）；<code>verify_nightcity.py</code> 39 项 PASS 与 v2.5.0 发布闸只证明内部产物真实，不证明市场结果；零分母/NaN 风险点 <code>template.html:318</code></td></tr><tr><td>P0-6</td><td><strong>金额口径强隔离、差异挂红：FY 去重整单口径与 backend 批次口径不相加；22 单拆行差异在原始单据核验前不并入确定业绩。</strong></td><td>1、2、3、4、5、6</td><td><code>v37_orders</code> 2693 行/2108 单，正向 13,226,741.77、红冲 −123,371.48、净 13,103,370.29；12 月 188 单/1,125,425.14（完成 94/在途 92/取消 2）；<code>orders</code> backend 2221 单/690.49 万为 2026-04～09 等后台批次（模板注记另有 2026-12-02 重算批次与当月日更，期间口径以 05 核实为准）；101 单/16.08 万差异主因 4–5 月缺单；22 单拆行金额不一致 614,236.92（友商军采-得力/晨光，SKU/状态/批次空）仍 open；<code>build_nightcity.py:715-754</code> 口径注册表与 7,717,936.19 重复计数结论（585 个重复行）</td></tr></tbody></table></div>
+<h3>P1（效率、数据治理与机制，30 天内启动）</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>共识动作</th><th>支持方</th><th>关键证据/说明</th></tr></thead><tbody><tr><td>P1-1</td><td><strong>不新增专职编制；采集、价格/SKU、客户成功、数据工程先脚本化或虚拟组，设可量化升级触发条件。</strong></td><td>1、2、3、4、5、6</td><td>量级：77 客户/762 标讯/10 待授权卡/92 在途单/<code>sku_checks</code> 9 行；候选岗触发阈值见各棒（如同周 ≥3 个已授权并行投标、待核 SKU 积压 &gt;20【待校准】、活跃维护 ≥150 户等）</td></tr><tr><td>P1-2</td><td><strong>复购与交付联动先做 3–5 户人工对照样板，不铺 31 户精算；交付事故未闭环不生成硬推销卡。</strong></td><td>2、3、4、5、6；1 主张 30 天覆盖 A/B 31 户（见分歧 D3）</td><td><code>v37_orders</code> 中 1206/2693 行 <code>cust_id</code> 为空（约 45%）、仅 38 个 distinct 客户可直接关联，<code>paper_kind</code> 仅 45 行非空；<code>alerts</code> 14 行缺 <code>cust_id/order_code/severity/impact_amount</code>；在途风险 92 单（高 14/中 25/低 53，京东占在途金额 65.2%）</td></tr><tr><td>P1-3</td><td><strong>历史脏数据用"基线 WARN + 增量棘轮"，不设成全量发布硬 FAIL；新增违规才阻断。</strong></td><td>2、3、4、5、6（1 强调补断言与验收，未主张存量一次清零）</td><td>87 个疑似重复组/250 行（第 4 棒按采购方+名称+截止日；第 1、3 棒粗键得 599 distinct、约 163 行落重复组，键口径不同，均需抽样区分多标段/多次比价/真重复）；1206 行空 <code>cust_id</code>；约 730 条过期仍"进行中"；<code>reconcile_tasks.py:90-100</code> 已采用"每岗只取当日最新卡、不追旧账"的同类设计</td></tr><tr><td>P1-4</td><td><strong>先固化"一次决策 + 一次授权反馈 + 一次交付异常"事件契约（JSONL/日志先行，字段按未来 <code>deal_events</code> 可导入设计），再决定是否建关联表。</strong></td><td>2、3、4、5、6；1 主张直接建 <code>deal_links/deal_events</code>（见分歧 D1）</td><td>库内无数据库级外键/CHECK/触发器（第 4 棒查 <code>sqlite_master</code>：26 表、0 触发器）；<code>agent_tasks.related_cust</code> 85 行中 32 行非 ID 语义（范围文本如"10户首批"），不能按外键违约计数</td></tr><tr><td>P1-5</td><td><strong>手机端信息架构收敛：客户按"今天为什么跟进"排序、告警分级、空状态写清责任与授权依赖、390px 实测；九页签与首页晶体/资讯让位问题进入改造排期。</strong></td><td>1、2、3、4、5、6（5、6 主张最激进的一屏/五区）</td><td><code>template.html:14</code> <code>.wrap{zoom:1.07}</code>、<code>:39-40</code> 响应式断点、<code>:115</code> 晶体舞台 740px、<code>:257-262</code> <code>P.ov()</code>、<code>:481-482</code> 字符串截取注入并 <code>delete P.fy</code>、<code>:484</code> 九个 TABS、<code>:270-275</code> 客户表、<code>:436-451</code> 客户弹窗七块、<code>:330-346</code> Agent 页、<code>:355-383</code> 创新/商品空框架</td></tr><tr><td>P1-6</td><td><strong>建立"产物下游消费率/决策拐点/防刷"周观察，不考核个人，先用 4 周自身分布校准阈值。</strong></td><td>2（消费率盘点）、3（L1/L2 拐点与下游引用率定义）、4（防博弈信号与校验停用条件）、5（首月只留 4 个决策指标）、6（异常才推送）；1 认同闸门不能证明市场结果</td><td>下游引用需有外键/路径/<code>audit_log</code> 支撑；候选指标：决策响应率、秒批率、否决原因分布、授权等待时长、占位率、批量写入指纹、新增空值/重复率、产物引用率</td></tr></tbody></table></div>
+<h3>P2（体验、美化与清理，验证有效后再做）</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>动作</th><th>支持方</th><th>证据/说明</th></tr></thead><tbody><tr><td>P2-1</td><td>能量晶体、扫描线、自动滚动、前沿资讯/GitHub/X 趋势移出手机首屏或折叠，提供简洁模式；保留 Night City 辨识度与 <code>prefers-reduced-motion</code> 适配。</td><td>1、2、3、4、5、6</td><td><code>template.html:67-70</code> 滚动/资讯样式、<code>:115-123</code> 晶体、<code>:139</code> reduced-motion、<code>:249-252</code> 资讯流、<code>:355-378</code> <code>P.innov</code>；对应 <code>fetch_innov.py</code>/<code>fetch_xtrends.py</code> 是否仍有计划任务【待 05 核查】</td></tr><tr><td>P2-2</td><td>一次性迁移/探测/按日回填脚本先核查引用再归档（<code>git mv</code> 到 <code>archive/</code>），只归档不销毁、不 DROP 表。</td><td>5 明确提议；其余棒次未形成 ≥4 方共识，列为<strong>单棒提议、待核查</strong></td><td>候选文件名见第 5 棒动作 3（<code>refresh_inquiry_20261211~14.py</code>、<code>backfill_*</code>、<code>probe_*</code> 等）；处置前必须核查 Windows 计划任务、<code>autorefresh.ps1</code>、文档命令与 import；需仓库提交授权</td></tr><tr><td>P2-3</td><td>校验体系生命周期管理：每条 WARN 有 owner/处置状态/误报率，连续 4 个迭代无拦截且写入路径未变则降级合并；禁止只增不减。</td><td>4 主主张、5 附议；1/2/3 未明确反对但未联署，按"部分共识"记录</td><td>39 项 PASS 与 G1–G6 保留；第 4 棒建议 G7 先出一周报告再接发布闸；<code>build_nightcity.py:668</code> <code>_max_txt</code> 用普通读写连接（虽仅 SELECT），建议统一 <code>mode=ro</code></td></tr></tbody></table></div>
+<hr/>
+<h2>二、真实分歧（不和稀泥）</h2>
+<h3>D1. 商机主线怎么建：先建关联表，还是先人工跑决策？</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>重构/建模方（1 罗永浩，部分 3 张一鸣）</strong>：第 1 棒主张立即设计 <code>deal_links</code>+<code>deal_events</code> 两张薄表并补 <code>opportunities/action_cards/customers/alerts</code> 字段，30 天内回填 10 张卡与 ≥20 条标讯样本，工作量 M-L；认为实体对不上的债正在计息。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>小步验证方（2 花叔、4 土豆姐、5 马斯克、6 乔布斯；3 为折中）</strong>：当前没有一条走完授权触达—报价—中标—订单的真实样本，<code>deal_events</code> 枚举靠猜，建完会变成下一轮"字段完整率"治理任务；主张零迁移 JSONL/决策日志 + 最小 schema 校验，等真实决策密度与授权后事件出现，再把反复使用的字段沉淀成表。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>折中可验证阈值（第 3 棒，均为待校准初值）</strong>：L1 实体关联在跨源身份冲突率 &gt;15%、重复疑似 &gt;100 组、对账 ≥4 人时/周、重复映射 ≥3 处、活跃 deal ≥30 等任一持续 2 周时立项；L2 事件模型需"L1 已建 + 决策密度（周 ≥15 条且响应率 ≥60%）/迁移密度（授权后事件 4 周 ≥10 次）/分析消费"中任意两条。反向信号：决策响应率连续 2 周 &lt;30%、授权后事件连续 4 周为 0、活跃 deal &lt;15–20、&gt;30% 事件无法归类、模型唯一消费者是日报。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>验证方法</strong>：先跑 5–10 个工作日决策日志，统计事件类型覆盖率、杨帆主动追问次数、01–03 因 ID 不一致返工的实际工时；用数据决定是否触发 L1/L2，而不是凭感觉。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>需杨帆拍板</strong>：是否授权 05 立即投入表结构迁移与回填（M-L），还是先批准 2 周人工+JSONL 观察期，到期按阈值再决策。</span></div>
+<h3>D2. 看板改造路径：直接改首页，还是先验证清单、再动 <code>P.ov()</code>？手机端砍到什么程度？</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>直接改造方（1 罗永浩）</strong>：P0 新增首页"今日作战队列"、商机钻取链/主线弹窗、客户跟进原因排序，工作量 M 至 M-L。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>护栏/渐进方（2 花叔、3 张一鸣、4 土豆姐）</strong>：<code>P.ov()</code> 在 <code>template.html:257</code> 定义、<code>:481-482</code> 被字符串截取二次拼装并 <code>delete P.fy</code>，39 项 PASS 是核心资产；信息架构未经真人验证前做 M 级改造回归风险高。第一版队列应是 Markdown/JSONL；前端改动走正常开发、G7 断言与发布闸。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>激进删减方（5 马斯克、6 乔布斯）</strong>：一级导航从 9 个砍到 ≤5 个（决策/业绩/客户与交付/商机库/系统审计）；第 6 棒进一步要求手机端默认只有"今日"一屏和"决/批/救"三个动作，其余全部进详情或桌面端；并强调静态页没有写回端点，不能做刷新即失的假按钮，第一版动作必须有复制指令/日志接收等真实落点。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>验证方法</strong>：先做可点静态原型或人工卡片，在 390px 宽度实测从打开到完成一次决策的步数与耗时；连续 5 日看决策覆盖率、主动追问、误触/返回率；再决定 <code>today_queue</code> 后端组装与 <code>P.today()</code> 是否立项。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>需杨帆拍板</strong>：手机端 IA 是否确定为"今日一屏"；能量晶体、前沿资讯、GitHub/X 趋势、Agent 监控哪些允许移出首屏（与其既有科幻指挥舱视觉偏好存在直接取舍）；是否授权最小写回端点开发（涉及服务进程与安全边界）。</span></div>
+<h3>D3. 客户复购与健康分：31 户全量规则，还是 3–5 户样板？</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>全量方（1 罗永浩）</strong>：30 天内对 A/B 共 31 户给采购间隔、复购窗口、健康原因码与交付关联，阈值用分位数校准。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>样板方（2、3、4、5、6）</strong>：<code>cust_id</code> 约 45% 为空、<code>paper_kind</code> 几乎全空、订单停在 12-11，军政企采购频次低，31 户中能凑出 3 个同品类间隔的比例【待验证】，大面积精算会制造精确幻觉；先选杨帆本人能判断节奏的 3–5 户做"系统 vs 经验"对照，名称归一结果标 <code>match_method</code> 与置信度，订单重拉后再扩量。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>验证方法</strong>：逐户标注"可计算/名称归一可救/需重拉订单/需品类映射/样本不足"；用杨帆经验作为对照真值，统计间隔方向一致率与偏差来源（周期算错、品类拆错、线下采购未入库）。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>需杨帆拍板</strong>：是否授权京东/军网/G采通订单重拉与客户主数据/联系人权限；未授权前是否接受复购结论仅作内部低置信参考、不进考核。</span></div>
+<h3>D4. 七岗 SOP 与每日汇报密度：事件触发，还是维持每日逐岗明细？</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>精简方（5 马斯克，2/3/4 提供消费率与反空转依据）</strong>：没有真实事件时仍要求每岗每日产出任务卡，会制造盘点/巡检类空转；建议改为事件触发（候选决策、授权反馈、交付异常），05 自动汇总 <code>agent_tasks/audit_log/产物路径</code>。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>维持方/约束方</strong>：现有长期偏好与调度纪律明确要求"每日产物汇报含各 Agent 当日工作明细"，且 12-14 首轮 31 张卡与发布闸解决了"内部产出真实性"；第 1 棒也主张保留岗位协同链路，只是改为状态机。第 6 棒明确：在杨帆修改该规则前不得自行取消日报。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>验证方法</strong>：按第 3 棒定义统计两周"产物下游引用率"（被看板/行动卡/授权申请/订单字段/后续任务引用，且有外键、路径或 <code>audit_log</code> 支撑），区分"留痕需要"与"业务空转"；逐岗明细可由脚本自动生成附录，减少为凑卡而造任务。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>需杨帆拍板</strong>：是否允许把"每岗每日人工造卡 + 逐岗明细"改为"事件触发 + 05 自动汇总附录"；在拍板前维持现行日报规则，仅做任务数与销售成果分栏。</span></div>
+<h3>D5. 采集供给：是否现在投入自动化爬虫/采集工程？</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>自动化倾向（1、5）</strong>：采集写回、源健康、去重、定时任务应尽快脚本化、稳定化，非瓶颈环节也应减少人工搬运。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>证伪/护栏方（2、4，3 给阈值）</strong>：<code>write_back()</code> 12-14 才补上，且新增条目相当部分是脚本内手工整理常量【占比待核】；与 <code>bid-radar</code> skill、其他采集器、计划任务的关系未核清；"写回函数已上线"不等于稳定自动供给。在决策响应率未验证前扩大采集，可能是给空池子装更粗的进水管。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>验证方法</strong>：连续 5 个工作日记录自动抓取/手工常量/写回条数、来源成功率、失败原因与最近核验批次；核查计划任务与 <code>bid-radar</code> 边界；去重键先抽样（87 组/250 行或粗键约 163 行）再决定是否加唯一索引。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>需杨帆拍板</strong>：是否授权 01+05 做采集源核查、定时任务与补 <code>collected_at/verified_at/source_url</code> 字段的迁移；外部数据源访问是否需要额外授权。</span></div>
+<blockquote><p>六方<strong>无分歧</strong>项：不新增专职岗位、不自主外联报价、不伪造中标/反馈/回执、不物理删除历史数据、不把内部完成率当销售成果。</p></blockquote>
+<hr/>
+<h2>三、30 天行动清单</h2>
+<blockquote><p>工作量：S ≤1–2 人日；M 约 3–8 人日；L &gt;8 人日或跨迁移/发布。所有写库、改代码、重拉、推送、外联均需对应授权后由责任岗按备份、迁移、发布闸流程执行；本圆桌不直接改动。</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>动作</th><th>责任岗/脚本</th><th>可验收数字或产物</th><th>授权/取数依赖</th><th>工作量</th></tr></thead><tbody><tr><td>A1</td><td>"今日三条"决策 MVP + JSONL 日志（决策、否决原因、是否申请授权）</td><td>01 出候选、00 主编、杨帆决策、05 留痕；校验可由只读小脚本完成</td><td>连续 5 个工作日、每日 ≤3 条未截止已核源候选；周末出决策响应率与否决原因分布；<code>event_id</code> 无重复、未知枚举占比 &lt;30%（初值）；不足三条如实报进水不足</td><td>只读内部库与公开公告；不自动推企微</td><td>S</td></tr><tr><td>A2</td><td>P-01 最小授权包：选 1–3 张卡备证据/草稿/禁止承诺清单，预置授权与触达时间戳记录</td><td>03 备料、00 记授权、杨帆本人触达、05 给模板与迁移方案</td><td>10 张卡每张有"批准/驳回/继续等待/需补材料"最新状态；若授权，每卡可追溯范围、有效期、触达/反馈时间与原始凭证；未授权只记等待时长</td><td><strong>需杨帆逐次或按范围授权</strong>；字段迁移另授权</td><td>S-M</td></tr><tr><td>A3</td><td>采集真相核查 + 新鲜度双口径方案</td><td>01+05；<code>refresh_inquiry_daily.py</code>、<code>build_nightcity.py:659-713</code></td><td>连续 5 日自动/手工/写回/失败记录；明确与 <code>bid-radar</code>、计划任务关系；给出补 <code>collected_at/verified_at/source_url</code> 或用 <code>audit_log</code> 批次近似的方案；2 行不可解析日期单列</td><td>只读核查；改脚本/加字段/重跑写库需迁移与发布授权</td><td>M</td></tr><tr><td>A4</td><td>商机主线只读完整性检查（G7 候选）与基线文件</td><td>05 主责，01/02/03 给口径；建议 <code>scripts/verify_deal_integrity.py</code>（新增需开发授权）</td><td>可复现当前基线：2 行不可解析、约 730 条过期仍"进行中"、87 组/250 行疑似重复、1206 行空 <code>cust_id</code>、20 行未分配 <code>v37_match</code>、1 个孤儿 <code>inq_id</code>、108 条测试匹配隔离、62 行批量种子、9/10 占位反馈；首周只出报告不接闸</td><td>全程 <code>mode=ro</code>；新增脚本与基线入库走仓库流程</td><td>M</td></tr><tr><td>A5</td><td>商机页去伪与新鲜度前端修复（走正常发布）</td><td>05/前端；<code>template.html:317-326</code>、<code>build_nightcity.py:393-411,659-713</code></td><td>删除最小条宽与跨口径比率；测试数据空态隔离；公告日/采集批次/不可解析/订单 STALE 分因展示；原 39 项 PASS 不回归并新增对应断言</td><td>改代码、重建快照、发布需授权</td><td>M</td></tr><tr><td>A6</td><td>手机"今日"一屏：先可点原型/同构卡片，后 <code>today_queue</code> + <code>P.today()</code></td><td>00 定优先级、05 组装、01/03/04 供规则；新函数与新渲染函数，避免继续在 <code>template.html:481-482</code> 截取补丁上叠加</td><td>390px 下"决/批/救"核心路径步数与点击目标达标（建议按钮高度 ≥44px，具体以实测为准）；队列卡片含统一 schema 与 <code>payload_ref</code>；每个动作有真实落点（日志/复制指令/授权申请），无假保存</td><td>原型 S；后端组装与写回端点 M-L，均需开发/发布授权；推送通道另授权</td><td>S + M-L</td></tr><tr><td>A7</td><td>3–5 户复购与交付人工对照样板</td><td>02 选户与经验对照、04 补在途/异常、05 算客户级间隔与名称归一、06 记缺口</td><td>每户标注可计算/名称可救/需重拉/需品类映射/样本不足；高风险交付未闭环不产生硬推销卡；阈值仅作待校准初值</td><td>只读；订单重拉与客户/价格权限需授权；不触达客户</td><td>M</td></tr><tr><td>A8</td><td>订单重拉、22 单差异核验与客户名称归一</td><td>04 负责平台取数与单据、05 负责归一与口径；京东/军网/G采通</td><td>订单新鲜度恢复到 SLA 内或明确阻断原因；22 单/614,236.92 元形成原始单据核验结论或继续挂红；名称归一救回行标 <code>match_method/置信度</code>；新增空值率不超基线</td><td><strong>需杨帆授权订单重拉与后台访问</strong>；财务/红冲核验可能需原始单据与财务配合</td><td>M</td></tr><tr><td>A9</td><td>拐点、产物消费率与防刷周观察（不考核个人）</td><td>05 取数、06 周报、00 审核</td><td>周度输出决策响应率、秒批率、否决分布、授权等待、占位率、批量指纹、新增空值/重复率、下游引用率；4 周后以 P50/P95 替换初值</td><td>只读；落库/埋点字段另授权</td><td>S</td></tr><tr><td>A10</td><td>活跃脚本/模块/SOP 删减核查（只归档不销毁）</td><td>05 主责，01–04 确认引用，00 审核</td><td>输出计划任务/<code>autorefresh.ps1</code>/import/文档引用核查表；确认无引用的一次性脚本 <code>git mv</code> 至 <code>scripts/archive/202612/</code>；前端趋势/空框架先隐藏导航保留代码</td><td>仓库改动与发布需授权；<strong>本项为第 5 棒提议，未达六方共识，需杨帆确认后执行</strong></td><td>S-M</td></tr></tbody></table></div>
+<hr/>
+<h2>四、看板改造清单（可直接转开发任务）</h2>
+<blockquote><p>原则：P0 影响决策/口径/证据；P1 提效与手机适配；P2 美观与清理。所有改动经 <code>verify_nightcity.py</code> 与发布闸，禁止 <code>git add -A</code>，库/表/备份不入库（沿用既有工程纪律）。</p></blockquote>
+<h3>4.1 全局、导航与手机框架</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0</strong>：手机端默认路由改为"今日"队列（新增 <code>P.today()</code> 与独立 <code>today_queue</code> 数据键），不继续在 <code>P.ov</code> 二次拼装逻辑（<code>template.html:481-482</code>）上叠加。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1</strong>：九 TABS（<code>template.html:484</code>）在桌面端合并为 ≤5 区（决策/业绩/客户与交付/商机库/系统审计），手机端主导航只留"今日 + 详情/更多"；390px 实测 <code>.wrap</code> 的 <code>zoom:1.07</code>（<code>:14</code>）与 760px 断点（<code>:39-40</code>），宽表改卡片流、弹窗按钮与 sticky 头高度适配。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P2</strong>：提供简洁模式，弱化扫描线/辉光/自动滚动；保留 <code>prefers-reduced-motion</code>（<code>:139</code>）。</span></div>
+<h3>4.2 今日决策队列（新增模块）</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0</strong>：统一卡片 schema（建议 <code>qid/type(deal|approval|alert|data)/title/subtitle/deadline_or_severity/reason/evidence_ref/allowed_actions/payload_ref</code>）；三类来源：</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">商机：<code>inq_caliber.valid_total</code> 与 <code>D.feed</code>（<code>build_nightcity.py:393-411</code>），截止日实时解析计算，不使用 <code>days_left</code> 快照；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">授权：<code>D.approvals</code>（<code>:457-462</code>）+ <code>action_cards</code>（经快照）；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">异常：<code>D.alerts</code>（<code>:451-456</code>）+ <code>D.freshness</code>（<code>:696-700</code>）+ 过期/重复/空值治理汇总计数。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0</strong>：三个动作"决/批/救"的交互顺序与二次确认；无写回端点时提供"复制带 ID 决策指令"降级，禁止无落点按钮。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1</strong>：队列空状态（无待决项 + 最近同步时间 + 下一责任岗）；卡片点击钻取客户弹窗（复用 <code>custMdl</code>，<code>template.html:436-451</code>）与商机详情。</span></div>
+<h3>4.3 商机视图（<code>P.opp()</code>，<code>template.html:293-329</code>）</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0</strong>：删除 <code>:318</code> 最小条宽；测试数据（<code>is_test=1</code>）与 <code>v37_match</code> 旧口径分区隔离；漏斗改为同 cohort 阶段计数，未埋点的报价/投标/中标/赢单金额显示"待授权/待反馈/未埋点"。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1</strong>：默认筛选"未截止 + 已核源 + 非测试"；过期/临期/不可解析日期分组；<code>opp_list</code>（<code>build_nightcity.py:418-425</code>）补充来源标讯、阶段时间戳、金额字段前先显式空态。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P2</strong>：预算 TOP 图、品类环图、旧匹配理由表降级到折叠/详情。</span></div>
+<h3>4.4 风险与审批（<code>P.risk()</code>，<code>template.html:347-354</code>）</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0</strong>：审批卡直接以 <code>D.approvals</code> 9 行为准，展示禁止事项、前置条件、回执为空的事实；授权范围/有效期字段缺失时标"待补结构化字段"，不伪造。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1</strong>：告警按严重度/影响金额/责任人分组（依赖 <code>alerts</code> 补 <code>cust_id/order_code/severity/impact_amount/sla_due_at/resolved_at</code>；迁移前人工映射 Top 单）；高风险客户表与在途风险单按客户合并。</span></div>
+<h3>4.5 新鲜度与红条（<code>#stale-bar</code>、<code>STALE_HTML</code>、<code>_SLA</code>）</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0</strong>：拆分"公告发布日/最近采集批次/日期不可解析/订单 STALE/backend 批次/授权取数未开通"原因码与颜色层级（阻断红、需核橙、说明灰蓝）；<code>build_nightcity.py:668</code> 连接改 <code>mode=ro</code>。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1</strong>：<code>v37_inquiry</code> 补 <code>collected_at/verified_at/source_url/dedup_key</code> 或明确用 <code>audit_log</code> 批次近似；<code>status</code> 生命周期（进行中/已截止/已排除/已中标）只生成核源任务，不批量自动 UPDATE。</span></div>
+<h3>4.6 客户视图（<code>P.cust()</code> 与 <code>renderCust()</code>，<code>template.html:270-275,436-451</code>）</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1</strong>：列表增加"今天为什么跟进"筛选（临窗/交付异常/沉默/待补画像/待授权卡），保留 A/B/C/D 作为结果标签；客户弹窗顶部增加当前主线时间线（标讯—行动卡—授权—反馈—订单/告警），字段未齐前显示缺口而非编造。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P2</strong>：分层环图与大表视觉精简；复购/健康分快照带 <code>rule_version</code>、原因码与样本量/置信度。</span></div>
+<h3>4.7 业绩、主营、商品、Agent、创新模块</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1</strong>：FY 晶体舞台（<code>P.fy</code>、<code>.stage</code> 740px）从手机首屏移回业绩视图；<code>P.perf/P.main</code> 保留并继续标注 backend 与 <code>v37_orders</code> 口径隔离；<code>P.goods</code> 八行"待接入"空框架（<code>:379-383</code>）并入主营数据缺口区；<code>P.agent</code>（<code>:330-346</code>）降为二级管理入口，任务计数不占销售首屏 KPI。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P2</strong>：<code>P.innov</code>（<code>:355-378</code>）前沿/GitHub/X 趋势移出主导航或停止定时抓取（先核计划任务）；资讯自动滚动（<code>:487</code>）在简洁模式关闭。</span></div>
+<h3>4.8 构建、校验与数据迁移（依赖授权）</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0</strong>：新增只读完整性检查（测试隔离、零分母/NaN、同 cohort 单调、日期可解析、占位反馈、批量指纹、增量空值/重复基线）；<code>verify_nightcity.py</code> 新增 G7 候选断言，首周 WARN 不阻断。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1 迁移项</strong>：<code>approvals</code> 增 <code>decided_at/scope/expires_at</code>；<code>action_cards</code> 增 <code>authorized_at/authorization_scope/expires_at/contacted_at/last_feedback_at/next_follow_at/evidence_ref</code>；<code>opportunities</code> 增 <code>source_inq_id/source_match_doc/stage_entered_at/closed_at/win_status/expected_amount/quote_amount/bid_amount/won_amount/lost_reason</code>；<code>alerts</code>、<code>customers</code>（健康分/复购窗口）、<code>v37_inquiry</code> 如上。所有迁移先备份、清存量或加基线、走发布与回滚预案。</span></div>
+<hr/>
+<h2>五、需杨帆授权清单</h2>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>具体事项</th><th>当前状态/边界</th></tr></thead><tbody><tr><td>外联与销售动作（P-01）</td><td>客户触达、会议、报价、投标、承诺供货/价格/交期/账期；建议先批 1–3 张卡的最小范围包（客户、渠道、有效期、可承诺边界、禁止事项）</td><td>10 张行动卡全部待授权；Agent 不自主发送、不伪造客户反馈或回执；客户口头意向仅记需求证据，中标只认公开公告/订单合同导入/杨帆明确确认</td></tr><tr><td>订单与后台取数</td><td>京东/军网/G采通订单重拉（数据停在 2026-12-11，SLA 2 天）；BI 看板取数按既有"4查bi"授权与只读截图纪律；供应商库存/价格/资质确认</td><td>重拉范围、账号与时间窗需明确；<code>orders</code> 与 <code>v37_orders</code> 口径不混加</td></tr><tr><td>客户/商品主数据权限</td><td>客户主体与联系人核验（P-02 等以 <code>approvals</code> 登记为准）、价格/控价/库存/品牌授权/到期日数据源（P-03 等）</td><td>未开通前画像、价格、供货结论标"待核验/待授权"，不对外承诺</td></tr><tr><td>数据库迁移与写回开发</td><td>新增关联/事件/授权/新鲜度/告警字段、决策日志落库、手机端写回端点或内部接收服务、新校验脚本与发布</td><td>需备份、迁移、39 项验收不回归、按既有 Git 流程提交；库/表/备份不入库；本圆桌未改任何代码与数据</td></tr><tr><td>消息推送</td><td>决策清单/日报推送到群或个人；企业微信机器人"杨炒糕"通道（群"旧群一堆，又填新群"）</td><td>本圆桌不发消息；是否启用自动推送、推送频率与模板需单独授权</td></tr><tr><td>采集与外部源</td><td>采集器定时任务、<code>bid-radar</code> 与其他源整合、外部网站/接口访问频率与范围</td><td>手工常量占比与现有计划任务先核查；不得绕过目标站点规则或使用未授权账号</td></tr><tr><td>财务与原始单据</td><td>22 单拆行差异 614,236.92 元、4–5 月缺单 101 单/16.08 万、红冲与取消单据核验</td><td>核验前继续挂红，不并入确定业绩、不据此考核</td></tr><tr><td>口径与管理规则变更</td><td>新鲜度 SLA 与状态生命周期、复购/健康分阈值（先用自身分布校准）、指标考核口径、日报"逐岗明细"是否改为自动汇总+事件触发</td><td>阈值均为待校准初值；日报规则与已固化的"每日各 Agent 工作明细"偏好冲突，必须杨帆本人确认后才改</td></tr></tbody></table></div>
+<hr/>
+<h2>六、仍需核实的关键不确定项（不得写成定论）</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><code>v37_inquiry</code> 未来截止条数（约 29–30）与过期条数（约 730）受 SQLite UTC 日期、多标段/延期公告与 2 行混合文本影响，需 05 按北京日期与原文复核。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">疑似重复键存在两套口径（87 组/250 行 vs 约 163 行落组、599 distinct），需抽样区分多标段、多次比价与真重复。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">采集脚本中手工整理常量占比、<code>bid-radar</code>/定时任务/其他采集器关系、<code>remark</code> 含链接行数（底稿称 23 行）需核源。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><code>orders</code> backend 口径的实际期间（底稿为 2026-04～09，模板注记含 2026-12-02 重算批次与当月日更）以 05 口径核实报告为准。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt"><code>alerts</code> 与订单/客户的关联、<code>sku_checks</code> 与行动卡的供货核验闭环、前沿资讯/X 趋势脚本是否仍在调度，均需结构或计划任务核查。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt">复购间隔、健康分、沉默阈值在 <code>cust_id</code> 约 45% 为空、<code>paper_kind</code> 近乎全空、订单 STALE 的条件下当前不可大面积计算，只能小样本对照。</span></div>
+<blockquote><p>收敛结论：六方真正一致的不是某个大方案，而是一条顺序——<strong>先用人工决策和授权证据把真实反馈接进来，同时用只读断言守住数据真假；关联模型、手机一屏、复购精算和岗位精简都由可观察阈值与杨帆授权触发，而不是在零反馈阶段一次性建完。</strong></p></blockquote></div>
+</section>
+
+<section class="card" id="s-01" style="--accent:#ff6b6b;--soft:rgba(255,107,107,.16)">
+  <div class="person-head">
+    <div class="avatar">罗</div>
+    <div class="person-meta">
+      <div class="name-row">
+        <span class="name">罗永浩</span>
+        <span class="round-tag">ROUND 01</span>
+      </div>
+      <div class="role">第 1 棒 · 产品主义</div>
+    </div>
+  </div>
+  <div class="thesis">【罗永浩】视角：别给没进水的池子装霓虹灯，先把一条商机从公告追到回款</div>
+  <div class="md"><blockquote><p>按罗永浩公开思维框架推演，非本人观点；不伪造原话，不把内部任务完成率说成销售成果。</p></blockquote>
+<h2>一、我看到最致命的三件事</h2>
+<h3>1. 最致命的不是页面不够炫，是“一条商机”在数据库里根本没有完整命</h3>
+<p>现在这套东西最像一个装修得很努力的作战室：屏幕很多、颜色很猛、模块很密，但你顺着一条标讯往下点，很可能点不到客户、行动卡、授权、报价、订单和交付。</p>
+<p>已证实的底数摆在那里：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>v37_inquiry</code> 有 <strong>762</strong> 条标讯，最新发布日到 <strong>2026-12-11</strong>；但匹配引擎主表 <code>tenders</code> 只有 <strong>3</strong> 条，而且全部是 <code>is_test=1</code> 的隔离测试公告，<code>tender_matches</code> 的 <strong>108</strong> 条匹配结果都挂在这 3 条测试数据上。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">另一套 <code>v37_match</code> 还有 <strong>20</strong> 条匹配记录；看板构建脚本又在读 <code>cust_inq_match_*.json</code>。也就是说，真实标讯、测试匹配、旧版匹配、JSON 匹配至少是四套口径。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>opportunities</code> 有 <strong>62</strong> 条商机，但缺少与标讯、行动卡、报价、投标、订单之间的强关联；<code>action_cards</code> 有 <strong>10</strong> 张卡，P1 八张、P2 两张，却全部停在内部准备或仅内部研究状态。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">订单侧有真实成交：<code>v37_orders</code> 为 <strong>2693</strong> 行、<strong>2108</strong> 单，正向 <strong>13,226,741.77</strong>、红冲 <strong>−123,371.48</strong>、净 <strong>13,103,370.29</strong>；但这些订单还不能稳定回写到“是哪条商机、哪张卡、哪次触达带来的”。</span></div>
+<p>这不是某个字段没填的小问题，这是产品主链路断了。用户真正要完成的任务不是“看大屏”，而是：</p>
+<blockquote><p>今天有什么能打的标？匹配哪个老客户？客户证据够不够？谁来准备方案？授权了没有？报价投标后结果如何？成交后交付有没有坑？下一次什么时候复购？</p></blockquote>
+<p>现在看板更像九个并列展厅：经营总览、业绩、主营、商机、商品、客户、风险、Agent、创新项目。每个房间都有东西，但没有一条能从头走到尾的主线。展厅越炫，越容易掩盖“用户的核心任务没完成”这个事实。</p>
+<h3>2. 上游进水和客户研究都有“修了一半”的迹象，不能把写回函数当成稳定供给</h3>
+<p>12 月 14 日晚给 <code>refresh_inquiry_daily.py</code> 补了 <code>write_back()</code>，标讯从 755 条到 762 条、最新发布日从 12-10 到 12-11，这是实打实的修复，该认。</p>
+<p>但事实底稿也明确说了：脚本里仍有相当部分新增条目来自手工整理的常量，不等于全自动爬虫；它和 <code>bid-radar</code>、其他采集器、定时任务之间的关系还没核清。所以现在不能宣布“标讯供给已经自动化解决”，只能说“只读不写的低级错误修了一半”。</p>
+<p>客户侧同理：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>customers</code> 共 <strong>77</strong> 户，A13、B18、C23、D23；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>58</strong> 户仍未研究待建档，<strong>67</strong> 户行动状态是待数据补全或待核查；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">12 月 14 日 02 深跑了 A 层 10 户，这是进展，但相对于 77 户和 67 个待核查状态，只是先啃最尖的一块。</span></div>
+<p>更关键的是，03 已经把 10 张行动卡的切入点补齐，却全部卡在 P-01 外联授权。这个墙是授权墙，不是能力墙。没有授权，就不会有真实客户回复、报价反馈、投标结果；看板上的“准备完成”再漂亮，也不能被解释成“销售推进成功”。</p>
+<p>我做产品时吃过的亏就是：内部把流程、界面、报表、仪式感做得很完整，最后发现外部真实反馈没有进来。内部完成率只能证明团队动了，不能证明市场认了。</p>
+<h3>3. 看板在“管理动作密度”上很强，在“帮杨帆做销售决策”上还不够锋利</h3>
+<p><code>agent_tasks</code> 已有 <strong>85</strong> 条，仅 12 月 14 日就有 31 条；<code>verify_nightcity.py</code> 达到 <strong>39 项 PASS</strong>，发布闸门也能查产物路径、数量和 mtime。这些护栏解决的是“有没有真实产物、数字能不能对上”，是必要的。</p>
+<p>但土豆姐之前批评“给空池子装流量计”，这个批评仍然有效。闸门能证明 01 采了多少条、02 写了多少画像、03 补了多少切入点、04 列了多少风险单，证明不了：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">哪些标讯值得今天决定投或不投；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">哪 10 张卡需要杨帆立刻授权；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">哪个高价值客户的交付事故正在影响复购；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">哪个老客户到了采购窗口；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">哪条商机已经报价、投标、中标、丢单，金额和原因是什么。</span></div>
+<p>看板顶部虽然有 STALE 红条，但标讯新鲜度按“最新公告发布日”计龄，会出现“市场几天没发新公告，岗位明明每天核源却被报过期”的错误激励。<code>岗位深跑_20261214.md</code> 已经建议拆成“最近采集/核验日”和“公告新旧”两个口径，这个判断是对的，应该尽快改。否则系统会逼着人为了消红条去凑公告数，而不是提高核源质量。</p>
+<p>一句话：<strong>现在最该优化的不是赛博朋克皮肤，而是决策队列、商机主线、口径可信度和手机端可执行性。</strong></p>
+<hr/>
+<h2>二、对五个议题的主张</h2>
+<h2>1. 岗位协同：不要只喊“加强协同”，要改成事件驱动的状态机</h2>
+<p>七岗协同不能靠每天早上重新讲一遍“大家要配合”。要定义清楚：什么事件发生、谁写哪张表、生成什么任务、下游谁消费、看板哪块变化。</p>
+<h3>1.1 先补一条最小商机主线，不急于推翻全部表</h3>
+<p>当前 <code>inq_id</code>、<code>tender_id</code>、<code>opp_id</code>、<code>cust_id</code>、<code>card_id</code>、<code>order_code</code>、<code>alert_id</code> 各有各的体系。立刻做一次大迁移风险高，也会打断现有看板。更稳的做法是先加两张薄表或等价关联结构：</p>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><code>deal_links</code>：挂接一条销售主线涉及的所有对象。</span></div>
+<p>建议字段：<code>link_id</code>、<code>deal_id</code>、<code>inq_id</code>、<code>tender_id</code>、<code>opp_id</code>、<code>cust_id</code>、<code>card_id</code>、<code>quote_id</code>、<code>bid_id</code>、<code>order_code</code>、<code>alert_id</code>、<code>relation</code>、<code>evidence_type</code>、<code>evidence_ref</code>、<code>created_by</code>、<code>created_at</code>。</p>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><code>deal_events</code>：记录阶段变化，而不是只保存当前 <code>stage</code>。</span></div>
+<p>建议字段：<code>event_id</code>、<code>deal_id</code>、<code>opp_id</code>、<code>from_stage</code>、<code>to_stage</code>、<code>event_type</code>、<code>event_time</code>、<code>actor_role</code>、<code>evidence_type</code>、<code>evidence_ref</code>、<code>note</code>、<code>created_at</code>。</p>
+<p>同时给现有表补少量关键字段：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>opportunities</code>：<code>source_inq_id</code>、<code>source_match_doc</code>、<code>expected_amount</code>、<code>actual_amount</code>、<code>win_status</code>、<code>closed_at</code>、<code>lost_reason</code>、<code>stage_entered_at</code>。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>action_cards</code>：<code>opp_id</code>、<code>authorized_at</code>、<code>authorized_scope</code>、<code>contacted_at</code>、<code>last_feedback_at</code>、<code>next_follow_at</code>。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>customers</code>：<code>health_score</code>、<code>health_reason_codes</code>、<code>next_repurchase_at</code>、<code>repurchase_window_confidence</code>、<code>health_rule_version</code>、<code>health_updated_at</code>。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>alerts</code>：<code>cust_id</code>、<code>order_code</code>、<code>severity</code>、<code>impact_amount</code>、<code>sla_due_at</code>、<code>resolved_at</code>。现有 <code>scope</code>、<code>method</code>、<code>ruling</code> 可以保留，但不能替代可关联字段。</span></div>
+<p>这不是让 05 一次性建复杂 CRM，而是先让“一条商机”能被串起来。没有这层，06 永远只能算任务数，算不出转化率。</p>
+<h3>1.2 五条必须落地的协同事件链</h3>
+<div class="table-wrap"><table><thead><tr><th>触发事件</th><th>01 杨炒面</th><th>02 杨炒粉</th><th>03 杨炒饼</th><th>04 杨炒蛋</th><th>05/06/00</th><th>看板变化</th></tr></thead><tbody><tr><td>标讯核源通过、未过期、未淘汰、品类相关</td><td>写 <code>v37_inquiry.status</code>、来源 URL、核验时间、排除原因；去重键至少用来源 URL，缺失时用采购方+标题+截止日</td><td>若能匹配客户，生成或更新客户研究任务；无匹配客户只进市场观察，不硬造商机</td><td>证据不足时不生成行动卡，只生成“待补画像/待核 SKU”任务</td><td>标讯涉及明确供货、资质、交期风险时，生成交付可行性核验项</td><td>05 保证写回和审计；06 按日统计有效标讯、核源通过率、排除原因；00 只处理规则冲突</td><td>商机页从“库存总数”变成“今日可投/待核/临期/已排除”队列</td></tr><tr><td>02 完成 A/B 客户画像且有历史品类证据</td><td>接收该客户相关标讯做二次匹配</td><td>更新 <code>research_status</code>、采购偏好、证据等级、复购窗口</td><td>只有在客户证据、切入部门、产品方向、SKU 风险基本齐时才生成或更新 <code>action_cards</code></td><td>对行动卡中的供货周期、库存、资质、控价做内部核验</td><td>05 同步客户 JSON/画像表/快照；00 检查是否有“有卡无客户”或“有画像无下一步”</td><td>客户详情出现“画像—匹配标讯—行动卡—审批状态”时间线</td></tr><tr><td>杨帆批准某次外联或报价</td><td>不直接外联，除非授权范围明确包含</td><td>补充客户背景和禁用话题</td><td>把授权范围、渠道、有效期、可承诺边界写入行动卡；授权前不得显示“已触达”</td><td>报价前完成 SKU、库存、资质、交期、价格来源核验；需外部供应商确认的另起授权</td><td>00 在审批中心记录批准/驳回/到期；05 记录 <code>authorized_at</code></td><td>风险与决策页从“待授权数量”变成“今日可执行/授权即将到期/被驳回原因”</td></tr><tr><td>授权触达后产生客户反馈</td><td>若客户提到新标讯或采购时间，回链原商机</td><td>根据反馈更新需求真实性和客户状态</td><td>记录会议、报价请求、异议、下次时间；无回复只能记“已触达待反馈”，不能记赢单</td><td>若涉及样品、供货、交期、账期，生成履约风险项</td><td>06 按阶段时间戳算响应率、推进率、停滞时长</td><td>商机漏斗出现“已授权触达—已响应—已报价/投标”真实阶段</td></tr><tr><td>04 发现高风险交付、取消、红冲或签收异常</td><td>不把该客户标讯作为单纯增量机会推送</td><td>下调客户健康度，记录交付风险原因</td><td>高严重度未解决前，不生成硬推销卡；可生成经授权的服务补救/对账沟通卡</td><td>写 <code>alerts.cust_id/order_code/severity</code>，跟踪解决时间</td><td>05 关联订单和客户；06 复盘是否影响复购、流失和毛利</td><td>客户页显示交付红灯；风险页可按客户、金额、超期天数钻取</td></tr></tbody></table></div>
+<p>还有一条复购链：04 确认正常签收/无重大异常后，05 按客户和品类计算采购间隔，02 更新复购窗口，03 在窗口前生成内部备货或回访准备卡，00 决定是否申请外联授权。<strong>交付没解决之前，不要让 03 冲上去卖新东西，那会让客户觉得团队只关心下单。</strong></p>
+<h2>2. 加不加岗：当前量级不支持再养一批专职岗，先加机制和虚拟责任人</h2>
+<p>我的判断很直接：<strong>现在不要因为 Agent 架构看起来高级，就继续新增正式岗位。77 个客户、762 条标讯、10 张内部行动卡、92 单在途，还没有到必须拆出一堆专职部门的量级。</strong></p>
+<p>判据应该是“重复出现的工作量、错误成本、响应时效和授权后的真实业务量”，不是想象中的未来规模。</p>
+<div class="table-wrap"><table><thead><tr><th>候选岗位</th><th>现阶段结论</th><th>理由</th><th>升级为独立岗/专职 Agent 的触发条件</th></tr></thead><tbody><tr><td>采集/爬虫工程</td><td>不新增编制，先设为 01+05 的自动化责任</td><td>当前主要问题是写回、源稳定性、去重和定时任务，属于数据工程脚本问题</td><td>连续两周出现多源抓取失败、每日需要人工搬运超过约定时长，或接入源超过 5 个且有稳定反爬/渲染成本</td></tr><tr><td>投标专员/标书</td><td>不新增专职岗，先做“投标作战小组”</td><td>10 张卡尚未授权外联，当前没有已证实的密集投标工作量；提前设岗会变成成本空转</td><td>同一周有 ≥3 个已授权投标项目并行，或单个标书需要资质、报价、技术应答、排版、保证金等固定多角色协作</td></tr><tr><td>商品与价格运营</td><td>不新增独立岗，先由 04 联动价格/SKU 技能和授权数据源</td><td><code>sku_checks</code> 仅 9 条，品牌授权、控价、到期日、库存字段还不完整；先把数据和查询流程跑通</td><td>待核 SKU 长期积压超过 20 条、报价前核验频繁超时，或价格/库存/授权数据成为主要丢单风险</td></tr><tr><td>客户成功/复购运营</td><td>不新增人，先由 02+03+04 按事件规则协同</td><td>复购窗口、流失预警、交付挽留都可以先规则化、任务化</td><td>活跃客户和月度复购运营动作明显超过当前人工可维护范围，例如需要同时维护 150 户以上且每月有大量到期窗口</td></tr><tr><td>数据工程/BI</td><td>不新增岗位，05 主责，必要时外包式专项改造</td><td>口径、快照、验收、发布闸门已有基础；缺的是商机主线模型和自动化测试</td><td>多系统取数频繁断裂、口径冲突反复出现，或需要实时 API、权限、历史版本、跨机部署</td></tr><tr><td>外联销售助理</td><td>不能替代杨帆授权，只能做草稿和记录</td><td>军政企客户、报价、账期、供货承诺都属于高风险外部动作；自动化群发一旦失控，代价远大于效率收益</td><td>只有在明确授权范围、客户名单、话术模板、审批留痕和撤回机制后，才能做“人审后发送”的辅助，不做自主触达</td></tr></tbody></table></div>
+<p>所谓“不加岗”不是不干活，而是把新增能力写成 RACI、脚本、定时检查和临时作战组。等真实投标、报价、客户反馈和订单回流多到现有岗位排不开，再拆岗才有依据。</p>
+<h2>3. 看板优化：P0 先做决策主线，P1 做效率，P2 才是视觉美化</h2>
+<p>我不反对 Night City 风格，相反，这种强视觉语言是这个项目的辨识度。但科幻外壳不能替代信息架构。按优先级：</p>
+<h3>P0：影响销售决策和数据可信度</h3>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>首页增加“今日作战队列”，把最需要人处理的事顶到第一屏。</strong></span></div>
+<p>位置：<code>template.html</code> 的 <code>P.ov()</code>，<code>build_nightcity.py</code> 新增 <code>command_queue</code> 聚合。 队列只放五类：待杨帆授权、临期且已核源标讯、高风险交付、数据 STALE/口径冲突、到复购窗口的高价值客户。每行必须能跳到对应客户、商机、标讯或告警，而不是只显示数字。 工作量：M；依赖：<code>action_cards.approval_status</code>、<code>v37_inquiry.deadline/status</code>、<code>alerts</code>、<code>freshness</code>、客户复购规则。</p>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>商机页停止用装饰性宽度制造“假漏斗”。</strong></span></div>
+<p>位置：<code>P.opp()</code> 中当前漏斗宽度使用 <code>Math.max(34, ratio + 34)</code>，这会让低转化条也被强制撑宽，视觉上夸大结果。应改成真实阶段计数和阶段转化率；测试数据 <code>is_test=1</code> 不进入真实漏斗。 若没有报价、投标、赢单字段，就明确显示“成交后阶段未埋点”，不要用标讯、匹配、线索三个库存数冒充完整漏斗。 工作量：M；依赖：<code>deal_links</code>、<code>deal_events</code> 或阶段时间戳。</p>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>做一条从标讯到客户、行动、订单、告警的钻取链。</strong></span></div>
+<p>位置：复用现有 <code>custMdl</code>，新增“销售主线”页签或 <code>threadMdl</code>；后端在 <code>build_nightcity.py</code> 的 <code>D</code> 中增加 <code>deal_threads</code>。 客户弹窗现有七块画像已经有基础，但缺时间顺序和商机关联。应在最上面显示当前主线：来源标讯、匹配理由、行动卡、授权状态、最近反馈、订单/交付风险、复购窗口。 工作量：M-L；依赖：关联字段和历史数据回填。</p>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><strong>拆分标讯新鲜度口径。</strong></span></div>
+<p>位置：<code>build_nightcity.py</code> 的 <code>_SLA</code> 目前对 inquiry 使用 <code>max(pub)</code>；应增加 <code>max(collected_at)</code>、<code>max(verified_at)</code>、来源成功率和最近写回时间。公告发布日旧不等于采集岗位失职，采集任务失败才应触发采集告警。 工作量：S-M；依赖：<code>v37_inquiry</code> 若缺采集/核验时间，需要补字段或从 <code>audit_log</code>、采集 JSON meta 中解析。</p>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt"><strong>把“可信业绩数字”和“审计用重复数字”继续强隔离。</strong></span></div>
+<p>位置：<code>D.metrics</code>、<code>metrics_policy</code>、业绩页口径提示。 对外经营结论使用去重整单口径：2108 单、正向 13,226,741.77、红冲 −123,371.48、净 13,103,370.29；<code>orders</code> 的 backend 2221 单/690.49 万只作为 2026-04～09 等后台批次口径，不能相加。22 单拆行金额不一致涉及 614,236.92 的不确定区间，在原始单据核验前继续挂红，不并入确定性结论。 工作量：S；依赖：05 口径治理和授权重拉数据。</p>
+<h3>P1：提升手机端和日常处理效率</h3>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>按手机真实宽度重做表格和弹窗。</strong></span></div>
+<p>现有 CSS 在 760px 以下会把多列网格改成单列，这是对的；但宽表仍依赖横向滚动，<code>.wrap</code> 还有 <code>zoom:1.07</code>，在手机上可能进一步压缩可读区域。杨帆主要用手机看，应在 390px 宽度实测：KPI 是否两列、表格是否改成卡片流、弹窗按钮是否够大、sticky tabs 是否占用过多高度。 位置：<code>template.html</code> 响应式 CSS、<code>P.opp()</code>、<code>P.cust()</code>、<code>P.risk()</code> 的表格渲染。工作量：M。</p>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>客户页从“分层饼图+大表”改成“分层+待办原因”。</strong></span></div>
+<p>保留 A/B/C/D 分布，但增加“为什么现在跟进”：复购窗口、交付异常、沉默天数、待补画像、待授权卡。客户清单支持按这些原因筛选，而不只是按分层和金额排序。 位置：<code>P.cust()</code>、<code>renderCust()</code>、<code>build_nightcity.py</code> 的 <code>cust</code> 组装。工作量：M。</p>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>风险页给告警分级、金额和责任人。</strong></span></div>
+<p><code>alerts</code> 目前没有显式等级和影响金额字段，页面已经如实说明“未补造”。下一步应补 <code>severity</code>、<code>impact_amount</code>、<code>order_code</code>、<code>cust_id</code>、<code>due_at</code>，或在规则表中明确这些值由哪条规则计算。不能让 14 条告警和 92 单在途风险平铺成同样重量的卡片。 工作量：M；依赖：04 风险规则和订单数据。</p>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><strong>空状态要告诉人下一步谁做什么。</strong></span></div>
+<p>现在部分空状态已经写了“待 01 回填”，方向正确。应统一成：缺什么数据、哪个岗负责、是否需要授权、满足什么条件后自动出现。不要只写“暂无数据”。</p>
+<h3>P2：视觉和氛围优化</h3>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>能量晶体舞台建议从首页核心位移到业绩视图。</strong></span></div>
+<p><code>P.fy()</code> 的晶体动画和 740px 高度适合做展示，但在手机上会把真正要处理的队列压到很下面。首页应优先决策密度；晶体可以保留在业绩页，作为成果展示。</p>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>降低大面积扫描线、辉光和自动滚动对长时间阅读的干扰。</strong></span></div>
+<p>现有 <code>prefers-reduced-motion</code> 已处理一部分，值得肯定。还可以提供“指挥模式/简洁模式”，在手机或弱网下关闭持续动画。</p>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>模块标题、口径 hover、红条层级统一。</strong></span></div>
+<p>数据来源提示是好设计，但不能替代显著的口径标签。STALE、待授权、金额不确定、测试数据应使用不同层级：阻断决策用红，需人工核用橙，说明性口径用灰或蓝。</p>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><strong>前沿资讯、GitHub Trending、X 趋势不要占用销售首页。</strong></span></div>
+<p>这些内容对长期信息扫描可能有价值，但和今天的商机推进不是一个优先级。可收入“情报”页或折叠区，不能和待授权、临期标讯、交付风险抢首屏。</p>
+<h2>4. 数据如何真实反映销售成果：少数库存，多数阶段和因果</h2>
+<h3>4.1 先把指标分成领先、过程、滞后和虚荣四类</h3>
+<p><strong>领先指标，只能反映进水和准备质量：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">每日核源通过标讯数、来源覆盖率、去重率、排除原因分布；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">有效标讯中与现有客户能力匹配的数量；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">A/B 客户画像完整率、历史 SKU/品类/复购间隔可信度；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">行动卡齐备率：切入部门、产品方向、SKU/价格/供货核验、风险、退出条件；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">授权决策时效：10 张卡从提交到批准、驳回或继续等待的时间。</span></div>
+<p><strong>过程指标，只有在授权后才有销售动作意义：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">已授权触达数、实际触达数、客户响应数、会议/需求确认数；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">报价数、投标数、报价金额、投标金额；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">报价后跟进次数、平均响应时长、丢单原因。</span></div>
+<p>当前没有授权外联和报价记录，所以这些指标应明确为 <strong>0 或无证据</strong>，不能用内部卡片数替代。</p>
+<p><strong>滞后成果指标：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">去重整单销售额、净销售额、订单数、客单价；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">中标/成交金额、赢单率、丢单率；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">复购客户数、复购金额、采购间隔达成率；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">交付准时率、取消率、红冲金额、异常订单解决时长；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">客户集中度和流失率。</span></div>
+<p>成本、毛利、回款目前没有可靠接入，就继续显示空态，不要用订单金额冒充利润或回款。</p>
+<p><strong>虚荣指标，应降级或加警示：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>agent_tasks</code> 任务总数、当日任务条数；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>v37_inquiry</code> 标讯库存总数；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>customers</code> 客户总数；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">测试公告上的 108 条匹配；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">没有阶段时间戳的“商机数 62”；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">内部任务完成率。</span></div>
+<p>这些数字可以用于管理工作留痕，但不能放在销售成果 KPI 区，更不能让杨帆误以为团队已经打出了粮食。</p>
+<h3>4.2 漏斗必须按队列同期群计算，不能拿当天存量硬除</h3>
+<p>正确漏斗应按“首次发现日期”或“商机创建周”分组，跟踪同一批标讯/商机在后续 N 天的转化：</p>
+<p><code>已核源标讯 → 有效商机 → 匹配客户 → 方案/行动卡就绪 → 已授权触达 → 客户响应 → 报价/投标 → 中标/成交 → 订单 → 复购</code></p>
+<p>每个阶段至少记录：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><code>entered_at</code>、<code>exited_at</code>；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">当前停留时长；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">阶段进入和退出的证据；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">金额：预计金额、报价金额、中标金额、订单金额；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任人；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">丢失或停滞原因。</span></div>
+<p>在没有报价、投标、中标字段前，看板可以展示“可计算的前半段”和“未埋点的后半段”，但不能生成看似完整的转化率。中标结果只有三类证据可确认：公开中标公告、实际订单/合同导入、杨帆明确反馈。客户口头意向只能算需求证据，不能算成交。</p>
+<h2>5. 按成果维护客户：从静态 A/B/C/D 改成“价值+复购+交付+证据”的动态健康度</h2>
+<p>A/B/C/D 可以保留为结果分层，但不能成为唯一维护节奏。一个去年买过大额、最近交付出问题的 A 类客户，和一个长期沉默但没有交付风险的 A 类客户，需要的动作完全不同。</p>
+<h3>5.1 健康分建议由可计算因子组成</h3>
+<p>初版不要搞复杂模型，先用规则分和原因码：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>价值因子</strong>：近 12 个月去重整单金额、订单数、品类宽度、客户集中度。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>复购因子</strong>：当前距上次成交天数、相对历史采购间隔的逾期程度。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>交付因子</strong>：未解决高风险告警、逾期在途单、取消/红冲、异常金额。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>成长因子</strong>：跨品类购买、最近月份是否新增品类、是否匹配到有效框架/标讯。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>数据可信因子</strong>：画像是否已核验、SKU 是否缺失、主体是否待核验、订单口径是否有争议。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>互动因子</strong>：仅在授权触达后记录响应、会议、报价、投诉；没有授权时不得用“未触达”扣分。</span></div>
+<p>建议每天生成快照：<code>cust_id、score、level、reason_codes、next_action、next_repurchase_at、rule_version、calculated_at</code>。这样看板上每个分数都能解释，而不是黑盒。</p>
+<h3>5.2 阈值先给可校准初值，不冒充行业真理</h3>
+<p>由于当前客户金额分布和采购周期还没完整复算，绝对金额阈值应先结合分位数校准。冷启动可以这样：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>S/战略客户</strong>：近 12 个月净销售额位于前 20%，或属于高集中度、多品类、复购稳定客户；同时看是否有未解决交付风险。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>A/成长客户</strong>：位于前 20%–50%，或近 180 天有多次订单且品类仍有扩展空间。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>B/常规客户</strong>：有成交但金额、频次、品类宽度处于中位区间。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>C/低活跃客户</strong>：单次或少量成交，近 90–180 天无新订单。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>沉默/流失预警</strong>：复购型客户超过自身采购间隔的 1.5 倍或超过 180 天无成交；一次性采购客户可放宽到 365 天。以上天数都是初值，必须用历史间隔分布校准。</span></div>
+<h3>5.3 复购窗口按“客户×品类”算，不要全公司共用一个天数</h3>
+<p>对同一客户同一二级品类，至少有 3 次采购间隔时，用中位数和波动区间计算：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">预计下次采购日 = 上次采购日 + 间隔中位数；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">进入准备窗口：达到中位数的 80%；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">进入逾期窗口：超过中位数的 120%；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">样本不足 3 次时，使用同品类客户群中位数，并标记“低置信度”；</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">连品类中位数也不足时，才使用 90 天占位规则，且不能作为强销售结论。</span></div>
+<p>办公纸品可能具有周期性，但在没有按 SKU、品类、订单日期复算前，不直接写死“每月必采”。</p>
+<h3>5.4 维护动作按客户状态分流</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>高价值且临近复购窗口</strong>：02 出采购偏好和历史 SKU，04 先查在途与售后，03 准备续约/补货/跨品类方案，00 向杨帆申请触达授权。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>高价值但有交付事故</strong>：先由 04 给原因、预计解决时间和对账结果；未解决前，03 不做推销式触达，只准备经授权的服务沟通。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>曾经复购但已沉默</strong>：先判断是采购周期未到、交付问题、价格问题、组织变动还是真实流失；没有证据时只生成“待验证假设”，不写“客户被竞品抢走”。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>只有标讯匹配、没有成交记录的客户</strong>：进入研究和核源队列，不套用老客户复购策略。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>长期无成交、画像不足且无匹配证据</strong>：降低维护优先级，保留公开标讯观察，不占用 02/03 主要精力。</span></div>
+<hr/>
+<h2>三、我明确反对的做法</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>反对继续增加无法被真实业务验证的岗位和 Agent。</strong> 没有授权外联、报价、投标和稳定订单回流前，岗位越多，内部汇报越热闹，空转成本越高。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>反对把任务数、标讯库存数、客户总数、测试匹配数包装成销售成果。</strong> 这些是投入或库存，不是成交。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>反对在商机主线 ID 没打通前做大规模炫酷改版。</strong> 皮肤不能替代钻取、漏斗、授权队列和复购提醒。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><strong>反对用视觉技巧放大低转化漏斗。</strong> 条宽、动效、等级颜色都应服从真实数值，不能为了“好看”制造增长错觉。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt"><strong>反对自动外联、自动报价、自动承诺供货/账期/交期。</strong> 军政企采购里，一次未经授权的对外承诺可能比少发一条消息代价大得多。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt"><strong>反对把 JSON、测试库、正式库、后台批次口径混在一起求和。</strong> 7,717,936.19 的重复计数差额已经核清，不能再让任何页面把全表行金额当业绩。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">7.</span><span class="lt"><strong>反对把固定阈值、客户需求、流失原因、复购周期说成确定事实。</strong> 样本不足就标低置信度，需要授权取数或客户确认的就明确写授权依赖。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">8.</span><span class="lt"><strong>反对把授权墙问题写成 03 能力不足。</strong> 10 张卡停在内部状态，首要阻断是 P-01 未授权；系统应把“需要杨帆决定什么”显式顶出来。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">9.</span><span class="lt"><strong>反对为了消除 STALE 红条而降低数据标准或凑公告。</strong> 新鲜度规则错了就改规则，但真实断供、订单未重拉、原始单据缺失必须继续可见。</span></div>
+<hr/>
+<h2>四、预计与其他专家的分歧</h2>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>和张一鸣可能吵在“算法和匹配飞轮的优先级”。</strong> 他可能更倾向先建统一数据模型、推荐规则和自动化匹配；我同意主线数据必须打通，但会主张先选最近 30 天有效标讯、A/B 客户和 10 张行动卡做窄闭环，不要一上来做庞大推荐系统。没有真实反馈标签，匹配模型很难越跑越准。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>和乔布斯可能吵在“极简到什么程度”。</strong> 他可能主张砍掉复杂模块、聚焦一个完美主界面；我同意首页必须聚焦决策队列，但销售管理需要高密度表格、口径、审计和异常明细。正确做法是渐进披露，而不是把专业信息删成消费者页面。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>和马斯克可能吵在“自动化速度和成本”。</strong> 他会主张第一性原理、砍掉重复人工、快速自动化采集和流转；我也讨厌手工搬运，但对外报价、投标、供货承诺和客户关系不能用未经验证的自动化冒险。内部数据管道可以激进自动化，外部动作必须保留授权闸门。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>和土豆姐可能吵在“验收闸门是否足够”。</strong> 她会强调测试、断言、不可绕过；我认可 39 项 PASS 和产物对账，但会提醒：闸门只能证明内部产物真实，不能证明商机有效、客户愿意见面或订单会增加。下一阶段验收必须加入主线关联率、阶段时间戳、授权决策和真实结果字段。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>和花叔这类强调长期信任与内容的视角可能吵在“客户维护靠内容还是靠履约细节”。</strong> 长期信任当然重要，但在当前军政企办公采购场景里，信任首先来自核源准确、规格不错、价格有据、交期稳定、异常有人管、对账清楚；内容和个人品牌是放大器，不能替代这些硬环节。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>如果有人主张新增投标专员、客户成功岗或外联助理，我会明确踩刹车。</strong> 不是这些岗位永远不需要，而是当前应先用脚本、规则、虚拟小组和杨帆授权后的真实业务量验证需求，再决定是否固化编制。</span></div>
+<hr/>
+<h2>五、30 天内可落地的前三个动作</h2>
+<h3>动作 1：打通一条最小商机主线，拿真实样本回填</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>责任岗</strong>：05 杨炒锅主责，01/02/03 提供 ID 和业务口径，00 验收。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>产物</strong>：<code>deal_links</code>、<code>deal_events</code> 或等价关联方案；最近 30 天已核源标讯、A/B 客户、10 张行动卡的关联回填；商机详情/客户详情钻取原型或实际页面改造清单。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>验收数字</strong>：</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">10 张现有行动卡全部能关联到 <code>cust_id</code>，能关联商机/标讯的必须关联，不能关联的写明原因；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">选取不少于 20 条已核源有效标讯做样本，形成“标讯—客户—商机/不匹配原因—行动卡”链路；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt"><code>is_test=1</code> 的 3 条公告和 108 条测试匹配不进入真实漏斗；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">验收脚本新增主线关联和测试数据隔离断言。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>授权依赖</strong>：仅内部库表和只读核查，不涉及外联；若改库结构，需按备份和迁移流程执行。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>工作量</strong>：M-L。</span></div>
+<h3>动作 2：把首页改成“今日决策队列”，同时修掉错误新鲜度激励</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>责任岗</strong>：00 提决策优先级，05 组装数据，01/03/04 提供队列规则。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>产物</strong>：首页作战队列；标讯“采集/核验新鲜度”和“公告发布新旧”拆分；P-01 授权清单进入审批中心，明确授权范围、有效期、可使用渠道和禁止承诺项。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>验收数字</strong>：</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">首页首屏能看到待授权、临期有效标讯、高风险交付、数据 STALE、复购窗口五类队列；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">10 张行动卡每张都有“已授权/驳回/继续等待/需补材料”之一的最新决策状态；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">连续 5 个工作日记录采集任务成功、失败、手工源和最近核验时间；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">手机 390px 宽度下完成从队列到详情的核心路径检查。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>授权依赖</strong>：是否允许首触、报价、投标、承诺交期或账期，必须由杨帆逐次或按范围授权；订单重拉需授权访问京东/军网/G采通。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>工作量</strong>：M。</span></div>
+<h3>动作 3：给 A/B 客户建复购与交付联动规则，生成内部挽留/续约准备卡</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>责任岗</strong>：02 杨炒粉算客户窗口，04 杨炒蛋补交付风险，03 杨炒饼生成行动方案，05 落规则和快照，06 复盘基线。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>产物</strong>：A/B 共 31 户的采购间隔、复购窗口、健康原因码、交付风险关联和内部行动卡；样本不足的客户明确标低置信度。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>验收数字</strong>：</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">31 户全部有“可计算/样本不足/需重拉订单”之一的状态；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">高风险在途单关联到客户和订单，未解决交付事故不生成硬推销卡；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">每个进入复购或挽留队列的客户都有证据依据、下一步、责任岗和是否需授权；</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">06 输出第一版可计算漏斗缺口清单，明确哪些阶段仍无报价、投标、中标、反馈数据。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>授权依赖</strong>：只做内部研究和草稿；任何客户触达、报价、对账承诺、供应商确认均需杨帆授权。订单明细若仍停在 2026-12-11，需授权重拉后再校准窗口。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>工作量</strong>：M。</span></div>
+<p><strong>30 天结束时，不应该用“新增了多少页面、多少任务、多少岗位”验收，而应该看三件事：一条商机能不能从头追到尾；杨帆每天打开手机知不知道该决策什么；授权后的真实客户动作和订单结果能不能回流到台账。</strong></p></div>
+</section>
+
+<section class="card" id="s-02" style="--accent:#ffb454;--soft:rgba(255,180,84,.16)">
+  <div class="person-head">
+    <div class="avatar">花</div>
+    <div class="person-meta">
+      <div class="name-row">
+        <span class="name">花叔</span>
+        <span class="round-tag">ROUND 02</span>
+      </div>
+      <div class="role">第 2 棒 · 最小验证</div>
+    </div>
+  </div>
+  <div class="thesis">第 2 棒 · 花叔（陈云飞）：别先修高速公路，先让杨帆在一周内对一条商机说出"打/不打"</div>
+  <div class="md"><blockquote><p>按花叔（陈云飞/Alchain）公开思维框架推演，非本人观点，不伪造原话；文中数字以《00_事实底稿》为准，标【待验证】的不写成定论。内部任务完成率一律不表述为销售成果；本棒不改代码、不写 ops.db、不 git、不发企业微信、不联系客户、不报价不投标。</p></blockquote>
+<h2>一、对前序发言的回应</h2>
+<p>罗永浩这一棒的诊断，我大部分认：池子没进水、授权是墙不是能力墙、看板像并列展厅而不是作战链路。他举的库内数字我不再重复堆。但他开的药方里有好几块 M/L 的工程，在"已授权外联为零、真实客户反馈为零、中标回写为零"的阶段，我担心是在给还没验证的需求修高速公路。逐条点名回应。</p>
+<p><strong>1. 对罗永浩"最致命的是一条商机在库里没有完整命，建议先建 <code>deal_links</code> + <code>deal_events</code> 两张薄表并补一批字段"：诊断同意，方案节奏修正。</strong></p>
+<p>"一条商机串不起来"是真的：<code>tenders</code> 只有 3 条且全是 <code>is_test=1</code>，<code>tender_matches</code> 的 108 条匹配全挂在这 3 条测试公告上，<code>v37_match</code> 还有 20 条另一套关系，<code>opportunities</code> 62 条缺来源标讯和订单强关联。但请注意一个更扎心的事实：<strong>这套系统里目前没有一条走完"核源→授权触达→报价/投标→中标→订单"的真实样本</strong>。没有真实阶段流转记录，<code>deal_events</code> 里的 <code>from_stage/to_stage/event_type</code> 枚举是靠理想链路猜出来的，字段建完大概率长期空着，然后变成下一轮"字段完整率不足"的治理任务。</p>
+<p>我自己的公开经历里有过这类教训：2023 年做过三款自用浏览器插件，没有商业化，本质是需求没被行为验证；更早铺过一批 GPTs，平台规则一变，押注就悬空（案例 C03、C05，量子位十问 Q1 等）。所以我的修正不是"永远不建关联模型"，而是<strong>顺序倒过来</strong>：先用零迁移的结构化决策日志（文件或现有可写字段，由 05 评估后定）跟 20–30 条真实候选，观察杨帆实际在哪些环节拍板、哪些字段他根本不看，两周后再让 05 按真实事件设计 <code>deal_links/deal_events</code>。罗永浩动作 1 里"10 张卡关联 cust_id、20 条标讯形成链路"的验收目标我同意，但载体第一周可以不是新表。</p>
+<p><strong>2. 对罗永浩"首页增加今日作战队列（P0，工作量 M）"：方向同意，实现路径反对一上来就改 <code>template.html</code>。</strong></p>
+<p>决策队列顶到首屏，比能量晶体占满手机首屏正确。但我只读核查了前端：<code>P.ov()</code> 在 <code>template.html</code> 第 257 行定义一次，第 482 行又被整体截取拼接、<code>delete P.fy</code> 后重新赋值——首页已经是补丁叠补丁的结构。<code>verify_nightcity.py</code> 的 39 项 PASS 是目前最值钱的资产，在信息架构还没被真人使用验证之前，直接在这个二次拼装函数上做 M 级改造，回归风险和返工概率都不低。</p>
+<p>我的修正：<strong>第一版队列不进看板，进一个每天一个的纯文本/Markdown 清单</strong>，由 01 出候选、00 人工主编，每天最多 3 条，每条就四行——什么标/为什么匹配这个客户/截止时间与原文链接/建议杨帆做什么决定。先连续跑 5 个工作日，看杨帆是否真的逐条回复"打、不打、再看、已有人跟"。有稳定决策行为之后，再让 05 把验证过的队列规则固化成 <code>build_nightcity.py</code> 里的 <code>command_queue</code> 和前端区块。补光灯当年是听到建议约五分钟决定、一小时出第一版（量子位十问 Q2）；这里的"第一版"甚至可以一行前端代码都不写。另注：本棒不发企业微信；若以后要把清单推到群里，需杨帆明确授权并走指定的杨炒糕通道，这是依赖，不是默认动作。</p>
+<p><strong>3. 对罗永浩"30 天给 A/B 共 31 户建复购窗口+健康分规则（动作 3，M）"：部分同意，样本要先砍到 3–5 户。</strong></p>
+<p>动态健康度替代静态 A/B/C/D 的方向我同意，交付事故未解决前不做硬推销卡也同意。但底稿给的复购算法前提是"同一客户同一品类至少 3 次采购间隔"，而订单侧 <code>orders</code> 后台口径只覆盖 2026 年 4–9 月、与 <code>v37_orders</code> 的 FY 口径存在期间差异（101 单/16.08 万差异主因 4–5 月缺单），订单数据还停在 2026-12-11【STALE，重拉需授权】。军政企客户采购频次低，31 户里有多少能在现有数据内凑出 3 个同品类间隔，是【待验证】的，很可能一大半只能落"低置信度"。在这个基数上全量铺规则，会制造一种精确的幻觉。</p>
+<p>我的修正：先挑杨帆凭记忆能说出"这客户大概该补货了"的 3–5 户老客户，系统用 <code>v37_orders</code> 算窗口和在途风险，杨帆用人脑经验判一遍，逐户对照差异（周期算错、品类拆错、还是有未入库的线下采购），归因之后再决定阈值和扩量。这是先看用户已经在用的"非产品化解法"——他脑子里的采购日历和微信里的询价记录，就是现有系统的对照真值。</p>
+<p><strong>4. 对罗永浩"当前量级不支持新增专职岗，先加机制和虚拟责任人"：同意，并且我会再加一层审计。</strong></p>
+<p>77 客户、762 标讯、10 张内部行动卡、92 单在途、0 张卡进入已授权外联，这个量级确实养不起投标专员、客户成功岗、外联助理的专职编制。我想补的一刀是：<strong>不加新岗的同时，对现有七岗的产物做一次"有没有被消费"的盘点</strong>。<code>agent_tasks</code> 85 条、仅 12-14 就 31 条，但其中多少任务的产物最终变成了杨帆的一个决定、一次授权申请或一条可外发的材料？如果下游没人用，任务卡越多，越是罗永浩引的那句"给空池子装流量计"。这不是建议裁撤哪个岗，而是建议 05/06 用只读数据做一次产物采纳率盘点，用真实消费率决定哪些 SOP 保留、合并或脚本化。</p>
+<p><strong>5. 对罗永浩在第四节预判"花叔会强调内容与长期信任，而军政企信任首先来自核源、规格、价格、交期等硬环节"：接受大半，修正一个区分。</strong></p>
+<p>硬环节我完全认，办公采购里一次规格错、交期崩、对账乱，比十句品牌内容都伤客户。但我强调的"内容"在这个场景<strong>不是让 agent 去做外部自媒体营销</strong>——未授权外联的红线我清楚。它指的是把硬环节已经产生的证据产品化：核源 URL、价格依据、SKU/库存核验结果、交付进度、异常处理与对账记录，沉淀成杨帆授权后可以一键发出的证据包和话术草稿。现在这些证据散在 JSON、报告、脚本输出和聊天里，客户问一句"货到哪了、票开了没、报价含不含税"，销售还得临时翻。把这些拼成客户可感知的一次主动同步，就是这个行业里的"非产品化麻烦解法"。</p>
+<p>另外，"把不利转成营销"在 ToG 不能照搬 C 端争议玩法，但对内完全适用：采集脚本里有相当部分是手工整理常量【占比待核】、写回函数 12-14 才补上、匹配引擎还在测试数据上空转——这些"不利"不该在日报里被包装成"采集自动化已解决"，而应像产品版本日志一样公开认账：今天自动源成了几条、手工补了几条、哪个源还没通、明天修什么。我自己复盘争议流量时的态度就是不把冷启动来源美化成纯产品力（案例 C11，新榜访谈）。对内诚实，本身就是让杨帆敢把系统用于真实决策的信任起点。</p>
+<p><strong>6. 补一条代码实证，支持并修正罗永浩的"新鲜度拆分"。</strong></p>
+<p>罗永浩建议把标讯"公告新旧"和"采集/核验新旧"拆开，方向对。我只读看了脚本：<code>build_nightcity.py</code> 第 659–660 行 <code>_SLA</code> 里 inquiry 确实是 <code>select max(pub) from v37_inquiry</code>；而 <code>refresh_inquiry_daily.py</code> 的 <code>write_back()</code>（第 101–104 行）INSERT 列表只写了 <code>pub/deadline/days_left/src/.../remark/status</code> 等字段，<strong>没有逐行写 <code>collected_at/verified_at</code></strong>——尽管脚本内手工常量条目自带 <code>collected_at</code>（如第 192、208 行），<code>source_url</code> 也只是被拼进 <code>remark</code> 文本（第 80–85 行）。所以逐行"最近核验时间"目前只能从 <code>audit_log.changed_at</code>（批量写回留痕，第 107–114 行）或采集 JSON 台账间接恢复，<code>v37_inquiry</code> 表上是否另有时间列我未逐列核验【待验证】。这意味着该改动的工作量可能比 S-M 略大：要么补字段并回填，要么先明确"用批次审计时间近似"。任何改表、改脚本、重跑写库都属于后续责任岗按备份迁移流程执行的动作，不在本棒范围。</p>
+<h2>二、最致命的三件事（按花叔框架排序）</h2>
+<p><strong>第一件：没有先观察杨帆本人每天真实的"凑合解法"，系统在为想象中的流程做建设。</strong></p>
+<p>理想链路"采集→匹配→研究→策略→授权→触达→成交→复购"是按教科书销售漏斗设计的。但杨帆真实的一天可能是：在一百多个客户群里被问价和催单、凭记忆判断哪个老客户该补货、看到公告先判断"这玩意儿我们能不能供、有没有老客户在跟"、然后在微信和电话里完成大部分动作。58 户未建档、67 户行动状态待补全，与 10 张卡切入点已补齐却全部停在内部状态同时存在，说明当前瓶颈不是"信息生产得不够多"，而是<strong>生产出来的信息没有卡在"杨帆的一个决定"上</strong>。不先观察和记录他现有的麻烦解法，七岗协同设计得再细，也可能是在替代一个不存在的动作。</p>
+<p><strong>第二件：最小验证单位太大、反馈环太长，一周内扔不到真实使用者面前。</strong></p>
+<p>罗永浩的动作 1（关联模型+20 条回填+验收脚本）、动作 2（首页队列+授权中心+手机实测）、动作 3（31 户复购规则）都是 M 起步，且并行推进。而花叔框架里最核心的一招是"先出最小版本扔出去验证，不在脑内空想"。这个项目的特殊之处是：终端客户暂时不能碰（授权墙），但<strong>第一用户杨帆是可以立刻服务的</strong>。一周内完全可以用人工清单验证"01 找的商机值不值得他花十秒做个决定"，不需要等表结构、前端改造和定时任务全部就绪。如果人工版本他都不看，自动化版本只会更没人看；如果他天天催着要更多，固化系统才有真实需求依据。</p>
+<p><strong>第三件：反馈没有人格化闭环，最大的不利（零真实外联、半手工采集）没有被转成可运营的改进素材。</strong></p>
+<p>C 端产品的听劝是在评论区作为真实的人接住每一条具体反馈、连夜改版（案例 C09/C10，量子位十问 Q5）。这个系统的"评论区"就是杨帆对每条建议的否决：不相关、已过期、已有固定供应商、价格没优势、客户关系不对、交期做不到。这些否决现在散在对话里，没有结构化回流成 01 的排除规则、02 的画像纠正、03 的话术修正。与此同时，"10 张卡全部等 P-01 授权"这个最大堵点，被当作一个静态状态展示，而没有被转成一个降低授权成本的产品动作——比如让杨帆一次性圈定可授权的客户范围、渠道、话术边界和有效期，或先逐卡做 1–3 张的最小授权包。墙不会因为展示得更醒目而消失，把授权决策本身做到"十秒能批"才可能松动。</p>
+<h2>三、对五个议题的主张</h2>
+<h3>1. 岗位协同：最小协同事件是"杨帆的一次决策"，不是又一条自动流转规则</h3>
+<p>罗永浩列的五条事件链（核源通过、画像完成、授权、客户反馈、交付异常）方向完整，但在零外联阶段，大部分链条没有真实事件可触发。我建议第一周只定义一个高频核心事件：<strong>杨帆对一条候选商机给出决策——打 / 不打 / 再看 / 已有人跟，并给一句原因。</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">触发后分流：否决原因是"不相关/品类不符"→01 更新排除词与来源规则；"客户信息不对/已有供应商"→02 修正画像与竞争信息；"价格/库存/资质/交期存疑"→04 做内部核验；"可以试"→03 把草稿升级为待授权行动卡，00 走授权记录。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">载体先轻后重：第一周用结构化决策日志（建议字段：日期、inq_id/cust_id/card_id、建议摘要、决策、原因、触发的下游动作、是否申请授权），可以是 CSV/Markdown 文件由 05 维护，不必先建 <code>deal_events</code>；等两周攒到几十条真实决策，再让 05 按实际出现的事件类型落库。若要写入 ops.db 新表或新字段，需备份、迁移与 05 的发布流程授权。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">看板对应变化：商机/标讯列表每条候选显示"上次决策 + 否决原因"，让 01 能直接看到自己被否的理由，而不是只看到库存总数；这比新增一个漏斗图更能驱动采集质量。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">交付异常→客户降级→挽留卡的链条同意罗永浩设计，但 <code>alerts</code> 与客户/订单的关联字段是否齐备尚需以表结构核验【待验证】；建议先从 92 单在途风险里挑金额最高的 3–5 单做人工样板，验证"异常是否真的需要触发挽留动作"，再决定补字段和自动化规则。任何对客户的服务沟通同样需要授权，04/03 只能先备材料。</span></div>
+<h3>2. 加不加岗：同意不新增，再加一条"先砍无效产物"的判据</h3>
+<p>判据我会写成三问，按顺序问：</p>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">这类活是不是<strong>重复发生且规则稳定</strong>？偶发的标书、价格核验不值得设岗。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">不做的<strong>错误成本和时效压力</strong>是否大到脚本和兼职兜不住？</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">它对应的<strong>授权后业务量</strong>（真实触达、报价、投标、订单）是否已经持续存在？没有业务量，专职岗就是成本空转。</span></div>
+<p>具体结论与罗永浩基本一致：采集问题先上源健康检查、定时任务和 01/05 的 RACI；投标先组临时作战小组；商品价格由 04 联动现有查价技能与授权数据源；客户成功由 02/03/04 按事件规则分担；数据工程归 05；外联助理在授权模型跑通前不做自主触达。补一条：现有七岗也不再扩编 Agent 数量，05/06 先用只读数据出一份"任务产物下游消费率"盘点（多少任务被看板/行动卡/授权申请/订单实际引用），用证据决定合并与脚本替代。</p>
+<h3>3. 看板优化：P0 是"先验证清单有没有人用"，视觉美化全部后置</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0-a（零代码，S）</strong>：每日最多 3 条的人工决策清单，连续 5 个工作日。验收不是好看，是杨帆的决策覆盖率（有多少条得到打/不打/再看回复）和他主动追问的次数。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0-b（S-M，依赖字段核查）</strong>：拆分标讯新鲜度。<code>build_nightcity.py:660</code> 的 <code>max(pub)</code> 之外，增加最近采集成功时间、最近核验时间、来源成功率；在 <code>collected_at/verified_at</code> 未落库的现状下，先用 <code>audit_log</code> 批次时间和采集 JSON meta 近似并明确标注口径，不假装是逐行核验时间。采集任务失败与"市场几天没发公告"用两种颜色区分，避免为消红条凑公告。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1（M）</strong>：手机 390px 实测表格卡片化、弹窗按钮与 sticky tabs 高度（<code>.wrap</code> 的 <code>zoom:1.07</code> 和 760px 断点在 <code>template.html:14、39–40</code> 可查）；客户列表按"今天为什么跟进"（临期标讯/复购窗口/交付异常/待补画像/待授权卡）排序筛选，而不只是 A/B/C/D 饼图；空状态统一写清缺什么、谁补、是否卡授权。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1（S，行为埋点人工版）</strong>：每条上屏建议记录曝光与决策结果，第一周用人工日志即可，不必先开发前端埋点。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P2</strong>：能量晶体舞台、扫描线辉光、前沿资讯/GitHub/X 趋势模块移出销售首屏或折叠；在首页 <code>P.ov</code> 二次拼装的技术债被记录和测试保护之前，不做大规模视觉改版。Night City 的风格辨识度保留，但皮肤服从决策效率。</span></div>
+<h3>4. 销售成果度量：后半段当前就是 0，先把"决策→授权"的领先指标记真</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">可客观记录的滞后成果只有：<code>v37_orders</code> 去重整单净销售额 13,103,370.29（口径已核，但订单停在 12-11；22 单拆行差异 614,236.92 在原始单据核验前继续挂红）、未来的公开中标公告/合同或订单导入、以及杨帆本人明确反馈。客户口头意向只能记为需求证据。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">授权触达、客户响应、报价、投标、中标这些过程指标，在 P-01 未放开前一律是 0 或"无证据"，不能用 10 张内部卡、62 条商机、762 条标讯、108 条测试匹配填充。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">我建议第一周只看四个小分母领先指标：<strong>建议决策率（杨帆回复数/推送数）、否决原因分布、决策→授权申请率、授权→实际触达率（仅授权后）</strong>。样本极小，只看趋势、不做考核，每个比率必须带分子分母和观察天数。任务总数、当日 Agent 任务条数、标讯库存数、无时间戳的商机数继续归为内部投入/虚荣指标，不进销售成果区。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">漏斗按同期群算的主张同意罗永浩；但阶段埋点先只保能可靠取得的：发现、核源、杨帆决策、授权、触达（授权后）、报价/投标结果、订单。阶段时间戳第一周可由决策日志和 <code>audit_log</code> 提供，不追求一次建全 CRM 字段；缺报价金额、中标金额、丢单原因的位置显式空态并标注"待授权/待反馈"，不估算、不自我认定成交。</span></div>
+<h3>5. 按成果维护客户：先做"一句建议+请纠正"，把 58 户建档嵌进真实决策</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">不搞运动式补档案。02 给杨帆的每条客户建议都带四件套：<strong>结论一句、证据（订单/标讯/交付记录）、置信度、"不对请直接纠正"</strong>。杨帆每次纠正（采购节奏、联系人、已有供应商、组织变动）顺手回写画像，一次决策补一户，比让 02 闭门补 58 份档案更可能产生可用数据。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">复购窗口沿用"客户×品类、≥3 次间隔取中位数、80% 进入准备/120% 进入逾期、样本不足用品类中位数并标低置信"的初值，明确这些阈值是待历史分布校准的建议值，不是行业定论；订单未重拉前（数据停在 12-11）窗口只作内部参考。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">客户分流：高价值临窗客户→02 备偏好与历史 SKU、04 查在途售后、03 备方案，由 00 申请触达授权；交付事故未闭环→只备经授权的服务沟通与对账材料，不发硬推销；沉默客户先列待验证假设（周期未到/交付问题/价格/组织变动/真实流失），不直接写"被竞品抢走"；只有标讯匹配无成交的客户走核源研究队列，不套复购策略；长期无成交、无画像、无匹配证据的降低维护优先级。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">健康分第一版不必上复杂模型，用规则原因码 + 每日快照即可，但每个分数必须能解释到具体订单、告警和计算规则；<code>alerts</code> 缺客户/订单关联字段的问题先靠人工样板和后续迁移解决，不阻塞小范围使用。</span></div>
+<h2>四、我明确反对的做法</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">反对在没有一条真实授权触达和成交归因样本时，并行上马统一商机模型、31 户健康分、首页重构等多个 M-L 工程；先人工验证，再固化系统。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">反对把"一周最小验证"又排期成一个需要改库、改前端、发版的开发需求；第一版允许是人工清单、表格和杨帆本人的微信动作。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">反对把杨帆看了内部清单、批了内部卡片、Agent 任务完成率上升，解释成客户验证、销售推进或成交；内部动作和市场结果必须分栏。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt">反对任何未授权的自动外联、自动报价、自动承诺供货/账期/交期，也反对以"AI 销售助理/自动跟进"名义绕过 P-01；军政企场景一次失控承诺的代价远大于少发一条消息。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt">反对让 <code>is_test=1</code> 的 3 条公告和 108 条测试匹配进入真实漏斗或看板成果区，反对用 <code>Math.max(34, …)</code> 这类最小条宽把低转化漏斗视觉撑满（<code>template.html</code> 商机页渲染可查）。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt">反对把"写回函数已上线"说成采集供给已自动化稳定：手工常量占比、与 <code>bid-radar</code>/定时任务的关系、<code>collected_at/verified_at</code> 缺口都还是【待核查/待验证】。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">7.</span><span class="lt">反对运动式一次性补全 58 户画像、精算 31 户窗口；没有决策消费的字段会再次腐烂，建档应嵌入每次真实决策。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">8.</span><span class="lt">反对把 C 端争议营销、评论区人格化直接照搬到外部客户群；对外人格化只能在授权范围内由真人杨帆执行，"听劝"和"认账"先用在内部反馈闭环和版本日志上。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">9.</span><span class="lt">反对本棒越界：不改代码、不写 ops.db、不 git、不发企业微信、不联系客户/供应商；所有需要写库迁移、订单重拉、消息推送、外联报价的动作，一律写成需杨帆授权的依赖。</span></div>
+<h2>五、当前可执行共识建议（30 天内，≤5 条）</h2>
+<p><strong>动作 1：商机获客"今日三条"一周人工 MVP。</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任岗：01 杨炒面出候选与核源证据，00 杨炒饭主编，05 杨炒锅留痕，杨帆做决策。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">产物与可验收数字：连续 5 个工作日、每天 ≤3 条已核源未过期标讯，每条含采购方/截止日/原文链接/匹配客户/建议动作；形成决策日志，记录每条"打/不打/再看/忽略"及原因，周末出决策率与否决原因分布。不设成交指标，不把内部推送数当成果。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">授权/取数依赖：只读 ops.db 与公开公告；本动作不自动发企业微信，若需推送群或杨帆个人渠道，由杨帆授权并走指定通道。</span></div>
+<p><strong>动作 2：P-01 最小授权包 + 1–3 张卡真人触达验证。</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任岗：03 杨炒饼备逐卡证据包、话术草稿、禁止承诺清单；00 汇总；杨帆本人决定并发送。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">产物与可验收数字：10 张行动卡每张有"批准/驳回/继续等待/需补材料"之一的最新状态；首批若获授权，由杨帆本人触达 1–3 个客户，反馈如实记录（无回复记"已触达待反馈"，不记赢单）。不预设回复率或中标率。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">授权依赖：杨帆逐次或按范围授权（客户、渠道、有效期、可承诺边界）；Agent 不自主外联、不报价、不承诺交期账期。</span></div>
+<p><strong>动作 3：采集供给真相核查与新鲜度口径方案。</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任岗：01 杨炒面 + 05 杨炒锅。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">产物与可验收数字：核清 <code>refresh_inquiry_daily.py</code> 与 <code>bid-radar</code>、其他采集器、定时任务的关系；统计近 5 个工作日自动抓取/手工常量/写回条数与成败；给出 <code>collected_at/verified_at</code> 是补字段还是用 <code>audit_log</code> 近似的方案。验收以连续 5 日采集运行记录为准，不宣称"全自动解决"。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">授权依赖：只读核查；改脚本、改表结构、重跑写库由责任岗按备份与迁移流程另行报批执行，本圆桌不改代码不写库。</span></div>
+<p><strong>动作 4：3–5 户复购与交付风险人工对照样板。</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任岗：02 杨炒粉 + 04 杨炒蛋 + 05 杨炒锅，06 杨炒勺旁观记录口径缺口。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">产物与可验收数字：选 3–5 户杨帆熟悉的 A/B 客户，输出"系统窗口/在途风险 vs 杨帆经验判断"对照表，逐户标注可计算、样本不足或需重拉订单；形成阈值校准建议，不扩量到 31 户。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">授权依赖：订单数据停在 2026-12-11，重拉京东/军网/G采通需杨帆授权；本动作只做内部研究，不触达客户。</span></div>
+<p><strong>动作 5：每周"听劝"反馈迭代循环。</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任岗：05/06 汇总，01/02/03 按原因改规则与模板。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">产物与可验收数字：首周建立决策日志基线；之后每周输出否决原因 Top 项、建议决策率、授权申请与触达转化（授权后），并记录对应规则/画像/话术变更；验收看同类否决原因是否重复下降（首周不预设目标值）。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">授权依赖：首周用文件记录即可；若要把决策事件落库或新增看板埋点字段，需迁移与发布授权。</span></div>
+<h2>六、留给下一棒的一个问题（请第 3 棒张一鸣回答）</h2>
+<p>在商机漏斗后半段（授权触达、响应、报价、投标、中标）当前没有任何真实数据、且外联授权节奏不由系统决定的约束下，<strong>你会用哪些可量化的领先指标、观察窗口或阈值，来判断"继续人工清单+小脚本凑合"已经到了该投入统一商机主线模型（统一 ID、<code>deal_links/deal_events</code>、阶段埋点）的拐点？又如何区分这是"延迟满足、该先建系统"，还是"在空池子上过度建设"——出现什么反向信号就说明系统建早了？</strong></p></div>
+</section>
+
+<section class="card" id="s-03" style="--accent:#4da3ff;--soft:rgba(77,163,255,.16)">
+  <div class="person-head">
+    <div class="avatar">鸣</div>
+    <div class="person-meta">
+      <div class="name-row">
+        <span class="name">张一鸣</span>
+        <span class="round-tag">ROUND 03</span>
+      </div>
+      <div class="role">第 3 棒 · 数据机制</div>
+    </div>
+  </div>
+  <div class="thesis">第 3 棒 · 张一鸣：把"什么时候该建系统"变成可计算的拐点规则——可逆的建设推迟，不可逆的时间戳现在就采</div>
+  <div class="md"><blockquote><p>按张一鸣公开思维框架推演，非本人观点，不伪造原话。数字以《00_事实底稿》和我 2026-12-15 对 <code>data/ops.db</code> 的只读查询为准；标【待验证】的不写成定论。本棒不改代码、不写库、不 git、不发企微、不联系客户、不报价不投标；内部任务完成率不表述为销售成果。</p></blockquote>
+<h2>一、对前序发言的回应</h2>
+<h3>1. 对第 1 棒罗永浩「一条商机没有完整命，先建 <code>deal_links</code>+<code>deal_events</code>」：诊断同意，投资节奏拆成两笔。</h3>
+<p>只读核查比底稿更极端：<code>opportunities</code> 62 行的 <code>stage</code> <strong>全是"线索"</strong>、<code>approval_status</code> <strong>全是"未进入流程"</strong>，<code>created_at</code> 集中在 <code>2026-11-29 08:07:12–22</code> 的十秒内——这是一次批量导入的静态库存，不是在推进的商机；<code>deal_links/deal_events</code> 两表<strong>不存在</strong>；<code>v37_inquiry</code> 762 行 <code>status</code> <strong>全是"进行中"</strong>，按 <code>deadline</code> 与今天直接比较，<strong>733 行已过截止、仅 29 行在未来</strong>（日期格式混杂，解析率需 05 复核，标【待验证】），库存总数严重夸大有效进水。</p>
+<p>但我反对把关联层和事件层打包成一个 M-L 工程。<strong><code>deal_links</code> 解决"实体对不上"，收益来自内部数据复杂度，不依赖外联授权；<code>deal_events</code> 解决"漏斗算不出"，收益来自真实阶段流转，而当前后半段事件数是 0。</strong> 前者的债现在就在计息，后者在零样本时建枚举，会变成花叔说的下一轮"字段完整率"治理任务。</p>
+<h3>2. 对第 2 棒花叔「先人工清单跑一周」：同意最小验证，但延迟满足不等于延迟埋点。</h3>
+<p>统一 ID、健康分、复购模型、看板钻取都可以等决策密度验证后再做，晚两周的代价是重复劳动；但首次授权触达的 <code>authorized_at/contacted_at/响应时间/报价时间</code> 若没在发生当下记录，事后只能靠回忆，漏斗分母永久失真。所以<strong>系统可以晚建，事件契约不能晚定</strong>：第一周哪怕只用 JSONL/CSV，字段也按未来 <code>deal_events</code> 可导入的形状设计（<code>event_time、deal_key、inq_id、cust_id、card_id、from_stage、to_stage、event_type、evidence_ref、actor_role</code>），让人工产物直接成为迁移源，而不是两周后再清洗的聊天记录。</p>
+<h3>3. 正面回答花叔留给我的问题：拐点指标、观察窗口、阈值，以及反向信号。</h3>
+<p>方法论：建系统不该由"感觉乱"或"延迟满足"的道德感驱动，而由<strong>人工成本、真实事件密度、不可逆数据丢失风险</strong>三类可观测信号驱动。以下阈值均为<strong>待校准初值</strong>，先跑 4 周拿自身分布的 P50/P75 替换；n&lt;30 只给点值和分子分母，不展示百分比结论。</p>
+<p><strong>L0 行为时间戳捕获（文件即可）——触发条件是事件即将发生，而非密度。</strong> 只要 P-01 对哪怕 1–3 张卡给出授权、或杨帆明确当天要联系客户/报价/投标，就必须在动作前备好记录载体。这是唯一"不等密度"的投入，因为防的是不可逆丢失。</p>
+<p><strong>L1 实体关联与统一 ID（<code>deal_links</code>/去重/来源强关联）——内部复杂度信号，当前已部分触发。</strong> 任一条件持续 2 周（10 个工作日）即应立项做薄关联层或等价视图：</p>
+<div class="table-wrap"><table><thead><tr><th>信号</th><th>可计算定义（分子/分母）</th><th>窗口</th><th>待校准初值</th></tr></thead><tbody><tr><td>跨源身份冲突</td><td>无法对齐的标讯数 / 当周活跃标讯数；或粗去重键疑似重复组</td><td>周</td><td>冲突率 &gt;15%，或疑似重复 &gt;100 组（实查 762 行按 <code>采购方+标题+截止日</code> 得 599 个 distinct，约 163 行落在重复键组，可能含多标段，【待核】）</td></tr><tr><td>重复对账成本</td><td>01/02/03/05 每周跨表找 ID、拼客户、核对卡的工时（自报+产物时间戳）</td><td>连续 2 周</td><td>≥4 人时/周，或 ≥2 次张冠李戴/重复跟进/漏跟实锤</td></tr><tr><td>映射重复实现</td><td>重复写同一套 ID/名称归一逻辑的脚本、周报、临时 join</td><td>月</td><td>≥3 处独立实现</td></tr><tr><td>活跃对象规模</td><td>当周有决策或跟进的 deal 数（非库存）；需维护下次跟进时间的在途商机</td><td>4 周滚动</td><td>活跃 deal ≥30，或在途需计时商机 ≥10</td></tr></tbody></table></div>
+<p>L1 不依赖外联授权，但改库仍需备份迁移授权。</p>
+<p><strong>L2 阶段事件模型与漏斗（<code>deal_events</code>、阶段时间戳、赢输单/金额）——真实流转密度，当前未触发，建议"与门"：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>决策密度</strong>：杨帆周决策量（打/不打/再看/已有人跟）连续 2 周 ≥15 条/周，且决策响应率（有决策候选/推送候选）≥60%【待校准】；或主动追问/催更 ≥3 次/周。主动追问比点击率更接近真实留存。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>迁移密度</strong>：授权后真实事件（触达、响应、报价、投标、中标/丢单）4 周累计 ≥10 次，或 ≥10 条 deal 需要计算停滞时长与跟进日期。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>分析消费</strong>：06 或杨帆连续 3 次提出同一漏斗/周期问题，人工日志需跨 ≥3 个文件才能回答，且答案真的改变跟进、授权或采集配置。</span></div>
+<p>满足"L1 已建或同步建 + 任意两条"再投完整 <code>deal_events</code> 与漏斗开发；只有决策密度、没有授权后事件时，只对齐日志结构、加少量状态字段。</p>
+<p><strong>反向信号——出现即说明建早了，继续人工/小脚本：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">决策响应率连续 2 周 &lt;30%【待校准】，或清单无人回复也无人追问：瓶颈是候选质量、授权墙或习惯，不是缺模型。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">授权后阶段事件连续 4 周为 0 且未来 4 周无明确授权/投标计划：枚举靠猜、字段空填率预计 &gt;80%【待校准】，建表会制造新的字段完整率 KPI。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">活跃 deal &lt;15–20、跨表 join 每周 &lt;1–2 次、对账 &lt;2 人时/周：迁移与双写成本高于人工成本，ROI 为负。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt">决策日志每周 &gt;30% 事件无法归类、必须靠自由文本【待校准】：领域模型未收敛，应继续 schema-less 观察，直到 Top 事件覆盖 ≥80%。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt">模型唯一消费者是日报和大屏，不改变采集规则、画像、授权申请或杨帆决定：这是给空池子装更贵的流量计。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt">订单停在 12-11、客户/品类关联大面积缺失且无重拉授权：脏数据上的复杂归因是高精度噪声，先补供给。</span></div>
+<p>一句话：<strong>延迟满足是把可逆的大额工程推迟到密度验证之后，不是在第一次真实触达时还没有记录工具；区分早晚的是带分母、带窗口、可证伪的阈值是否触发。</strong></p>
+<h3>4. 对罗永浩看板主张的代码实证。</h3>
+<p><code>template.html</code> 第 318 行漏斗宽度确为 <code>Math.max(34, mt/D.inq_n*100+34)</code> 与 <code>Math.max(26,…+26)</code>，低转化条被强制撑宽；更根本的是 <code>mt</code> 的 108 条匹配全挂在 <code>is_test=1</code> 的 3 条测试公告上，分母 <code>D.inq_n</code> 却是 762 条真实标讯，<strong>分子分母来自两个隔离世界，转化率口径不成立</strong>。P0 不是调宽度，是测试数据不进真实漏斗、分母只取同口径同期群，未埋点阶段显式显示"无数据"。</p>
+<h3>5. 对花叔新鲜度核查的收口与"消费率"补充。</h3>
+<p>实查 <code>v37_inquiry</code> <strong>只有 <code>pub/deadline/days_left</code>，无逐行采集/核验时间，也无独立 <code>source_url</code> 列</strong>（762 行仅 23 行 <code>remark</code> 含链接）；<code>audit_log</code> 中该表只有 1 条 <code>BACKFILL</code>（2026-12-14 21:38，01 写回）。逐行核验时间无法从审计恢复，只能近似为批次时间且仅一批，故补字段方案工作量是 M 而非 S，补前必须标注口径。</p>
+<p>花叔说的"产物消费率盘点"我给个可计算定义：<strong>下游引用率 = 被看板快照、行动卡、授权申请、订单/客户字段或后续任务明确引用（有外键、路径或 <code>audit_log</code> 支撑）的产物数 / 同期声明产出总数</strong>，按周按岗统计；连续两周为 0 的 SOP 进入合并、脚本化或停用候选，不接受"已同步/已参考"的文本自证。</p>
+<h2>二、最致命的三件事（按本框架排序）</h2>
+<p><strong>第一，缺的不是功能，是"杨帆的决策"这个反馈事件的稳定供给与回流。</strong> 信息匹配系统的效率取决于生产到消费的回路长度。01–06 生产端勤奋，消费端却只有一个真实出口——杨帆的授权与决策，且被 P-01 冻结。62 条商机十秒导入、约 733 条标讯已过截止、10 张卡全部待授权，都是回路不通的投影；反馈为零时优化内部流程，等于没有用户行为数据时调推荐参数。</p>
+<p><strong>第二，上下文在多套模型和缺失关联中失真，并制造精确幻觉。</strong> 三套标讯/匹配 ID、画像散在 JSON/MD/两张表；<code>v37_orders</code> 2693 行中 <strong>1206 行 <code>cust_id</code> 为空（约 45%）</strong>，仅 <strong>38 个 distinct 客户</strong>可关联，<code>paper_kind</code> 仅 45 行非空。客户×品类复购间隔与成交归因对多数客户当前不可计算，硬出精确数字是用精度掩盖缺口；一线看不到完整图景，只能靠汇报链转述。</p>
+<p><strong>第三，延迟满足被误读成两个相反极端，且没有投资规则。</strong> 一极在零授权、零响应、零中标时并行上马统一 CRM、31 户健康分和首页重构；另一极以"先人工"为名无限凑合，连首次触达时间戳契约和反复发生的 ID 对账债都不处理。两者都源于没把"何时投"写成带阈值、窗口和反例的假设。</p>
+<h2>三、对五个议题的主张</h2>
+<h3>1. 岗位协同：先固化"一次决策"和"一次授权后反馈"两个事件，写一次、下游订阅。</h3>
+<p>底层是事件契约 + 单一事实源 + 看板作为投影，而非再画一张 RACI。第一阶段三条链，载体允许是日志文件：</p>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>候选决策链</strong>：01 出已核源候选（<code>inq_id</code>、来源/批次、截止日、匹配理由）→ 00 主编每日清单 → 杨帆给 <code>打/不打/再看/已有人跟</code>+一句原因 → 05 追加事件日志，原因按 <code>品类不符/已过期/已有供应商/价格无优势/资质交期风险/客户信息错误</code> 编码。01 直接消费否决分布改采集规则，02 消费客户信息类纠正改画像，03 只把"可以试"升级为待授权卡。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>授权反馈链（需 P-01）</strong>：00 记录授权范围/渠道/有效期/可承诺边界，杨帆本人触达，03/05 记录 <code>authorized_at/contacted_at/last_feedback_at/next_follow_at</code> 与证据；无回复只能记"已触达待反馈"，口头意向只算需求证据。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>交付异常链</strong>：04 写清订单、客户、严重度、影响金额、SLA（现 <code>alerts</code> 仅有 <code>scope/method/ruling</code> 文本，缺关联字段，短期用人工映射）；未闭环前 03 只备经授权的服务/对账沟通，不发硬推销卡。</span></div>
+<p>每个事件必须有 <code>event_time、actor_role、evidence_ref</code>，无证据的状态变更不进成果区；05 是契约所有者，06 消费，00 只管规则冲突与授权。</p>
+<h3>2. 加不加岗：不新增编制，加岗判据与商机密度阈值同源。</h3>
+<p>77 客户、活跃决策待验证、10 卡未授权、92 单在途，养不起投标专员、客户成功岗、外联助理。判据顺序：高频且规则稳定吗 → 错误成本是否大到脚本/兼职兜不住 → 授权后真实业务量是否持续。采集归 01+05 并先记自动/手工占比；投标在同周 ≥3 个已授权项目并行时组临时组；价格核验积压 &gt;20 条【待校准】再升级；客户成功在活跃维护 ≥150 户且窗口密集时再议；外联在授权、留痕、撤回机制验证前不做自主触达。同时用下游引用率盘点现有 SOP，不靠任务数证明编制。</p>
+<h3>3. 看板优化：P0 修口径与决策入口，P1 效率，P2 皮肤让位。</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0-1 商机页去伪漏斗与测试混入</strong>（<code>template.html:317–321</code>、<code>build_nightcity.py</code> 的 <code>D.inq_n/mt/lead</code> 组装）：<code>is_test=1</code> 数据隔离，删最小条宽，未埋点阶段显示"未埋点/待授权"与覆盖率。M。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0-2 新鲜度双口径与过期治理</strong>（<code>build_nightcity.py:659–680</code> 的 <code>_SLA</code> 用 <code>max(pub)</code>）：拆分公告发布日与最近采集/写回批次（当前仅 2026-12-14 一批）、来源成功率；让 <code>status</code> 承载进行中/已截止/已排除/已中标，首页默认只看未截止且核源通过者；补 <code>collected_at/verified_at/source_url</code> 需迁移授权。M。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0-3 决策队列先人工 MD/JSONL 验证再进前端</strong>：花叔指出 <code>P.ov()</code> 有二次截取拼装技术债、39 项 PASS 是核心资产，杨帆未形成使用前不做首页 M 级改造；验证标准是连续 5 日决策覆盖率与主动追问，固化时再新增 <code>command_queue</code> 与队列区块。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0-4 授权墙显性化</strong>：10 张卡显示待决定事项、授权范围、有效期、禁止承诺项与授权时间戳；授权前不得出现"已触达/已推进"。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1</strong>：客户页改为"今天为什么跟进"（临窗/交付异常/沉默/待补画像/待授权）；告警补等级金额关联（先人工映射）；390px 手机宽度实测卡片化与 sticky 高度（<code>.wrap</code> 的 <code>zoom:1.07</code>、760px 断点）；空状态写清缺什么、谁补、是否卡授权。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P2</strong>：能量晶体、扫描线、前沿资讯/GitHub/X 模块移出首屏或折叠，提供简洁模式。</span></div>
+<h3>4. 销售成果度量：滞后、过程、领先、虚荣分层，分母为零不算率。</h3>
+<p>可客观确认的滞后成果是历史订单：2108 单、净 13,103,370.29（停在 2026-12-11；22 单拆行差异 614,236.92 继续挂红），以及未来公开中标公告、订单/合同导入、杨帆明确反馈；但在商机关联打通前，<strong>不能归因于本轮系统或 01–03</strong>。回款、毛利、中标金额无数据源，显式空态。授权后的触达/响应/报价/投标/中标过程指标当前一律为 0 或无证据；领先指标可先记核源通过率、排除原因、去重率、来源成功率、决策响应率、决策→授权申请率、授权→触达率、证据齐备率、授权等待时长，均带分子分母窗口。</p>
+<p>应降级的虚荣指标：762 标讯库存（约 733 已过截止且状态未更新）、62 条零迁移"商机数"、108 测试匹配与 20 条旧匹配、85 任务/31 当日任务与内部完成率、77 静态客户数、最小条宽撑出的跨口径转化率。</p>
+<p>漏斗按首次发现日/商机创建周做同期群，不用当日存量相除。已核实的字段缺口：<code>opportunities</code> 缺 <code>source_inq_id、stage_entered_at、closed_at、win_status、expected/quote/bid/won_amount、lost_reason、next_follow_at</code>；<code>action_cards</code> 缺 <code>authorized_at、authorization_scope/expires_at、contacted_at、last_feedback_at、next_follow_at</code>；<code>v37_inquiry</code> 缺 <code>collected_at、verified_at、source_url、dedup_key、核源状态与排除原因</code>；<code>customers</code> 缺 <code>health_score、reason_codes、next_repurchase_at、window_confidence、health_calculated_at</code>；<code>alerts</code> 缺 <code>cust_id、order_code、severity、impact_amount、sla_due_at、resolved_at</code>。新增与回填均需迁移发布授权。</p>
+<h3>5. 按成果维护客户：规则可算，但先承认品类缺口，阈值用自身分布校准。</h3>
+<p>A/B/C/D 保留为结果标签，节奏改由价值×复购×交付×证据×互动的规则原因码驱动，每日带 <code>rule_version</code> 快照且可追溯。但：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>复购先做客户级</strong>：理想的客户×品类、≥3 次间隔取中位数、80% 进准备/120% 判逾期【待校准】，受限于 <code>paper_kind</code> 几乎全空、<code>cust_id</code> 仅覆盖 38 户；第一版用 <code>cust_id+order_date</code> 算整体间隔，缺失行先用 <code>customer_name</code> 归一尝试并标注匹配方式，品类维度等 SKU 映射补齐，样本不足用同层中位数并标低置信。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>沉默阈值</strong>：复购型超自身间隔 1.5 倍或 180 天无成交、一次性客户 365 天【均待 P80/P90 校准】；订单重拉前仅内部参考。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>交付联动</strong>：高严重度事故未闭环不推新货，只备经授权的服务沟通；只有标讯匹配的无成交客户走核源队列；长期无成交/画像/匹配证据者降频。互动因子仅在授权触达后启用，未授权不得因"未触达"扣分，沉默不得直接写成被竞品抢走。</span></div>
+<h2>四、我明确反对的做法</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">零授权、零响应、零中标时并行上马完整 <code>deal_events</code>、31 户健康分和首页重构；投资由密度阈值触发。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">以"先人工"为由不定义事件契约，造成首次真实触达时间戳与证据永久丢失。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">把标讯库存、零迁移商机、测试匹配、任务数、内部完成率放进成果区，或用最小条宽和跨口径分子分母制造转化率。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt">在 <code>cust_id</code> 缺失约 45%、品类近乎全空、订单 STALE 时输出精确品类周期与成交归因并用于考核。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt">自动外联、自动报价、自动承诺交期账期，或以"AI 助理"名义绕过 P-01；授权范围、有效期、可承诺边界、留痕是前置条件。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt">把授权冻结期的零过程指标说成岗位能力不足，或把内部完成率说成销售推进。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">7.</span><span class="lt">为消除 STALE 红条降低核源标准或凑公告；公告自然断供与采集失败、真实订单未重拉必须区分可见。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">8.</span><span class="lt">本棒越界改代码、写库、git、发企微、联系客户；迁移、重拉、推送、外联、报价一律写成需授权依赖。</span></div>
+<h2>五、当前可执行共识建议（30 天内，≤5 条）</h2>
+<p><strong>动作 1：决策日志契约 + "今日三条"一周人工 MVP。</strong> 01 出已核源候选，00 主编，杨帆决策，05 维护 JSONL/CSV。连续 5 个工作日、每天 ≤3 条未截止候选（未来截止仅约 29 条【待复核】，不足就如实说明进水不足，不凑数），记录 <code>event_time/inq_id/cust_id/card_id/建议/决策/原因/是否申请授权</code>，周末出决策响应率与否决分布。只读公开信息与内部库；不自动推企微。</p>
+<p><strong>动作 2："系统建设拐点"周度指标。</strong> 05 取数、06 周报、00 审核：活跃 deal、周决策量与响应率、授权后事件数、对账工时、重复映射数、字段空填率、产物下游引用率，对照阈值标注未触发/L1/L2；首月只校准阈值不考核个人。只读；落库另授权。</p>
+<p><strong>动作 3：首次授权触达的最小时间戳预案。</strong> 03 备卡与禁止承诺清单，00 记授权，05 给模板，杨帆本人执行。若放开 1–3 张卡，每张可追溯授权范围/有效期/触达/反馈时间与证据；未授权只记等待时长。逐次或按范围授权，Agent 不自主外联报价。</p>
+<p><strong>动作 4：商机口径止血与新鲜度方案（先方案后开发）。</strong> 05 主责、01/06 配合，产出可直接转开发的清单：测试隔离断言、移除假漏斗宽度、<code>status</code> 生命周期治理、过期/临期分层、采集批次与未来时间字段方案、约 163 个疑似重复组抽样核源。改库改脚本按迁移流程另行授权。</p>
+<p><strong>动作 5：3–5 户复购与交付人工对照样板。</strong> 02 选户与经验对照，04 补在途风险，05 算客户级间隔与 <code>cust_id/品类</code> 覆盖率，06 记口径缺口；逐户标注可计算/名称回填可救/需重拉/需补品类映射，不扩量到 31 户。订单重拉需授权，仅内部研究。</p>
+<h2>六、留给下一棒的一个问题（请第 4 棒土豆姐回答）</h2>
+<p>在授权触达、响应、报价、投标、中标数据全部为零且授权节奏外生于系统的前提下，<strong>请用 verification、确定性校验与反空转框架回答：本棒的拐点阈值和领先指标，哪些能写成不依赖人自觉的自动断言（时间戳单调、外键覆盖率、测试数据隔离、分母为 0 保护、事件 schema 校验、重复键检测、<code>status</code> 与截止日一致性），哪些在库内无法自证、必须依赖杨帆真实行为或外部中标/订单证据？又如何防止阈值被博弈——为凑"周决策 15 条"推低质候选、为制造阶段事件虚假推进 <code>stage</code>、为降低空填率批量补默认值？请给出最小验收测试集、指标被刷的检测信号，以及"校验体系自身变成新流量计"的停用条件。</strong></p></div>
+</section>
+
+<section class="card" id="s-04" style="--accent:#5be08a;--soft:rgba(91,224,138,.16)">
+  <div class="person-head">
+    <div class="avatar">豆</div>
+    <div class="person-meta">
+      <div class="name-row">
+        <span class="name">土豆姐</span>
+        <span class="round-tag">ROUND 04</span>
+      </div>
+      <div class="role">第 4 棒 · 验证护栏</div>
+    </div>
+  </div>
+  <div class="thesis">第 4 棒 · 土豆姐：别再往空池子装流量计——把"不依赖自觉"的断言分层，能今天加的今天加，不能自证的留给授权和原始单据</div>
+  <div class="md"><blockquote><p>按土豆姐（Lauren Tan）公开的验证优先、确定性检查、上游供给与反空转框架推演，非本人观点，不伪造原话。数字除注明外，均为我 2026-12-15 以 <code>mode=ro</code> 只读查询 <code>data/ops.db</code> 或实读脚本所得；SQLite 引擎 <code>date('now')</code> 为 UTC 2026-12-14，与北京日期差一天，跨天临界计数以日期区间为准。本棒不改代码、不写库、不 git、不发企微、不联系客户、不报价不投标；内部任务完成率不表述为销售成果。</p></blockquote>
+<h2>一、对前序发言的回应</h2>
+<h3>1. 对第 3 棒张一鸣「系统可以晚建，事件契约不能晚定」：同意一半，再补一刀——契约写成 Markdown 仍靠自觉，最小 schema 校验器现在就该有，但它只校验"形状"，不校验"事实"。</h3>
+<p>张一鸣把 L1 实体关联和 L2 阶段事件拆成两笔投资、并给出带窗口阈值的拐点，是这轮讨论里最接近可执行的框架。我接受这个拆分。但"第一周用 JSONL/CSV 按未来 <code>deal_events</code> 形状记录"如果只停在字段约定，两周后拿到的仍是一份可以随便填字符串的日志：<code>event_time</code> 可以是"大概上周"，<code>event_type</code> 可以是任意中文，<code>evidence_ref</code> 可以是空。把易忘纪律搬进默认路径，意思不是写一份字段说明，而是让错误写法在写入当天就被一个退出码非零的校验器挡住——哪怕这个校验器只有几十行、只读文件、不建表、不迁移。</p>
+<p>同时要明确这条边界：<strong>schema 校验只能证明"记录格式合法、字段非空、时间单调"，证明不了事件真的发生过。</strong> 一条格式完美的 <code>contacted</code> 事件，如果没有授权记录和外部消息凭证，仍然只是自报。张一鸣问题里的"库内无法自证"，答案就在这里切开：形状问题可以自动断言，事实问题必须外部证据。</p>
+<h3>2. 对第 1 棒罗永浩「先建 <code>deal_links</code>+<code>deal_events</code> 两张薄表、补一批外键字段」：诊断同意，但我实查后要修正"外键覆盖"的说法——这个库目前没有任何数据库级外键、CHECK 或触发器，且部分关联字段根本不是 ID 语义。</h3>
+<p>我查了 <code>sqlite_master</code>：26 张表，触发器为 0；<code>opportunities</code>、<code>action_cards</code>、<code>v37_inquiry</code>、<code>tender_matches</code>、<code>alerts</code>、<code>audit_log</code> 的建表语句里只有主键唯一索引，没有 <code>FOREIGN KEY</code>、没有 <code>CHECK</code>。所以"外键覆盖率"在当前阶段只能是<strong>只读孤儿扫描</strong>，不是打开外键约束就能生效的东西；未来真要加约束，得先清存量、走迁移，否则第一次写入就会被历史脏数据锁死。</p>
+<p>更具体的反例是 <code>agent_tasks.related_cust</code>。我按 <code>cust_id</code> 做孤儿 join，85 条里有 32 条匹配不上，但抽样发现存的是 <code>10户首批</code>、<code>全队 37 户 + 741 询比单</code> 这类<strong>范围文本</strong>，不是客户 ID。把这 32 条记成"外键违约"是误报。正确的断言是二选一：结构化单值必须命中 <code>customers.cust_id</code>，多值/范围必须有显式的范围标记（如 <code>scope=batch/all</code> 加批次号），自由文本不能同时冒充关联键。类似地，<code>v37_match</code> 20 行的 <code>cust_id</code> <strong>全部为 NULL</strong>（不是 ID 对不上，是尚未分配客户），另有 1 行 <code>inq_id</code> 在 <code>v37_inquiry</code> 中不存在。这是"未匹配"和"孤儿"两种不同缺陷，断言要分开计数。</p>
+<h3>3. 对第 2 棒花叔「先跑一周人工决策清单」：强烈同意，并且 <code>reconcile_tasks.py</code> 已经替我们预演了反博弈设计——但人工日志要防"占位非空"。</h3>
+<p>花叔担心一上来做 M-L 工程是给没验证的需求修高速公路，这个判断和我"内循环没修对就别上自动化"是一致的。我补一个他可能没注意到的现有资产：<code>scripts/reconcile_tasks.py</code> 第 90–100 行默认<strong>只取每岗当日最新一张卡</strong>，注释明确写了原因——历史卡天天复检只会把红灯永久点亮，逼出"为消红条补写产物"的 gaming。这说明团队已经在实践"基线+不追旧账"的校验设计，新断言应当沿用同一原则，而不是另起一套追求全量清零的闸门。</p>
+<p>但"非空"绝不能作为完成证据。我实查 <code>action_cards.feedback</code>：10 行全部非空，其中 <strong>9 行以"待填：客户反馈、需求确认结果、下次跟进时间"开头</strong>，剩下 1 行是内部复核记录并明确写了"尚无客户外部反馈"。如果未来用 <code>feedback IS NOT NULL</code> 或字段完整率衡量 03 的工作，系统会被占位文本轻松刷满。校验必须识别模板占位（<code>待填/待补/TODO/暂无</code> 前缀、纯标点、长度阈值），并把"已填"拆成"占位/内部记录/外部证据"三类。</p>
+<h3>4. 对罗永浩、花叔都提到的新鲜度拆分：我读了 <code>build_nightcity.py:659-693</code>，确认机制比他们说的更脆——<code>days_left</code> 不能拿来和今天比，<code>age=None</code> 会永久 STALE，而逐行核验时间确实只有一批审计。</h3>
+<p><code>_SLA</code> 对 inquiry 用 <code>select max(pub) from v37_inquiry</code>，且第 693 行 <code>stale = (_age is None) or (_age &gt; _sla)</code>：日期解析失败直接判 stale。我实测 762 行中 760 行是 ISO 日期、2 行是 <code>待核（获取采购文件 2026-12-15）</code> 这类混合文本，这两行在修复解析前会一直顶红条——红得有道理，但原因是"格式不可解析"，不是"采集失职"，两种红必须分开。</p>
+<p>另一个坑：我用今天日期重算 <code>days_left</code>，741 行与 <code>julianday(deadline)-今天</code> 相差超过 1 天。这不是数据错，而是因为 <code>days_left</code> 是<strong>采集入库当时的剩余天数快照</strong>，库里又没有逐行 <code>collected_at</code> 能还原计算基准（<code>audit_log</code> 中 <code>table_name='v37_inquiry'</code> 只有 1 条 log_id=531 的 BACKFILL，2026-12-14 21:38:37，01 写回）。所以"days_left 与当前日期一致"是一条<strong>错误的不变量</strong>，写进校验只会制造大面积误报；当前是否过期只能用可解析的 <code>deadline</code> 对当前日期计算（我实测约 730 行已过截止、30 行在未来、2 行不可解析，UTC 口径，临界日随北京日期浮动）。</p>
+<h3>5. 对张一鸣引用的 <code>cust_id</code> 约 45% 为空：数字复核无误（2693 行中 1206 行为空、仅 38 个 distinct 客户），但处置方式要修正——历史覆盖率只能做"冻结基线"，不能做成阻断发布的硬 FAIL。</h3>
+<p>G4/G5/G6 现在是发布闸门（<code>verify_nightcity.py</code> 失败即 <code>sys.exit(2)</code>）。如果把 45% 历史空 <code>cust_id</code>、87 组疑似重复键（按 <code>buyer+name+deadline</code> 分组，250 行落在重复组，可能含多标段，需抽样核源）一次性设成 FAIL，闸门会天天红，团队最终的理性选择是 skip 测试或删断言——这正是校验体系自己的失败模式。正确做法是存量 WARN 基线 + 增量棘轮：新增订单/新增标讯的空值率、重复率不得高于基线，历史缺口挂账并标注可救方式（名称归一/重拉/品类映射）。</p>
+<h2>二、最致命的三件事（按本框架排序）</h2>
+<p><strong>第一，商机主链路上几乎不存在机器可执行的不变量，"对不对"目前主要靠人读报告和 39 项页面闸门。</strong> 现有 G1–G6 覆盖的是占位符注入、手机号隐私、STALE 红条、金额口径、任务卡上屏、声明数量与产物实测一致；这些是必要的，G6 尤其已经是"对着真实产物验证"而不是看 result 里有没有数字。但它不校验：测试数据是否混入真实漏斗、跨口径分子分母是否同 cohort、阶段时间戳是否单调、授权状态与触达证据是否匹配、占位文本是否冒充反馈、批量种子是否被计成自然增长。商机获客主线（采集→去重→匹配→决策→授权→触达→报价→中标）上，除金额外基本没有 deterministic check。</p>
+<p><strong>第二，可被低成本刷动的计数，恰好占据了看板最显眼的位置，而真实后半段事件数是 0。</strong> <code>opportunities</code> 62 行 <code>stage</code> 全是"线索"、<code>approval_status</code> 全是"未进入流程"，<code>created_at</code> 集中在 2026-11-29 08:07:12–22 的 11 个时间戳（批量种子）；<code>v37_inquiry</code> 762 行 <code>status</code> 全是"进行中"，约 730 行按截止日已过期；<code>tender_matches</code> 108 行 <code>is_test</code> 全为 1、<code>status</code> 全是"隔离测试待验证"、<code>matched_at</code> 同一秒；<code>action_cards</code> 10 行反馈 9 行占位；<code>agent_tasks</code> 85 行中 65 行"已完成"，12-14 当天 31 行。这些数字可以证明"发生过批量导入和内部作业"，不能证明商机在推进。当指标和汇报绑定，批量补默认值、推低质候选凑决策量、原地改 stage 就是必然出现的博弈——不是假设人品问题，是激励结构问题。</p>
+<p><strong>第三，授权与外部事实是外生的，库内没有任何字段能替代原始授权和交易单据；而授权表本身缺决策时间与范围字段，未来仍可能靠回忆补录。</strong> <code>approvals</code> 实有 9 行：P-01～P-06 与 APR-V2-001～003，状态全部是"待申请/已提交·待杨帆逐户审核/已提交申请·待权限开通"，<code>receipt</code> 明确写着"无（未授权执行，未造示例回执）"，APR 文本里写了"审批通过≠发送授权"。这是全库最正确的设计之一：把不可逆的外部动作留在人手里，且不伪造回执。但 <code>approvals</code> 的 DDL 只有 <code>apr_id/obj/action/status/approver/period/receipt/source</code>，没有 <code>decided_at</code>、授权范围、渠道、有效期、可承诺边界的结构化列；<code>action_cards</code> 也没有 <code>authorized_at/contacted_at/evidence_ref</code>。首次授权触达一旦发生，若不立即记录，事后只能从聊天记录和 <code>audit_log</code> 猜时间，漏斗分母永久失真。</p>
+<h2>三、对五个议题的主张</h2>
+<h3>1. 岗位协同：先定义事件契约和断言分层，再谈自动流转</h3>
+<p>协同不要从"谁通知谁"开始，要从"一次状态变更必须留下什么可校验事实"开始。以下断言按<strong>今天可做（只读 SQL/文件校验，无需迁移）</strong>和<strong>迁移后才成立（需加字段/约束，走备份与发布授权）</strong>分开。所有 SQL 均为规格示例，后续由 05 评估实现；本棒不写代码。</p>
+<p><strong>A. 时间与状态一致性</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">A1 日期可解析率（今天可做，WARN）：<code>v37_inquiry.pub/deadline</code> 用 <code>GLOB '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]*'</code> 判定；不可解析行（当前 2 行）进"待核日期"清单，不参与过期率和 SLA 计龄。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">A2 状态-截止日矛盾（今天可做，WARN，不自动改状态）：可解析 <code>deadline &lt; date('now')</code> 且 <code>status='进行中'</code> 的行（约 730 行，UTC 口径）输出为"应转已截止/已延期/已排除"候选；因存在多标段、延期公告，只生成 01 的核源任务，不做批量 UPDATE。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">A3 时间戳格式与未来时间（今天可做，WARN）：对 <code>created_at/updated_at/matched_at/changed_at</code> 校验可解析、<code>updated_at&gt;=created_at</code>、不晚于当前日期；<code>next_follow_at/sla_due_at/expires_at</code> 等计划字段允许未来，需在断言白名单中区分"事实时间"和"计划时间"。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">A4 授权链单调（迁移后，FAIL）：<code>authorized_at &lt;= contacted_at &lt;= last_feedback_at</code>，<code>expires_at &gt; authorized_at</code>；进入"已触达/已响应/已报价/已投标"必须同时有对应时间戳、<code>evidence_type</code> 和 <code>evidence_ref</code>；赢单必须有 <code>order_code</code>、中标公告 URL 或带审批凭证的人工确认之一。当前因字段不存在，此条为空规则——它是迁移验收条件，不是今天的护栏。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">A5 阶段事件合法性（<code>deal_events</code> 建立后，FAIL）：同一 <code>deal_id</code> 的 <code>event_time</code> 单调；后一事件 <code>from_stage</code> 等于前一事件 <code>to_stage</code>；跳阶段（如"线索"直接"赢单"）进异常队列；<code>event_id</code> 建唯一索引保证重放幂等；同期群漏斗后段计数不得大于前段。</span></div>
+<p><strong>B. 关联覆盖、测试隔离与去重</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">B1 测试隔离（今天可做，FAIL）：所有真实漏斗/快照/看板聚合必须过滤 <code>COALESCE(is_test,0)=0</code>，并断言不存在 <code>tender_matches.tender_id → tenders.is_test=1</code> 的行进入成果指标。当前 108/108 匹配挂在 3 条 <code>is_test=1</code> 公告上，真实匹配数应显式显示为 0 或"未跑"，而不是用 108 撑漏斗。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">B2 软关联分类扫描（今天可做，WARN 基线）：<code>tender_matches→tenders/customers</code> 当前孤儿均为 0；<code>v37_match.inq_id</code> 1 行孤儿、<code>cust_id</code> 20 行全空；<code>opportunities.cust_id</code>、<code>action_cards.cust_id</code> 孤儿为 0；<code>agent_tasks.related_cust</code> 先按"ID 形态/范围文本/空"分类，不做统一 FK 判定。未来结构化关联表（如罗永浩提议的 <code>deal_links</code>）上线时，再要求单值外键覆盖率只升不降。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">B3 去重键（今天可做，WARN；加列/唯一索引需迁移）：<code>v37_inquiry</code> 当前无 <code>source_url</code>、无 <code>dedup_key</code> 列，链接只混在 <code>remark</code> 文本里（底稿称仅 23 行含链接，我未逐行复核，标【待验证】）。用 <code>normalize(buyer)||normalize(name)||substr(deadline,1,10)</code> 跑出 87 个疑似重复组、250 行，先抽样区分"多标段/多次比价/真重复"，再决定唯一键；禁止未抽样就删数。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">B4 订单-客户覆盖棘轮（今天可做，WARN 基线）：<code>v37_orders</code> 2693 行、2108 个 distinct <code>order_code</code>，<code>cust_id</code> 空 1206 行、仅 38 个客户可直接关联。基线值固化后，新增批次空值率不得超过基线；用 <code>customer_name</code> 归一救回的行必须标 <code>match_method=name_norm</code> 与置信度，不得冒充主键关联。</span></div>
+<p><strong>C. 分母保护、事件 schema 与占位检测</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">C1 零分母与小样本（今天可做，FAIL）：看板构建层所有比率用 <code>NULLIF(denom,0)</code>；<code>snapshot.json</code> 不得出现 <code>NaN/Infinity</code>；分母 n&lt;30（阈值待 4 周分布校准）只输出分子分母计数，不输出百分比结论。<code>template.html:318</code> 现有 <code>mt/D.inq_n*100</code> 在 <code>inq_n=0</code> 时会产生 <code>NaN</code>（当前 762 行未触发，属潜伏缺陷）；同处 <code>Math.max(34,…+34)</code>、<code>Math.max(26,…+26)</code> 用最小宽度把低转化条视觉撑满，应删除。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">C2 同 cohort 单调（今天可做，FAIL/WARN）：漏斗各阶段必须来自同一过滤集合与同一同期群（按首次发现日/商机创建周），断言 <code>count(后段) &lt;= count(前段)</code>。当前页面分子 <code>cal.matched_items</code> 来自 JSON 匹配口径（<code>cust_inq_match_*.json</code>），分母 <code>D.inq_n</code> 来自 <code>build_nightcity.py:556</code> 的 <code>len(feed)</code>，而库里另有 108 条测试匹配和 20 条 <code>v37_match</code>，跨源相除不成立。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">C3 决策日志 JSONL 校验（花叔 MVP 的配套，今天可定义、首周即可用）：每行必填 <code>event_id、event_time(ISO8601)、actor_role、event_type、decision、evidence_ref</code>，以及 <code>inq_id/cust_id/card_id</code> 至少一个或显式 <code>scope</code>；<code>decision</code> 枚举 <code>打/不打/再看/已有人跟</code>，否决原因枚举 <code>品类不符/已过期/已有供应商/价格无优势/资质交期风险/客户信息错误/其他</code>；<code>event_id=hash(实体+event_type+event_time+actor)</code> 防重复导入；无法归类的自由文本事件占比 &gt;30%（张一鸣初值）时报警，说明领域模型还没收敛。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">C4 占位文本检测（今天可做，WARN）：对 <code>action_cards.feedback/review/next_action</code>、<code>customers.research_status</code> 配套文本做模板前缀与长度检测；"已填率"必须同时报"占位率"和"带证据率（含 URL/订单号/文件路径/审批单号）"。当前反馈占位 9/10。</span></div>
+<p><strong>D. 批量写入指纹与审计</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">D1 批量种子标记（今天可做，WARN）：用 <code>audit_log</code> 的 <code>(changed_at, role, change_type)</code> 聚簇识别批次（如实测 108 条 REVIEW、77 条 customers INSERT、62 条 opportunities INSERT、31 条当日 PUBLISH/UPDATE），批量导入不得计入"每日新增商机/新增客户"的自然增长；未来写入侧补 <code>import_batch_id</code>（迁移项）。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">D2 状态变更留痕（迁移后 FAIL）：<code>stage/status/approval_status</code> 的每次变更应有 <code>audit_log</code> 或 <code>deal_events</code> 记录；当前 <code>audit_log</code> 已覆盖部分 INSERT/PUBLISH，但没有逐字段旧值新值的结构化列（只有 <code>before_summary/after_summary</code> 文本），只能做事后文本审计。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">D3 校验器自身只读（建议项，需改代码授权）：<code>verify_nightcity.py</code> 的 G5 已用 <code>file:...?mode=ro</code>，但 G4（第 77 行）和 <code>build_nightcity.py:_max_txt</code>（第 668 行）用的是普通读写连接。虽然只执行 SELECT，仍建议统一改 <code>mode=ro</code>，让"验收绝不写库"由连接串保证，而不是靠人自觉。</span></div>
+<p><strong>最小验收测试集（建议作为 G7，先观察一周再接发布闸门）</strong>：① SQLite <code>quick_check</code>；② <code>is_test=1</code> 不进任何真实聚合；③ 漏斗零分母/非数值/同 cohort 单调；④ 日期可解析率与"过期但仍进行中"计数；⑤ 重复键组与孤儿扫描对照基线；⑥ <code>cust_id</code> 空值率增量棘轮；⑦ JSONL 决策日志 schema、枚举、<code>event_id</code> 唯一；⑧ 占位反馈率与证据率；⑨ 批量写入指纹（同秒同角色批次）；⑩ 授权-触达证据一致性（字段就绪后启用，当前标记为"无字段、未启用"）；⑪ 构建确定性：除 <code>generated_at</code> 外重复构建 <code>snapshot.json</code> 内容一致；⑫ 每条 WARN 必须有 owner 和处置状态，否则不进闸门只进周报。历史存量项一律 WARN + 基线文件，新增违规才 FAIL。</p>
+<p><strong>校验体系自身的停用条件（e）</strong>：断言不是越多越好，检查也要有生命周期。满足任一条件应降级、合并或删除，并在规则版本中留痕：连续 4 周零失败且对应表结构/写入路径无变更；WARN 连续两个迭代无 owner 认领或抽样误报率超过约 30%（初值，待校准）；断言数/PASS 数/字段覆盖率本身被当成汇报成绩，却没有拦截过真实错误或改变过决策；同一约束已能由数据库约束、类型系统或写入层校验左移替代；维护工时明显超过它防护的损失；发现团队为通过检查而批量补默认值、skip 测试或改测试口径时，立即停用该指标的考核用途，回到抽样与外部证据。禁止静默删警报，但也禁止只增不减。</p>
+<h3>2. 加不加岗：不新增编制，先把重复错误固化成脚本和默认路径</h3>
+<p>77 客户、762 标讯、10 张未授权卡、92 单在途的量级，不支持再养采集工程、投标专员、客户成功、外联助理等专职岗。判据沿用前三棒共识并加一条土豆式条件：<strong>任何新岗位、新 SOP 如果不能对应到一个可执行校验、一个明确下游消费者或一次真实授权后事件，就不设。</strong> 采集稳定性归 01+05（先报自动源/手工常量/写回成败，当前 <code>src</code> 为 crcc 741、web 核验 21，但"手工常量占比"仍需逐脚本核【待验证】）；价格/SKU 归 04 联动现有查价技能（<code>sku_checks</code> 仅 9 行，且通过 <code>card_id</code> 关联）；外联在授权范围、有效期、留痕和撤回机制验证前不做自主触达。<code>agent_tasks</code> 的产物消费率应按张一鸣定义的"外键/路径/审计可引用"口径统计，连续两周零引用的 SOP 进入合并或脚本化候选，不接受"已同步"的文本自证。</p>
+<h3>3. 看板优化：P0 修真假与决策入口，P1 提效，P2 皮肤让位</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0-1 商机页去伪</strong>：<code>template.html:318</code> 删除 <code>Math.max</code> 最小条宽，分子分母改为同口径同期群；<code>is_test=1</code> 的 108 条匹配隔离显示；未埋点阶段（报价/投标/中标/赢单金额）显式显示"待授权/待反馈/未埋点"，不画完整漏斗。<code>template.html:194</code> 的 SRC 说明和第 317 行"线索层不计入"已有诚实口径，应保留并贯彻到视觉条。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0-2 新鲜度双口径</strong>：<code>build_nightcity.py:659-693</code> 拆分"公告发布日（<code>max(pub)</code>）"与"采集/写回批次（当前只能取 <code>audit_log</code> 唯一一批 2026-12-14 21:38，须标注为批次近似而非逐行核验时间）"；不可解析日期、采集失败、市场自然断供、订单 STALE 用不同原因码和颜色，不为消红条凑公告。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P0-3 授权队列读 <code>approvals</code></strong>：<code>build_nightcity.py</code> 已把 <code>approvals</code> 传入快照（D 键含 <code>approvals</code>），首页待授权区应直接以该表 9 行状态为准，展示"待谁批、批什么、禁止事项、有效期（待补字段）"，而不是只解析 <code>action_cards.status</code> 的长文本。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P1</strong>：决策队列首周用人工 MD/JSONL 验证，不急于改 <code>P.ov()</code>（该函数在模板中存在二次截取拼装，39 项 PASS 是核心资产，改动需配回归）；客户列表按"今天为什么跟进"筛选；<code>alerts</code> 14 行状态是自由文本（待核/待跟进/阻断-待授权等），缺 <code>cust_id/order_code/severity/sla_due_at</code>，结构化列补齐前先人工映射高金额单；390px 手机宽度实测。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>P2</strong>：能量晶体、扫描线、前沿资讯/GitHub/X 模块移出销售首屏或折叠。</span></div>
+<h3>4. 销售成果度量：能自证的、不能自证的，以及防刷信号</h3>
+<p><strong>库内可客观计算（滞后/内部真实性）</strong>：去重整单口径 2108 单、净 13,103,370.29 元（订单停在 2026-12-11，重拉需授权；22 单拆行差异 614,236.92 元在原始单据核验前继续挂红）；红冲、取消、在途风险；公开中标公告 URL 与抓取留痕（外部公开证据）；未来订单/合同导入；<code>approvals</code> 状态与审批时间（决策事实，但需补结构化时间列）。这些在商机关联打通前不能归因于本轮系统或 01–03 的工作。</p>
+<p><strong>库内无法自证、必须靠外部授权或原始单据（b）</strong>：授权本身及其范围（杨帆审批消息/签字/授权单号）；真实触达、客户响应、会议、报价、投标、中标、丢单原因（企微/邮件/通话/标书/公开公告/合同）；回款、毛利、账期、交期承诺；客户主体与联系人真实性（P-02 资源库权限）；订单重拉完整性（京东/军网/G采通后台）；客户沉默的原因（竞品、预算、组织变动只能是待验证假设）。agent 自填的 <code>contacted_at/feedback</code> 只能验格式，不能验发生；无外部凭证的"赢单"一律不进成果区。</p>
+<p><strong>防博弈检测信号（c）</strong>——不考核单一指标，考核"量 × 证据 × 下游消费 × 分布异常"：</p>
+<div class="table-wrap"><table><thead><tr><th>被刷行为</th><th>检测信号（可计算）</th></tr></thead><tbody><tr><td>凑周决策量（如张一鸣设的 15 条/周）</td><td>候选截止日/来源/去重质量恶化；推送量升但"打"的比例、授权申请率不升；<code>decision_time-pushed_at</code> 中位数趋近 0（批量秒批）；否决原因集中在单一默认枚举；事件时间呈非工作时间均匀机器分布；重复键组上升</td></tr><tr><td>假推进 <code>stage</code></td><td>阶段变更无 <code>evidence_ref</code> 或无事件行；同秒批量推进、跳阶段；推进后无下游对象（行动卡/报价/订单/审批）；stage 回退再前进刷推进次数；"赢单"无订单/公告/审批凭证；用当日库存而非同期群做分母</td></tr><tr><td>批量补默认值降空填率</td><td>同批次同 <code>updated_at/role</code>、字段值高度集中（如 95% 同一枚举）；补值行无 URL/文件/单据；文本模板相似度高或命中"待填"前缀；回填的业务日期早于字段/表上线时间；补全后下游引用率仍为 0</td></tr><tr><td>刷采集新鲜度</td><td>反复延长 <code>deadline</code>；<code>collected_at</code> 每日刷新但 <code>max(pub)</code> 不增；重复标题/采购方/截止日；手工常量占比异常波动且无来源 URL</td></tr><tr><td>刷任务完成率</td><td><code>result</code> 只写数量不指向真实产物（G6 已拦一部分）；同一产物被多岗/多日重复引用充数；只更新任务状态无 <code>audit_log</code></td></tr></tbody></table></div>
+<p>阈值一律先用自身 4 周分布的 P50/P95 校准，n&lt;30 只看分子分母；任何与个人考核挂钩的指标都要预设"该指标被刷时的反向监控"。</p>
+<h3>5. 按成果维护客户：只对能算的部分建模，算不了的显式标空</h3>
+<p>客户级采购间隔可用 <code>cust_id+order_date</code> 先算（仅 38 户可直接关联，其余走名称归一并标方法）；<code>paper_kind</code> 仅 45 行非空，客户×品类周期当前不可算，不得输出精确品类复购日。价值、红冲、取消、在途金额可由订单与风险数据计算；交付关联因 <code>alerts</code> 缺 <code>cust_id/order_code</code> 需先人工映射。互动因子只在授权触达后启用，未授权不得因"未触达"扣分，沉默不得写成"被竞品抢走"。健康分每日快照必须带 <code>rule_version</code> 和可下钻的原因码（订单号/告警号/间隔样本数），禁止批量赋默认分；样本不足、订单 STALE、名称未归一的客户标低置信或需重拉，阈值（1.5 倍间隔、180/365 天等）均为待历史分布校准的初值。</p>
+<h2>四、我明确反对的做法</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">反对把断言数、PASS 数、字段完整率、任务完成率、标讯库存数当成新的销售成果；校验体系只证明内部产物真实，不证明市场认账。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">反对在零授权、零触达、零中标样本时一次性建完整 CRM 事件模型、复杂触发器和 31 户精算健康分；先只读扫描、JSONL 契约和小样本对照。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">反对把 45% 历史空客户、87 组疑似重复、约 730 条过期标讯等存量脏数据设成阻断发布的硬 FAIL；用基线棘轮区分历史债和新增恶化。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt">反对用 <code>feedback IS NOT NULL</code>、<code>stage</code> 当前值、商机数、匹配数证明客户反馈或销售推进；9/10 占位反馈和 108 条测试匹配已经证明非空计数可被零成本刷满。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt">反对为消除 STALE 红条改系统日期、延长截止日、凑公告或降低核源标准；坏日期和真实断供要分开可见。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt">反对在 <code>approvals</code> 之外自造"已授权"状态，或由 agent 自主外联、报价、承诺交期账期；授权范围、有效期、可承诺边界和原始凭证是前置条件。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">7.</span><span class="lt">反对把 <code>days_left</code> 这类采集时点快照字段当成"距今天数"写错误断言；校验规则必须先确认字段的计算基准。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">8.</span><span class="lt">反对本棒越界：不改代码、不写 ops.db、不 git、不发企微、不联系客户/供应商；所有迁移、重拉、推送、外联均写成需杨帆授权的后续动作。</span></div>
+<h2>五、当前可执行共识建议（30 天内，≤5 条）</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>商机主线只读完整性检查规格落地（建议脚本 <code>verify_deal_integrity.py</code>，开发需授权）。</strong> 责任：05 主责、01/02/03 提供口径、00 验收。产物：实现本棒 A1–A3、B1–B4、C1–C2、D1 的只读检查与基线文件；首周只出报告不接发布闸。验收数字：对当前库可复现——2 条不可解析日期、约 730 条过期仍"进行中"、87 组/250 行疑似重复、1206 行空 <code>cust_id</code>、20 行未分配 <code>v37_match</code>、1 个 <code>inq_id</code> 孤儿、108 条测试匹配隔离、62 行批量种子商机、9/10 占位反馈；全程 <code>mode=ro</code>。授权依赖：只读；新增脚本与基线文件按仓库流程提交，不写业务库。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>"今日三条"决策日志 JSONL + schema 校验器（配合花叔 MVP）。</strong> 责任：01 出候选、00 主编、杨帆决策、05 维护。产物：连续 5 个工作日、每天 ≤3 条未截止候选（未来截止仅约 30 条，不足如实说明进水不足），日志通过 C3 校验、<code>event_id</code> 无重复、未知枚举占比 &lt;30%。授权依赖：仅公开信息与内部库；不自动推企微，推送需杨帆另行授权并走指定通道。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>首次授权触达的证据与时间戳预案。</strong> 责任：03 备卡与禁止承诺清单，00 记审批，05 给 <code>approvals/action_cards</code> 最小补字段方案（<code>decided_at/scope/expires_at/authorized_at/contacted_at/evidence_ref</code>，迁移需授权），杨帆本人执行。验收：若放开 1–3 张卡，每张有授权范围、有效期、触达与反馈时间及原始凭证引用；未授权只记等待时长，不记触达。授权依赖：杨帆逐次或按范围授权；Agent 不自主外联报价。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><strong>商机页去伪与新鲜度口径修复（走正常开发与发布闸）。</strong> 责任：05/前端，01 配合口径。产物：删除 <code>template.html:318</code> 最小条宽与跨口径比率，测试数据隔离空态，公告日/采集批次/不可解析日期/订单 STALE 分因展示；<code>verify_nightcity.py</code> 新增 G7 对应断言且原 39 项不回归。授权依赖：改代码、重建快照与发布按既有流程，本圆桌不直接改。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt"><strong>防刷与消费率周观察（不考核个人，先校准阈值）。</strong> 责任：05 取数、06 周报、00 审核。产物：决策响应率、秒批率、证据齐备率、占位率、批量更新指纹、新增空值/重复率、产物下游引用率；连续 4 周只观察并以 P50/P95 替换初值。授权依赖：只读；若需把决策事件落库或加埋点字段，另走迁移授权。订单重拉（京东/军网/G采通）与 P-02/P-03 权限开通均需杨帆授权，未到位前复购与价格结论只作内部参考。</span></div>
+<h2>六、留给下一棒的一个问题（请第 5 棒马斯克回答）</h2>
+<p>在"真实触达/报价/中标数据全为零、授权节奏外生、库内无外键无事件流、77 客户/762 标讯/10 张待授权卡"的物理约束下，用第一性原理和删冗余视角：**如果只保留两类机制——能改变杨帆下一个决定的，和能在首次授权触达发生时防止不可逆证据丢失的——现有七岗 SOP、39+ 项校验、九个看板模块和各类台账里，哪些应该被直接删除、合并或用一个定时脚本替代？当前系统的物理瓶颈到底是采集/数据管道、P-01 授权节奏，还是杨帆本人每天的注意力；在瓶颈之外继续做自动化和更细的报表，是否只是更快地生产空转？请给出一份"删掉后不会损失任何已证实销售能力"的清单，以及判断该删还是该留的最小判据。</p>
+<hr/>
+<p>取证：已查 <code>references/casebook.md</code>，命中 4 条可类比（把重复犯错固化成检查而非更长规则、agent 自信结论需运行证据、形式化验证只是又一层而非银弹、高产计数存在口径与刷量争议）；语气按 <code>SKILL.md</code> 公开框架推演，未读取案例编号入正文。</p></div>
+</section>
+
+<section class="card" id="s-05" style="--accent:#c084fc;--soft:rgba(192,132,252,.16)">
+  <div class="person-head">
+    <div class="avatar">马</div>
+    <div class="person-meta">
+      <div class="name-row">
+        <span class="name">马斯克</span>
+        <span class="round-tag">ROUND 05</span>
+      </div>
+      <div class="role">第 5 棒 · 第一性删减</div>
+    </div>
+  </div>
+  <div class="thesis">第 5 棒 · 马斯克：瓶颈不是管道不够粗，是杨帆的决策出口没开；先删空转，再为首次授权留证</div>
+  <div class="md"><blockquote><p>按马斯克公开思维框架推演，非本人观点，不伪造原话。本棒只做只读核查：未改代码、未删文件、未写 ops.db、未 git、未发企业微信、未联系客户或供应商、未报价投标。数字以《00_事实底稿》和前四棒只读结果为准；标【待验证】的不写成定论。</p></blockquote>
+<h2>一、对前序发言的回应</h2>
+<h3>1. 对第 1 棒罗永浩「先建 <code>deal_links</code> + <code>deal_events</code>，打通一条商机的完整命」：方向正确，但顺序要再砍一刀。</h3>
+<p>罗永浩说“一条商机在库里没有完整命”，这个诊断成立。共同底稿和前棒实查已经给出物理事实：<code>tenders</code> 只有 3 条且全部 <code>is_test=1</code>，<code>tender_matches</code> 的 108 条匹配全部挂在测试公告上；<code>opportunities</code> 62 行的 <code>stage</code> 全是“线索”、<code>approval_status</code> 全是“未进入流程”；<code>action_cards</code> 10 张全部停在内部状态。</p>
+<p>但我反对在零授权触达、零客户响应、零报价投标样本时，把两张表、一批外键字段、客户时间线和钻取页打包成一个 M-L 工程。按第一性原理拆，<code>deal_links</code> 解决的是“实体对不上”，它有内部对账成本；<code>deal_events</code> 解决的是“漏斗算不出”，而它要记录的后半段事件当前不存在。前者可以等重复对账成本稳定出现后再做薄关联层；后者的字段枚举不能靠想象提前建满。</p>
+<p>我的修正更激进：<strong>第一版不要先建表，先定义一行决策日志和一份授权证据包。</strong> 实体关联先用 <code>inq_id/cust_id/card_id/order_code</code> 字符串和 JSONL 保存；等杨帆真的连续做决策、真的授权触达，再把被反复使用的字段沉淀成表。否则 <code>deal_events</code> 会变成下一轮“字段完整率不足”的治理任务。</p>
+<h3>2. 对第 2 棒花叔「今日三条人工 MVP，先扔给杨帆验证」：同意，但必须给 MVP 设停用日期。</h3>
+<p>花叔的方案比罗永浩的完整工程更接近制造现场：每天最多三条，每条回答“什么标、为什么匹配、截止时间、建议打不打”，连续五个工作日看杨帆是否真的决策。这个我支持。</p>
+<p>我要补的是删除条件：<strong>如果连续两周决策响应率低于 30%【阈值待校准】，或者杨帆既不回复也不主动追问，就停止增加采集、画像、匹配和日报，而不是把清单从三条扩到十条、把页面做得更漂亮。</strong> 没人消费的候选清单不是销售管线，是内部内容生产。</p>
+<p>花叔提到的新鲜度问题也被代码证实：<code>refresh_inquiry_daily.py</code> 的 <code>write_back()</code> 只写 <code>pub/deadline/days_left/src/remark/status</code> 等字段，来源 URL 被拼进 <code>remark</code>，没有逐行 <code>collected_at/verified_at/source_url</code>；<code>build_nightcity.py</code> 的 <code>_SLA</code> 仍以 <code>max(pub)</code> 计龄。这个问题要修，但它属于“错误激励修复”，不是当前成交瓶颈。</p>
+<h3>3. 对第 3 棒张一鸣「系统可以晚建，事件契约不能晚定」：这是前四棒里最该立刻执行的一条，但契约也要极简。</h3>
+<p>张一鸣把 L1 实体关联、L2 阶段事件和不可逆时间戳分开，我接受。尤其是“首次授权触达的 <code>authorized_at/contacted_at/响应时间</code> 不能事后靠回忆补”这一点，符合物理约束：时间一旦过去，外部消息、通话和审批凭证的取证成本只会上升，不会下降。</p>
+<p>但他列的拐点指标如果全部周报化，也可能变成新的流量计。我的删减是：首月只保留四个决策指标——<strong>推送后杨帆是否决策、否决原因、是否申请授权、授权后是否产生真实外部凭证。</strong> 其余如跨源冲突率、重复映射数、字段空填率、活跃 deal 数，可以由 05 脚本扫描，异常时才推送，不做每日管理大屏。</p>
+<h3>4. 对第 4 棒土豆姐「断言分层、占位反馈检测、存量 WARN + 增量棘轮」：同意，并且要给 39 项校验本身建删除机制。</h3>
+<p>土豆姐查出的事实很关键：库内没有数据库级外键、CHECK 或触发器；<code>action_cards.feedback</code> 10 行中 9 行是“待填”模板；<code>approvals</code> 9 行没有 <code>decided_at/scope/expires_at</code> 等结构化授权字段。格式校验只能证明记录合法，不能证明客户真的被联系。</p>
+<p>我同意保留 G1–G6 的核心闸门：隐私、占位符注入、新鲜度、金额口径、任务上屏、产物数量对账。但校验体系不能只增不减。<strong>每条检查必须有 owner、失败后动作、最近一次真实拦截记录；连续四个迭代没有拦截过错误且写入路径未变，就降级为手动或归档。</strong> 历史脏数据用基线棘轮，不把 45% 空 <code>cust_id</code>、约 730 条过期状态一次性设成发布 FAIL，否则团队最终会学会 skip 测试。</p>
+<h2>二、最致命的三件事（按本框架排序）</h2>
+<h3>第一，系统产出的理论吞吐被“杨帆的决策时间 + P-01 授权”锁死，而不是被数据量锁死。</h3>
+<p>把所有汇报、页面、岗位动作和 Agent 数量剥掉，当前销售主链路的物理出口只有两个：杨帆决定“打/不打/再看”，以及杨帆授权真实触达、报价、投标或订单取数。</p>
+<p>库内底数并不支持“只要继续采集和分析就会成交”的推断：762 条标讯中，前棒按可解析截止日计算只有约 29–30 条仍在未来【UTC 临界日与多标段延期待复核】；10 张行动卡全部等待授权；真实触达、客户响应、报价、投标、中标反馈均为 0 或无证据。订单侧 2108 单、净 13,103,370.29 元是真实历史经营结果，但不能归因于本轮中台或 01–03 的新增动作。</p>
+<p>因此，当前第一性瓶颈不是采集管道粗细，也不是看板模块不够多，而是<strong>杨帆的注意力和授权节奏</strong>。P-01 是外生政策/风险闸门，注意力是外生时间约束；数据管道、订单重拉、客户画像都只是局部约束。非瓶颈环节继续自动化，只会更快生产无人消费的报表、任务卡和测试匹配。</p>
+<h3>第二，大量模块和脚本在优化一个尚未被证明存在的流程，删除顺序晚于建设顺序。</h3>
+<p><code>template.html</code> 第 484 行仍有九个一级页签：经营总览、业绩视图、主营分析、商机视图、商品情报、客户视图、风险与决策、Agent 监控、创新项目。首页 <code>P.ov()</code> 同时塞了 KPI、月度图、前沿资讯、产品线、省份、客户分层；第 481–482 行又通过字符串截取把 FY 晶体舞台注入首页并删除 <code>P.fy</code>。这说明首页不是按一个明确任务设计的，而是多次叠加后的补丁结构。</p>
+<p><code>P.opp()</code> 同时展示公开标讯、假漏斗、匹配等级、品类、预算省份、TOP12 匹配池、客户分组、旧版匹配理由和商机清单；其中 108 条匹配来自测试公告，<code>template.html:318</code> 还用 <code>Math.max(34, ... + 34)</code>、<code>Math.max(26, ... + 26)</code> 把低转化条强制撑宽。信息很多，但不能直接回答“今天该批哪张卡、该投哪条标、该救哪一单”。</p>
+<p>脚本侧也有大量一次性迁移、按日回填、探测和历史校验文件。它们在当时有价值，但如果继续和每日运行脚本混放在 <code>scripts/</code>，会让后续维护者误以为每个文件仍是现行链路。正确动作不是物理销毁，而是<strong>识别现行入口、归档一次性脚本、保留可回滚历史。</strong></p>
+<h3>第三，首次授权和首次真实反馈的证据模型缺失，继续拖会造成不可逆的取证损失。</h3>
+<p><code>approvals</code> 表当前只有 <code>apr_id/obj/action/status/approver/period/receipt/source</code>，<code>receipt</code> 明确是“无（未授权执行，未造示例回执）”。这是正确的诚实设计，但缺少授权决定时间、渠道、客户范围、有效期、可承诺边界。<code>action_cards</code> 也缺少 <code>authorized_at/contacted_at/last_feedback_at/evidence_ref</code>。</p>
+<p>在没有授权事件时，这些字段空着不是问题；问题是一旦杨帆开始第一次真人触达，如果没有即时记录载体，后续漏斗、客户归因、报价边界和复盘都会靠聊天记录和记忆重建。这个投入与当前业务量无关，属于“防止不可逆证据丢失”的保险，而不是扩大 CRM 建设。</p>
+<h2>三、对五个议题的主张</h2>
+<h3>1. 岗位协同：从“七岗每日都要有动作”改成“事件触发 + 一个决策出口 + 一个证据出口”。</h3>
+<p>当前七岗 SOP 的问题不是岗位命名，而是没有真实事件时仍要求每岗产出任务卡。<code>agent_tasks</code> 85 条、12 月 14 日 31 条，能证明内部作业密度，不能证明商机推进。建议把协同压缩为三条链。</p>
+<p><strong>A. 候选决策链：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">01 只提交已核源、未过期、非淘汰、品类相关的候选；字段至少含 <code>inq_id</code>、采购方、截止日、原文 URL、匹配理由、排除风险。当前 URL 混在 <code>v37_inquiry.remark</code> 中、逐行核验时间缺失，先在 JSON 或决策日志中保留，不假装已有结构化列。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">00 每天最多主编三条，形成“今日决策包”；杨帆只回 <code>打/不打/再看/已有人跟</code> 和一句原因。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">否决原因按枚举回流：品类不符、已过期、已有供应商、价格无优势、资质/交期风险、客户信息错误、其他。01 改采集规则，02 改客户画像，03 只把“可以试”的对象升级为待授权卡。</span></div>
+<p><strong>B. 授权证据链：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">03 准备证据包、可发送草稿、禁止承诺清单；00 记录授权范围、渠道、有效期和可承诺边界；杨帆本人执行触达。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">无回复只能记“已触达待反馈”，不能记赢单；客户口头意向只能记需求证据；中标必须有公开公告、订单/合同导入或杨帆明确确认。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">初期用 JSONL 即可，字段按未来可导入 <code>deal_events</code> 的形状设计；是否迁移到 <code>approvals/action_cards</code> 新字段，需走备份和迁移授权。</span></div>
+<p><strong>C. 交付异常链：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">04 只在高风险逾期、取消、红冲、金额异常、签收/对账争议时生成事件；<code>alerts</code> 当前缺 <code>cust_id/order_code/severity/impact_amount/sla_due_at</code>，迁移前先人工映射 Top 风险单。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">高严重度问题未闭环前，03 不生成硬推销卡，只能准备经授权的服务补救或对账沟通材料。</span></div>
+<p>岗位动作应改为：01 按候选供给触发；02 按候选客户纠正和少量复购样板触发；03 按“可试决策”或授权准备触发；04 按交付异常触发；05 负责管道、备份、校验和快照；06 按周或按真实阶段事件复盘；00 只做主编、授权汇总和规则冲突处理。</p>
+<p>这与既有“每日产物汇报必须逐岗列明细”的固定规则存在张力。在杨帆修改该规则前，不擅自取消日报；可由 05 自动汇总 <code>agent_tasks/audit_log/产物路径</code>，把逐岗明细放进报告附录，而不是要求七岗为了当天有卡而制造盘点任务。</p>
+<h3>2. 加不加岗：不新增编制；现有岗位也先不扩 Agent，只把稳定重复动作脚本化。</h3>
+<p>77 个客户、762 条标讯、10 张未授权卡、92 单在途，不足以支撑采集工程、投标专员、客户成功、外联助理等新专职岗。判据按顺序问：</p>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">这个动作是否连续两周以上重复发生且规则稳定？</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">不做是否会造成真实金额、合规、交付或客户关系损失？</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">它对应的授权后业务量是否已经持续存在？</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt">它是否有明确下游消费者和可验收产物？</span></div>
+<p>结论：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">采集源健康、去重键、过期状态、日期解析、备份、快照重建、发布闸：脚本化，归 05，01 提供业务规则。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">投标/标书：不设专职岗；同一周出现 ≥3 个已授权并行投标项目后再组临时作战组。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">商品价格/SKU/库存：不设新岗，归 04 联动现有查价技能和授权数据源；<code>sku_checks</code> 仅 9 条，且价格、库存、授权字段未齐，提前建商品运营中台是空转。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">客户成功/复购：不设新岗，先做 3–5 户人工对照样板。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">外联助理：不能自主触达；只有在授权范围、客户名单、话术边界、审批留痕、撤回机制全部验证后，才做“人审后发送”的辅助草稿。</span></div>
+<h3>3. 看板优化：一级导航先从九个砍到五个以内，Agent 管理和趋势情报退出销售首屏。</h3>
+<p><strong>P0：影响杨帆下一个决定。</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">首屏只保留“今日决策队列”：待授权卡、临期有效标讯、高风险交付、真实数据 STALE、少量复购窗口。第一周可以是 Markdown/JSONL，不急于改 <code>P.ov()</code>；若进入前端，应由 05 新增独立 <code>command_queue</code> 数据组装和区块，避免继续在第 481–482 行的字符串截取补丁上叠加。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">商机页去伪：测试公告和 <code>is_test=1</code> 匹配不进真实漏斗；删除 <code>template.html:318</code> 的最小条宽；<code>opportunities</code> 的批量种子阶段不计为商机推进；报价、投标、中标字段缺失时显示“未埋点/待授权/待反馈”，不要画完整漏斗。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">审批区直接读 <code>D.approvals</code>（<code>build_nightcity.py:457-462</code> 已组装），展示“批什么、谁批、禁止事项、有效期”；有效期和授权范围字段缺失时显式标“待补结构化授权字段”。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt">新鲜度分因：公告自然断供、采集脚本失败、日期不可解析、订单 STALE、授权取数未开通，分别显示；不能再用一个 <code>max(pub)</code> 红条把市场无新公告和采集失职混为一谈。</span></div>
+<p><strong>P1：减少重复模块和手机端摩擦。</strong></p>
+<p>建议把九个页签收敛为五个一级入口：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>决策</strong>：今日候选、授权队列、高风险交付。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>业绩</strong>：合并 <code>P.perf()</code>、<code>P.main()</code> 和 FY 晶体中的历史业绩部分，保留 backend 与 <code>v37_orders</code> 口径隔离。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>客户与交付</strong>：合并 <code>P.cust()</code>、<code>P.risk()</code> 中重复的高风险客户表，客户详情内显示订单、告警、行动卡和复购状态。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>商机库</strong>：保留可检索的标讯、旧匹配和商机清单，但默认只看未截止、已核源、非测试；旧版 <code>v37_match</code> 理由、预算图表、TOP 池降级为详情或折叠区。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>系统审计</strong>：<code>P.agent()</code>、任务卡、<code>audit_log</code>、校验结果、口径说明放入二级管理入口。G5/G6 仍可服务既有日报和发布纪律，但不占据销售作战首屏。</span></div>
+<p><code>P.goods()</code> 中八行“待商品主数据接入”的空框架可以并入主营分析的数据缺口区，不必单独占一级页签；真实品类图表保留，但要标明来自哪套订单口径。前沿资讯、GitHub Trending、X 趋势对应 <code>P.innov()</code>、<code>fetch_innov.py</code>、<code>fetch_xtrends.py</code> 和 <code>D.frontier/innov/xtrends</code>，在没有证据表明它们改变过投标或客户决策前，应移出主导航或停止定时抓取【是否有计划任务需 05 核查，标待验证】。</p>
+<p><strong>P2：皮肤和动效最后处理。</strong> 能量晶体、扫描线、自动滚动可保留在业绩展示页，但不应把手机首屏的决策队列压到下方；提供简洁模式和 390px 宽度卡片化布局。</p>
+<h3>4. 销售成果度量：只保留少量带分子分母的指标，任务数和库存数退出成果区。</h3>
+<p>当前可客观确认的滞后结果只有历史订单、红冲、取消、在途风险，以及未来的公开中标公告、合同/订单导入和杨帆明确反馈。2108 单、净 13,103,370.29 元在商机主线未打通前，不能归因于本轮 Agent 协同。</p>
+<p>首月建议只看：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">候选决策率：杨帆给出明确决策的候选数 / 推送候选数。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">否决原因分布：按周统计，用于改采集和画像。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">决策→授权申请率：进入授权申请的卡 / 明确“可以试”的决策数。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">授权等待时长：从卡片提交到批准、驳回或继续等待。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">授权后真实事件：实际触达、响应、报价、投标、中标/丢单，必须带凭证；未授权时分母后段显示 0 或无证据。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">交付风险解决时长：仅对已产生的高风险告警和在途单统计。</span></div>
+<p>以下指标只能作为内部投入或审计指标，不能作为销售成果：<code>agent_tasks</code> 条数、七岗任务完成率、762 标讯库存、77 客户总数、62 条种子商机、108 条测试匹配、无时间戳的匹配数。所有比率必须防零分母，n&lt;30 时只显示分子分母，不输出夸张百分比。</p>
+<h3>5. 按成果维护客户：先做 3–5 户，不运动式补 58 份画像。</h3>
+<p><code>v37_orders</code> 中 <code>cust_id</code> 约 1206 行为空、仅约 38 个客户可直接关联，<code>paper_kind</code> 非空行很少；因此客户×品类复购周期当前不可大面积精算。第一版只做客户级间隔，名称归一救回的记录必须标 <code>match_method=name_norm</code> 和置信度，不能冒充主键关联。</p>
+<p>选择杨帆凭记忆能判断采购节奏的 3–5 户 A/B 客户，对照系统间隔、在途风险、红冲/取消和他的经验判断。复购窗口的 80% 准备线、120% 逾期线、1.5 倍间隔、180/365 天沉默阈值都只是待历史分布校准的初值。订单停在 2026-12-11，重拉京东/军网/G采通需明确授权；未重拉前，复购结论只作内部参考。</p>
+<p>58 户未建档客户不应闭门补档案，而应嵌入每次候选决策：杨帆纠正一次联系人、采购习惯、已有供应商或组织变化，02 回写一次。长期无成交、无画像、无匹配证据的客户降低维护频率，不占用 02/03 主要精力。</p>
+<h2>四、我明确反对的做法</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">反对在零授权、零响应、零中标样本时并行建设完整 CRM、复杂 <code>deal_events</code>、31 户精算健康分和大规模前端重构。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">反对把任务数、日报篇数、标讯库存、客户总数、测试匹配、字段完整率和内部完成率说成销售成果。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">反对物理删除 <code>ops.db</code>、<code>audit_log</code>、订单、客户、行动卡、审批记录和历史报告；这些是金额、合规、审计和复盘证据。所谓删除，是移出活跃导航、停止重复 SOP、归档一次性脚本和隐藏测试数据。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt">反对未经计划任务、快捷方式和代码引用核查就直接删除日期脚本；本棒只给归档候选，不执行删除。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt">反对继续优化首页动效、资讯流、趋势榜和更多图表，除非杨帆连续使用后证明它们能改变决定。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt">反对用默认值、模板反馈、批量 stage 推进、延长截止日或补 <code>collected_at</code> 假时间来通过校验。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">7.</span><span class="lt">反对让 Agent 自主外联、报价、投标、承诺交期/账期，或以“AI 助理自动跟进”绕过 P-01。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">8.</span><span class="lt">反对在订单 <code>cust_id</code>、品类、日期口径和原始单据未补齐前，输出精确复购预测、毛利、回款或成交归因。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">9.</span><span class="lt">反对为消除 STALE 红条降低核源标准、凑公告或把采集失败伪装成市场无公告。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">10.</span><span class="lt">反对把“七岗每天必须有任务卡”的管理要求与“销售链路已经推进”混为一谈；前者可自动留痕，后者必须有外部证据。</span></div>
+<h2>五、当前可执行共识建议（30 天内，≤5 条）</h2>
+<h3>动作 1：运行五个工作日“今日三条”决策 MVP，并预设停用线。</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任：01 出核源候选，00 主编，杨帆决策，05 用 JSONL 留痕；02/03 按否决原因和“可以试”分流。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">产物：每日 ≤3 条候选、决策日志、周末否决原因分布；不足三条时如实显示供给不足，不凑数。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">验收：连续 5 个工作日记录决策率、原因枚举和授权申请数；若两周决策响应率低于 30% 且无主动追问，停止扩量并回到授权/候选质量诊断。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">依赖：只读公开信息和内部库；不自动推企业微信，推送需另行授权并走指定通道。</span></div>
+<h3>动作 2：准备首次授权证据包和最小授权记录方案。</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任：03 准备 1–3 张卡的证据包、草稿和禁止承诺清单；00 记录授权；05 给出 JSONL 模板及未来 <code>approvals/action_cards</code> 字段迁移方案。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">产物：授权范围、渠道、有效期、可承诺边界、触达时间、反馈时间、原始凭证引用；未授权只记录等待时长。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">验收：若杨帆授权，每张卡可追溯“批准—本人触达—反馈—下一步”；若不授权，不伪造触达和反馈。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">依赖：P-01 逐次或按范围授权；数据库迁移和代码修改另走备份、验收和发布流程。</span></div>
+<h3>动作 3：做一次“活跃脚本/模块/SOP 删减清单”，只归档不销毁。</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任：05 主责，01–04 确认各自脚本和日报是否仍在使用，00 审核。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">候选范围：<code>refresh_inquiry_20261211~14.py</code>、历史 <code>backfill_20261208~14.py</code>、<code>normalize_20261210.py</code>、<code>fix_match_deadline_20261214.py</code>、<code>sync_strategy_20261214.py</code>、<code>publish_batch_20261214.py</code>、<code>probe_*.py</code>、部分一次性 <code>verify_fy/verify_rows/check_*</code> 脚本；前端候选为创新项目、X/GitHub 趋势、Agent 监控一级入口和重复商品/品类图表。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">处置：先核查 Windows 计划任务、<code>autorefresh.ps1</code>、文档命令和 import 引用；确认无活跃引用后用 <code>git mv</code> 移入 <code>scripts/archive/202612/</code>，前端先隐藏导航并保留代码，不 DROP 表、不删 reports。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">回滚：通过 git 提交或 <code>git mv</code> 回滚；数据库只加过滤条件或视图，不删除 <code>tenders/tender_matches/v37_match/opportunities</code> 历史行。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">依赖：代码、仓库提交和看板发布需按既有验收流程授权；本圆桌不实际修改。</span></div>
+<h3>动作 4：保留 G1–G6，新增少量高价值 WARN，并给校验设生命周期。</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任：05 实现，06 周度观察，00 审核。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">新增候选：测试数据隔离、零分母/NaN、日期可解析率、过期仍“进行中”、反馈占位率、批量种子指纹、决策 JSONL schema；历史空 <code>cust_id</code> 和重复键用基线 WARN，不做新增硬 FAIL。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">验收：原 39 项 PASS 不回归；新增检查首周只出报告；每条 WARN 有 owner、处置状态和误报率；连续四个迭代无拦截且写入路径稳定的检查降级或合并。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">依赖：新增脚本和发布闸修改需开发授权；只读核查不需要外联。</span></div>
+<h3>动作 5：3–5 户复购/交付人工样板，订单重拉由杨帆按决策价值授权。</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">责任：02 算客户级窗口，04 补在途和异常，05 处理名称归一，06 记录字段缺口。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">产物：每户“系统结果 vs 杨帆经验”对照表，标注可计算、名称可救、需重拉订单、需品类映射或样本不足。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">验收：不扩量到 31 户；高风险交付未闭环不生成硬推销卡；阈值只用自身分布校准。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">依赖：京东/军网/G采通订单重拉、BI 或其他后台取数需杨帆明确授权；未授权前只使用现有内部数据。</span></div>
+<p><strong>30 天后的验收不应是“多了多少页面、脚本、岗位日报”，而应是：杨帆是否用更少时间做出决策；首次授权发生时证据是否完整；被删除的内部动作是否真的无人需要；订单和交付数据是否只在能改变复购/风险判断时才被重拉。</strong></p>
+<h2>六、留给下一棒的一个问题（请第 6 棒乔布斯回答）</h2>
+<p>如果物理上只允许杨帆在手机首屏保留<strong>一个主界面</strong>和<strong>三个手指可完成的动作</strong>，且这个界面必须同时容纳“今日商机决策、待授权卡片、交付/数据异常”三类信息，你会保留什么、删掉什么、三个动作分别是什么？为什么这三个动作足以形成端到端体验，而不是又一个并列大屏？</p></div>
+</section>
+
+<section class="card" id="s-06" style="--accent:#e6edf3;--soft:rgba(230,237,243,.14)">
+  <div class="person-head">
+    <div class="avatar">乔</div>
+    <div class="person-meta">
+      <div class="name-row">
+        <span class="name">乔布斯</span>
+        <span class="round-tag">ROUND 06</span>
+      </div>
+      <div class="role">第 6 棒 · 聚焦收敛</div>
+    </div>
+  </div>
+  <div class="thesis">第 6 棒 · 乔布斯：手机上只留一台机器——把"决、批、救"三个动作做到头，其余全部挪走</div>
+  <div class="md"><blockquote><p>按乔布斯公开思维框架推演，非本人观点，不伪造原话。数字以《00_事实底稿》和前五棒 2026-12-15 的只读查询为准，标【待验证】的不写成定论。本棒只读核查了 <code>nightcity/src/template.html</code> 与 <code>scripts/build_nightcity.py</code>，未改代码、未写 ops.db、未 git、未发企微、未联系客户、未报价投标；内部任务完成率不表述为销售成果。</p></blockquote>
+<h2>一、对前序发言的回应（点名）</h2>
+<p><strong>对第 5 棒马斯克的「物理瓶颈是杨帆的注意力和 P-01 授权节奏，首屏砍到一屏三动作」：我同意，而且这是六棒里最接近产品答案的一问。我把它从口号落成具体的屏幕、字段和动作顺序，放在第三节第 3 条。</strong> 马斯克说"删掉后不会损失任何已证实销售能力"，这个判据就是我 1997 年回苹果后画四格的判据：格子外的东西不是不好，是此刻不该占着唯一的屏幕。但我要补他没说的半句：<strong>删掉的功能不是消失，是挪到下一层。</strong> iPod 上不能编播放列表，不是播放列表不重要，是把它放进 iTunes；手机首屏放不下的高密度表格、口径审计、七岗任务，应该进详情页和桌面端，而不是被物理销毁。罗永浩担心我把专业信息删成消费者页面，这个担心我接受一半，解法是渐进披露，不是九个并列页签。</p>
+<p><strong>对第 1 棒罗永浩的「先建 <code>deal_links</code>+<code>deal_events</code> 两张薄表、补一批外键，30 天动作 1 是 M-L 工程」：诊断我认，顺序我反对。</strong> "一条商机没有完整命"是真的：<code>tenders</code> 只有 3 条且全是 <code>is_test=1</code>，<code>tender_matches</code> 的 108 条匹配全挂在这 3 条测试公告上；<code>opportunities</code> 62 行的 <code>stage</code> 全是"线索"、<code>approval_status</code> 全是"未进入流程"，且按第 3 棒实查集中在 2026-11-29 同一十秒内批量导入。但在没有一条真实走完"决策—授权—触达—反馈"的样本时，先把关联表和阶段枚举建满，是在为想象中的用户做产品。我在 NeXT 做过完美的立方体工厂和系统，卖不动；柜子背板用最好的木头是对的，但前提是这柜子有人买。<strong>先让杨帆用两周人工决策日志证明他真的在这些字段上拍板，再让 05 把被反复使用的字段沉淀成表。</strong> 不可逆的只有授权时间戳，那个不能等，下面会说。</p>
+<p><strong>对第 2 棒花叔的「每日最多三条人工清单，先跑五天，一行前端代码都不写」：这是六棒里我最想立刻看到实物的方案。</strong> 我做产品的方法是先搭一比一的样板，每周走一遍，而不是在图纸上争半年。花叔的 Markdown 清单就是这间样板店。但我要提一个产品要求：<strong>这三条不能是三行文字，必须是三张能被"处理掉"的卡片</strong>——每条带采购方、可解析的截止日、匹配客户与一句理由、原文出处，以及杨帆回复"打/不打/再看"后这条卡片去哪里。如果回复完只是沉到聊天记录里，它就不是闭环，是另一种资讯流。第 3 棒张一鸣给的 JSONL 事件形状（<code>event_time/inq_id/cust_id/card_id/decision/evidence_ref</code>）正好是卡片处理后的落点，花叔的样板和张一鸣的契约不冲突，一个是前台，一个是背板。</p>
+<p><strong>对第 3 棒张一鸣的「系统可以晚建，事件契约不能晚定；L1/L2 用带分母的阈值触发」：我接受这个拆分，并把它翻译成一句产品语言——可逆的建设推迟，不可逆的取证现在就做。</strong> 他设的"周决策 ≥15 条、授权后事件 4 周 ≥10 次、对账 ≥4 人时/周"是待校准初值，我不替这些数字背书；但"用自身四周分布替换拍脑袋阈值、n&lt;30 只给分子分母"这个纪律是对的。我唯一的修正：阈值周报本身也可能变成新的糖霜，首月只保留能改变杨帆下一个动作的四个计数（决策、否决原因、授权申请、授权后外部凭证），其余异常时才推送。</p>
+<p><strong>对第 4 棒土豆姐的「schema 校验只能证明格式合法，证明不了事件发生；9/10 反馈是占位文本；历史脏数据用基线棘轮而非硬 FAIL」：这是给整个项目的"背板用好木头"。</strong> 我特别在意一个按钮按下去是不是真的生效。当前看板是 <code>build_nightcity.py</code> 读库生成的<strong>静态单页</strong>，<code>template.html</code> 里没有任何写回接口；如果我们在手机上画三个漂亮按钮，点击后只在浏览器里变个颜色、刷新即失，那就是柜子的背板用了烂木头，是最不能接受的假功能。所以本棒第三节的三动作，第一版必须诚实定义"按完之后落到哪"：要么生成一条带 ID 的决策指令由现有通道回流给 05 落日志，要么等写回端点经授权开发后再做真按钮。<strong>不能有看起来能保存、实际没人接收的控件。</strong> 土豆姐说无外部凭证的"赢单"不进成果区，同理，无落库/无消息凭证的"已决策"也不能算。</p>
+<h2>二、最致命的三件事（按聚焦框架排序）</h2>
+<p><strong>第一，杨帆打开手机后，要做的那件事没有被设计成一个产品，而是被淹没在九个展厅里。</strong> <code>template.html</code> 第 484 行有九个一级页签：经营总览、业绩视图、主营分析、商机视图、商品情报、客户视图、风险与决策、Agent 监控、创新项目。首页 <code>P.ov()</code>（257–262 行）本来是四个 KPI 加月度图、前沿资讯、产品线、省份、客户分层；第 481–482 行又用字符串截取把 740px 高的 FY 能量晶体舞台（<code>.stage{height:740px}</code>，115 行）硬插进首页并 <code>delete P.fy</code>。这不是信息架构，是多次叠加后的补丁。手机上杨帆要的不是"看全公司"，是"今天我该批什么、救什么、决定打不打哪条标"。蛋糕只有这一块，晶体、趋势、GitHub 榜都是糖霜——糖霜可以做得很漂亮，但不能压在蛋糕前面。</p>
+<p><strong>第二，"商机"在界面上是库存计数和假漏斗，不是一条能从头走到尾的线。</strong> 商机页 318 行用 <code>Math.max(34, mt/D.inq_n*100+34)</code> 和 <code>Math.max(26, …+26)</code> 给低转化条强制撑最小宽度；更根本的是分子 <code>mt</code> 来自 108 条挂在 3 条 <code>is_test=1</code> 公告上的测试匹配，分母 <code>D.inq_n</code> 是 762 条真实标讯，两个隔离世界相除。<code>D.opp_list</code>（<code>build_nightcity.py</code> 418–425 行）只有 demand/budget/risk/owner/next/src 这些展示字段，没有来源标讯、阶段时间戳、报价中标金额。杨帆在这一页看不到"这条标我昨天否过、那张卡等我授权、这单交付在报警"的连续关系。用户来这里不是为了欣赏漏斗形状，是为了做一个决定并看到决定的后果。</p>
+<p><strong>第三，授权和异常这两类"只有杨帆能解"的事，没有被顶成可执行队列，而是散在长表格和红条里。</strong> 审批数据其实已经在快照里：<code>build_nightcity.py</code> 457–462 行组装了 <code>approvals</code>（9 行，P-01～P-06 与 APR 三条，<code>receipt</code> 明确是"无（未授权执行，未造示例回执）"），但前端只在风险页（349–352 行）渲染成卡片墙；告警 14 条在 350、353 行平铺，且没有 <code>severity/cust_id/order_code</code> 字段；新鲜度红条由 659–713 行的 <code>_SLA</code> 和 <code>STALE_HTML</code> 统一生成，标讯用 <code>max(pub)</code> 计龄，会把"市场几天没发公告"和"采集脚本坏了"混成同一种红。最该被优先处理的阻断（订单停在 2026-12-11、2 行日期不可解析、10 张卡等授权）和说明性口径挤在同一视觉层级。<strong>当所有东西都是红色，就没有红色。</strong></p>
+<h2>三、对五个议题的主张</h2>
+<h3>1. 岗位协同：只固化三个事件，每个事件必须有"下一张卡"</h3>
+<p>不要七岗每天为了有动作而造卡。以商机获客为主线，第一阶段只认三个事件，载体第一周可以是 JSONL/Markdown，由 05 维护：</p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>决策事件</strong>：01 提交已核源候选（<code>inq_id</code>、采购方、可解析 <code>deadline</code>、原文出处、匹配客户、一句理由、风险），00 每日主编 ≤3 条；杨帆给出 <code>打/不打/再看/已有人跟</code> + 一句原因。否决原因按张一鸣/土豆姐的枚举回流：品类不符、已过期、已有供应商、价格无优势、资质交期风险、客户信息错误、其他。01 改采集规则，02 改画像，03 只把"打"的对象升级为待授权卡。<strong>界面上的闭环标志：处理完的卡片消失，"打"的卡片出现在授权段。</strong></span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>授权事件（需 P-01）</strong>：03 备证据包、可发送草稿、禁止承诺清单；00 记录授权范围、渠道、有效期、可承诺边界；杨帆本人触达。无回复只能记"已触达待反馈"。当前 <code>approvals</code> 表只有 <code>apr_id/obj/action/status/approver/period/receipt/source</code>，<code>action_cards</code> 也没有 <code>authorized_at/contacted_at/evidence_ref</code>，这些字段迁移需授权；迁移前用 JSONL 按未来可导入形状记录，防止第一次真实触达的时间证据永久丢失。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>异常事件</strong>：04 的高风险交付、取消、红冲、签收/对账争议，05 的订单 STALE、日期不可解析、口径差异，统一成异常卡；未闭环前 03 不生成硬推销卡，只备经授权的服务沟通材料。<code>alerts</code> 缺关联字段前先人工映射 Top 风险单（在途风险 92 单：高 14/中 25/低 53，京东占在途金额 65.2%，来自底稿与前棒，未逐单复核）。</span></div>
+<p>每个事件都要有 <code>event_time、actor_role、evidence_ref</code>；没有证据的状态变更不进成果区。06 按周消费，不要求每岗每日汇报新事件。</p>
+<h3>2. 加不加岗：不加。判据是"这个动作有没有被反复需要，以及授权后的真实业务量是否存在"</h3>
+<p>77 客户、762 标讯、10 张未授权卡、92 在途单，养不起采集工程、投标专员、客户成功、外联助理。沿用前五棒共识：采集稳定性与去重归 01+05 脚本化；投标在同周 ≥3 个已授权并行项目后再组临时组；价格/SKU 归 04 联动现有查价技能（<code>sku_checks</code> 仅 9 条）；客户成功先做 3–5 户样板；外联在授权范围、留痕、撤回机制验证前不做自主触达。我加一条产品判据：<strong>任何新岗位如果不能对应一个每天被杨帆使用的动作或一个不可逆证据的保存，就不设。</strong> 同时按第 2、3 棒说的做一次产物下游引用率盘点，连续两周零引用的 SOP 进入合并或脚本替代候选——但这要改长期"每日逐岗明细"规则，属于第六节的拍板项，不能由我们自行取消。</p>
+<h3>3. 看板优化：手机端只做"今日"一台设备（正面回答马斯克）</h3>
+<p><strong>一句话产品定义：手机首屏不是看板，是一个三步处理队列——今天需要杨帆做的决定，按"决、批、救"三类排好，处理完即清空。</strong></p>
+<p><strong>保留什么（自上而下）：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>一条分因状态条</strong>，替代当前单一 STALE 红条（<code>#stale-bar</code> 138 行、<code>STALE_HTML</code> 702–713 行）。只在真阻断时出现：订单明细超 SLA（<code>_SLA["orders"]</code> 为 2 天，<code>max(order_date)</code> 停在 2026-12-11）、2 行不可解析日期、授权即将到期；公告自然断供、backend 月度批次（SLA 35 天）用灰/蓝说明色，不与采集失败同红。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>一个单栏卡片队列</strong>，三段折叠锚点，默认展开最需要动作的一段，每屏只突出最上面一张卡：</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt"><strong>决（今日商机，≤3 张）</strong>：来源是 <code>v37_inquiry</code> 经 <code>build_nightcity.py</code> 的 <code>inq_caliber</code>（393–411 行）过滤后的未截止、已核源候选。卡片字段：采购方+标题、按可解析 <code>deadline</code> 实时计算的剩余天数（<strong>不要用 <code>days_left</code> 快照字段直接和今天比</strong>，第 4、5 棒已证实它是入库时快照）、匹配客户名与一句匹配理由、证据态（事实/推断/待核实）、风险与原文入口。原文 URL 当前混在 <code>remark</code> 文本、无独立 <code>source_url</code> 列，取不到就显式标"出处待补"，不编造链接。不足 3 条就显示不足，不凑数（按可解析截止日未来仅约 29–30 条，UTC 临界与多标段延期【待复核】）。</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt"><strong>批（待授权，10 张行动卡 + 9 条 approvals）</strong>：卡片显示 <code>apr_id/card_id</code>、要批的具体动作、禁止承诺项、前置条件（<code>period</code>）、当前状态与"无回执"事实；授权范围/有效期/可承诺边界字段缺失时显示"待补结构化授权字段"，不假装已有。</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt"><strong>救（交付与数据异常）</strong>：14 条 <code>alerts</code> 与 <code>freshness.modules</code>、约 730 条"过期仍进行中"的治理计数、87 组/250 行疑似重复键（第 4 棒按采购方+名称+截止日口径，与第 1、3 棒粗键口径不同，需抽样核源）。<strong>730 条过期不能生成 730 张卡</strong>，它是一张"数据治理"汇总卡，点进去才是明细。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>卡片点击进入下一层详情</strong>（复用现有 <code>custMdl</code> 七块画像，442–450 行；客户、标讯、订单、告警在详情里按时间排序）。这是"挪到下一层"的信息，不占首屏。</span></div>
+<p><strong>三个拇指动作（底部固定操作条，按钮高度按手机触控设计，适配 390px；现有 <code>.wrap{zoom:1.07}</code> 在 14 行、760px 断点在 40 行，需要实测调整）：</strong></p>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>「决」</strong>：对商机卡给出 打 / 不打 / 再看；选"不打"时第二步选否决原因枚举。完成后卡片移出，"打"的对象生成一张待授权卡进入"批"段。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>「批」</strong>：对授权卡给出 批准 / 驳回 / 补材料；批准时必须填写或确认授权范围、有效期、可承诺边界（第一版可由 00/05 代录，杨帆本人确认）。<strong>Agent 不代发客户消息</strong>；批准后的下一步是"生成证据包与本人触达记录"，不是自动外联。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt"><strong>「救」</strong>：对异常卡给出 已知悉 / 派 04 或 05 / 申请重拉授权；涉及订单重拉、供应商确认、对账承诺的，明确生成授权申请而不是直接执行。</span></div>
+<p><strong>为什么这是端到端闭环而不是又一个大屏：</strong> 每个动作都改变下一张卡的状态——"决"的结果变成"批"的输入，"批"的结果启动授权时间戳与触达记录，"救"的派单结果回写到责任岗任务并在卡片上显示处置状态；同一条线用 <code>inq_id/cust_id/card_id/apr_id/order_code</code> 串起来（第一版字符串关联即可，不必先建 <code>deal_links</code>）。队列清空时显示空状态："今天没有待你决定的事，最近同步时间 X"，并说明哪个岗负责下一次更新。它的验收不是页面好看，是杨帆在手机上用最少跳转处理完当天全部待决项，且每个动作有落点、有凭证。</p>
+<p><strong>第一版的诚实实现路径（只读建议，不在本棒执行）：</strong> 现有产物是构建期静态 HTML，没有写 API。因此分两步——第 0 步（零开发）：05 每天生成与卡片同构的 Markdown/JSON，杨帆在现有对话里回复决策，05 跑第 4 棒说的 JSONL schema 校验；第 1 步（需开发与发布授权）：在 <code>build_nightcity.py</code> 新增独立的 <code>today_queue</code> 组装函数（统一卡片 schema：<code>qid/type/title/subtitle/deadline_or_severity/reason/evidence_ref/allowed_actions/payload_ref</code>），前端新增独立 <code>P.today()</code> 并设为手机默认路由，<strong>不要继续在 481–482 行的字符串截取补丁上叠加</strong>；任何写回按钮必须有经授权的最小接收端点或明确的"复制指令"降级，否则不做。桌面端可按第 5 棒方案把九页签合并为决策/业绩/客户与交付/商机库/系统审计五区；手机端只保留"今日"和详情。</p>
+<p><strong>其余 P1/P2：</strong> 客户列表改为按"今天为什么跟进"排序（临窗/交付异常/沉默/待补画像/待授权）；告警补等级与关联字段；空状态写清缺什么、谁补、是否卡授权；能量晶体、扫描线、前沿资讯/GitHub/X 趋势（<code>P.innov</code> 355–378 行、<code>P.goods</code> 空框架 379–383 行）移出手机首屏或折叠，提供简洁模式；<code>prefers-reduced-motion</code> 已存在（139 行），保留。P2 视觉美化一律排在真人使用验证之后。</p>
+<h3>4. 销售成果度量：只认外部证据和同期群，任务数退出成果区</h3>
+<p>滞后可确认的只有历史订单：2108 单、净 13,103,370.29 元（正向 13,226,741.77、红冲 −123,371.48；订单停在 2026-12-11；22 单拆行差异 614,236.92 在原始单据核验前继续挂红；<code>orders</code> backend 口径与 <code>v37_orders</code> FY 口径不相加），以及未来的公开中标公告、合同/订单导入、杨帆明确反馈。这些在商机关联打通前不能归因于本轮 Agent 协同。授权后的触达、响应、报价、投标、中标当前一律为 0 或无证据。领先指标只记：候选决策率、否决原因分布、决策→授权申请率、授权等待时长、授权后带凭证事件数；全部带分子分母与窗口，n&lt;30 不输出百分比结论，比率用 <code>NULLIF</code> 防零分母。<code>agent_tasks</code> 85 条、当日 31 条、762 标讯库存、77 客户、62 条批量种子商机、108 条测试匹配、内部完成率，都是投入或库存，不进销售成果区。</p>
+<h3>5. 按成果维护客户：先做 3–5 户，不运动式补 58 份画像</h3>
+<p><code>v37_orders</code> 2693 行中 1206 行 <code>cust_id</code> 为空（约 45%）、仅 38 个客户可直接关联，<code>paper_kind</code> 仅 45 行非空（第 3、4 棒实查）。客户×品类复购周期当前不可大面积精算。先由 02/04/05 选 3–5 户杨帆凭经验能判断采购节奏的 A/B 客户，输出"系统客户级间隔+在途风险 vs 杨帆经验"对照，名称归一救回的行标 <code>match_method=name_norm</code> 与置信度；80% 准备线、120% 逾期线、1.5 倍间隔、180/365 天沉默阈值都是待自身分布校准的初值。交付事故未闭环不推新货；沉默原因在无证据时只能是待验证假设，不写"被竞品抢走"。58 户未建档客户嵌入每次决策顺手纠正，不闭门补档案。</p>
+<h2>四、我明确反对的做法</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt">反对在零授权、零真实反馈样本时并行上马完整 CRM 事件模型、31 户精算健康分和大规模前端重构；先人工样板和事件契约。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt">反对手机首屏继续保留能量晶体、资讯流、趋势榜和九个并列页签；糖霜不能压住蛋糕，但也反对物理删除——挪到下一层和桌面端。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt">反对做没有真实写回端点的假按钮、假保存、假"已触达"；静态看板上的每个动作必须有明确落点和凭证。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt">反对用 <code>Math.max</code> 最小条宽、跨口径分子分母、测试匹配数制造漏斗增长错觉；反对把任务数、库存数、占位反馈率当成果。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt">反对把约 730 条过期标讯、45% 空客户 ID、87 组重复键等历史脏数据一次性设成发布硬 FAIL；用基线棘轮，新增恶化才拦截。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt">反对为消除 STALE 红条延长截止日、凑公告、改系统日期或降低核源标准；公告断供、采集失败、日期不可解析、订单未重拉必须分因可见。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">7.</span><span class="lt">反对 Agent 自主外联、报价、投标、承诺交期账期，或以"AI 助理自动跟进"绕过 P-01；授权范围、有效期、可承诺边界、原始凭证是前置条件。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">8.</span><span class="lt">反对在订单 <code>cust_id</code>、品类、原始单据未补齐前输出精确复购预测、毛利、回款或成交归因；反对把内部任务完成率说成销售成功率。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">9.</span><span class="lt">反对本棒越界：不改代码、不写库、不 git、不发企微、不联系客户与供应商；所有迁移、重拉、推送、外联均写成需杨帆授权的后续动作。</span></div>
+<h2>五、当前可执行共识建议（30 天内，5 条）</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>"今日三条"决策样板跑 5 个工作日。</strong> 01 出已核源候选，00 主编，杨帆按 决/不打/再看 回复，05 用通过 schema 校验的 JSONL 留痕（含 <code>event_time/inq_id/decision/reason/evidence_ref</code>）。验收：5 日决策率、否决原因分布、决策→授权申请数；不足三条如实显示。授权依赖：只读公开信息与内部库；不自动推企微。工作量 S。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>首次授权证据包与时间戳预案。</strong> 03 从 10 张卡中选 1–3 张备证据、草稿与禁止承诺清单；00 记授权；05 给 JSONL 模板及 <code>approvals/action_cards</code> 补字段迁移方案（<code>decided_at/scope/expires_at/authorized_at/contacted_at/evidence_ref</code>）。若杨帆授权则本人触达，无回复记"待反馈"。工作量 S-M；迁移与外联均需授权。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>"今日"手机一屏的可点原型与开发方案。</strong> 第 0 步用同构 Markdown/静态原型在 390px 下走通"决、批、救"交互顺序（S）；第 1 步再由 05 新增 <code>today_queue</code> 组装与 <code>P.today()</code> 默认路由，原 39 项验收不回归，不继续在 <code>template.html</code> 481–482 行补丁上叠加（M-L）。写回端点或复制指令降级方案需开发授权。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><strong>商机口径止血与只读完整性检查。</strong> 05 实现测试数据隔离、零分母/同 cohort、日期可解析率、过期仍"进行中"、占位反馈率、重复键与空 <code>cust_id</code> 基线 WARN（对应第 4 棒 G7 候选）；删除 318 行假条宽走正常发布。验收数字可复现：2 行不可解析、约 730 行过期状态、87 组/250 行疑似重复、1206 行空 <code>cust_id</code>、108 条测试匹配、9/10 占位反馈。工作量 M；改代码与迁移另授权。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt"><strong>3–5 户复购/交付人工对照 + 订单重拉决策。</strong> 02/04/05 出对照表与名称归一置信度，06 记字段缺口；高风险交付未闭环不生成硬推销卡。订单停在 2026-12-11，是否授权重拉京东/军网/G采通由杨帆按决策价值决定；22 单 614,236.92 元差异待原始单据核验。工作量 M；重拉与外部取数需授权。</span></div>
+<h2>六、给杨帆的最终拍板项</h2>
+<p>以下取舍只有你能定，我们不替你决定：</p>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>P-01 怎么放</strong>：继续逐张审批，还是先圈 1–3 张卡、限定客户/渠道/有效期/可承诺边界做最小授权包？Agent 在任何模式下都不自主对外发送。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>手机首屏砍到什么程度</strong>：是否确认手机端默认只保留"今日（决/批/救）"一屏，把能量晶体、前沿资讯、GitHub/X 趋势、Agent 监控和其余页签收进二级或桌面端？这与你此前对科幻指挥舱视觉和模块置顶的偏好有直接冲突，需要你明确"销售效率优先"还是"展示效果优先"，或指定哪些模块必须留在首屏。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>订单与权限取数</strong>：是否授权重拉京东/军网/G采通订单（数据停在 12-11）、开通客户主体/联系人与价格库存资质相关权限（P-02/P-03 等以 <code>approvals</code> 登记为准）；不授权则复购窗口、交付与价格结论只能标"内部参考/待重拉"。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><strong>建设节奏</strong>：是先跑两周人工决策日志与 3–5 户样板（花叔/马斯克/土豆姐主张，张一鸣给了量化拐点），还是立即授权 05 做商机关联层、授权字段迁移和手机写回端点（罗永浩主张的 M-L 工程）？拐点阈值（周决策量、授权后事件数、对账工时）是否认可先用 4 周自身数据校准。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt"><strong>日报与七岗任务规则是否改</strong>：现有固定要求是每日汇报逐岗工作明细。马斯克建议改为事件触发、由 05 自动汇总进附录、不再要求每岗每日造卡；这会修改你已固化的汇报偏好，需你明确同意才动，否则维持现状，仅把"任务数"与"销售成果"分栏。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt"><strong>口径悬案</strong>：22 单拆行不一致的 614,236.92 元是否安排原始单据核验；核验前继续挂红、不并入确定业绩。<code>orders</code> 与 <code>v37_orders</code> 两套口径维持不相加。</span></div>
+<blockquote><p>我能给的最后一句话很简单：<strong>你不需要第九个展厅，你需要一台在手机上按三下就能把今天的生意往前推一格的机器。先把这台机器做对，其余的以后再说。</strong></p></blockquote></div>
+</section>
+
+<section class="card" id="s-00" style="--accent:#8aa0c8;--soft:rgba(138,160,200,.14)">
+  <div class="person-head">
+    <div class="avatar">据</div>
+    <div class="person-meta">
+      <div class="name-row">
+        <span class="name">事实底稿</span>
+        <span class="round-tag">APPENDIX</span>
+      </div>
+      <div class="role">共同输入 · 只读核查</div>
+    </div>
+  </div>
+  <div class="thesis">炒炒军团 × Night City 中台 · 六视角圆桌事实底稿</div>
+  <div class="md"><blockquote><p>2026-12-15 ｜ 本文件是六位讨论者的<strong>共同事实源</strong>。所有数字来自只读查询或已归档报告，区分【已证实】【口径】【待验证】。 讨论必须落到具体的表、字段、脚本、看板模块、岗位 SOP；不要写"加强协同、提升效率"这类正确的废话。</p></blockquote>
+<h2>0. 你是谁、要交什么</h2>
+<p>你是被请来的六位外部专家之一，用你被指定人物的<strong>公开思维框架</strong>分析，不是扮演本人、不伪造本人原话。 只产出你自己的一份 Markdown 发言文件，<strong>不要生成 HTML、不要改代码、不要 git commit/push、不要发企业微信、不要写 ops.db、不要外联客户或供应商</strong>。</p>
+<p>可自由只读：整个仓库、<code>中台/data/ops.db</code>（用 <code>mode=ro</code>）、<code>中台/reports/</code>、<code>中台/nightcity/src/template.html</code>、<code>中台/scripts/build_nightcity.py</code>。</p>
+<h2>1. 业务与组织背景</h2>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">团队长杨帆（杨炒饭/00），天章集团电子商城采购平台销售，主营办公纸品/耗材/3C/劳保/工业品，市场为<strong>全国军政企、电商、框架协议</strong>。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">炒炒军团七岗（2026-12-13 固化命名）：</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">00 杨炒饭·销售作战指挥官（统筹/拆分/审核，不包办专业活）</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">01 杨炒面·商机获客（把商机找出来）</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">02 杨炒粉·客户研究（把客户摸清楚）</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">03 杨炒饼·销售策略（把打法/切入点/行动卡做好）</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">04 杨炒蛋·订单交付（履约、风险、对账）</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">05 杨炒锅·数据台账（数据治理、回填、口径、看板数据）</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt">06 杨炒勺·销售复盘（经营分析、经验沉淀）</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">调度纪律：多岗任务拆独立子任务；内部任务完成率 ≠ 销售成功率；无授权不外联、不报价、不承诺供货/账期。</span></div>
+<h2>2. 系统资产</h2>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">仓库：<code>D:\makeleagreatagain</code>（GitHub <code>friedriceyang/make-lea-great-again</code>，main，2026-12-14 末提交 <code>49b3e14</code>）。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">中台根：<code>D:\makeleagreatagain\03_业务数据\经营分析\V3.3_实时业务数据中台联动改造战\中台</code>（下称 ZT）。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">看板：Night City 科幻风单页，<code>ZT/nightcity/src/template.html</code>（504 行）+ <code>ZT/scripts/build_nightcity.py</code> 读 <code>data/ops.db</code> 生成 <code>data/snapshot.json</code>，产物 <code>nightcity/dist/index.html</code> 与根 <code>index.html</code>；本地服务 <code>http://127.0.0.1:8899/</code>。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">验收：<code>ZT/scripts/verify_nightcity.py</code>，2026-12-14 为 <strong>39 项 PASS</strong>（G1 注入/G2 隐私/G3 新鲜度/G4 口径/G5 上屏/G6 数字对账）。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">发布闸门 v2.5.0：<code>publish_role.py</code> 校验标题带数量、result 必须指向当天 mtime 的真实产物；<code>reconcile_tasks.py</code> 对账"声明条数 vs 产物实测"；<code>publish_batch_*.py</code> 批量发布后三连重建。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">关键归档（建议先读）：</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt"><code>ZT/reports/版本基线_v1.5.0_20261214.md</code>（最新状态、自审、已知边界）</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt"><code>ZT/reports/岗位深跑_20261214.md</code>（六岗实绩与四层断点）</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt"><code>ZT/reports/口径核实_20261214.md</code>（7,717,936.19 差额真相）</span></div>
+<div class="li" style="padding-left:24px"><span class="mk">•</span><span class="lt"><code>ZT/reports/release_review_v1.5.0_20261214.md</code>（土豆姐框架评审：带条件放行 + 3 待办）</span></div>
+<h2>3. 商机获客主链路与现状（讨论核心）</h2>
+<p>理想链路： <code>公开标讯采集 → 去重核源入库 → 标讯×客户匹配 → 客户研究/分层 → 策略行动卡 → 授权后触达/报价/投标 → 订单成交 → 交付与复购 → 数据复盘</code></p>
+<h3>3.1 库内真实底数（2026-12-14/15 只读）</h3>
+<div class="table-wrap"><table><thead><tr><th>表</th><th>行数</th><th>说明/关键字段</th></tr></thead><tbody><tr><td><code>v37_inquiry</code></td><td><strong>762</strong></td><td>标讯/询比台账；字段 buyer/province/pub/deadline/budget/cat_key/status/remark/source 等；max(pub)=2026-12-11</td></tr><tr><td><code>tenders</code></td><td><strong>3</strong></td><td>标讯匹配引擎主表，<strong>3 条均为 <code>is_test=1</code> 隔离测试公告</strong></td></tr><tr><td><code>tender_matches</code></td><td><strong>108</strong></td><td>匹配结果，<strong>全部挂在上述 3 条测试公告</strong>上（约 63/33/12），真实公告未进入匹配引擎</td></tr><tr><td><code>v37_match</code></td><td>20</td><td>另一套匹配/客户-标讯关系，与 tender_matches 未统一</td></tr><tr><td><code>customers</code></td><td><strong>77</strong></td><td>分层 A13/B18/C23/D23；<code>research_status</code>：未研究待建档 <strong>58</strong>、可研究有画像 6、内部准备中 8、信息不足 1、建议放弃 3、仅内部 1；<code>action_status</code>：待数据补全/待核查 <strong>67</strong>、内部准备中 9、仅内部 1</td></tr><tr><td><code>customer_profile</code> / <code>v37_cust_profile</code></td><td>—</td><td>画像表（02 的产物部分在此，部分在 JSON/MD）</td></tr><tr><td><code>opportunities</code></td><td><strong>62</strong></td><td>商机：demand/budget/stage/risk/verify_status/owner_role/next_task/approval_status；<strong>缺赢单/输单、报价金额、中标金额、来源标讯 ID 的强关联</strong></td></tr><tr><td><code>action_cards</code></td><td><strong>10</strong></td><td>P1×8/P2×2；状态全是"内部准备中/仅内部研究"，<strong>无一张进入已授权外联</strong>；entry 已补齐但卡在 P-01 外联授权</td></tr><tr><td><code>action_pool</code></td><td>—</td><td>行动池</td></tr><tr><td><code>orders</code></td><td>2221 单 / 690.49 万</td><td><strong>backend 口径，period 仅 2026-04～09</strong>；勿与 FY 主口径混用</td></tr><tr><td><code>v37_orders</code></td><td>2693 行 / <strong>2108 单</strong></td><td>FY 主口径：正向 13,226,741.77、红冲 −123,371.48、<strong>净 13,103,370.29</strong>；12 月 188 单 / 1,125,425.14（完成 94/在途 92/取消 2）</td></tr><tr><td><code>agent_tasks</code></td><td>85</td><td>七岗任务卡；2026-12-14 当天 31 条（00:5/01:4/02:4/03:4/04:4/05:6/06:4）</td></tr><tr><td><code>alerts</code></td><td>14</td><td>交付/数据告警</td></tr><tr><td><code>audit_log</code></td><td>—</td><td>回填与发布留痕</td></tr></tbody></table></div>
+<h3>3.2 已证实的断点（按链路顺序）</h3>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>采集→入库长期断裂（12-14 刚修一半）</strong>：<code>scripts/refresh_inquiry_daily.py</code> 原本用 <code>mode=ro</code> 只读打开库、只 <code>json.dump</code>，采集产物写明"未写 ops.db"，导致天天采、标讯页停在 11-29。12-14 晚新增 <code>write_back()</code>，把脚本内"已核验"条目写回，755→762、max pub 12-10→12-11。<strong>但要注意【待验证】</strong>：该脚本的新增 web 条目仍有相当部分是脚本内手工整理的常量，并非全自动爬虫；与 <code>bid-radar</code> skill / 其他采集器的关系、是否有定时自动抓源，需要核。不要把"写回函数已加"等同于"稳定供给已解决"。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>标讯→匹配空转</strong>：真实标讯在 <code>v37_inquiry</code>，匹配引擎跑在 <code>tenders</code>+<code>tender_matches</code> 的 3 条测试数据上；<code>v37_match</code> 又是第三套。三套数据模型/ID（<code>inq_id</code>、<code>tender_id</code>、<code>opp_id</code>、<code>cust_id</code>、<code>card_id</code>）没有一条贯通的"商机主线 ID"。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>客户研究大面积未建档</strong>：77 户中 58 户未研究、67 户行动状态是"待数据补全/待核查"；02 在 12-14 只深跑了 A 层 10 户。画像产物分散在 <code>work/&lt;日期&gt;/02/*.json</code>、<code>reports/02_*.md</code>、<code>customer_profile</code>、<code>v37_cust_profile</code>，上屏曾因读不同源而缺失。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><strong>策略→外联是授权墙，不是能力墙</strong>：10 张行动卡切入点已补齐（找谁/哪个部门/走什么链路），但全部停在内部状态；对外联系、报价、投标、承诺交期/账期均需杨帆逐次授权（P-01）。03 的产出无法在"是否带来真实客户反馈"上闭环。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt"><strong>商机→成交漏斗缺字段</strong>：<code>opportunities.stage</code> 存在，但缺少与标讯、行动卡、报价单、投标记录、订单的外键和阶段时间戳/金额回写；因此"标讯→有效商机→触达→报价→投标→中标→订单→复购"的转化率目前<strong>算不出来</strong>。看板上的"商机数 62"更接近库存计数，不是漏斗成果。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">6.</span><span class="lt"><strong>交付→复购的反馈没回流</strong>：04 有 92 单在途风险打分（高 14/中 25/低 53，京东占在途金额 65.2%）、<code>alerts</code> 14 条，但交付异常/签收/退换货没有结构化回写到客户健康度与 02 的复购预测；<code>sku_checks</code> 仅 9 条待核验，品牌授权/控价/到期日缺字段。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">7.</span><span class="lt"><strong>订单新鲜度与口径</strong>：订单数据停在 2026-12-11（SLA 2 天，12-14 时 STALE），需授权重拉京东/军网/G采通；<code>orders</code>(backend 4–9 月) 与 <code>v37_orders</code>(FY) 口径不同，曾出现 101 单/16.08 万差异（主因 4–5 月缺单），22 单拆行金额不一致（614,236.92，友商军采-得力/晨光，SKU/状态/批次空）仍 open。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">8.</span><span class="lt"><strong>管理密度 vs 业务进水</strong>：12-14 首轮 17 张任务卡多为"盘点/巡检/复算"，被土豆姐批评"上游没水时把流量计做得极精细""给空池子装流量计"。v2.5.0 闸门与 G6 解决的是"内部产出真实性"，解决不了"没有授权外联、没有新订单、没有中标反馈"。</span></div>
+<h3>3.3 看板现状（请直接读代码核实，勿只信本摘要）</h3>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">单页 Night City 科幻风，模块大致覆盖：经营业绩（FY 净额/月度/渠道/品类）、标讯与商机、客户结构与画像、策略行动卡、订单交付风险、七岗任务、告警/新鲜度条、口径说明。<strong>以 <code>template.html</code> 与 <code>snapshot.json</code> 实际键为准</strong>。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">已知体验问题【部分待验证】：信息密度高、手机端适配未知（杨帆主要用手机看）；多口径红条/STALE 条/冗余标记的视觉层级；任务卡、商机、客户、交付之间缺少"从一条商机钻取到客户→行动→订单"的主线串联，更像并列大屏而非作战链路。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">视觉偏好（用户历史）：高保真、科技感、暗色指挥舱、模块置顶/背景压暗/精准标注；会反复要求配色字体照搬参考样例。但本轮请从"销售作战效率"而非单纯炫酷给建议。</span></div>
+<h2>4. 必须回答的五个议题（用户原话整理）</h2>
+<div class="li" style="padding-left:8px"><span class="mk">1.</span><span class="lt"><strong>岗位协同</strong>：以商机获客为主线，01–06 + 00 之间还能协同做哪些具体动作？要具体到"谁在什么事件后、写哪张表/哪个字段/发哪张卡、下游谁消费、看板哪块变"。例如：01 核源通过后是否自动建/更新 <code>opportunities</code> 并按匹配规则生成 02 的研究任务；04 交付异常如何触发 02 客户健康度降级与 03 挽留卡。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">2.</span><span class="lt"><strong>是否加岗</strong>：是否需要新增岗位（候选：采集/爬虫工程、投标专员/标书、商品与价格运营、客户成功/复购运营、数据工程/BI、外联销售助理）。给出"新增独立岗 vs 并入现有岗 vs 用脚本/定时任务替代"的判据，结合当前 77 客户/762 标讯/10 行动卡/92 在途单的真实量级，避免为想象中的规模提前建组织。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">3.</span><span class="lt"><strong>看板优化美化</strong>：信息架构、模块增删合并、手机端、钻取路径、红条/告警优先级、商机漏斗可视化、空状态设计。每条要能落到改 <code>template.html</code> 哪个区块 / <code>build_nightcity.py</code> 哪个数据组装函数 / 新增什么字段；区分 P0（影响决策）/P1（效率）/P2（美观）。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">4.</span><span class="lt"><strong>数据如何真实反映销售成果</strong>：定义从标讯到复购的漏斗指标、领先指标 vs 滞后指标、哪些现有数字是虚荣指标（任务数、标讯库存数、内部完成率）；要补哪些埋点/字段/状态时间戳；在没有 CRM 外联数据的现实下，哪些成果可被客观记录（订单、回款、复购、中标公告、报价记录），哪些只能标注"待授权/待反馈"而不能自我认定成交。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">5.</span><span class="lt"><strong>按成果维护客户</strong>：如何用成交/复购/沉默/交付/毛利数据做客户分层与维护节奏（不是静态 A/B/C/D），复购窗口、流失预警、行动卡闭环、客户成功动作、03 策略与 04 交付联动；给出可计算的规则草案（阈值要标注是建议初值、需用历史分布校准）。</span></div>
+<h2>5. 硬约束</h2>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">严格区分：已证实事实 / 公开来源 / 内部历史数据 / 合理推断 / 待验证假设 / 未知。不编造客户名、金额、SKU、中标结果、客户反馈。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">不建议任何未授权的对外动作；需要取数（京东/军网/G采通/BI）或外联（客户/供应商/投标）的，明确写成"需杨帆授权 + 具体授权范围"。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">建议按 P0/P1/P2 排序，给粗略工作量（S/M/L）与依赖；允许"不做什么"的建议（砍掉某模块/某岗位/某指标）。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">人物框架要真的贯穿推理（例如第一性原理、产品最小验证、审美聚焦、反空话、数据/验证优先、长期主义等），但<strong>不要堆砌人物名言、不要伪造金句</strong>；开头用一句话声明"按其公开思维框架推演，非本人观点"。</span></div>
+<div class="li" style="padding-left:8px"><span class="mk">•</span><span class="lt">允许且鼓励与其他五位预期观点形成分歧，并在结尾列出"我预计会和谁吵、吵什么"。</span></div>
+<h2>6. 输出文件</h2>
+<p>写到指定的 <code>work/roundtable_20261215/&lt;编号&gt;_&lt;人物&gt;.md</code>，结构：</p>
+<pre class="codeblock"><code># 【人物】视角：一句话总判断
+&gt; 按其公开思维框架推演，非本人观点。
+
+## 一、我看到最致命的三件事（按本框架排序，引用具体表/数字/文件）
+## 二、对五个议题的主张
+### 1 岗位协同（具体到表/字段/事件/看板模块）
+### 2 加不加岗（判据 + 结论）
+### 3 看板优化（P0/P1/P2，落到代码区块）
+### 4 销售成果度量（漏斗/指标/埋点）
+### 5 按成果维护客户（可算规则）
+## 三、我明确反对的做法
+## 四、预计与其他专家的分歧
+## 五、30 天内可落地的前三个动作（每条：负责人/产物/验收数字/授权依赖）</code></pre>
+<p>密度优先，建议 4000–7000 字；宁可少而能执行，不要泛泛而谈。</p></div>
+</section>
+
+  </main>
+
+  <footer>
+    本页由六名独立子 agent 串行发言与主持人收敛自动汇编；人物观点不代表真实人物本人。<br/>
+    成交为 FY 口径（v37_orders，净 13,103,370.29 元），与 backend 月度 orders 口径不可混用；标讯/客户/行动卡为 2026-12-14～15 只读快照。<br/>
+    生成于 2026-12-15 · 炒炒军团作战中台 work/roundtable_20261215
+  </footer>
+</div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var map={};chips.forEach(function(c){map[c.dataset.target]=c;});
+  var secs=[].slice.call(document.querySelectorAll('section.card'));
+  function onScroll(){
+    var y=window.scrollY+120,current=null;
+    secs.forEach(function(s){if(s.offsetTop<=y)current=s.id;});
+    chips.forEach(function(c){c.classList.toggle('active',c.dataset.target===current);});
+    var b=document.getElementById('toTop');
+    b.classList.toggle('show',window.scrollY>600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.getElementById('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>

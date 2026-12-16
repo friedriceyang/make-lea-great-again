@@ -1,0 +1,114 @@
+{
+  "started_at": "2026-12-15 09:13:03",
+  "steps": [
+    {
+      "step": "export_snapshot.py",
+      "command": "\"C:\\Program Files\\Python312\\python.exe\" \"D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\scripts\\export_snapshot.py\"",
+      "cwd": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台",
+      "returncode": 0,
+      "started_at": "2026-12-15 09:13:03",
+      "ended_at": "2026-12-15 09:13:04",
+      "stdout_tail": [
+        "快照已导出：客户 77 订单 - 商机 62 行动卡 10 任务 86 告警 14 审批 9"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "build_nightcity.py",
+      "command": "\"C:\\Program Files\\Python312\\python.exe\" \"D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\scripts\\build_nightcity.py\"",
+      "cwd": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台",
+      "returncode": 0,
+      "started_at": "2026-12-15 09:13:04",
+      "ended_at": "2026-12-15 09:13:05",
+      "stdout_tail": [
+        "  2026-04 data 1070946.36 11 neg -75192.26 7",
+        "  2026-05 data 504544.39 9 neg -26841.72 3",
+        "  2026-06 data 1497843.01 13 neg -21337.5 4",
+        "  2026-07 data 1039371.57 10 neg 0.0 0",
+        "  2026-08 data 1734826.89 17 neg 0.0 0",
+        "  2026-09 data 1440368.93 24 neg 0.0 0",
+        "  2026-10 data 1746851.28 29 neg 0.0 0",
+        "  2026-11 data 3066564.2 35 neg 0.0 0",
+        "  2026-12 data 1125425.14 82 neg 0.0 0",
+        "  2027-01 uncovered 0 0 neg 0 0",
+        "  2027-02 uncovered 0 0 neg 0 0",
+        "  2027-03 uncovered 0 0 neg 0 0",
+        "built dist/index.html 539196 bytes",
+        "default index.html synced <- nightcity/dist/index.html",
+        "gzip prepress via serve.py: 4640681 -> 775663 bytes (16.7%)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "verify_nightcity.py",
+      "command": "\"C:\\Program Files\\Python312\\python.exe\" \"D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\scripts\\verify_nightcity.py\"",
+      "cwd": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台",
+      "returncode": 2,
+      "started_at": "2026-12-15 09:13:05",
+      "ended_at": "2026-12-15 09:13:05",
+      "stdout_tail": [
+        "PASS  G4 重复差额可复算 ",
+        "PASS  G4 红冲来源可追溯 ",
+        "PASS  G5 当日任务卡全部上屏 ",
+        "PASS  G5 今日条数与库一致 ",
+        "PASS  G5 页面含任务卡渲染 ",
+        "PASS  G5 快照含当日标记 ",
+        "PASS  G6 每岗最新卡都有可核验产物 ",
+        "PASS  G6 声明数量与产物实测一致 ",
+        "FAIL  G6 对账覆盖七岗 — 只对账到 1 张（PASS 1）",
+        "PASS  G6 至少一张做过精确对账 ",
+        "",
+        "size 539196 bytes | modules stale 2/3 | metrics 6 | checks 39",
+        "",
+        "验收未通过（1 项）:",
+        "  FAIL G6 对账覆盖七岗 只对账到 1 张（PASS 1）"
+      ],
+      "stderr_tail": []
+    }
+  ],
+  "ended_at": "2026-12-15 09:13:05",
+  "artifacts_before": {
+    "data\\snapshot.json": {
+      "size": 1187076,
+      "mtime": "2026-12-15 09:12:15"
+    },
+    "data\\data.js": {
+      "size": 1187097,
+      "mtime": "2026-12-15 09:12:15"
+    },
+    "nightcity\\dist\\index.html": {
+      "size": 819688,
+      "mtime": "2026-12-15 09:12:15"
+    },
+    "nightcity\\data\\snapshot.json": {
+      "size": 597112,
+      "mtime": "2026-12-15 09:12:15"
+    },
+    "nightcity\\data\\fy.json": {
+      "size": 29930,
+      "mtime": "2026-12-15 09:12:15"
+    }
+  },
+  "artifacts_after": {
+    "data\\snapshot.json": {
+      "size": 1187130,
+      "mtime": "2026-12-15 09:13:04"
+    },
+    "data\\data.js": {
+      "size": 1187151,
+      "mtime": "2026-12-15 09:13:04"
+    },
+    "nightcity\\dist\\index.html": {
+      "size": 819682,
+      "mtime": "2026-12-15 09:13:04"
+    },
+    "nightcity\\data\\snapshot.json": {
+      "size": 597106,
+      "mtime": "2026-12-15 09:13:04"
+    },
+    "nightcity\\data\\fy.json": {
+      "size": 29930,
+      "mtime": "2026-12-15 09:13:04"
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "date": "2026-12-15",
+    "role": "03杨炒饼·销售策略队员",
+    "purpose": "APR-V2-001/002/003 与 P-01 审批状态只读提取，供杨帆决策；不写库、不外联、不报价",
+    "db_path": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\ops.db",
+    "db_last_write": "2026-12-14 21:40:32",
+    "db_size_bytes": 2506752,
+    "query_time": "2026-12-15 08:54:32 (Asia/Shanghai)",
+    "open_mode": "sqlite3 URI mode=ro；提取脚本无 INSERT/UPDATE/DELETE/DDL",
+    "helper_scripts": [
+      "work/20261215/03/inspect_approvals_readonly.py",
+      "work/20261215/03/probe_audit_readonly.py",
+      "work/20261215/03/probe_three_inquiries_readonly.py"
+    ]
+  },
+  "database_scope": {
+    "total_tables": 26,
+    "approval_related_tables": ["approvals"],
+    "note": "全库 26 张表中，表名含 appro/author/auth/perm/grant/consent/scope/policy/token 的仅 approvals 一张；无独立授权表、权限表或审批回执表。"
+  },
+  "approvals_schema": {
+    "table": "approvals",
+    "columns": [
+      {"cid": 0, "name": "apr_id", "type": "TEXT", "pk": 1, "note": "审批/权限编号主键"},
+      {"cid": 1, "name": "obj", "type": "TEXT", "pk": 0, "note": "对象与历史背景，自由文本"},
+      {"cid": 2, "name": "action", "type": "TEXT", "pk": 0, "note": "拟动作/禁止事项/风险，自由文本"},
+      {"cid": 3, "name": "status", "type": "TEXT", "pk": 0, "note": "状态文本"},
+      {"cid": 4, "name": "approver", "type": "TEXT", "pk": 0, "note": "审批/责任人"},
+      {"cid": 5, "name": "period", "type": "TEXT", "pk": 0, "note": "前置条件/周期，自由文本"},
+      {"cid": 6, "name": "receipt", "type": "TEXT", "pk": 0, "note": "回执/留痕文本，当前均为空回执"},
+      {"cid": 7, "name": "source", "type": "TEXT", "pk": 0, "note": "来源批次"}
+    ],
+    "row_count": 9
+  },
+  "missing_field_probe": {
+    "checked_fields": ["decided_at", "scope", "expires_at", "approved_at", "decision", "amount", "customer", "channel", "product", "valid_from", "valid_to", "limit_amount"],
+    "result": "以上字段在 approvals 表 schema 中均不存在；客户/渠道/商品/金额/范围信息只能从 obj、action、period 自由文本中读取，无结构化边界字段。",
+    "present_fields": ["apr_id", "obj", "action", "status", "approver", "period", "receipt", "source"]
+  },
+  "target_records": {
+    "APR-V2-001": {
+      "status": "已提交·待杨帆逐户审核",
+      "submitted_at": "2026-11-29 13:10:00（INSERT 登记，audit_log log_id=417）",
+      "last_status_change_at": "2026-11-29 13:30:00（UPDATE 为待逐户审核，audit_log log_id=426）",
+      "approver": "00杨炒饭 / 杨帆",
+      "object": "B3797-YNA570 云南佰仟亿实业贸易有限公司",
+      "background": "主库87单/390,385.93元，复购86，最近2026-09-18，无红冲；财年JD55单/166,726.16元，纸品1行（得力珊瑚海A4 70g 500张*10包/箱，1箱169元，2026-05-27）",
+      "proposed_action": "业务回顾及纸品规格复购需求探询；首轮最多1次探询；对象与渠道均未核验",
+      "scope_fields_present": false,
+      "amount_field_present": false,
+      "receipt": "无批准回执；联系对象/渠道/最终沟通内容待审核确认；审批通过≠发送授权",
+      "prerequisites": ["P-02 主体核验通过", "P-03 商品核验"],
+      "missing_in_record": ["decided_at 审批决定时间", "scope 授权范围（客户/渠道/商品/数量）", "expires_at 有效期/到期时间", "批准人签批回执", "授权报价/合同金额上限"],
+      "audit_timeline": [
+        {"log_id": 417, "change_type": "INSERT", "changed_at": "2026-11-29 13:10:00", "summary": "审批单状态待批准"},
+        {"log_id": 426, "change_type": "UPDATE", "changed_at": "2026-11-29 13:30:00", "summary": "status=已提交·待杨帆逐户审核；未取得批准回执"}
+      ]
+    },
+    "APR-V2-002": {
+      "status": "已提交·待杨帆逐户审核",
+      "submitted_at": "2026-11-29 13:10:00（INSERT 登记，audit_log log_id=418）",
+      "last_status_change_at": "2026-11-29 13:30:00（UPDATE，audit_log log_id=427）",
+      "approver": "00杨炒饭 / 杨帆",
+      "object": "B1089-JSB035 江苏明之远安防网络智能科技有限公司",
+      "background": "主库358单/364,468.78元，复购357，最近2026-09-07，无红冲；财年JD5单/18,400.24元，纸品0行",
+      "proposed_action": "高频采购业务回顾及配套需求探询；不主动推纸品；首轮最多1次探询",
+      "scope_fields_present": false,
+      "amount_field_present": false,
+      "receipt": "无批准回执；联系对象/渠道/最终沟通内容待审核确认；审批通过≠发送授权",
+      "prerequisites": ["P-02 主体核验通过"],
+      "missing_in_record": ["decided_at", "scope", "expires_at", "批准人签批回执", "授权金额上限"],
+      "audit_timeline": [
+        {"log_id": 418, "change_type": "INSERT", "changed_at": "2026-11-29 13:10:00", "summary": "审批单状态待批准"},
+        {"log_id": 427, "change_type": "UPDATE", "changed_at": "2026-11-29 13:30:00", "summary": "status=已提交·待杨帆逐户审核；未取得批准回执"}
+      ]
+    },
+    "APR-V2-003": {
+      "status": "已提交·待杨帆逐户审核",
+      "submitted_at": "2026-11-29 13:10:00（INSERT 登记，audit_log log_id=419）",
+      "last_status_change_at": "2026-11-29 13:30:00（UPDATE，audit_log log_id=428）",
+      "approver": "00杨炒饭 / 杨帆",
+      "object": "B3703-HLA462 博思创伟（黑龙江）商贸有限责任公司",
+      "background": "主库82单/137,259.61元，复购81，最近2026-09-18；财年JD183单/564,031.77元，纸品8行/复印7行（晨光A4 70g、得力木尚A4 80g、天富A4、得力彩纸、信易安A1工程纸）",
+      "proposed_action": "纸品历史采购与规格补齐需求探询；首轮最多1次探询；报价另走 P-05 专项审批",
+      "scope_fields_present": false,
+      "amount_field_present": false,
+      "receipt": "无批准回执；联系对象/渠道/最终沟通内容待审核确认；审批通过≠发送授权",
+      "prerequisites": ["P-02 主体核验通过", "P-03 商品核验"],
+      "missing_in_record": ["decided_at", "scope", "expires_at", "批准人签批回执", "授权金额上限"],
+      "audit_timeline": [
+        {"log_id": 419, "change_type": "INSERT", "changed_at": "2026-11-29 13:10:00", "summary": "审批单状态待批准"},
+        {"log_id": 428, "change_type": "UPDATE", "changed_at": "2026-11-29 13:30:00", "summary": "status=已提交·待杨帆逐户审核；未取得批准回执"}
+      ]
+    },
+    "P-01": {
+      "status": "待申请",
+      "submitted_at": "无；2026-11-29 08:07:25 由 V3.3 数据迁入 UPSERT 登记（audit_log log_id=160），尚未进入审批提交流程",
+      "approver": "00杨炒饭 / 杨帆",
+      "object": "9户A1候选客户的外部联系授权",
+      "proposed_action": "首轮业务回顾/需求探询，不含报价与承诺",
+      "prerequisites": "主体核验通过、内部资料准备完成",
+      "receipt": "无（未授权执行，未造示例回执）",
+      "missing_in_record": ["申请提交时间", "decided_at", "scope（客户名单/渠道/商品边界）", "expires_at", "批准回执", "授权金额上限"],
+      "note": "P-01 是外部联系的总权限闸门；在 P-01 与对应 APR 均未批准前，03 不发起任何外联。"
+    }
+  },
+  "context_permissions": {
+    "P-02": {"status": "已提交申请·待权限开通", "obj": "客户主体与联系人主数据核验（资源库2.0）"},
+    "P-03": {"status": "已提交申请·待权限开通", "obj": "SKU/准入/库存/价格/资质核验（04杨炒蛋）"},
+    "P-04": {"status": "待申请", "obj": "军需/专项品类公开采购信息检索"},
+    "P-05": {"status": "未进入流程", "obj": "报价/投标/承诺专项审批"},
+    "P-06": {"status": "待核", "obj": "19家零交易客户名单补入"}
+  },
+  "audit_evidence": {
+    "last_approval_related_change": "2026-11-29 13:30:00（log_id 426/427/428，三 APR 置为待逐户审核）",
+    "latest_audit_log_entry": "log_id=538, ROLE-06-20261214-2140, 2026-12-14 21:40:32（岗位复盘发布，非审批决策）",
+    "approval_decisions_found": 0,
+    "decision_words_in_approvals": "全表 9 行无「批准/同意/通过/驳回/拒绝」决定态；receipt 全部为空回执或待开通说明",
+    "conclusion": "截至 2026-12-15 只读核验，APR-V2-001/002/003 仍为待审核，P-01 仍为待申请；库内不存在任何已批准外联、已批准报价或已批准投标的记录。"
+  },
+  "near_deadline_items_reference": {
+    "WEB-20261211-001": "重庆工商大学复印纸框架二次竞价（A4/B4/A3 三包），预算 480,000 元，截止 2026-12-16 11:00；库内台账，本轮未回原文",
+    "ZYCG-FP26121110126820": "中国民用航空局机关服务中心复印纸反拍，预算 9,632 元，截止 2026-12-16 14:58；库内 v37_inquiry 无行，仅在独立公开台账 public_bid_ledger_20261215.json",
+    "WEB-20261210-002 / WEB-20261214-002": "重庆理工大学复印纸框架二次竞价，预算约 220,000 元；获取文件节点 2026-12-15；两条重复待 05 按 URL+单位+项目名合并；报价截止时间库内 remark 截断、标记待核"
+  }
+}

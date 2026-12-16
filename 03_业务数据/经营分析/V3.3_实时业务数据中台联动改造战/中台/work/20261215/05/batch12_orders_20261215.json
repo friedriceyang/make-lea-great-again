@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "exported_at": "2026-12-15 11:38:09",
+    "role": "05杨炒锅",
+    "source_db": "ops.db v37_orders",
+    "batch_note_like": "%20261215%",
+    "declared_n": 12,
+    "declared_amt": 133061.55,
+    "note": "只读抽取的增量批次证据快照；金额为行金额口径；status_code 全空（状态码字典未映射，遗留项）。"
+  },
+  "rows": [
+    {
+      "order_code": "20261212082139921001",
+      "order_date": "2026-12-12",
+      "amount": 1630.75,
+      "source": "JW军网",
+      "status": "进行中"
+    },
+    {
+      "order_code": "20261212082217934001",
+      "order_date": "2026-12-12",
+      "amount": 797.5,
+      "source": "JW军网",
+      "status": "进行中"
+    },
+    {
+      "order_code": "20261213103537197001",
+      "order_date": "2026-12-13",
+      "amount": 420.0,
+      "source": "JW军网",
+      "status": "进行中"
+    },
+    {
+      "order_code": "20261213201908201001",
+      "order_date": "2026-12-13",
+      "amount": 1260.0,
+      "source": "JW军网",
+      "status": "进行中"
+    },
+    {
+      "order_code": "1TY202411-CG86-11",
+      "order_date": "2026-12-14",
+      "amount": 21999.14,
+      "source": "JW军网",
+      "status": "进行中"
+    },
+    {
+      "order_code": "20261214101658859001",
+      "order_date": "2026-12-14",
+      "amount": 1460.0,
+      "source": "JW军网",
+      "status": "进行中"
+    },
+    {
+      "order_code": "20261214105254421001",
+      "order_date": "2026-12-14",
+      "amount": 218.0,
+      "source": "JW军网",
+      "status": "进行中"
+    },
+    {
+      "order_code": "20261214154345248001",
+      "order_date": "2026-12-14",
+      "amount": 1428.0,
+      "source": "JW军网",
+      "status": "进行中"
+    },
+    {
+      "order_code": "352038807821",
+      "order_date": "2026-12-14",
+      "amount": 460.0,
+      "source": "JD京东",
+      "status": "进行中"
+    },
+    {
+      "order_code": "352380224019",
+      "order_date": "2026-12-14",
+      "amount": 1788.6,
+      "source": "JD京东",
+      "status": "进行中"
+    },
+    {
+      "order_code": "TY202411-CG86-10",
+      "order_date": "2026-12-14",
+      "amount": 81999.56,
+      "source": "JW军网",
+      "status": "进行中"
+    },
+    {
+      "order_code": "TY202411-CG86-9",
+      "order_date": "2026-12-14",
+      "amount": 19600.0,
+      "source": "JW军网",
+      "status": "进行中"
+    }
+  ]
+}

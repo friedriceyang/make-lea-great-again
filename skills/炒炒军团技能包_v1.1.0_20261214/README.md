@@ -1,7 +1,9 @@
-# 炒炒军团业务技能包（可复用版 v1.0.0）
+# 炒炒军团业务技能包（可复用版 v1.1.0）
 
 > 一组可直接复用的销售后台操作技能：选品、SKU 归属/借用查询、纸品报价、BI 看板截图标注、订单导出、店铺库存/限区域、企微消息转发。
 > **本包不含任何账号密码、登录态、个人姓名、店铺账号/手机号等私有信息**；首次使用由你填入自己的账号密码与业务员信息即可启用。
+
+**包内技能版本**：`1查商品` v2.4.0 · `2查借用` v2.7.2 · `3查纸品` **v1.2.2**（2026-12-17 更新） · `4查BI` v1.2.0 · `军网京东订单` · `库存区域` · `杨炒糕`。
 
 ---
 
@@ -59,12 +61,12 @@ python install.py <技能目录>   # 或手动指定安装目录
 │   ├── data/                         # 私有品线表 xlsx 目录（不随包、不入库，说明见目录内 README）
 │   ├── scripts/                      # sku_query / sku_text / sku_table / sku_xlsx / fill_qty 等
 │   └── skills/2查借用/SKILL.md
-├── 3查纸品/                          # 天章纸品报价查询
+├── 3查纸品/                          # 天章纸品报价查询（v1.2.2）
 │   ├── install.py
 │   ├── assets/copy_page.html         # 一键复制报价网页模板
 │   ├── data/                         # 私有价格体系表 xlsx 目录（不随包、不入库，说明见目录内 README）
 │   ├── scripts/                      # tango_quote.py 报价 / make_copy_page.py 生成网页
-│   └── skills/3查纸品/SKILL.md
+│   └── skills/3查纸品/SKILL.md       # 每次报价必出纯文本 + 复制台，附三行固定脚注
 ├── 4查BI/                            # BI 看板截图 + 黄框标注
 │   ├── install.py
 │   ├── README.md
@@ -98,7 +100,7 @@ python install.py <技能目录>   # 或手动指定安装目录
 |---|---|---|---|
 | 1查商品 | `accounts.customer`（商品库账号）、`accounts.manage`（后台账号）、`my_name`、`shop_priority`、`shops.map/org_word` | 商品库 g3.tlwok.com / 后台 g3-manage | 两套账号不同，不可混用；首次运行可交互输入 |
 | 2查借用 | `accounts.manage`（后台账号）、`my_name`、`shop_priority`、`shops.map/org_word` | G采通报备记录 | 借用判定只认「本人发起 + 未失效」的单 |
-| 3查纸品 | 无账号；价格体系表 xlsx | 军网表为准，标准库交叉核对 | 见下方环境变量，表路径可用 `--mj` / `--std` 指定 |
+| 3查纸品 | 无账号；价格体系表 xlsx | 军网表为准，标准库交叉核对；每次报价固定产出纯文本采购信息 + 一键复制网页，底部带三行固定脚注 | 见下方环境变量，表路径可用 `--mj` / `--std` 指定 |
 | 4查BI | `bi.url`、`bi.user`、`bi.pwd` | OurwayBI 看板 | 框选目标在 `config/annotate_presets.json` 的 `defaults` 配置，留空则不框选 |
 | 军网京东订单 | `username`、`password`（后台登录名） | G采通后台接口 | 只读查询，不做分配/售后等写操作 |
 | 库存区域 | 本地店铺账户密码表 xlsx | 京东 KA 厂直自营后台 | 账号密码不从技能留存，运行时现查源表 |
@@ -145,7 +147,7 @@ python install.py <技能目录>   # 或手动指定安装目录
 |---|---|---|---|---|
 | 1查商品 | `1查商品/skills/1查商品/SKILL.md` | `1查商品/scripts/` | `1查商品/config.example.json` | `1查商品/assets/` |
 | 2查借用 | `2查借用/skills/2查借用/SKILL.md` | `2查借用/scripts/` | `2查借用/config.example.json` | `2查借用/assets/` |
-| 3查纸品 | `3查纸品/skills/3查纸品/SKILL.md` | `3查纸品/scripts/` | 无账号配置（数据表外置） | `3查纸品/assets/` |
+| 3查纸品 | `3查纸品/skills/3查纸品/SKILL.md`（v1.2.2） | `3查纸品/scripts/` | 无账号配置（数据表外置） | `3查纸品/assets/` |
 | 4查BI | `4查BI/skills/4查BI/SKILL.md` | `4查BI/scripts/` | `4查BI/config.example.json` | — |
 | 军网京东订单 | `军网京东订单/SKILL.md` | `军网京东订单/scripts/` | `军网京东订单/config/account.example.json` | — |
 | 库存区域 | `库存区域/SKILL.md` | `库存区域/scripts/` | 店铺表外置（环境变量/`--xlsx`） | `库存区域/references/` |

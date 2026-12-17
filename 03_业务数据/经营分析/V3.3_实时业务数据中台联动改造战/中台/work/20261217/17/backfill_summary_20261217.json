@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-17",
+  "role": "05杨炒锅",
+  "task": "12月双源订单增量回填与三连重建",
+  "source": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261217\\17\\g3_orders_pull_20261217.json",
+  "backup": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\backups\\ops.db.bak_20261217_170923",
+  "backup_bytes": 2580480,
+  "backup_sha256": "977a26d3981d6714a283ac223889f42e7599d55847101b61de75d0b69acf72f0",
+  "inserted_count": 8,
+  "new_amount_sum": 43829.2,
+  "dec_before": {
+    "cnt": 248,
+    "amt": 1728822.55,
+    "fin_cnt": 94,
+    "fin_amt": 453710.59,
+    "can_cnt": 2,
+    "can_amt": 558.0
+  },
+  "dec_after": {
+    "cnt": 256,
+    "amt": 1772651.75,
+    "fin_cnt": 94,
+    "fin_amt": 453710.59,
+    "can_cnt": 2,
+    "can_amt": 558.0
+  },
+  "by_source": {
+    "JW": [
+      88,
+      630309.05
+    ],
+    "JD": [
+      168,
+      1142342.7
+    ]
+  },
+  "by_date": {
+    "2026-12-16": {
+      "cnt": 5,
+      "amt": 26427.4
+    },
+    "2026-12-17": {
+      "cnt": 3,
+      "amt": 17401.8
+    }
+  },
+  "items": [
+    {
+      "order_code": "JLZSZB25-26-3",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 800.8,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217085119647001",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 9621.0,
+      "sales": ""
+    },
+    {
+      "order_code": "20261216092853192001",
+      "source": "JW军网",
+      "order_date": "2026-12-16",
+      "amount": 5030.4,
+      "sales": ""
+    },
+    {
+      "order_code": "352594623133",
+      "source": "JD京东",
+      "order_date": "2026-12-17",
+      "amount": 6980.0,
+      "sales": "杨帆"
+    },
+    {
+      "order_code": "352454289627",
+      "source": "JD京东",
+      "order_date": "2026-12-16",
+      "amount": 495.0,
+      "sales": "杨帆"
+    },
+    {
+      "order_code": "352697271381",
+      "source": "JD京东",
+      "order_date": "2026-12-16",
+      "amount": 2842.0,
+      "sales": "杨帆"
+    },
+    {
+      "order_code": "352408852945",
+      "source": "JD京东",
+      "order_date": "2026-12-16",
+      "amount": 3500.0,
+      "sales": "杨帆"
+    },
+    {
+      "order_code": "3714444019045551",
+      "source": "JD京东",
+      "order_date": "2026-12-16",
+      "amount": 14560.0,
+      "sales": "杨帆"
+    }
+  ]
+}

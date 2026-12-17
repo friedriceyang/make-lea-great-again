@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-17",
+  "role": "00杨炒饭",
+  "generated_at": "2026-12-17 08:36:03",
+  "baseline": {
+    "snapshot_generated_at": "2026-12-17 08:36:02",
+    "data_version": "V3.4-2026-12-17",
+    "ops_db_v37_inquiry_total": 776,
+    "fy_2026_12": {
+      "cnt": 248,
+      "amt": 1728822.55,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 152,
+      "intransit_amt": 1274553.96,
+      "canceled_cnt": 2,
+      "canceled_amt": 558.0
+    }
+  },
+  "items": [
+    {
+      "role": "00杨炒饭",
+      "priority": "P1",
+      "task": "编排晨扫→01核源→05回填→三连重建→浏览器实读→归档/HTML→Git 推送全闭环",
+      "status": "已完成"
+    },
+    {
+      "role": "01杨炒面",
+      "priority": "P1",
+      "task": "全国盘近7日公开公告检索，回原文核验4条、登记过期4条与线索5条，产出商机更新日志",
+      "status": "已完成"
+    },
+    {
+      "role": "02杨炒粉",
+      "priority": "P2",
+      "task": "新公告属地客户画像研究（吉林市人行/宝兴/双流/万盛）",
+      "status": "阻断：P-02主数据与外部研究权限未开通，不补造画像"
+    },
+    {
+      "role": "03杨炒饼",
+      "priority": "P2",
+      "task": "新公告准入与切入策略草案（框采复印纸/办公耗材/个人防护）",
+      "status": "阻断：APR 0条、P-01未批，不对外联系、不报价"
+    },
+    {
+      "role": "04杨炒蛋",
+      "priority": "P1",
+      "task": "复核双源12月订单口径与交付边界；品目/供货能力待P-03",
+      "status": "已完成（只读复核）"
+    },
+    {
+      "role": "05杨炒锅",
+      "priority": "P1",
+      "task": "备份ops.db并回填v37_inquiry 33条（新增10/更新23），写audit_log；配合三连重建",
+      "status": "已完成"
+    },
+    {
+      "role": "06杨炒勺",
+      "priority": "P2",
+      "task": "复算12月经营指标与11月基数对比，沉淀过期标讯滚动口径",
+      "status": "已完成"
+    }
+  ]
+}

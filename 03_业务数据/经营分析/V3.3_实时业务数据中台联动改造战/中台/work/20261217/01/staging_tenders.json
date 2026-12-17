@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-17",
+  "role": "01杨炒面",
+  "generated_at": "2026-12-17 08:34:52",
+  "source_ledger": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\public_bid_ledger_20261217.json",
+  "items": [
+    {
+      "key": "WEB-20261217-001",
+      "project_name": "重庆市万盛经济技术开发区人民医院复印纸采购项目（WSQ26A00226）框架协议二次竞价",
+      "buyer": "重庆市万盛经济技术开发区人民医院",
+      "province": "重庆",
+      "city": "重庆·万盛",
+      "platform": "重庆市政府采购框架协议电子采购平台 / 中国政府采购网重庆分网",
+      "project_no": "WSQ26A00226（竞价号 4154484965244930）",
+      "published_at": "2026-12-16 18:00",
+      "file_acquisition_window": "2026-12-22 09:00-12:00、14:00-18:00（网上报价 12-22 09:00-11:00）",
+      "bid_deadline": "2026-12-22 11:00",
+      "packages": "2 包：A4 70g 优等品 2640 包限价 28,459.2 元；A5 70g 优等品 1200 包限价 6,588 元",
+      "budget_cny": "40000.00 元",
+      "qualification": "重庆市政府采购网有效注册代理商，且具备对应采购包入围产品代理销售权限；有现货能力；满足交货时间地点条款",
+      "contact": "李新星 15123925053",
+      "gates_unverified": [
+        "采购准入/授权/在售资格待核，不记可投",
+        "公告未列资质记待核，不记符合"
+      ],
+      "classification": "有效公告·准入待核（不记可投）",
+      "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261216_27893111.htm",
+      "source_level": "L1官方平台原文（已web_fetch核验）"
+    },
+    {
+      "key": "WEB-20261217-002",
+      "project_name": "成都市双流区妇幼保健院 2026 年办公设备耗材采购项目",
+      "buyer": "成都市双流区妇幼保健院",
+      "province": "四川",
+      "city": "成都·双流",
+      "platform": "中国政府采购网四川分网 / 四川省政府采购一体化平台",
+      "project_no": "N5101162026000704",
+      "published_at": "2026-12-15 11:36",
+      "file_acquisition_window": "2026-12-16 至 2026-12-22（电子化交易系统在线获取）",
+      "bid_deadline": "2027-01-12 10:00",
+      "packages": "采购包1：2026 年办公设备耗材，合同期 1 年按需配送",
+      "budget_cny": "393194.00 元",
+      "qualification": "政府采购法第二十二条；专门面向中小企业（提供《中小企业声明函》等）；无特定资格要求；不接受联合体",
+      "contact": "何益、范方锐、李潇潇、周秦伊 028-85320556；采购人 85808438",
+      "gates_unverified": [
+        "采购准入/授权/在售资格待核，不记可投",
+        "公告未列资质记待核，不记符合"
+      ],
+      "classification": "有效公告·准入待核（不记可投）",
+      "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261215_27878740.htm",
+      "source_level": "L1官方平台原文（已web_fetch核验）"
+    },
+    {
+      "key": "WEB-20261217-003",
+      "project_name": "宝兴县应急管理局 2026 年个人防护装备采购项目（竞争性谈判）",
+      "buyer": "宝兴县应急管理局",
+      "province": "四川",
+      "city": "雅安·宝兴",
+      "platform": "中国政府采购网四川分网 / 四川省政府采购一体化平台",
+      "project_no": "N5118272026000052",
+      "published_at": "2026-12-15 17:28",
+      "file_acquisition_window": "2026-12-16 至 2026-12-18（电子化交易系统在线获取）",
+      "bid_deadline": "2026-12-25 10:30",
+      "packages": "采购包1：2026 年个人防护装备，合同签订后 7 日内交货安装",
+      "budget_cny": "400000.00 元",
+      "qualification": "政府采购法第二十二条；提供《中小企业声明函》等政策材料；无特定资格要求；不接受联合体",
+      "contact": "李女士 028-85155015（文件咨询）；采购人 0835-6821113",
+      "gates_unverified": [
+        "采购准入/授权/在售资格待核，不记可投",
+        "公告未列资质记待核，不记符合"
+      ],
+      "classification": "有效公告·准入待核（不记可投）",
+      "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261215_27883283.htm",
+      "source_level": "L1官方平台原文（已web_fetch核验）"
+    },
+    {
+      "key": "WEB-20261217-004",
+      "project_name": "中国人民银行吉林市分行复印纸（框采）反拍采购（FP26121610041620）",
+      "buyer": "中国人民银行吉林市分行",
+      "province": "吉林",
+      "city": "吉林",
+      "platform": "中央政府采购网电子卖场（国采中心）",
+      "project_no": "FP26121610041620",
+      "published_at": "2026-12-16 18:08:52",
+      "file_acquisition_window": "不适用（电子卖场反拍，报价截止前在线报价）",
+      "bid_deadline": "2026-12-21 20:00:00",
+      "packages": "复印纸（框采）100，商品：亚美 80gA4 多功能复印纸 5包/箱",
+      "budget_cny": "11200.00 元",
+      "qualification": "中央政府采购网电子卖场有反拍单商品在售的供应商；须使用数字证书（CA）；有效报价不足 3 家自动废标",
+      "contact": "公告未公开联系人；中央政府采购网电子卖场线上报价",
+      "gates_unverified": [
+        "采购准入/授权/在售资格待核，不记可投",
+        "公告未列资质记待核，不记符合"
+      ],
+      "classification": "有效公告·准入待核（不记可投）",
+      "url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=838414",
+      "source_level": "L1官方平台原文（已web_fetch核验）"
+    }
+  ]
+}

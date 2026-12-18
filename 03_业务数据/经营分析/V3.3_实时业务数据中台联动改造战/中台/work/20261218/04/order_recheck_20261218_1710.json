@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-18",
+  "role": "04杨炒蛋",
+  "generated_at": "2026-12-18 17:13:55",
+  "basis": "G采通后台只读拉取（JW+JD，salespersonId=110）并与 ops.db 回填后口径复核",
+  "items": [
+    {
+      "metric": "2026-12 JW军网",
+      "order_cnt": 100,
+      "amt": 839765.74
+    },
+    {
+      "metric": "2026-12 JD京东",
+      "order_cnt": 173,
+      "amt": 1259642.7
+    },
+    {
+      "metric": "2026-12 合计",
+      "order_cnt": 273,
+      "amt": 2099408.44,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 177,
+      "intransit_amt": 1645139.85,
+      "canceled_cnt": 2,
+      "canceled_amt": 558.0
+    },
+    {
+      "metric": "本轮新增",
+      "order_cnt": 17,
+      "amt": 326756.69
+    },
+    {
+      "metric": "12-18当日",
+      "order_cnt": 5,
+      "amt": 277385.0
+    }
+  ],
+  "pull": {
+    "pulled_at": "2026-12-18 17:06:23",
+    "jw_api_total": 2717,
+    "jd_api_total": 4775,
+    "jw_rows": 104,
+    "jd_rows": 172
+  },
+  "note": "双源合计与 backend_monthly id=9 一致；新增17单中JW 12单sales字段为空，按接口salespersonId=110归属留证待核。"
+}

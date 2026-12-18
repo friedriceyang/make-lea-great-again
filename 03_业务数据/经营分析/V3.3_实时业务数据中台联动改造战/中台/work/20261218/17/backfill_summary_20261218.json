@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-18",
+  "role": "05杨炒锅",
+  "task": "12月双源订单增量回填与三连重建",
+  "source": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261218\\17\\g3_orders_pull_20261218.json",
+  "backup": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\backups\\ops.db.bak_20261218_171011",
+  "backup_bytes": 2600960,
+  "backup_sha256": "12a27261f18fe102844705c89fd15f8428c75f22758e5c74389fdc56d77be23e",
+  "inserted_count": 17,
+  "new_amount_sum": 326756.69,
+  "dec_before": {
+    "cnt": 256,
+    "amt": 1772651.75,
+    "fin_cnt": 94,
+    "fin_amt": 453710.59,
+    "can_cnt": 2,
+    "can_amt": 558.0
+  },
+  "dec_after": {
+    "cnt": 273,
+    "amt": 2099408.44,
+    "fin_cnt": 94,
+    "fin_amt": 453710.59,
+    "can_cnt": 2,
+    "can_amt": 558.0
+  },
+  "by_source": {
+    "JW": [
+      100,
+      839765.74
+    ],
+    "JD": [
+      173,
+      1259642.7
+    ]
+  },
+  "by_date": {
+    "2026-12-18": {
+      "cnt": 5,
+      "amt": 277385.0
+    },
+    "2026-12-17": {
+      "cnt": 12,
+      "amt": 49371.69
+    }
+  },
+  "items": [
+    {
+      "order_code": "20261218154112764001",
+      "source": "JW军网",
+      "order_date": "2026-12-18",
+      "amount": 8820.0,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217202658864001",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 13988.0,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217203707694001",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 19601.91,
+      "sales": ""
+    },
+    {
+      "order_code": "20261218092513669001",
+      "source": "JW军网",
+      "order_date": "2026-12-18",
+      "amount": 4125.0,
+      "sales": ""
+    },
+    {
+      "order_code": "100050808615",
+      "source": "JW军网",
+      "order_date": "2026-12-18",
+      "amount": 150940.0,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217123115350001",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 2686.0,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217163004877001",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 240.4,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217105932949002",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 1680.0,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217154352279001",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 2184.69,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217160903632001",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 646.8,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217155955136001",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 1183.89,
+      "sales": ""
+    },
+    {
+      "order_code": "20261217084056778003",
+      "source": "JW军网",
+      "order_date": "2026-12-17",
+      "amount": 3360.0,
+      "sales": ""
+    },
+    {
+      "order_code": "3706200008497014",
+      "source": "JD京东",
+      "order_date": "2026-12-18",
+      "amount": 108300.0,
+      "sales": "杨帆"
+    },
+    {
+      "order_code": "352426834322",
+      "source": "JD京东",
+      "order_date": "2026-12-18",
+      "amount": 5200.0,
+      "sales": "杨帆"
+    },
+    {
+      "order_code": "3715454006152912",
+      "source": "JD京东",
+      "order_date": "2026-12-17",
+      "amount": 1500.0,
+      "sales": "杨帆"
+    },
+    {
+      "order_code": "3715454005973651",
+      "source": "JD京东",
+      "order_date": "2026-12-17",
+      "amount": 1800.0,
+      "sales": "杨帆"
+    },
+    {
+      "order_code": "3715454005973771",
+      "source": "JD京东",
+      "order_date": "2026-12-17",
+      "amount": 500.0,
+      "sales": "杨帆"
+    }
+  ]
+}

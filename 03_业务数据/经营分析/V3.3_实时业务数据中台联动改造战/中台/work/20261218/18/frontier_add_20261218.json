@@ -1,0 +1,72 @@
+[
+  {
+    "title": "国家太空领域“两个中心”挂牌运行",
+    "cat": "m",
+    "source": "国家航天局（新华社/解放军报）",
+    "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827960/content.html",
+    "time": "2026-12-17 10:00",
+    "summary": "国家太空安全应急处置控制中心和国家空间目标监视中心近日正式挂牌运行；前者负责航天器太空活动安全监管与太空安全事件协调处置，后者负责空间目标监视。我国已同20余个主要航天国家及国际航天组织建立航天器避碰协调联络渠道，协同开展200余次避碰协调。",
+    "verified": true,
+    "verify_note": "回国家航天局原文核标题、来源、发布时间与职责表述"
+  },
+  {
+    "title": "燃！直击冬季练兵比武现场",
+    "cat": "m",
+    "source": "东部战区（官方账号）",
+    "url": "http://news.qq.com/rain/a/20261218A0DRIH00",
+    "time": "2026-12-18 16:50",
+    "summary": "东部战区海军航空兵某部近日开展群众性岗位练兵比武，围绕专业技能、军事技能、团体协同3个方面设置12个比武项目，贴近备战打仗需求检验训练质效。",
+    "verified": true,
+    "verify_note": "回原文核标题、东部战区官方账号、发布时间与比武表述"
+  },
+  {
+    "title": "九部门发布人形机器人产业标准体系建设指南",
+    "cat": "pp",
+    "source": "人民网（新华社）",
+    "url": "http://finance.people.com.cn/n1/2026/1218/c1004-40854047.html",
+    "time": "2026-12-18 16:51",
+    "summary": "工信部等九部门18日发布《国家人形机器人产业标准体系建设指南（2026版）》，提出到2028年建成产业标准体系，完成至少100项关键标准制定，宣贯推广企事业单位超200家；重点突破基础共性、类脑与智算、肢体与部组件、整机与系统、应用、安全伦理等标准。",
+    "verified": true,
+    "verify_note": "回人民网原文核标题、新华社来源、发布时间与目标数字"
+  },
+  {
+    "title": "B站基于华为昇腾NPU完成IndexTTS 2.5语音模型原生训练",
+    "cat": "c",
+    "source": "科创板日报",
+    "url": "https://www.chinastarmarket.cn/detail/2566124",
+    "time": "2026-12-18 16:26",
+    "summary": "B站IndexTTS 2.5语音模型基于华为昇腾NPU训练，面向昇腾Atlas 800T A2设计原生训练方案；依托Atlas 800T A2、TorchNPU、CANN和HCCL打通数据预处理、模型训练与系统优化，T2S自监督训练单步耗时缩短60%以上。",
+    "verified": true,
+    "verify_note": "回科创板日报原文核标题、发布时间、平台与优化表述"
+  },
+  {
+    "title": "Thinking Machines开放实时交互模型Inkling Interaction有限预览",
+    "cat": "y",
+    "source": "Thinking Machines Lab（官方博客）",
+    "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+    "time": "2026-12-17",
+    "summary": "Thinking Machines Lab 12月17日开放Inkling Interaction美国有限公开预览，可同时处理语音、视频与屏幕共享，边听边说并在后台并行执行工具与智能体任务；模型约410B总参数、11.6B激活参数，官方称语音到语音指数86.9，略高于Gemini 4 Live的86.6，但首响约0.55秒慢于0.41秒。",
+    "verified": true,
+    "verify_note": "回官方博客核标题、发布时间、参数与评测表述"
+  },
+  {
+    "title": "2026年贺岁档总票房突破11亿元",
+    "cat": "o",
+    "source": "灯塔专业版（官方微博）",
+    "url": "https://m.weibo.cn/detail/5377530653052666",
+    "time": "2026-12-18 17:38",
+    "summary": "灯塔专业版数据显示，截至12月18日，2026年贺岁档（11月27日—12月31日）档期总票房（含预售）突破11亿元，《复仇者联盟5》《泥面人》《王俊凯“当·潮汐漫溢”演唱会》暂列档期票房前三；猫眼专业版同日亦报破11亿。",
+    "verified": true,
+    "verify_note": "核灯塔专业版官方微博原文及猫眼专业版同日数据；微博正文抓取受合规限制，搜索原文快照可核"
+  },
+  {
+    "title": "《皇牌空战8：希孚之翼》免费试玩版上线",
+    "cat": "g",
+    "source": "GAME Watch",
+    "url": "https://game.watch.impress.co.jp/docs/news/2165927.html",
+    "time": "2026-12-18 11:31",
+    "summary": "万代南梦宫12月18日在PS5、Xbox Series X|S与PC（Steam）推出《皇牌空战8：希孚之翼》免费体验版，可游玩序章至任务04及部分战役训练，存档进度可继承至正式版；正式版在部分平台同步促销。",
+    "verified": true,
+    "verify_note": "回GAME Watch原文核标题、发布时间、平台与试玩范围"
+  }
+]

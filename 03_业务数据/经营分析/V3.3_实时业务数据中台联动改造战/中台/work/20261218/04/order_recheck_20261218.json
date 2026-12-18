@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-18",
+  "role": "04杨炒蛋",
+  "generated_at": "2026-12-18 08:39:55",
+  "basis": "只读 ops.db backend_monthly id=9/26/27 与 v37_orders（12-17 17:09 回填后口径，未新取 12-18 订单）",
+  "items": [
+    {
+      "metric": "2026-12 JW军网",
+      "order_cnt": 88,
+      "amt": 630309.05,
+      "source": "JW"
+    },
+    {
+      "metric": "2026-12 JD京东",
+      "order_cnt": 168,
+      "amt": 1142342.7,
+      "source": "JD"
+    },
+    {
+      "metric": "2026-12 合计",
+      "order_cnt": 256,
+      "amt": 1772651.75,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 160,
+      "intransit_amt": 1318383.16,
+      "canceled_cnt": 2,
+      "canceled_amt": 558.0,
+      "source": "合计"
+    }
+  ],
+  "note": "双源合计 88+168=256 单、630309.05+1142342.70=1772651.75 元，与 backend_monthly id=9 一致；12-18 当日订单未取（晨扫只读复核，工作日晚间例行取数）。"
+}

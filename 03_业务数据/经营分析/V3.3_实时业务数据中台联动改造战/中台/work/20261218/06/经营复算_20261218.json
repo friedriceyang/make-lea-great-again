@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-18",
+  "role": "06杨炒勺",
+  "generated_at": "2026-12-18 08:39:55",
+  "basis": "ops.db backend_monthly id=9（2026-12）与 id=8（2026-11）复算；12-17 17:09 回填后",
+  "items": [
+    {
+      "metric": "12月累计单量",
+      "value": 256,
+      "unit": "单"
+    },
+    {
+      "metric": "12月累计金额",
+      "value": 1772651.75,
+      "unit": "元"
+    },
+    {
+      "metric": "12月完成",
+      "value": 94,
+      "amount": 453710.59,
+      "unit": "单"
+    },
+    {
+      "metric": "12月在途",
+      "value": 160,
+      "amount": 1318383.16,
+      "unit": "单"
+    },
+    {
+      "metric": "12月取消",
+      "value": 2,
+      "amount": 558.0,
+      "unit": "单"
+    }
+  ],
+  "vs_nov": {
+    "nov_amt": 3082866.2,
+    "dec_amt_ratio_pct": 57.5,
+    "nov_cnt": 513,
+    "dec_cnt_ratio_pct": 49.9
+  },
+  "inquiry_rolling": {
+    "v37_total": 787,
+    "in_progress": 774,
+    "expired": 13,
+    "web_total": 46,
+    "note": "12-18 回填后 v37_inquiry 787 条（进行中 774 / 已过期 13）；web核验 46 条含 2 条既有在期历史行（WEB-20261214-004/005）不在当轮 collect 44 条内；存量 crcc/历史条目仍未按 deadline 自动滚动，属已知数据质量项。"
+  }
+}

@@ -1,0 +1,506 @@
+{
+ "ledger": "public_bid_ledger_20261218",
+ "date": "2026-12-18",
+ "weekday": "Friday",
+ "generated_at": "2026-12-18 08:39:16 (Asia/Shanghai)",
+ "owner_role": "01杨炒面（本轮由定时任务执行器在本地电脑实跑）",
+ "scope": "全国盘（不限东北/单省），覆盖军政企、电商电子卖场、物资、框架协议；近 7 日公开采购公告、询比、框架协议/集采通知",
+ "authorization": "仅公开公告与内部台账；不主动外联客户、不报价、不承诺供货/价格/交期；公告未列资质记待核不记符合",
+ "dedup_keys": "URL + 采购单位 + 项目名（同单位同项目保留最新公告并合并分标包）",
+ "data_cutoff": "2026-12-18 08:39:16 (Asia/Shanghai)",
+ "search_rounds": [
+  "第1轮 中国政府采购网：12-16~12-18 复印纸/办公用品/办公耗材/信息化耗材/打印机公告",
+  "第2轮 中央政府采购网电子卖场：12-14~12-17 复印纸框采反拍公告",
+  "第3轮 框架协议/集采：中直机关及全国人大机关打印设备框架协议征集、复印纸二次竞价",
+  "第4轮 地方分网：重庆/四川/黑龙江/北京等地询价、竞争性谈判、公开招标公告",
+  "第5轮 逐条回原文核验：项目编号、预算、获取/投标截止、资格要求、公开联系人",
+  "第6轮 军队采购网/公开检索：近 7 日未见可核官方原文的新增办公物资项目，不把登录态内公告或旧公告充数"
+ ],
+ "new_verified": [
+  {
+   "key": "WEB-20261218-001",
+   "project_name": "重庆两江新区人民医院复印纸采购项目（LJQ26A00211）框架协议二次竞价",
+   "buyer": "重庆两江新区人民医院",
+   "province": "重庆",
+   "city": "重庆·两江新区",
+   "platform": "重庆市政府采购框架协议电子采购平台 / 中国政府采购网重庆分网",
+   "project_no": "LJQ26A00211（竞价号 4154074888142849）",
+   "published_at": "2026-12-17 11:00",
+   "file_acquisition_window": "2026-12-23 09:00-12:00、14:00-18:00（网上报价 12-23 09:00-11:00）",
+   "bid_deadline": "2026-12-23 11:00",
+   "packages": "6 包：A4 80g 彩色 100 包；A3 70g 白 250 包；A4 70g 白 4,800 包；A5 70g 白 500 包；A5 70g 彩色 450 包；A4 80g 白 850 包；包限价合计 109,250 元",
+   "budget_cny": "110000.00 元",
+   "qualification": "重庆市政府采购网有效注册代理商，且具备对应采购包入围产品代理销售权限；有现货能力；满足交货时间地点条款",
+   "contact": "刘赵佳鑫 13658321913",
+   "gates_unverified": [
+    "采购准入/授权/在售资格待核，不记可投",
+    "公告未列资质记待核，不记符合"
+   ],
+   "classification": "有效公告·准入待核（不记可投）",
+   "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261217_27896185.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "key": "WEB-20261218-002",
+   "project_name": "重庆市第五人民医院复印纸采购项目（NAQ26A00383）框架协议二次竞价",
+   "buyer": "重庆市第五人民医院",
+   "province": "重庆",
+   "city": "重庆·南岸",
+   "platform": "重庆市政府采购框架协议电子采购平台 / 中国政府采购网重庆分网",
+   "project_no": "NAQ26A00383（竞价号 4154511966076929）",
+   "published_at": "2026-12-17 08:55",
+   "file_acquisition_window": "2026-12-23 09:00-12:00、14:00-18:00（网上报价 12-23 09:00-11:00）",
+   "bid_deadline": "2026-12-23 11:00",
+   "packages": "1 包：A4 70g 白色优等品复印纸 480 包",
+   "budget_cny": "4939.20 元",
+   "qualification": "重庆市政府采购网有效注册代理商，且具备对应采购包入围产品代理销售权限；有现货能力；满足交货时间地点条款",
+   "contact": "涂婷 62490347",
+   "gates_unverified": [
+    "采购准入/授权/在售资格待核，不记可投",
+    "公告未列资质记待核，不记符合"
+   ],
+   "classification": "有效公告·准入待核（不记可投）",
+   "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261217_27895324.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "key": "WEB-20261218-003",
+   "project_name": "达州市中心医院复印纸采购项目（二次）（N5117012026000482）竞争性谈判",
+   "buyer": "达州市中心医院",
+   "province": "四川",
+   "city": "达州·通川",
+   "platform": "中国政府采购网四川分网 / 四川省政府采购一体化平台",
+   "project_no": "N5117012026000482",
+   "published_at": "2026-12-16 14:29",
+   "file_acquisition_window": "2026-12-17 至 2026-12-21（电子化交易系统在线获取）",
+   "bid_deadline": "2026-12-22 09:30",
+   "packages": "采购包1：复印纸采购，合同期 1 年",
+   "budget_cny": "430000.00 元",
+   "qualification": "政府采购法第二十二条；提供《中小企业声明函》等政策材料（货物由中小企业制造）；无特定资格要求；不接受联合体",
+   "contact": "胡老师 0818-3091342（开标评审 0818-3091347）；采购人 0818-2278288",
+   "gates_unverified": [
+    "采购准入/授权/在售资格待核，不记可投",
+    "公告未列资质记待核，不记符合"
+   ],
+   "classification": "有效公告·准入待核（不记可投）",
+   "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261216_27888086.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "key": "WEB-20261218-004",
+   "project_name": "外交部机关及驻外机构服务中心（外交部机关及驻外机构服务局）复印纸（框采）反拍采购（FP26121710039120）",
+   "buyer": "外交部机关及驻外机构服务中心（外交部机关及驻外机构服务局）",
+   "province": "北京",
+   "city": "北京·东城",
+   "platform": "中央政府采购网电子卖场（国采中心）",
+   "project_no": "FP26121710039120",
+   "published_at": "2026-12-17 10:42:59",
+   "file_acquisition_window": "不适用（电子卖场反拍，报价截止前在线报价）",
+   "bid_deadline": "2026-12-22 15:15:00",
+   "packages": "复印纸（框采）30；商品：金旗舰复印纸 A4 70克",
+   "budget_cny": "2730.00 元",
+   "qualification": "中央政府采购网电子卖场有反拍单商品在售的供应商；须使用数字证书（CA）；有效报价不足 3 家自动废标",
+   "contact": "公告未公开联系人；中央政府采购网电子卖场线上报价",
+   "gates_unverified": [
+    "采购准入/授权/在售资格待核，不记可投",
+    "公告未列资质记待核，不记符合"
+   ],
+   "classification": "有效公告·准入待核（不记可投）",
+   "url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=838705",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "key": "WEB-20261218-005",
+   "project_name": "德阳市公安局交通管理支队办公耗材采购项目（N5106012026000436）公开招标",
+   "buyer": "德阳市公安局交通管理支队",
+   "province": "四川",
+   "city": "德阳·旌阳",
+   "platform": "中国政府采购网四川分网 / 四川省政府采购一体化平台",
+   "project_no": "N5106012026000436",
+   "published_at": "2026-12-14 16:29",
+   "file_acquisition_window": "2026-12-15 至 2026-12-21（电子化交易系统在线获取）",
+   "bid_deadline": "2027-01-04 09:30",
+   "packages": "采购包1：办公耗材，合同期 1 年（具体见采购需求.pdf）",
+   "budget_cny": "300000.00 元",
+   "qualification": "政府采购法第二十二条；提供《中小企业声明函》等政策材料；无特定资格要求；不接受联合体",
+   "contact": "张先生 0838-2312233；采购人 0838-2598766",
+   "gates_unverified": [
+    "采购准入/授权/在售资格待核，不记可投",
+    "公告未列资质记待核，不记符合"
+   ],
+   "classification": "有效公告·准入待核（不记可投）",
+   "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261214_27874066.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "key": "WEB-20261218-006",
+   "project_name": "中直机关、全国人大机关2026年打印设备框架协议采购项目（ZC-AKJ26139）封闭式框架协议征集",
+   "buyer": "中共中央直属机关采购中心",
+   "province": "北京",
+   "city": "北京·西城",
+   "platform": "中国政府采购网 / 中共中央直属机关采购中心网站",
+   "project_no": "ZC-AKJ26139",
+   "published_at": "2026-12-14 11:06",
+   "file_acquisition_window": "2026-12-14 至 2026-12-27（中共中央直属机关采购中心框架协议采购系统）",
+   "bid_deadline": "2027-01-04 14:30",
+   "packages": "17 包：A4/A3 黑白/彩色打印机、票据打印机",
+   "budget_cny": "0 元（公告预算栏 0，最高限价/单价限价详见征集文件）",
+   "qualification": "政府采购法第二十二条；不接受联合体；不允许进口产品；每个采购包只能用一个产品响应；须为生产厂家或生产厂家唯一授权供应商",
+   "contact": "丁冀婕 010-82272321；系统技术 010-82273206/35",
+   "gates_unverified": [
+    "采购准入/授权/在售资格待核，不记可投",
+    "公告未列资质记待核，不记符合"
+   ],
+   "classification": "有效公告·准入待核（不记可投）",
+   "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261214_27871324.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "key": "WEB-20261218-007",
+   "project_name": "黑龙江省高级人民法院院机关信息化耗材采购（二次）（[230001]ZJXG[XJ]20260003-1）询价",
+   "buyer": "黑龙江省高级人民法院",
+   "province": "黑龙江",
+   "city": "哈尔滨·南岗",
+   "platform": "中国政府采购网黑龙江分网 / 黑龙江省政府采购管理平台",
+   "project_no": "[230001]ZJXG[XJ]20260003-1",
+   "published_at": "2026-12-14 14:50",
+   "file_acquisition_window": "2026-12-14 至 2026-12-17（已截止）",
+   "bid_deadline": "2026-12-18 13:30",
+   "packages": "2 包：包1 硒鼓墨盒等 856,800 元；包2 643,200 元",
+   "budget_cny": "1500000.00 元",
+   "qualification": "政府采购法第二十二条；无特定资格要求；不接受联合体；购标窗口 12-17 已关闭，仅已获取采购文件者可按期递交",
+   "contact": "姜女士、李志超 0451-87003479；采购人 0451-82794627",
+   "gates_unverified": [
+    "采购准入/授权/在售资格待核，不记可投",
+    "公告未列资质记待核，不记符合"
+   ],
+   "classification": "有效公告·购标窗口已关闭（仅已获取文件者可递交；准入待核，不记可投）",
+   "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261214_27872475.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "key": "WEB-20261218-008",
+   "project_name": "重庆理工大学A4彩色打印机采购项目（CQS26A07248）框架协议二次竞价",
+   "buyer": "重庆理工大学",
+   "province": "重庆",
+   "city": "重庆·两江",
+   "platform": "重庆市政府采购框架协议电子采购平台 / 中国政府采购网重庆分网",
+   "project_no": "CQS26A07248（竞价号 4154449095557121）",
+   "published_at": "2026-12-17 10:00",
+   "file_acquisition_window": "2026-12-25 09:00-12:00、14:00-18:00（网上报价 12-25 09:00-11:00）",
+   "bid_deadline": "2026-12-25 11:00",
+   "packages": "1 包：A4 彩色喷墨打印机 1 台",
+   "budget_cny": "1840.00 元",
+   "qualification": "重庆市政府采购网有效注册代理商，且具备对应采购包入围产品代理销售权限；有现货能力",
+   "contact": "陈昶颖 18817872786",
+   "gates_unverified": [
+    "采购准入/授权/在售资格待核，不记可投",
+    "公告未列资质记待核，不记符合"
+   ],
+   "classification": "有效公告·准入待核（不记可投）",
+   "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261217_27895692.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "key": "WEB-20261218-009",
+   "project_name": "重庆理工大学A4黑白打印机采购项目（CQS26A07249）框架协议二次竞价",
+   "buyer": "重庆理工大学",
+   "province": "重庆",
+   "city": "重庆·花溪",
+   "platform": "重庆市政府采购框架协议电子采购平台 / 中国政府采购网重庆分网",
+   "project_no": "CQS26A07249（竞价号 4154449334632449）",
+   "published_at": "2026-12-17 09:55",
+   "file_acquisition_window": "2026-12-25 09:00-12:00、14:00-18:00（网上报价 12-25 09:00-11:00）",
+   "bid_deadline": "2026-12-25 11:00",
+   "packages": "1 包：A4 黑白激光打印机 2 台",
+   "budget_cny": "2100.00 元",
+   "qualification": "重庆市政府采购网有效注册代理商，且具备对应采购包入围产品代理销售权限；有现货能力",
+   "contact": "包玮琨 15901815257",
+   "gates_unverified": [
+    "采购准入/授权/在售资格待核，不记可投",
+    "公告未列资质记待核，不记符合"
+   ],
+   "classification": "有效公告·准入待核（不记可投）",
+   "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261217_27895666.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  }
+ ],
+ "window_closed_or_expired": [
+  {
+   "project_name": "2026年应急管理综合行政执法装备购置项目（1包：安全帽/多功能防护服/防护手套/防护鞋/耳罩/强光手电等）",
+   "project_no": "",
+   "buyer": "河北省应急管理厅本级",
+   "platform": "河北省公共资源交易服务平台（中国河北政府采购网）",
+   "published_at": "2026-11-26",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-17 10:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-17 10:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "https://szj.hebei.gov.cn/hbggfwpt/jydt/003001/003001001/003001001001/20261126/561f33f7-621e-4772-8c30-a24534b86613.html",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "国家消防救援局2026年度储备装备物资（个人防护类）（1包森林灭火防护头盔/2包防护服套装/3包作战防护靴）",
+   "project_no": "",
+   "buyer": "国家消防救援局",
+   "platform": "中国政府采购网/中央政府采购网（国e采系统）",
+   "published_at": "2026-11-26",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-17 09:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-17 09:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202611/t20261126_27760839.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "中华人民共和国商务部复印纸（框采）反拍采购（FP26121410025620）",
+   "project_no": "",
+   "buyer": "中华人民共和国商务部",
+   "platform": "中央国家机关政府采购中心·电子卖场反拍",
+   "published_at": "2026-12-14 09:02:27",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-18 00:00:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-18 00:00:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=836790",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "重庆工商大学复印纸采购项目（框架协议二次竞价，A4/B4/A3 三包）",
+   "project_no": "",
+   "buyer": "重庆工商大学",
+   "platform": "中国政府采购网（重庆分网）",
+   "published_at": "2026-12-10",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-16 11:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-16 11:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261210_27854817.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "中国国际贸易促进委员会机关服务中心复印纸（框采）反拍采购",
+   "project_no": "",
+   "buyer": "中国国际贸易促进委员会机关服务中心",
+   "platform": "中央政府采购网（央采商城反拍）",
+   "published_at": "2026-12-11",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-17 00:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-17 00:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=836060",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "中国民用航空局机关服务中心复印纸（框采）反拍采购（FP26121110126820）",
+   "project_no": "",
+   "buyer": "中国民用航空局机关服务中心",
+   "platform": "中央国家机关政府采购中心·电子卖场反拍",
+   "published_at": "2026-12-11 14:57:17",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-16 14:58:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-16 14:58:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=835944",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "重庆川仪自动化股份有限公司项目部季度劳保询比采购",
+   "project_no": "",
+   "buyer": "重庆川仪自动化股份有限公司",
+   "platform": "国机集团电子采购平台",
+   "published_at": "2026-12-11",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-16 10:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-16 10:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "https://epp.sinomach.com.cn/cgzq/002001/20261211/0c8f0963-ef0c-488c-9a32-93c373aa8157.html",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "国家邮政局发展研究中心邮政管理系统视频会议相关设备购置采购项目",
+   "project_no": "",
+   "buyer": "国家邮政局发展研究中心（中央国家机关政府采购中心代理）",
+   "platform": "中央政府采购网/中国政府采购网（国e采系统）",
+   "published_at": "2026-11-23",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-15 09:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-15 09:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "https://www.zycg.gov.cn/freecms/site/zygjjgzfcgzx/ggxx/info/2026/7f6da76c-22f8-4b1f-ba31-ff4af71481f9.html?id=fcb59ae4-e721-11f1-9615-fa163ee0ead6",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "中国科学院大学2026年通用办公耗材采购项目（比选）",
+   "project_no": "",
+   "buyer": "中国科学院大学",
+   "platform": "中国科学院大学网上采购平台（新华招标代理）",
+   "published_at": "2026-12-03",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-14 13:30",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-14 13:30 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "http://caigou.ucas.ac.cn/zbcghw/5982.chtml",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "博罗县人民医院办公用品配送服务采购项目（比选，1年按需结算）",
+   "project_no": "",
+   "buyer": "博罗县人民医院",
+   "platform": "博罗县人民政府门户网站（医院采购公告）",
+   "published_at": "2026-11-27",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-14 14:40",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-14 14:40 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "https://www.boluo.gov.cn/xzygdw/xrmyy/cgzb/content/post_5902830.html",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "荆州市直预算单位复印纸封闭式框架协议采购项目（购标窗口已关闭，投标截止2026-12-22）",
+   "project_no": "",
+   "buyer": "荆州市公共资源交易中心（政府采购中心）",
+   "platform": "",
+   "published_at": "",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-09（获取文件截止；投标2026-12-22 09:00）",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-09（获取文件截止；投标2026-12-22 09:00） 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "https://www.ccgp-hubei.gov.cn/notice/202611/notice_1283282937919086592.html",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "中华人民共和国商务部复印纸（框采）反拍采购（FP26121410015620）",
+   "project_no": "FP26121410015620",
+   "buyer": "中华人民共和国商务部",
+   "platform": "中央政府采购网电子卖场（国采中心）",
+   "published_at": "2026-12-14 09:01:32",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-18 00:00:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-18 00:00:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "https://buyer.zycg.gov.cn/mall-view/information/detail?noticeId=836788",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  },
+  {
+   "project_name": "牡丹江医科大学附属红旗医院信息类办公用品采购项目（[230001]HLJYW[TP]20260001）竞争性谈判",
+   "project_no": "[230001]HLJYW[TP]20260001",
+   "buyer": "牡丹江医科大学附属红旗医院",
+   "platform": "中国政府采购网黑龙江分网",
+   "published_at": "2026-12-11 15:54",
+   "file_acquisition_window": "",
+   "bid_deadline": "2026-12-17 09:00",
+   "specific_qualification": "详见原公告",
+   "contact": "略（详见原公告）",
+   "verdict": "截止时间 2026-12-17 09:00 早于 2026-12-18 扫描时刻，移入过期单列",
+   "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261211_27863189.htm",
+   "source_level": "L1官方平台原文（已web_fetch核验）"
+  }
+ ],
+ "carried_open_from_db_not_reverified_this_run": {
+  "count": 1,
+  "note": "库内既有非中铁过滤集 170 条中在期 1 条为历史滚动，不在本轮 7 日窗内逐条重核"
+ },
+ "leads_not_counted": [
+  {
+   "id": "LEAD-20261215-001",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "央采打印机/复印机/多功能一体机框架入围执行通知（国机采〔2026〕27号，有效期至2027-11-23）；采购单位 中央国家机关政府采购中心；截止 ；项目编号 。",
+   "url": "https://www.zycg.gov.cn/freecms/site/zygjjgzfcgzx/tzgg/info/2026/8698433.html"
+  },
+  {
+   "id": "LEAD-20261215-002",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "框架成交价格情报：上海军休中心印爽A4 80g约27元/包；新余电子卖场约37.5元/包；采购单位 上海徐汇区军休中心等；截止 ；项目编号 。",
+   "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1035IC/21d67568-3046-4116-952e-0f7c8ffd409f.pdf"
+  },
+  {
+   "id": "LEAD-20261212-001",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "广西2027年度复印纸框架协议联合征集（33包）征求意见（12-10至12-15 18:00已结束，正式公告未发）；采购单位 广西壮族自治区集采机构；截止 2026-12-15 18:00；项目编号 。",
+   "url": ""
+  },
+  {
+   "id": "LEAD-ARMY-LOGIN",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "军队采购网/军队自采平台反拍与明细需供应商登录及CA，未取得前不升级为商机；采购单位 军队采购单位；截止 ；项目编号 。",
+   "url": ""
+  },
+  {
+   "id": "LEAD-20261216-001",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "孝感市直行政事业单位通用办公设备及办公耗材集中采购项目（电脑、打印机）征求意见；采购单位 孝感市机关事务服务中心本级（代理：孝感市政府采购中心）；截止 2026-12-16；项目编号 。",
+   "url": "https://www.ccgp-hubei.gov.cn/notice/202612/notice_92ed81b5b3cf417198950dd079a9245f.html"
+  },
+  {
+   "id": "LEAD-20261216-002",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "重庆川仪速达仪器仪表分公司2026年三、四季度劳保采购询比（转载源，原文截止待核）；采购单位 重庆川仪自动化股份有限公司速达仪器仪表分公司；截止 2026-12-16 14:00；项目编号 。",
+   "url": "https://www.yfbzb.com/inviteBid/detail/20261209_655793629.html"
+  },
+  {
+   "id": "LEAD-20261217-001",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "贵州南明经济开发区管理委员会 办公用品及耗材采购竞价公告；采购单位 贵州南明经济开发区管理委员会；截止 2026-12-17 18:00；项目编号 62026121636165278。竞价 12-16 21:39 至 12-17 18:00；控制金额 13,000 元，文具套装/礼盒 1 批，品牌 得力/惠普/夏普；联系 王磊 18185040515。未取得贵州政采云官方原文直链，按转载源列线索层，不计入商机数。",
+   "url": "https://www.yfbzb.com/inviteBid/detail/20261216_658102608.html"
+  },
+  {
+   "id": "LEAD-20261217-002",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "重庆市渝西中学 2026 年打印机耗材采购（12 月）网上询价；采购单位 重庆市渝西中学；截止 2026-12-21 10:00；项目编号 。网上询价；预算 19,835 元，其他硒鼓/粉盒 1 批；网上报价发布公告后至 2026-12-21 10:00，须上传营业执照、报价单；公告联系人电话在转载源脱敏。未取得服务平台官方原文直链，列线索层，不计入商机数。",
+   "url": "https://www.yfbzb.com/inviteBid/detail/20261216_658098089.html"
+  },
+  {
+   "id": "LEAD-20261217-003",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "宁波象保合作区天然气有限公司 2026 年劳保用品采购方案；采购单位 宁波象保合作区天然气有限公司；截止 待核（转载源显示 2026-12-22 12:00）；项目编号 P-XJ-20261216-000127。询价采购；2026 年劳保用品采购；资格：独立法人营业执照，近年度 1 个及以上同类供货业绩，具体以浙能平台询价文件为准；报价文件在浙能集团智慧供应链一体化平台递交，需注册浙能供应商；联系人详见询价文件。截止时间与原文细节在转载源脱敏，列线索层，不计入商机数。",
+   "url": "https://m.bidizhaobiao.com/info-871943321.html"
+  },
+  {
+   "id": "LEAD-20261217-004",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "中国石油化工股份有限公司荆门分公司 20261214-18 特护劳保用品采购；采购单位 中国石油化工股份有限公司荆门分公司；截止 2026-12-18 13:08:09；项目编号 XB20261215-1970-16315（询价单 XJD2026121500343627）。询比采购；安全眼镜、耐磨手套、防护面屏支架、一次性丁腈手套、防化学护目镜、防冲击面屏等 6 项；报价截止 2026-12-18 13:08:09；接受生产商、代理商、流通商报价；须在中石化物资采购电商平台或易派客下载文件并递交；监督联系人彭成。官方原文需平台登录，列线索层，不计入商机数。",
+   "url": "https://m.bidizhaobiao.com/info-871034690.html"
+  },
+  {
+   "id": "LEAD-20261217-005",
+   "layer": "L2电商/电子卖场或L3框架/询比转载源",
+   "text": "贵州贵安新区统筹城乡发展局 办公耗材及维修竞价公告；采购单位 贵州贵安新区统筹城乡发展局；截止 2026-12-17 18:00；项目编号 62026121689769236。竞价 12-16 23:22 至 12-17 18:00；办公耗材及维修；联系人 杨梅 0851-88911819。未取得官方原文直链，列线索层，不计入商机数。",
+   "url": "https://www.bidcenter.com.cn/fuyinji/"
+  }
+ ],
+ "dedup_issues": [
+  "12-17 台账中 3 条今日到期（河北省应急管理厅 12-17 10:00、国家消防救援局 12-17 09:00、商务部复印纸反拍 FP26121410025620 12-18 00:00），本轮从在期清单移入过期单列。",
+  "本轮补核到 2 条已过期原文公告（商务部 FP26121410015620、牡丹江红旗医院），均已单列过期，不计在期。",
+  "中直机关打印设备框架协议要求生产厂家或唯一授权供应商，公告未披露预算（预算栏 0），仅记有效公告待核，不记可投。",
+  "11 条线索层全部继承前日，本轮未新增转载源；线索不计入商机数。"
+ ],
+ "counts": {
+  "new_verified": 9,
+  "new_expired": 2,
+  "expired_total": 13,
+  "leads_not_counted": 11,
+  "carried_open_existing": 1,
+  "web_valid_total": 31,
+  "web_expired_total": 13,
+  "public_inquiry_count": 32,
+  "investable": 0
+ },
+ "blocked": [
+  "所有新核验公告均仅完成原文核对与准入待核，未做对外联系、报价或投标承诺。",
+  "黑龙江高法信息化耗材购标窗口 12-17 已关闭，仅已获取采购文件者可按期递交；本轮不视为可投。",
+  "军队采购网公开检索近 7 日未见可核官方原文新增办公物资项目（登录态内容未获取）；不把旧公告或登录态内信息充数。"
+ ]
+}

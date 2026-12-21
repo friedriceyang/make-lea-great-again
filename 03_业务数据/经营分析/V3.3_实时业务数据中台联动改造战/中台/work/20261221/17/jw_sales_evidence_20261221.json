@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-21 17:13:50",
+  "salesperson_query_id": 110,
+  "note": "JW 新增订单 salesperson 姓名为空，但原始接口 salespersonId=110（杨帆）；不按项目名推定，按字段级 ID 留证。",
+  "count": 6,
+  "all_salesperson_id_110": true,
+  "rows": [
+    {
+      "order_code": "3714252005686058-1",
+      "id": 333221,
+      "orderTime": "2026-12-16 09:40:10",
+      "orderPrice": "73815.00",
+      "projectName": "LEA-腾果-JD-户外-军采",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": null,
+      "sourceType": 2,
+      "state": 20
+    },
+    {
+      "order_code": "20261218163648298001",
+      "id": 333240,
+      "orderTime": "2026-12-18 16:37:05",
+      "orderPrice": "13921.80",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": null,
+      "sourceType": 2,
+      "state": 20
+    },
+    {
+      "order_code": "20261218163648298001",
+      "id": 333095,
+      "orderTime": "2026-12-18 16:37:05",
+      "orderPrice": "884.80",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "得力集团有限公司",
+      "sourceType": 1,
+      "state": -10
+    },
+    {
+      "order_code": "20261220165747952002",
+      "id": 333252,
+      "orderTime": "2026-12-20 18:02:16",
+      "orderPrice": "15838.88",
+      "projectName": "LEA友商军采-晨光",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "上海晨光科力普办公用品有限公司",
+      "sourceType": 1,
+      "state": 20
+    },
+    {
+      "order_code": "20261220165750849004",
+      "id": 333201,
+      "orderTime": "2026-12-20 16:57:51",
+      "orderPrice": "7199.00",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "得力集团有限公司",
+      "sourceType": 1,
+      "state": 20
+    },
+    {
+      "order_code": "20261221130026953001",
+      "id": 333296,
+      "orderTime": "2026-12-21 13:00:29",
+      "orderPrice": "2366.11",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "得力集团有限公司",
+      "sourceType": 1,
+      "state": 20
+    }
+  ]
+}

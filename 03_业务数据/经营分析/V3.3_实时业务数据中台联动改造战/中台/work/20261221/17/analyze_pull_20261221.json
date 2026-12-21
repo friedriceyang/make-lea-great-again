@@ -1,0 +1,899 @@
+{
+  "pulled_at": "2026-12-21 17:03:03",
+  "range": [
+    "2026-12-01",
+    "2026-12-21"
+  ],
+  "salespersonId": 110,
+  "jw_api_total": 2725,
+  "jd_api_total": 4801,
+  "jw_scanned": 2725,
+  "jd_scanned": 1300,
+  "jw_rows": 112,
+  "jd_rows": 198,
+  "jw_unique": 107,
+  "jd_unique": 198,
+  "jw_dups": {
+    "20261218163648298001": 2,
+    "202609110139-7": 2,
+    "202609110139-6": 2,
+    "20261211114535560001": 2,
+    "20261211115604623001": 2
+  },
+  "jd_dups": {},
+  "overlap_jw_jd": [],
+  "jw_bydate": {
+    "2026-12-01": {
+      "cnt": 4,
+      "amt": 15687.24
+    },
+    "2026-12-02": {
+      "cnt": 8,
+      "amt": 94044.79
+    },
+    "2026-12-03": {
+      "cnt": 10,
+      "amt": 47139.52
+    },
+    "2026-12-04": {
+      "cnt": 4,
+      "amt": 2884.3
+    },
+    "2026-12-05": {
+      "cnt": 1,
+      "amt": 26747.5
+    },
+    "2026-12-07": {
+      "cnt": 2,
+      "amt": 76286.58
+    },
+    "2026-12-08": {
+      "cnt": 11,
+      "amt": 32457.87
+    },
+    "2026-12-09": {
+      "cnt": 4,
+      "amt": 90140.5
+    },
+    "2026-12-10": {
+      "cnt": 13,
+      "amt": 47948.52
+    },
+    "2026-12-11": {
+      "cnt": 10,
+      "amt": 14341.33
+    },
+    "2026-12-12": {
+      "cnt": 2,
+      "amt": 2428.25
+    },
+    "2026-12-13": {
+      "cnt": 3,
+      "amt": 12818.4
+    },
+    "2026-12-14": {
+      "cnt": 10,
+      "amt": 132356.91
+    },
+    "2026-12-15": {
+      "cnt": 2,
+      "amt": 989.4
+    },
+    "2026-12-16": {
+      "cnt": 6,
+      "amt": 140799.35
+    },
+    "2026-12-17": {
+      "cnt": 11,
+      "amt": 55993.49
+    },
+    "2026-12-18": {
+      "cnt": 7,
+      "amt": 202400.6
+    },
+    "2026-12-20": {
+      "cnt": 2,
+      "amt": 23037.88
+    },
+    "2026-12-21": {
+      "cnt": 2,
+      "amt": 89334.47
+    }
+  },
+  "jd_bydate": {
+    "2026-12-01": {
+      "cnt": 8,
+      "amt": 12812.83
+    },
+    "2026-12-02": {
+      "cnt": 33,
+      "amt": 110409.17
+    },
+    "2026-12-03": {
+      "cnt": 9,
+      "amt": 38983.2
+    },
+    "2026-12-04": {
+      "cnt": 37,
+      "amt": 195790.8
+    },
+    "2026-12-07": {
+      "cnt": 9,
+      "amt": 54509.0
+    },
+    "2026-12-08": {
+      "cnt": 9,
+      "amt": 115297.5
+    },
+    "2026-12-09": {
+      "cnt": 6,
+      "amt": 22772.4
+    },
+    "2026-12-10": {
+      "cnt": 7,
+      "amt": 17134.75
+    },
+    "2026-12-11": {
+      "cnt": 13,
+      "amt": 196911.3
+    },
+    "2026-12-14": {
+      "cnt": 3,
+      "amt": 3938.6
+    },
+    "2026-12-15": {
+      "cnt": 21,
+      "amt": 203480.85
+    },
+    "2026-12-16": {
+      "cnt": 10,
+      "amt": 42070.0
+    },
+    "2026-12-17": {
+      "cnt": 4,
+      "amt": 10780.0
+    },
+    "2026-12-18": {
+      "cnt": 1,
+      "amt": 108300.0
+    },
+    "2026-12-19": {
+      "cnt": 11,
+      "amt": 272172.6
+    },
+    "2026-12-20": {
+      "cnt": 6,
+      "amt": 9879.5
+    },
+    "2026-12-21": {
+      "cnt": 11,
+      "amt": 22151.47
+    }
+  },
+  "jw_unique_amount": 1064688.94,
+  "jd_unique_amount": 1437393.97,
+  "pull_unique_cnt": 305,
+  "pull_unique_amount": 2502082.91,
+  "db_total": 2778,
+  "db_max_date": "2026-12-18",
+  "db_dec": {
+    "cnt": 273,
+    "amt": 2099408.44
+  },
+  "db_dec_by_source": [
+    {
+      "source": "JD京东",
+      "cnt": 173,
+      "amt": 1259642.7
+    },
+    {
+      "source": "JW军网",
+      "cnt": 100,
+      "amt": 839765.74
+    }
+  ],
+  "db_backend_monthly": [
+    {
+      "id": 9,
+      "period": "2026-12",
+      "source": "合计",
+      "order_cnt": 273,
+      "amt": 2099408.44,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 177,
+      "intransit_amt": 1645139.85,
+      "canceled_cnt": 2,
+      "canceled_amt": 558.0,
+      "updated_at": "2026-12-18 17:10:11"
+    },
+    {
+      "id": 26,
+      "period": "2026-12",
+      "source": "JW军网",
+      "order_cnt": 100,
+      "amt": 839765.74,
+      "finished_cnt": null,
+      "finished_amt": null,
+      "intransit_cnt": null,
+      "intransit_amt": null,
+      "canceled_cnt": null,
+      "canceled_amt": null,
+      "updated_at": "2026-12-18 17:10:11"
+    },
+    {
+      "id": 27,
+      "period": "2026-12",
+      "source": "JD京东",
+      "order_cnt": 173,
+      "amt": 1259642.7,
+      "finished_cnt": null,
+      "finished_amt": null,
+      "intransit_cnt": null,
+      "intransit_amt": null,
+      "canceled_cnt": null,
+      "canceled_amt": null,
+      "updated_at": "2026-12-18 17:10:11"
+    }
+  ],
+  "db_only_codes": [
+    "352426834322",
+    "352485003133"
+  ],
+  "new_count": 34,
+  "new_amount": 504312.72,
+  "new_items": [
+    {
+      "order_code": "3714252005686058-1",
+      "source": "JW军网",
+      "order_date": "2026-12-16",
+      "amount": 73815.0,
+      "project": "LEA-腾果-JD-户外-军采",
+      "sales": null,
+      "platform": null,
+      "rows": 1,
+      "all_amounts": [
+        73815.0
+      ],
+      "all_times": [
+        "2026-12-16 09:40:10"
+      ]
+    },
+    {
+      "order_code": "20261218163648298001",
+      "source": "JW军网",
+      "order_date": "2026-12-18",
+      "amount": 13921.8,
+      "project": "LEA友商军采-得力",
+      "sales": null,
+      "platform": null,
+      "rows": 2,
+      "all_amounts": [
+        13921.8,
+        884.8
+      ],
+      "all_times": [
+        "2026-12-18 16:37:05",
+        "2026-12-18 16:37:05"
+      ]
+    },
+    {
+      "order_code": "352085020014",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 10478.16,
+      "project": "LEA-腾果-JD-户外-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        10478.16
+      ],
+      "all_times": [
+        "2026-12-19 12:55:14"
+      ]
+    },
+    {
+      "order_code": "352346207200",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 153005.04,
+      "project": "LEA-腾果-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        153005.04
+      ],
+      "all_times": [
+        "2026-12-19 12:55:14"
+      ]
+    },
+    {
+      "order_code": "352348405729",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 2597.0,
+      "project": "LEA-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        2597.0
+      ],
+      "all_times": [
+        "2026-12-19 12:55:14"
+      ]
+    },
+    {
+      "order_code": "352566643465",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 55095.4,
+      "project": "LEA-腾果-JD-工业品-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        55095.4
+      ],
+      "all_times": [
+        "2026-12-19 12:55:14"
+      ]
+    },
+    {
+      "order_code": "352623867613",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 4800.0,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        4800.0
+      ],
+      "all_times": [
+        "2026-12-19 09:28:10"
+      ]
+    },
+    {
+      "order_code": "352734070390",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 7229.0,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        7229.0
+      ],
+      "all_times": [
+        "2026-12-19 16:53:28"
+      ]
+    },
+    {
+      "order_code": "352734070422",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 1317.0,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        1317.0
+      ],
+      "all_times": [
+        "2026-12-19 16:53:28"
+      ]
+    },
+    {
+      "order_code": "3717215003718918",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 29097.0,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        29097.0
+      ],
+      "all_times": [
+        "2026-12-19 16:45:26"
+      ]
+    },
+    {
+      "order_code": "3717215003722975",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 2394.0,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        2394.0
+      ],
+      "all_times": [
+        "2026-12-19 16:47:07"
+      ]
+    },
+    {
+      "order_code": "3717215003728639",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 2600.0,
+      "project": "LEA-腾果-JD-工业品-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        2600.0
+      ],
+      "all_times": [
+        "2026-12-19 16:47:07"
+      ]
+    },
+    {
+      "order_code": "3717433010376781",
+      "source": "JD京东",
+      "order_date": "2026-12-19",
+      "amount": 3560.0,
+      "project": "LEA-JD-3C数码-军采",
+      "sales": "杨帆",
+      "platform": "LEA3C店",
+      "rows": 1,
+      "all_amounts": [
+        3560.0
+      ],
+      "all_times": [
+        "2026-12-19 10:31:33"
+      ]
+    },
+    {
+      "order_code": "352459147601",
+      "source": "JD京东",
+      "order_date": "2026-12-20",
+      "amount": 1160.0,
+      "project": "LEA-腾果-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        1160.0
+      ],
+      "all_times": [
+        "2026-12-20 15:16:29"
+      ]
+    },
+    {
+      "order_code": "352504956603",
+      "source": "JD京东",
+      "order_date": "2026-12-20",
+      "amount": 1435.5,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        1435.5
+      ],
+      "all_times": [
+        "2026-12-20 20:19:53"
+      ]
+    },
+    {
+      "order_code": "352530142168",
+      "source": "JD京东",
+      "order_date": "2026-12-20",
+      "amount": 950.0,
+      "project": "LEA-腾果-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        950.0
+      ],
+      "all_times": [
+        "2026-12-20 20:12:00"
+      ]
+    },
+    {
+      "order_code": "352642820668",
+      "source": "JD京东",
+      "order_date": "2026-12-20",
+      "amount": 594.0,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        594.0
+      ],
+      "all_times": [
+        "2026-12-20 20:19:53"
+      ]
+    },
+    {
+      "order_code": "352642922876",
+      "source": "JD京东",
+      "order_date": "2026-12-20",
+      "amount": 2940.0,
+      "project": "LEA-腾果-JD-工业品-军采",
+      "sales": "杨帆",
+      "platform": "腾果工业品店",
+      "rows": 1,
+      "all_amounts": [
+        2940.0
+      ],
+      "all_times": [
+        "2026-12-20 20:36:51"
+      ]
+    },
+    {
+      "order_code": "352752922132",
+      "source": "JD京东",
+      "order_date": "2026-12-20",
+      "amount": 2800.0,
+      "project": "LEA-腾果-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        2800.0
+      ],
+      "all_times": [
+        "2026-12-20 20:41:42"
+      ]
+    },
+    {
+      "order_code": "20261220165747952002",
+      "source": "JW军网",
+      "order_date": "2026-12-20",
+      "amount": 15838.88,
+      "project": "LEA友商军采-晨光",
+      "sales": null,
+      "platform": "上海晨光科力普办公用品有限公司",
+      "rows": 1,
+      "all_amounts": [
+        15838.88
+      ],
+      "all_times": [
+        "2026-12-20 18:02:16"
+      ]
+    },
+    {
+      "order_code": "20261220165750849004",
+      "source": "JW军网",
+      "order_date": "2026-12-20",
+      "amount": 7199.0,
+      "project": "LEA友商军采-得力",
+      "sales": null,
+      "platform": "得力集团有限公司",
+      "rows": 1,
+      "all_amounts": [
+        7199.0
+      ],
+      "all_times": [
+        "2026-12-20 16:57:51"
+      ]
+    },
+    {
+      "order_code": "352530312474",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 225.0,
+      "project": "LEA-腾果-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        225.0
+      ],
+      "all_times": [
+        "2026-12-21 10:51:26"
+      ]
+    },
+    {
+      "order_code": "352535083000",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 890.0,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        890.0
+      ],
+      "all_times": [
+        "2026-12-21 10:51:26"
+      ]
+    },
+    {
+      "order_code": "3719224003484317",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 5980.0,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        5980.0
+      ],
+      "all_times": [
+        "2026-12-21 11:50:12"
+      ]
+    },
+    {
+      "order_code": "3719224011176171",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 867.0,
+      "project": "LEA-腾果-JD-3C-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        867.0
+      ],
+      "all_times": [
+        "2026-12-21 11:50:12"
+      ]
+    },
+    {
+      "order_code": "3719262007665448",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 160.0,
+      "project": "LEA-腾果-JD-3C-企采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        160.0
+      ],
+      "all_times": [
+        "2026-12-21 10:16:46"
+      ]
+    },
+    {
+      "order_code": "3719262007669018",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 4391.0,
+      "project": "LEA-腾果-JD-居家-企采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        4391.0
+      ],
+      "all_times": [
+        "2026-12-21 10:16:46"
+      ]
+    },
+    {
+      "order_code": "3719262016889218",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 4258.47,
+      "project": "LEA-腾果-JD-3C-企采",
+      "sales": "杨帆",
+      "platform": "珠海腾果3C数码",
+      "rows": 1,
+      "all_amounts": [
+        4258.47
+      ],
+      "all_times": [
+        "2026-12-21 10:16:46"
+      ]
+    },
+    {
+      "order_code": "3719440002281563",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 1220.0,
+      "project": "LEA-腾果-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        1220.0
+      ],
+      "all_times": [
+        "2026-12-21 11:02:16"
+      ]
+    },
+    {
+      "order_code": "3719440002288432",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 1400.0,
+      "project": "LEA-腾果-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        1400.0
+      ],
+      "all_times": [
+        "2026-12-21 10:59:41"
+      ]
+    },
+    {
+      "order_code": "3719440002293118",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 2200.0,
+      "project": "LEA-腾果-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        2200.0
+      ],
+      "all_times": [
+        "2026-12-21 11:03:38"
+      ]
+    },
+    {
+      "order_code": "3719440002296005",
+      "source": "JD京东",
+      "order_date": "2026-12-21",
+      "amount": 560.0,
+      "project": "LEA-腾果-JD-居家-军采",
+      "sales": "杨帆",
+      "platform": "珠海腾果居家",
+      "rows": 1,
+      "all_amounts": [
+        560.0
+      ],
+      "all_times": [
+        "2026-12-21 11:01:04"
+      ]
+    },
+    {
+      "order_code": "20261221130026953001",
+      "source": "JW军网",
+      "order_date": "2026-12-21",
+      "amount": 2366.11,
+      "project": "LEA友商军采-得力",
+      "sales": null,
+      "platform": "得力集团有限公司",
+      "rows": 1,
+      "all_amounts": [
+        2366.11
+      ],
+      "all_times": [
+        "2026-12-21 13:00:29"
+      ]
+    },
+    {
+      "order_code": "TY202411-CG86-12",
+      "source": "JW军网",
+      "order_date": "2026-12-21",
+      "amount": 86968.36,
+      "project": "企采-线下竞价",
+      "sales": "杨帆",
+      "platform": null,
+      "rows": 1,
+      "all_amounts": [
+        86968.36
+      ],
+      "all_times": [
+        "2026-12-21 10:28:00"
+      ]
+    }
+  ],
+  "new_jw_sales_null": [
+    {
+      "order_code": "3714252005686058-1",
+      "source": "JW军网",
+      "order_date": "2026-12-16",
+      "amount": 73815.0,
+      "project": "LEA-腾果-JD-户外-军采",
+      "sales": null,
+      "platform": null,
+      "rows": 1,
+      "all_amounts": [
+        73815.0
+      ],
+      "all_times": [
+        "2026-12-16 09:40:10"
+      ]
+    },
+    {
+      "order_code": "20261218163648298001",
+      "source": "JW军网",
+      "order_date": "2026-12-18",
+      "amount": 13921.8,
+      "project": "LEA友商军采-得力",
+      "sales": null,
+      "platform": null,
+      "rows": 2,
+      "all_amounts": [
+        13921.8,
+        884.8
+      ],
+      "all_times": [
+        "2026-12-18 16:37:05",
+        "2026-12-18 16:37:05"
+      ]
+    },
+    {
+      "order_code": "20261220165747952002",
+      "source": "JW军网",
+      "order_date": "2026-12-20",
+      "amount": 15838.88,
+      "project": "LEA友商军采-晨光",
+      "sales": null,
+      "platform": "上海晨光科力普办公用品有限公司",
+      "rows": 1,
+      "all_amounts": [
+        15838.88
+      ],
+      "all_times": [
+        "2026-12-20 18:02:16"
+      ]
+    },
+    {
+      "order_code": "20261220165750849004",
+      "source": "JW军网",
+      "order_date": "2026-12-20",
+      "amount": 7199.0,
+      "project": "LEA友商军采-得力",
+      "sales": null,
+      "platform": "得力集团有限公司",
+      "rows": 1,
+      "all_amounts": [
+        7199.0
+      ],
+      "all_times": [
+        "2026-12-20 16:57:51"
+      ]
+    },
+    {
+      "order_code": "20261221130026953001",
+      "source": "JW军网",
+      "order_date": "2026-12-21",
+      "amount": 2366.11,
+      "project": "LEA友商军采-得力",
+      "sales": null,
+      "platform": "得力集团有限公司",
+      "rows": 1,
+      "all_amounts": [
+        2366.11
+      ],
+      "all_times": [
+        "2026-12-21 13:00:29"
+      ]
+    }
+  ],
+  "new_by_date": {
+    "2026-12-16": {
+      "cnt": 1,
+      "amt": 73815.0
+    },
+    "2026-12-18": {
+      "cnt": 1,
+      "amt": 13921.8
+    },
+    "2026-12-19": {
+      "cnt": 11,
+      "amt": 272172.6
+    },
+    "2026-12-20": {
+      "cnt": 8,
+      "amt": 32917.38
+    },
+    "2026-12-21": {
+      "cnt": 13,
+      "amt": 111485.94
+    }
+  }
+}

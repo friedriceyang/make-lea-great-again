@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-21",
+  "role": "00杨炒饭",
+  "generated_at": "2026-12-21 08:40:33",
+  "baseline": {
+    "snapshot_generated_at": "2026-12-21 08:39:57",
+    "data_version": "V3.4-2026-12-21",
+    "ops_db_v37_inquiry_total": 807,
+    "inquiry_in_progress": 791,
+    "inquiry_expired": 16,
+    "web_inquiry_rows": 66,
+    "web_in_progress": 50,
+    "web_expired": 16,
+    "fy_2026_12": {
+      "cnt": 273,
+      "amt": 2099408.44,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 177,
+      "intransit_amt": 1645139.85,
+      "canceled_cnt": 2,
+      "canceled_amt": 558.0
+    },
+    "note": "12-21 08:39 05 回填后最新库内基线；本轮晨扫不新取订单，仅复核。"
+  },
+  "items": [
+    {
+      "role": "00杨炒饭",
+      "priority": "P1",
+      "task": "编排晨扫→01核源→05回填→三连重建→浏览器商机视图实读→归档/HTML→Git 推送全闭环",
+      "status": "已完成"
+    },
+    {
+      "role": "01杨炒面",
+      "priority": "P1",
+      "task": "全国盘近7日公开公告检索，回原文核验新增在期9条、新过期0条、滚动到期0条、线索10条继承/升级，产出商机更新日志",
+      "status": "已完成"
+    },
+    {
+      "role": "02杨炒粉",
+      "priority": "P2",
+      "task": "9 条新增公告属地客户画像核对（复用 96 户底册），无匹配证据；保留北京铭邦 2 条 M2",
+      "status": "阻断：P-02主数据与外部研究权限未开通，不补造画像"
+    },
+    {
+      "role": "03杨炒饼",
+      "priority": "P2",
+      "task": "9 条新公告准入与切入策略草案（湖北政采CA/浙江中小微/军采注册/央采CA在售）",
+      "status": "阻断：APR 0条、P-01未批，不对外联系、不报价"
+    },
+    {
+      "role": "04杨炒蛋",
+      "priority": "P1",
+      "task": "复核12月双源订单口径与交付边界；9 条新品目初筛（供货能力待P-03）",
+      "status": "已完成（只读复核）"
+    },
+    {
+      "role": "05杨炒锅",
+      "priority": "P1",
+      "task": "备份ops.db并回填v37_inquiry 64条（新增20/更新44），写audit_log；配合三连重建",
+      "status": "已完成"
+    },
+    {
+      "role": "06杨炒勺",
+      "priority": "P2",
+      "task": "复算12月经营指标与11月基数对比，沉淀过期标讯滚动口径",
+      "status": "已完成"
+    }
+  ]
+}

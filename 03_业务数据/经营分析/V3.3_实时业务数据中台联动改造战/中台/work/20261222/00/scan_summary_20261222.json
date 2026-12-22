@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-22",
+  "role": "00杨炒饭",
+  "generated_at": "2026-12-22 08:45:06",
+  "baseline": {
+    "snapshot_generated_at": "2026-12-22 08:43:55",
+    "data_version": "V3.4-2026-12-22",
+    "ops_db_v37_inquiry_total": 828,
+    "inquiry_in_progress": 809,
+    "inquiry_expired": 19,
+    "web_inquiry_rows": 87,
+    "web_in_progress": 68,
+    "web_expired": 19,
+    "new_20261222_rows": 21,
+    "fy_2026_12": {
+      "cnt": 307,
+      "amt": 2603721.16,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 211,
+      "intransit_amt": 2149452.57,
+      "canceled_cnt": 2,
+      "canceled_amt": 558.0
+    },
+    "backfill": {
+      "before_total": 807,
+      "after_total": 828,
+      "inserted": 21,
+      "updated": 64,
+      "audit": "BF-05-20261222-0843"
+    },
+    "note": "12-22 08:43 05 回填后最新库内基线；本轮晨扫不新取订单，仅复核。"
+  },
+  "items": [
+    {
+      "role": "00杨炒饭",
+      "priority": "P1",
+      "task": "编排晨扫→01核源→05回填→三连重建→浏览器商机视图实读→归档/HTML→Git 推送全闭环",
+      "status": "已完成"
+    },
+    {
+      "role": "01杨炒面",
+      "priority": "P1",
+      "task": "全国盘近7日公开公告检索，回原文核验新增在期21条、新过期0条、滚动到期3条、线索10条，产出商机更新日志与标讯台账",
+      "status": "已完成"
+    },
+    {
+      "role": "02杨炒粉",
+      "priority": "P2",
+      "task": "21 条新增公告属地客户画像核对（复用 96 户底册）：新增/恢复 M2 2 条、保留 2 条，19 条无匹配证据",
+      "status": "阻断：P-02主数据与外部研究权限未开通，不补造画像"
+    },
+    {
+      "role": "03杨炒饼",
+      "priority": "P2",
+      "task": "21 条新公告准入与切入策略草案（央采CA/河北小微+CA/陕西厂家唯一授权/肿瘤医院中小微等）",
+      "status": "阻断：APR 0条、P-01未批，不对外联系、不报价"
+    },
+    {
+      "role": "04杨炒蛋",
+      "priority": "P1",
+      "task": "复核12月双源订单口径与交付边界；21 条新品目初筛（供货能力待P-03）",
+      "status": "已完成（只读复核）"
+    },
+    {
+      "role": "05杨炒锅",
+      "priority": "P1",
+      "task": "备份ops.db并回填v37_inquiry 85条（新增21/更新64），写audit_log；配合三连重建",
+      "status": "已完成"
+    },
+    {
+      "role": "06杨炒勺",
+      "priority": "P2",
+      "task": "复算12月经营指标与11月基数对比，沉淀标讯滚动到期口径",
+      "status": "已完成"
+    }
+  ],
+  "artifact": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261222\\00\\scan_summary_20261222.json"
+}

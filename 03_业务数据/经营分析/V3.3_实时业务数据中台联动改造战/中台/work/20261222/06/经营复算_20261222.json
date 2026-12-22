@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-22",
+  "role": "06杨炒勺",
+  "generated_at": "2026-12-22 08:45:06",
+  "basis": "ops.db backend_monthly id=9（2026-12）与 id=8（2026-11）复算；最近双源回填口径；不把内部任务完成率当销售成功率",
+  "items": [
+    {
+      "metric": "12月累计单量",
+      "value": 307,
+      "unit": "单"
+    },
+    {
+      "metric": "12月累计金额",
+      "value": 2603721.16,
+      "unit": "元"
+    },
+    {
+      "metric": "12月完成",
+      "value": 94,
+      "amount": 453710.59,
+      "unit": "单"
+    },
+    {
+      "metric": "12月在途",
+      "value": 211,
+      "amount": 2149452.57,
+      "unit": "单"
+    },
+    {
+      "metric": "12月取消",
+      "value": 2,
+      "amount": 558.0,
+      "unit": "单"
+    }
+  ],
+  "vs_nov": {
+    "nov_amt": 3082866.2,
+    "dec_amt_ratio_pct": 84.5,
+    "nov_cnt": 513,
+    "dec_cnt_ratio_pct": 59.8,
+    "note": "12 月进行中，仅进度参照，不报达成率"
+  },
+  "inquiry_rolling": {
+    "v37_total": 828,
+    "in_progress": 809,
+    "expired": 19,
+    "web_total": 87,
+    "web_in_progress": 68,
+    "web_expired": 19,
+    "rolling_expired_today": 3,
+    "note": "12-22 回填后 v37_inquiry 828 条（进行中 809 / 已过期 19）；web核验 87 条（进行中 68 / 已过期 19）；本轮滚动到期 3 条（涿鹿、吉林市分行复印纸、中国地质调查局扫描仪）；crcc 741 条仍按原状态保留，未按 deadline 自动滚动，属已知数据质量项。"
+  },
+  "artifact": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261222\\06\\经营复算_20261222.json"
+}

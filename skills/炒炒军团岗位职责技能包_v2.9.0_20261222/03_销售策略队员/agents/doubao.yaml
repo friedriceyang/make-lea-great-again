@@ -1,0 +1,8 @@
+---
+interface:
+  display_name: "03_销售策略队员"
+  short_description: "客户开发路径、跟进节奏与沟通话术"
+  default_prompt: "使用 $03_销售策略队员 帮我制定这个客户的开发策略"
+
+policy:
+  allow_implicit_invocation: true

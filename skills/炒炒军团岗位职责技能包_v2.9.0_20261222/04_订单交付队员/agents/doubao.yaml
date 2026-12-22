@@ -1,0 +1,8 @@
+---
+interface:
+  display_name: "04_订单交付队员"
+  short_description: "订单履约、库存核查与交付风险管控"
+  default_prompt: "使用 $04_订单交付队员 帮我核查这笔订单的交付能力"
+
+policy:
+  allow_implicit_invocation: true

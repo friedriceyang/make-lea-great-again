@@ -262,6 +262,8 @@ PROV2PROV = {
 }
 # 非外部客户 / 无主体：强制不映射到外部省份（内部主体类型待 P-02 核验）
 GEO_EXCLUDE = {"未署名客户", "天章长春分公司", "天章沈阳分公司", "哈市分公司经理"}
+# 2026-12-23 杨帆人工核定：以下对象先不计省份，归入“未分类”
+GEO_UNCLASSIFIED = {"龙翔投资控股集团有限公司", "京东用户", "天章长春分公司", "哈市分公司经理", "天章沈阳分公司"}
 
 _archived_prov = {}
 for c in snap["customers"]:
@@ -270,6 +272,8 @@ for c in snap["customers"]:
         _archived_prov[_norm_name(c["name"])] = pr["province"]
 
 def infer_province(name):
+    if name in GEO_UNCLASSIFIED:
+        return "未分类", "人工核定·20261223·暂不计省份"
     if name in GEO_EXCLUDE:
         return None, None
     nn = _norm_name(name)

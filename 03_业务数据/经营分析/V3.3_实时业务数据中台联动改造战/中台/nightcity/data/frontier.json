@@ -1,5 +1,77 @@
 [
  {
+  "title": "电影《复仇者联盟5》全球票房超10亿美元",
+  "cat": "o",
+  "source": "界面新闻",
+  "url": "https://m.jiemian.com/article/15477758.html",
+  "time": "2026-12-23 07:33",
+  "summary": "迪士尼宣布《复仇者联盟5》上映6天全球票房突破10亿美元，成为2026年第六部破10亿美元影片，列年度全球票房第四。",
+  "content": ""
+ },
+ {
+  "title": "《塞尔达传说》真人电影首支预告发布 2027年4月30日上映",
+  "cat": "o",
+  "source": "Variety",
+  "url": "https://variety.com/2026/film/news/legend-of-zelda-movie-trailer-link-nintendo-game-live-action-1236582690/",
+  "time": "2026-12-22 22:07",
+  "summary": "索尼发布《塞尔达传说》真人电影首支预告，林克与塞尔达联手对抗加农多夫，影片定档2027年4月30日。",
+  "content": ""
+ },
+ {
+  "title": "陆军第72集团军多机型直升机海上实弹射击",
+  "cat": "m",
+  "source": "环球时报（Global Times）",
+  "url": "http://www.globaltimes.cn/page/202612/1376708.shtml",
+  "time": "2026-12-22 21:54",
+  "summary": "Z-20T、Z-10等机型编队飞抵目标海域，开展多弹种实弹射击，检验海上突防突击与协同打击能力。",
+  "content": ""
+ },
+ {
+  "title": "长江计算一周内中标中国电信、中国移动超56亿元AI超节点集采",
+  "cat": "c",
+  "source": "长江日报",
+  "url": "http://news.cjn.cn/whpd/yw_19947/202612/t5371377.htm",
+  "time": "2026-12-22 21:14",
+  "summary": "长江计算称一周内连续中标中国电信、中国移动超节点集采，合计金额超56亿元，将扩产保障交付。",
+  "content": ""
+ },
+ {
+  "title": "美国拉起“硅幕” 中国加速算力突围",
+  "cat": "c",
+  "source": "央视网·今日亚洲",
+  "url": "https://tv.cctv.cn/2026/12/22/VIDE2Bv6mAwtpTE8dD1mAngA261222.shtml",
+  "time": "2026-12-22 19:58",
+  "summary": "节目梳理美国芯片出口管制升级背景下，国内算力集群与国产芯片、模型协同推进的进展。",
+  "content": ""
+ },
+ {
+  "title": "黄海北部执行军事任务 辽航警540/26",
+  "cat": "m",
+  "source": "中国海事局",
+  "url": "https://www.msa.gov.cn/html/cnmsa/hxaq/article/2026/1d31444b257747c4a590dd773a900dcd.html",
+  "time": "2026-12-22 15:21",
+  "summary": "大连海事局发布航行警告，12月23日20时至24日12时在黄海北部划定海域执行军事任务，禁止驶入。",
+  "content": ""
+ },
+ {
+  "title": "生活模拟游戏《怪物旅店》将于2027年2月16日在Steam开启抢先体验",
+  "cat": "g",
+  "source": "Gematsu",
+  "url": "https://www.gematsu.com/2026/12/monsterest-launches-in-early-access-on-february-16-2027",
+  "time": "2026-12-22 10:00",
+  "summary": "韩国开发商Sile宣布《怪物旅店》将于2027年2月16日在Steam开启抢先体验，支持英文、日文、韩文，预计持续约一年。",
+  "content": ""
+ },
+ {
+  "title": "AI观察｜国产大模型，“芯”气更足了",
+  "cat": "y",
+  "source": "人民网（数字中国建设峰会官网转载）",
+  "url": "https://www.digitalchina.gov.cn/2026/xwzx/szkx/202612/t20261222_5406283.htm",
+  "time": "2026-12-22 09:47",
+  "summary": "国产大模型与国产芯片适配提速，DeepSeek、Kimi、智谱等已由昇腾集群承接训练或推理，国产AI芯片出货占比提升。",
+  "content": ""
+ },
+ {
   "title": "Anthropic发布Claude Opus 5.6和Sonnet 5.6，强化编程与视觉能力",
   "cat": "y",
   "source": "界面新闻",
@@ -15,6 +87,42 @@
   "url": "https://news.cctv.cn/2026/12/22/ARTI8Rw8i9ueqod6PTn17vC4261222.shtml",
   "time": "2026-12-22 06:52",
   "summary": "12月22日2时37分，我国在酒泉卫星发射中心使用快舟一号甲运载火箭，成功将微厘空间低轨卫星系统07组01星、02星发射升空，卫星顺利进入预定轨道；此次任务是快舟一号甲运载火箭第31次飞行。",
+  "content": ""
+ },
+ {
+  "title": "八部门印发《关于完善民营企业参与国家重大项目建设长效机制的实施方案》",
+  "cat": "pp",
+  "source": "国家发展改革委",
+  "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202612/t20261221_1410752_ext.html",
+  "time": "2026-12-22",
+  "summary": "国家发展改革委等八部门联合印发实施方案，聚焦民间资本参与国家重大项目建设的机制保障。",
+  "content": ""
+ },
+ {
+  "title": "六部门印发《节水技术和装备指导目录》",
+  "cat": "pp",
+  "source": "国家发展改革委",
+  "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202612/t20261222_1410767.html",
+  "time": "2026-12-22",
+  "summary": "国家发改委会同有关部门印发目录，涵盖工业、农业、城镇生活等领域节水技术与装备，供采购选型参考。",
+  "content": ""
+ },
+ {
+  "title": "OpenAI启动Voyager计划 首次开放前沿模型GPT-Ada",
+  "cat": "y",
+  "source": "人人都是产品经理（作者：有新Newin）",
+  "url": "https://www.woshipm.com/ai/6514662.html",
+  "time": "2026-12-22 00:00",
+  "summary": "OpenAI面向企业与科研机构推出Voyager计划，首模型GPT-Ada在芯片设计、GPU内核优化、软件工程等测试中给出结果，仅限受邀机构使用。",
+  "content": ""
+ },
+ {
+  "title": "《七界梦谭》定档2027年1月8日全平台公测",
+  "cat": "g",
+  "source": "《七界梦谭》官网",
+  "url": "https://www.qijie.cn/jx/qijieNews/20261222/27787.html",
+  "time": "2026-12-22",
+  "summary": "飞光阁工作室研发的东方仙诡游戏《七界梦谭》发布定档公告，将于1月8日同步上线PC、iOS、安卓及鸿蒙平台。",
   "content": ""
  },
  {

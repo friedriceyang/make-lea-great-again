@@ -45,8 +45,8 @@ def read_json(p, default=None):
         return default
 
 
-def page_frontier_count(index_html):
-    """从 index.html 内嵌 JSON 抽 frontier 条数（前端按数组顺序全量渲染）。"""
+def page_frontier_items(index_html):
+    """从 index.html 内嵌 JSON 抽 frontier 数组（前端按数组顺序全量渲染）。"""
     if not os.path.exists(index_html):
         return None
     h = open(index_html, encoding="utf-8", errors="ignore").read()
@@ -64,10 +64,15 @@ def page_frontier_count(index_html):
             depth -= 1
             if depth == 0:
                 try:
-                    return len(json.loads(h[j:k + 1]))
+                    return json.loads(h[j:k + 1])
                 except Exception:
                     return None
     return None
+
+
+def page_frontier_count(index_html):
+    arr = page_frontier_items(index_html)
+    return len(arr) if arr is not None else None
 
 
 def http_status(url, timeout=4):
@@ -111,7 +116,9 @@ def audit(day, do_http=True):
     snap_p = os.path.join(BASE, "nightcity", "data", "snapshot.json")
     index_p = os.path.join(BASE, "index.html")
     s_mtime, i_mtime = mtime(snap_p), mtime(index_p)
-    page_cnt = page_frontier_count(index_p)
+    page_items = page_frontier_items(index_p)
+    page_cnt = len(page_items) if page_items is not None else None
+    page_latest = max((str(x.get("time", "")) for x in page_items), default="") if page_items else ""
     http = http_status("http://127.0.0.1:8899/") if do_http else "skip"
 
     rows = []
@@ -132,9 +139,11 @@ def audit(day, do_http=True):
                 gate = "未上屏"; note.append("frontier.json 未回写（最近 %s）" %
                                              (f_mtime.strftime("%m-%d %H:%M") if f_mtime else "无"))
             if f_latest[:10] != day.isoformat():
-                note.append("资讯最新 %s，非当日" % (f_latest or "空"))
+                gate = "未上屏"; note.append("资讯最新 %s，非当日" % (f_latest or "空"))
             if page_cnt is not None and page_cnt != len(feasible):
                 gate = "未上屏"; note.append("页面 %s 条 ≠ 源 %d 条（改了源没重建）" % (page_cnt, len(feasible)))
+            if page_items is not None and feasible and page_latest != f_latest:
+                gate = "未上屏"; note.append("页面最新 %s ≠ 源最新 %s（最新条未上屏）" % (page_latest or "空", f_latest or "空"))
         elif code == "05":
             if not (s_mtime and s_mtime.date() == day):
                 gate = "未上屏"; note.append("快照未在当日重建")
@@ -166,6 +175,7 @@ def audit(day, do_http=True):
             "frontier_latest": f_latest,
             "frontier_mtime": f_mtime.strftime("%Y-%m-%d %H:%M:%S") if f_mtime else None,
             "page_frontier_items": page_cnt,
+            "page_frontier_latest": page_latest,
             "snapshot_mtime": s_mtime.strftime("%Y-%m-%d %H:%M:%S") if s_mtime else None,
             "index_mtime": i_mtime.strftime("%Y-%m-%d %H:%M:%S") if i_mtime else None,
             "http_8899": http,

@@ -16,7 +16,19 @@ TABS = [['ov', '经营总览'], ['perf', '业绩视图'], ['cust', '客户视图
 errors, warnings, page_errors = [], [], []
 report = []
 
-CHROME = r'C:\Users\LEA\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe'
+def _find_chrome():
+    cands = [
+        r'C:\Users\LEA\AppData\Local\ms-playwright\chromium-1260\chrome-win64\chrome.exe',
+        r'C:\Users\LEA\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe',
+    ]
+    import glob as _g
+    cands += sorted(_g.glob(r'C:\Users\LEA\AppData\Local\ms-playwright\chromium-*\chrome-win64\chrome.exe'), reverse=True)
+    for p in cands:
+        if os.path.exists(p):
+            return p
+    return cands[-1]
+
+CHROME = _find_chrome()
 with sync_playwright() as p:
     br = p.chromium.launch(headless=True, executable_path=CHROME)
     pg = br.new_page(viewport={'width': 1440, 'height': 900})
@@ -52,6 +64,28 @@ with sync_playwright() as p:
         pg.screenshot(path=os.path.join(SHOT, 'month_modal.png'))
         pg.click('#mX')
         pg.wait_for_timeout(200)
+
+    # 每日推送模块：首页展示 + 点击展开全文弹窗
+    pg.click('.tab[data-k="ov"]')
+    pg.wait_for_timeout(400)
+    dp_btn = pg.locator('.dp-open').count()
+    report.append({'daily_push_btn': dp_btn,
+                   'daily_push_has_title': '每日推送' in (pg.text_content('#view') or '')})
+    if dp_btn:
+        pg.click('.dp-open >> nth=0')
+        pg.wait_for_timeout(250)
+        dp_open = pg.evaluate("document.getElementById('newsMdl').classList.contains('open')")
+        dp_body = pg.text_content('#nB') or ''
+        dp_body_html = pg.eval_on_selector_all('#nB', 'e=>e[0].innerHTML')
+        dp_leak = [x for x in ('undefined', 'null', 'NaN', '[object Object]')
+                   if x in (dp_body_html[0] if dp_body_html else '')]
+        report.append({'daily_push_modal_open': dp_open,
+                       'daily_push_body_len': len(dp_body),
+                       'daily_push_has_questions': '检验题' in dp_body,
+                       'daily_placeholder_leak': dp_leak})
+        pg.screenshot(path=os.path.join(SHOT, 'daily_push_modal.png'))
+        pg.click('#nX')
+        pg.wait_for_timeout(150)
 
     # 客户档案弹窗：清单首行点击 → 板块渲染（首行按金额降序，应为 A 类台账户）
     pg.click('.tab[data-k="cust"]')
@@ -238,6 +272,10 @@ checks = {
                                   for r in report),
     'no_placeholder_leak': not any(r.get('placeholder_leak') or r.get('pending_placeholder_leak')
                                    or r.get('a_placeholder_leak') for r in report),
+    'daily_push_visible': any(r.get('daily_push_btn') for r in report),
+    'daily_push_modal': any(r.get('daily_push_modal_open') for r in report),
+    'daily_push_questions': any(r.get('daily_push_has_questions') for r in report),
+    'no_daily_placeholder_leak': not any(r.get('daily_placeholder_leak') for r in report),
 }
 print('\n===== ACCEPT SUMMARY =====')
 for k, ok in checks.items():

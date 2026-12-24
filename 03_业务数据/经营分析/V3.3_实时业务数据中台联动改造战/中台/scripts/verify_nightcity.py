@@ -163,6 +163,29 @@ try:
 except Exception as e:
     ok('G6 数字对账', False, '对账失败 %s' % e)
 
+# G7 每日推送：首页模块的数据与页面渲染必须同源
+try:
+    _dp = D.get('daily_push') or {}
+    _items = _dp.get('items') or []
+    ok('G7 每日推送有数据', len(_items) >= 1, 'daily_push.items 为空')
+    if _items:
+        _x = _items[0]
+        _d = str(_x.get('date') or '')
+        ok('G7 最新期日期可识别', bool(re.match(r'^\d{4}-\d{2}-\d{2}$', _d)), 'date=%r' % _d)
+        ok('G7 标题/摘要/正文齐全',
+           bool(_x.get('title')) and bool(_x.get('summary')) and len(_x.get('body_html') or '') > 100,
+           'title/summary/body_html 缺失')
+        ok('G7 检验题为 3 道', len(_x.get('questions') or []) == 3,
+           '实际 %d 道' % len(_x.get('questions') or []))
+        ok('G7 参考来源含可验证链接',
+           any(str(r.get('url') or '').startswith('http') for r in (_x.get('references') or [])),
+           'references 无 http 链接')
+        ok('G7 首页含每日推送模块',
+           ('每日推送' in html) and ('dp-open' in html) and (_x.get('title') or '') in html,
+           '页面未渲染每日推送或最新标题未注入')
+except Exception as e:
+    ok('G7 每日推送', False, '检查失败 %s' % e)
+
 # 汇总
 for name, st, detail in checks:
     print('%-5s %s %s' % (st, name, ('— ' + detail) if (st == 'FAIL' and detail) else ''))

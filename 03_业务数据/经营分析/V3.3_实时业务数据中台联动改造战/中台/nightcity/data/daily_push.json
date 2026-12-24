@@ -1,0 +1,45 @@
+{
+ "updated_at": "2026-12-24 09:46:32",
+ "source": "每日认知拓展 · 维果茨基近地发展区（ZPD）",
+ "latest_date": "2026-12-24",
+ "items": [
+  {
+   "date": "2026-12-24",
+   "date_key": "20261224",
+   "issue": "01",
+   "title": "把商机评分从“拍档”改成“更新”：贝叶斯似然比与线索分级",
+   "difficulty": "中档",
+   "zpd": "已掌握规则分级，待掌握概率更新",
+   "summary": "用“先验赔率 × 似然比 = 后验赔率”重做商机评分：10% 先验遇到 LR=3 的证据只到 25%，再加独立 LR=4 才到 57%；相关证据不能重复计数。",
+   "questions": [
+    "先验概率 10%，证据 A 的 LR=3，只凭 A 的后验概率是多少？（写百分数，四舍五入到整数）",
+    "在 A 之后又得到证据 B，LR=4，且 A、B 条件独立，后验概率是多少？如果 B 只是 A 的转载（同一事实），还能再乘 4 吗？为什么？",
+    "某供应商说“我们资质命中率 90%，所以这个客户 90% 会买”。这句话混淆了哪两个条件概率？请写出这两个符号，并说出要算 P(中标|资质命中) 还必须知道的两个量。"
+   ],
+   "references": [
+    {
+     "name": "Stanford Encyclopedia of Philosophy, “Bayes’ Theorem”",
+     "url": "https://plato.stanford.edu/entries/bayes-theorem/"
+    },
+    {
+     "name": "Wikipedia, “Bayes' theorem”",
+     "url": "https://en.wikipedia.org/wiki/Bayes%27_theorem"
+    },
+    {
+     "name": "Wikipedia, “Base rate fallacy”",
+     "url": "https://en.wikipedia.org/wiki/Base_rate_fallacy"
+    },
+    {
+     "name": "Wikipedia, “Naive Bayes classifier”",
+     "url": "https://en.wikipedia.org/wiki/Naive_Bayes_classifier"
+    },
+    {
+     "name": "Wikipedia, “Bayes factor”",
+     "url": "https://en.wikipedia.org/wiki/Bayes_factor"
+    }
+   ],
+   "body_html": "<h3>0. 为什么今天讲这个：你的“近地发展区”在哪里</h3>\n<p>你已经掌握：A/B/C 商机分级、按地区/品类/截止时间筛线索、把标讯回填中台、用规则做匹配、用快照和看板验收。</p>\n<p>你还没掌握、但可以通过引导和独立思考学会的：把“评分”看成随证据不断更新的后验概率，而不是一次拍档；理解“基础概率”和“证据强度”为什么比“再加 10 分”更重要。</p>\n<p>这篇的支架很轻：只需要会算赔率乘法。如果你能答对文末 3 题，下一篇升级到“敏感度/特异度与 ROC”；如果卡住，下一篇退回 2×2 列联表和更小的数字。</p>\n<h3>1. 核心原理：先验 × 似然比 = 后验</h3>\n<p>设 H 是“这条公告最后值得跟”，E 是一条新证据。</p>\n<ul><li>先验概率 P(H)：还没看新证据前，这类公告值得跟的比例。</li><li>似然比 LR = P(E|H) ÷ P(E|¬H)：这条证据在“真值得跟”的公告里出现的频率，是它在“不值得跟”的公告里出现频率的多少倍。</li><li>赔率形式（更好算）：</li></ul>\n<blockquote><p>后验赔率 = 先验赔率 × LR<br>后验概率 = 后验赔率 ÷ (1 + 后验赔率)</p></blockquote>\n<p>等价于贝叶斯定理：</p>\n<blockquote><p>P(H|E) = P(E|H) × P(H) ÷ P(E)</p></blockquote>\n<p>关键差别：规则评分是“加总分”，贝叶斯更新是“乘倍数”。基础概率低的时候，再强的证据也未必能把概率拉高；证据多的时候，还要看它们是不是同一件事的重复。</p>\n<h3>2. 案例研究：一条标讯怎样从 10% 走到 57%</h3>\n<p>下面的数字是算例，不是你的真实统计；你需要用 v37_inquiry 的历史台账回测自己的先验和似然比。</p>\n<p>假设从全国盘历史数据看，100 条公告里约有 10 条最后“值得跟”。先验概率 10%，先验赔率 = 0.10 ÷ 0.90 = 1/9。</p>\n<p>证据 A：同一采购单位近 12 个月有 3 次同类采购。若回测显示：真值得跟的公告中 60% 有该特征，不值得跟的公告中 20% 有该特征，则 LR(A) = 0.60 ÷ 0.20 = 3。</p>\n<p>后验赔率 = 1/9 × 3 = 1/3，后验概率 = 1 ÷ (1 + 3) = 25%。</p>\n<p>证据 B：公告列明预算与截止时间，采购品目落在我方主营 3 类内，且资质门槛公开、未见硬性排除。假设 LR(B) = 4，且 A、B 条件独立：</p>\n<blockquote><p>后验赔率 = 1/9 × 3 × 4 = 4/3<br>后验概率 = (4/3) ÷ (1 + 4/3) = 57%</p></blockquote>\n<p>但注意：如果 B 只是 A 的“换皮”，比如 5 个自媒体转载同一条公告，那不是 5 条独立证据，而是同一证据重复计数。正确的做法是把它们归为一个证据组，只乘一次，而且似然比通常很低（例如 1.1），而不是乘 5 次 3。</p>\n<p>反向算例：某陌生单位首次发公告，先验只有 2%；即使你有 LR=10 的强信号：</p>\n<blockquote><p>先验赔率 = 0.02 ÷ 0.98 ≈ 0.0204<br>后验概率 = (0.0204 × 10) ÷ (1 + 0.0204 × 10) ≈ 17%</p></blockquote>\n<p>结果不是 90%。这就是“基础概率”的威力。</p>\n<h3>3. 三个反问</h3>\n<ol><li>你现在的 A/B/C 是“先验”还是“后验”？如果一条公告从 A 调成 B，是证据变了，还是评分公式根本没更新？</li><li>你的匹配引擎里，12 个高分特征里有多少是同一件事的换皮？比如“预算公开”“公告详细”“采购单位有历史记录”可能高度相关。</li><li>供应商说“我们的资质命中率 90%”，你该追问的是 P(中标|资质命中) 还是 P(资质命中|中标)？这两个一样吗？</li></ol>\n<h3>4. 跨学科联想</h3>\n<ul><li>医学诊断：敏感度、特异度可以转成似然比；在低发病率人群里，阳性结果的后验概率仍然可能不高。这和“低基础概率公告 + 强匹配信号”是同一个数学结构。</li><li>情报分析：情报分析里非常强调“基础概率”和“不要过早收敛”，否则容易被生动但弱相关的细节带走。</li><li>垃圾邮件过滤：朴素贝叶斯把词证据相乘，但前提是“条件独立”；现实中的词高度相关，所以要平滑、剪枝、校准。你的标讯特征也一样：先分组，再相乘。</li></ul>\n<h3>5. 用到你的中台：一张“证据表”，而不是一个总分</h3>\n<table><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody><tr><td>inquiry_id</td><td>对应标讯</td></tr><tr><td>evidence_group</td><td>证据组（同一事实只算一组）</td></tr><tr><td>lr</td><td>该组证据的似然比（由历史回测估计）</td></tr><tr><td>source_url</td><td>公开公告或台账依据</td></tr><tr><td>updated_at</td><td>更新时间</td></tr></tbody></table>\n<p>用法：先按地区/品类/采购单位类型估计先验，再按证据组乘 LR；相关证据只取一个代表值。每月用历史数据做一次“预测概率 vs 实际命中率”的十分位校准，避免分数看起来很精细、实际却不准。</p>\n<h3>6. 参考来源（可验证）</h3>\n<ul><li><a href=\"https://plato.stanford.edu/entries/bayes-theorem/\" target=\"_blank\" rel=\"noopener\">Stanford Encyclopedia of Philosophy, “Bayes’ Theorem”</a>：赔率比规则与似然比定义。</li><li><a href=\"https://en.wikipedia.org/wiki/Bayes%27_theorem\" target=\"_blank\" rel=\"noopener\">Wikipedia, “Bayes' theorem”</a>：贝叶斯公式、先验与后验定义。</li><li><a href=\"https://en.wikipedia.org/wiki/Base_rate_fallacy\" target=\"_blank\" rel=\"noopener\">Wikipedia, “Base rate fallacy”</a>：基础概率忽视与“检察官谬误”。</li><li><a href=\"https://en.wikipedia.org/wiki/Naive_Bayes_classifier\" target=\"_blank\" rel=\"noopener\">Wikipedia, “Naive Bayes classifier”</a>：条件独立假设及其现实局限。</li><li><a href=\"https://en.wikipedia.org/wiki/Bayes_factor\" target=\"_blank\" rel=\"noopener\">Wikipedia, “Bayes factor”</a>：贝叶斯因子与似然比的关系。</li></ul>\n<h3>7. 今天的三道检验题</h3>\n<ol><li>先验概率 10%，证据 A 的 LR=3，只凭 A 的后验概率是多少？（写百分数，四舍五入到整数）</li><li>在 A 之后又得到证据 B，LR=4，且 A、B 条件独立，后验概率是多少？如果 B 只是 A 的转载（同一事实），还能再乘 4 吗？为什么？</li><li>某供应商说“我们资质命中率 90%，所以这个客户 90% 会买”。这句话混淆了哪两个条件概率？请写出这两个符号，并说出要算 P(中标|资质命中) 还必须知道的两个量。</li></ol>",
+   "source_file": "认知文章_20261224.md"
+  }
+ ]
+}

@@ -570,6 +570,7 @@ D = {
     "feed": feed,
     "frontier": (lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else [])(DATA + r'\frontier.json'),
     "innov": (lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {"fetched_at": "", "source": "", "items": []})(DATA + r'\innov.json'),
+    "daily_push": (lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {"updated_at": "", "source": "每日认知拓展 · 维果茨基近地发展区（ZPD）", "latest_date": "", "items": []})(DATA + r'\daily_push.json'),
     "inq_n": len(feed),
     "inq_prov": inq_prov,
     "inq_cat": inq_cat_list,

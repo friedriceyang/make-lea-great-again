@@ -1,0 +1,213 @@
+{
+  "version": "v2.10.0",
+  "since": "82fa5bd",
+  "generated_at": "2026-12-24 09:13:46",
+  "files": {
+    "added": [
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/上屏复查_20261224.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/前沿资讯大屏更新_20261224.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/work/20261224/00/accept_frontier_20261224.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/work/20261224/00/verify_frontier_20261224.py",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/00_ai销售总监/SKILL.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/00_ai销售总监/agents/doubao.yaml",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/00_ai销售总监/references/compliance.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/00_ai销售总监/references/report-template.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/00_ai销售总监/references/roles.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/00_ai销售总监/references/tooling.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/01_商机获客队员/SKILL.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/01_商机获客队员/agents/doubao.yaml",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/01_商机获客队员/references/compliance.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/01_商机获客队员/references/innov_bilingual.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/01_商机获客队员/references/output.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/01_商机获客队员/references/rating.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/01_商机获客队员/references/sources.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/02_客户研究队员/SKILL.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/02_客户研究队员/agents/doubao.yaml",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/02_客户研究队员/references/compliance.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/02_客户研究队员/references/dimensions.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/02_客户研究队员/references/evidence.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/02_客户研究队员/references/output.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/03_销售策略队员/SKILL.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/03_销售策略队员/agents/doubao.yaml",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/03_销售策略队员/references/compliance.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/03_销售策略队员/references/frameworks.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/03_销售策略队员/references/output.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/03_销售策略队员/references/scripts.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/04_订单交付队员/SKILL.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/04_订单交付队员/agents/doubao.yaml",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/04_订单交付队员/references/checks.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/04_订单交付队员/references/compliance.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/04_订单交付队员/references/output.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/04_订单交付队员/references/risk.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/04_订单交付队员/references/toolkit.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/05_数据台账队员/SKILL.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/05_数据台账队员/agents/doubao.yaml",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/05_数据台账队员/references/processing.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/SKILL.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/agents/doubao.yaml",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/references/analysis-modules.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/references/output-standard.md",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/ledger_io.py",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/audit_screen_up.py",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/ingest_frontier.py",
+      "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/pull_orders_cookie.py"
+    ],
+    "modified": [
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/data/snapshot.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/index.html",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/nightcity/data/frontier.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/nightcity/data/snapshot.json",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/nightcity/dist/index.html",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/中台V3.4_20261215.html",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/商机更新_20261224.md",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/晨间扫描_20261224.html",
+      "03_业务数据/经营分析/V3.3_实时业务数据中台联动改造战/中台/reports/晨间扫描_20261224.md"
+    ],
+    "deleted": [],
+    "renamed": []
+  },
+  "assert_delta": [],
+  "assert_net": 0,
+  "new_flags": [
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--sheet-a"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--sheet-b"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--key"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--key-a"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--key-b"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--value"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--value-a"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--value-b"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--value-kind"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--tol"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/cross_check.py",
+      "flag": "--out"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "flag": "--sheet"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "flag": "--amount-kind"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "flag": "--asof"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "flag": "--start"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "flag": "--end"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "flag": "--col"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "flag": "--top"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "flag": "--out"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/06_销售经营分析与复盘/scripts/kpi_baseline.py",
+      "flag": "--md"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/audit_screen_up.py",
+      "flag": "--date"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/audit_screen_up.py",
+      "flag": "--json"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/audit_screen_up.py",
+      "flag": "--no-http"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/ingest_frontier.py",
+      "flag": "--from"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/ingest_frontier.py",
+      "flag": "--to"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/ingest_frontier.py",
+      "flag": "--keep-days"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/ingest_frontier.py",
+      "flag": "--max"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/ingest_frontier.py",
+      "flag": "--dry-run"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/pull_orders_cookie.py",
+      "flag": "--start"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/pull_orders_cookie.py",
+      "flag": "--end"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/pull_orders_cookie.py",
+      "flag": "--out"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/pull_orders_cookie.py",
+      "flag": "--page-size"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/pull_orders_cookie.py",
+      "flag": "--salesperson-id"
+    },
+    {
+      "file": "skills/炒炒军团岗位职责技能包_v2.10.0_20261224/scripts/pull_orders_cookie.py",
+      "flag": "--dry-run"
+    }
+  ],
+  "danger_switches": [],
+  "deleted_lines": 20
+}

@@ -1,0 +1,27 @@
+{
+  "url": "http://127.0.0.1:8899/",
+  "http_status": 200,
+  "rendered_dom_bytes": 1084193,
+  "news_dom_count": 177,
+  "first_title": "《广州市人工智能发展促进条例》明年起施行 广州2030年智能算力规模将达70万—100万P",
+  "first_meta": "| AI |  | 新快报 |  | 2026-12-24 08:45 |",
+  "embedded_count": 177,
+  "embedded_latest": "2026-12-24 08:45",
+  "source_count": 177,
+  "source_latest": "2026-12-24 08:45",
+  "checks": {
+    "HTTP 200": true,
+    "根首页存在可拖拽编辑按钮 #btnEdit": true,
+    "前沿资讯 DOM 条数 = 源 177 条": true,
+    "首条标题与最新源一致": true,
+    "首条分类 AI": true,
+    "首条来源 新快报": true,
+    "首条时间 2026-12-24 08:45": true,
+    "页面内嵌 frontier 177 条且最新=源": true,
+    "页面保留资讯详情弹窗与原文入口": true,
+    "夜城成品 dist 内嵌 177 条且最新=源": true
+  },
+  "dist_count": 177,
+  "passed": true,
+  "failed_checks": []
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-24",
+  "role": "06杨炒勺",
+  "generated_at": "2026-12-24 08:41:15",
+  "basis": "ops.db backend_monthly id=9（2026-12）与 id=8（2026-11）复算；12-23 晚间双源回填口径；不把内部任务完成率当销售成功率",
+  "items": [
+    {
+      "metric": "12月累计单量",
+      "value": 354,
+      "unit": "单"
+    },
+    {
+      "metric": "12月累计金额",
+      "value": 2786518.26,
+      "unit": "元"
+    },
+    {
+      "metric": "12月完成",
+      "value": 94,
+      "amount": 453710.59,
+      "unit": "单"
+    },
+    {
+      "metric": "12月在途",
+      "value": 257,
+      "amount": 2332080.47,
+      "unit": "单"
+    },
+    {
+      "metric": "12月取消",
+      "value": 3,
+      "amount": 727.2,
+      "unit": "单"
+    }
+  ],
+  "vs_nov": {
+    "nov_amt": 3082866.2,
+    "dec_amt_ratio_pct": 90.4,
+    "nov_cnt": 513,
+    "dec_cnt_ratio_pct": 69.0,
+    "note": "12 月进行中，仅进度参照，不报达成率"
+  },
+  "inquiry_rolling": {
+    "v37_total": 896,
+    "in_progress": 852,
+    "expired": 44,
+    "web_total": 155,
+    "web_in_progress": 111,
+    "web_expired": 44,
+    "new_total": 31,
+    "new_in_progress": 29,
+    "new_expired": 2,
+    "rolling_expired_today": 9,
+    "note": "12-24 回填后 v37_inquiry 896 条（进行中 852 / 已过期 44）；web核验 155 条（进行中 111 / 已过期 44）；本轮新核验 31 条（在期 29 / 已过期 2），滚动到期 9 条；2 条既有 web 历史行未纳入本轮台账。"
+  },
+  "artifact": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261224\\06\\经营复算_20261224.json"
+}

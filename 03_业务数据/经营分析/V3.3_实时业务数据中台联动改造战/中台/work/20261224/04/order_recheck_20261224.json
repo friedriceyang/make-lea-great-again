@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-24",
+  "role": "04杨炒蛋",
+  "generated_at": "2026-12-24 08:41:15",
+  "basis": "只读 ops.db backend_monthly id=9/26/27 与 v37_orders；晨扫不新取订单，沿用 12-23 晚间双源回填口径（12-23 17:16 更新）",
+  "items": [
+    {
+      "metric": "2026-12 JW军网",
+      "order_cnt": 120,
+      "amt": 1104705.21,
+      "source": "JW"
+    },
+    {
+      "metric": "2026-12 JD京东",
+      "order_cnt": 234,
+      "amt": 1681813.05,
+      "source": "JD"
+    },
+    {
+      "metric": "2026-12 合计",
+      "order_cnt": 354,
+      "amt": 2786518.26,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 257,
+      "intransit_amt": 2332080.47,
+      "canceled_cnt": 3,
+      "canceled_amt": 727.2,
+      "source": "合计"
+    }
+  ],
+  "note": "双源合计 120+234=354 单、1104705.21+1681813.05=2786518.26 元，与 backend_monthly id=9 一致；12-24 晨扫只读复核，不重复取数；当日新增订单由晚间例行取数。G3 12月订单业务员字段为空仍列阻断，不按项目名推定个人归属。",
+  "new_admission_screen": "29 条在期新增仅做品目初筛（办公纸品/耗材、办公设备/计算机、打印设备、办公家具、被装/服装、IT基础设施）；供货能力与成本待 P-03 商品/成本/库存权限；不报价、不承诺交期。",
+  "artifact": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261224\\04\\order_recheck_20261224.json"
+}

@@ -39,7 +39,7 @@ def main(target=None):
     for f in glob.glob(os.path.join(dst, "*.md")):
         c = open(f, encoding="utf-8").read().replace("<SCRIPTS>", SCRIPTS)
         open(f, "w", encoding="utf-8").write(c)
-    print("已安装:", dst, "\n重启后，直接说「2查借用 100xxxxxxxxxx」即可。")
+    print("已安装:", dst, "\n重启后，直接说「2查借用 100313421812」即可。")
 
 
 if __name__ == "__main__":

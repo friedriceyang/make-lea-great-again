@@ -3,9 +3,9 @@
 用法: python sku_table.py <SKU1> <SKU2> ...
 输出: <out_dir>/SKU归属明细_<n>个_<YYYYMMDD_HHMMSS>.xlsx
 
-列顺序（严格对齐 PNG 表头，去掉归属业务员、SI公司；SKU 后插一列空白的「数量」）：
-  SKU | 数量 | 状态 | 店铺 | 费率 | 品线 | 品牌到期 | 挂网价 | 本人JDJY借用 | 商品
-样式对齐 PNG：浅蓝表头 + 细边框；整行底色 绿/黄/灰；状态列文字绿/黄/灰；
+列顺序（对齐 HTML 表头，去掉归属业务员、SI公司；SKU 后插一列空白的「数量」）：
+  SKU | 数量 | 状态 | 店铺 | 费率 | 品线 | 商品品牌 | 品牌到期 | 挂网价 | 本人JDJY借用 | 商品
+样式对齐 HTML：浅蓝表头 + 细边框；整行底色 绿/黄/灰；状态列文字绿/黄/灰；
 品牌到期列在「临期」「已过期」时标红加粗。
 """
 import os
@@ -48,7 +48,7 @@ def sort_key(r):
     return (shop_rank(r["shop"]), TONE_ORDER.get(r["tone"], 3), str(r["sku"]))
 
 COLS = [("SKU", 20, "sku"), ("数量", 8, "qty"), ("状态", 13, "status"), ("店铺", 15, "shop"), ("费率", 22, "rate"),
-        ("品线", 28, "line"), ("品牌到期", 22, "expire"), ("挂网价", 10, "price"),
+        ("品线", 28, "line"), ("商品品牌", 16, "brand"), ("品牌到期", 22, "expire"), ("挂网价", 10, "price"),
         ("本人借用单（杨帆发起）", 36, "borrow"), ("商品", 50, "name")]
 
 
@@ -76,6 +76,7 @@ def build(skus, res, out_dir=None):
             "sku": r["sku"], "qty": None, "status": r["status"], "shop": r["shop"] or "—",
             "rate": (r["rate"] or "—") + (f"（{r['rate_note']}）" if r.get("rate_note") else ""),
             "line": r["line"] or "—",
+            "brand": r["brand"] or "—",
             "expire": (r["expire"] or "—") + (f"（{r['expire_warn']}）"
                                              if r.get("expire_warn") and r["expire_warn"] not in (r.get("expire") or "") else ""),
             "price": f"¥{float(price):.2f}" if price not in (None, "", "—") else "—",

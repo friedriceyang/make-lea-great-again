@@ -20,60 +20,10 @@ except Exception:
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gct_common import get_session, query_report, CFG, MY_NAME, PKG_ROOT
+from gct_common import get_session, query_report, MY_NAME
 from expiry import lookup as expiry_lookup, line_text, expire_text
 from rate import rate_text as rate_lookup
-
-from PIL import Image, ImageDraw, ImageFont
-
-FONT = CFG.get("font_path", "C:/Windows/Fonts/msyh.ttc")
-
-GREEN, YELLOW, GRAY = (0, 150, 70), (230, 160, 0), (130, 130, 130)
-BG = {"green": (226, 243, 229), "yellow": (255, 244, 190), "gray": (243, 243, 243)}
-
-
-def _font(size):
-    try:
-        return ImageFont.truetype(FONT, size)
-    except Exception:
-        return ImageFont.load_default()
-
-
-def render_table_png(rows, title, out_path, headers=None, widths=None, row_color_key="色", W=1400):
-    """rows: list[dict]，row["色"] ∈ green/yellow/gray 决定整行底色与状态列文字色"""
-    if not rows:
-        rows = [{"提示": "无数据", "色": "gray"}]
-    headers = [h for h in (headers or list(rows[0].keys())) if h != "色"]
-    fh, fb = _font(22), _font(20)
-    widths = widths or [W // len(headers)] * len(headers)
-    scale = W / sum(widths); widths = [int(w * scale) for w in widths]
-    pad, rh_head, rh_body = 14, 48, 40
-    H = 90 + rh_head + rh_body * len(rows) + 40
-    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
-    d.text((30, 24), title, font=_font(28), fill=(20, 20, 20))
-    d.text((30, 58), f"生成 {datetime.now():%Y-%m-%d %H:%M}   绿=可用　黄=需提醒客户/跟进借用　灰=无记录　红字=品牌到期≤60天",
-           font=_font(16), fill=(110, 110, 110))
-    y = 90; x = 0
-    for i, h in enumerate(headers):
-        d.rectangle([x, y, x + widths[i], y + rh_head], fill=(235, 240, 250), outline=(200, 205, 215))
-        d.text((x + pad, y + 12), str(h), font=fh, fill=(30, 30, 30)); x += widths[i]
-    y += rh_head
-    for row in rows:
-        tone = row.get("色", "gray")
-        fg = {"green": GREEN, "yellow": YELLOW, "gray": GRAY}[tone]
-        bg = BG[tone]
-        x = 0
-        for i, h in enumerate(headers):
-            d.rectangle([x, y, x + widths[i], y + rh_body], fill=bg, outline=(220, 224, 232))
-            v = str(row.get(h, ""))
-            color = fg if h == "状态" else ((205, 30, 30) if (h == "品牌到期" and row.get("到期红")) else (30, 30, 30))
-            while d.textlength(v, font=fb) > widths[i] - 2 * pad and len(v) > 4:
-                v = v[:-2] + "…"
-            d.text((x + pad, y + 8), v, font=fb, fill=color); x += widths[i]
-        y += rh_body
-    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    img.save(out_path)
-    return out_path
+import html_table
 
 
 # ---- 报备商品状态（type=2 为借用单）------------------------------------
@@ -201,18 +151,10 @@ def judge(api, sku):
 def run(skus, code=None, out_dir=None, tag=None):
     sess, api = get_session("manage")
     res = [judge(api, s) for s in skus]
-    rows = [{"SKU": r["sku"], "状态": r["status"], "归属业务员": r["owner"] or "—", "SI公司": r["si"] or "—",
-             "店铺": r["shop"] or "—", "费率": r["rate"], "品线": r["line"], "品牌到期": r["expire"],
-             "挂网价": r["price"] or "—", "本人借用单": r["borrow"],
-             "最近借用单·报备SI": r["jy_si"],
-             "商品": str(r["name"])[:20], "色": r["tone"],
-             "到期红": r["expire_warn"] in ("临期", "已过期")} for r in res]
     out_dir = out_dir or (mlga_data.out_dir("2查借用") if mlga_data else r"D:\MLGA")
     t = tag or f"{len(skus)}个"
-    png = os.path.join(out_dir, f"SKU查询_{t}_{datetime.now():%Y%m%d_%H%M}.png")
-    render_table_png(rows, f"SKU归属查询  {t}  ({MY_NAME})", png,
-                     headers=["SKU", "状态", "归属业务员", "SI公司", "店铺", "费率", "品线", "品牌到期", "挂网价", "本人借用单", "最近借用单·报备SI", "商品"],
-                     widths=[160, 190, 140, 150, 170, 85, 130, 215, 95, 430, 175, 170], W=2400)
+    html_path = os.path.join(out_dir, f"SKU归属表_{t}_{datetime.now():%Y%m%d_%H%M}.html")
+    html_table.render(res, html_path, f"SKU 归属查询 · {t}（{MY_NAME}）")
     yellow = [r for r in res if r["tone"] == "yellow"]
     doing = [r for r in yellow if r.get("doing")]
     need = [r for r in yellow if not r.get("doing")]
@@ -235,8 +177,8 @@ def run(skus, code=None, out_dir=None, tag=None):
     if gray:
         txt.append(f"⚪ 无记录 {len(gray)}个：{', '.join(r['sku'] for r in gray)}")
     txt = "\n".join(txt)
-    print(txt); print("PNG:", png)
-    return {"rows": rows, "png": png, "text": txt, "results": res}
+    print(txt); print("HTML:", html_path)
+    return {"html": html_path, "text": txt, "results": res}
 
 
 if __name__ == "__main__":

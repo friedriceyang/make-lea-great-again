@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-r"""重建 assets/品牌品线到期.json（来源：JD链路品线表 xlsx）
+r"""重建 assets/品牌品线到期.json（来源：JD链路品线表）
 
 用法:
-    python build_expiry_asset.py "JD链路品线表.xlsx"
-    # 路径优先级：命令行参数 > 环境变量 TANGO_CATEGORY_XLSX > 报错提示指定；只写当前技能包自己的 assets/
+    python build_expiry_asset.py "D:\WXWork\...\20261116JD链路品线表_去重后.xlsx"
+    # 不给路径时用下面的 DEFAULT_SRC；只写当前技能包自己的 assets/
 口径:
     - 只保留 状态 = 已生效 / 即将到期 的行，资质过期、无效的行丢弃
     - 到期日取该键下最早的一天
@@ -14,7 +14,7 @@ import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__))
 PKG_ROOT = os.path.dirname(HERE)
 OUT = os.path.join(PKG_ROOT, "assets", "品牌品线到期.json")
-DEFAULT_SRC = os.environ.get("TANGO_CATEGORY_XLSX", "")
+DEFAULT_SRC = r"D:\WXWork\1688857833560494\Cache\File\2026-12\20261221 JD链路品线表_去重后.xlsx"
 VALID = ("已生效", "即将到期")
 
 
@@ -51,7 +51,4 @@ def build(src):
 
 
 if __name__ == "__main__":
-    src = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SRC
-    if not src or not os.path.exists(src):
-        raise SystemExit("请用参数，或设置环境变量 TANGO_CATEGORY_XLSX，指定 JD链路品线表 xlsx 的路径")
-    build(src)
+    build(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SRC)

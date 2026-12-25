@@ -10,11 +10,11 @@
 
 用法：
     from rate import rate_text
-    rate_text(shop="示例店铺", line="家装建材-电工电料-电料配件")
+    rate_text(shop="珠海腾果居家", line="家装建材-电工电料-电料配件")
     # -> ("8.6%", "居家·全渠道（企采/军采/自营同价）")
-    rate_text(shop="示例店铺", line="运动户外-户外装备-军迷装备")
+    rate_text(shop="珠海腾果户外店", line="运动户外-户外装备-军迷装备")
     # -> ("10.6%", "户外·慧采(军采)10.6%／企采(自营+慧采)11.6%")
-    rate_text(shop="示例店铺", line="运动户外-运动鞋-跑步鞋")
+    rate_text(shop="珠海腾果户外店", line="运动户外-运动鞋-跑步鞋")
     # -> ("11.0%", "时尚(服饰鞋靴)·全渠道（企采/军采/自营同价）")
 """
 
@@ -73,7 +73,7 @@ def rate_text(shop=None, line=None, channel=DEFAULT_CHANNEL):
 
 if __name__ == "__main__":
     import sys
-    shop = sys.argv[1] if len(sys.argv) > 1 else "示例店铺"
+    shop = sys.argv[1] if len(sys.argv) > 1 else "珠海腾果居家"
     line = sys.argv[2] if len(sys.argv) > 2 else "家装建材-电工电料-电料配件"
     ch = sys.argv[3] if len(sys.argv) > 3 else DEFAULT_CHANNEL
     print(rate_text(shop, line, ch))

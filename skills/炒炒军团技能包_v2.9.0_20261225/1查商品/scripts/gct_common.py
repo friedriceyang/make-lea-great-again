@@ -22,65 +22,7 @@ def load_config():
     raise SystemExit("找不到 config.json，请复制 config.example.json 并填写账号")
 
 
-# 模板里的示例值，视为未填写
-PLACEHOLDERS = {"", "你的名字", "你的账号", "你的密码", "账号", "密码",
-                "商品库账号", "G采通账号", "BI账号", "your name",
-                "your account", "your password"}
-
-
-def _is_placeholder(v):
-    return v is None or str(v).strip() in PLACEHOLDERS
-
-
-def _ask(label, secret=False):
-    # 非交互环境（定时任务/管道）不阻塞，返回空，由后续登录步骤报错提示去填 config.json
-    if not sys.stdin.isatty():
-        return ""
-    try:
-        if secret:
-            import getpass
-            return getpass.getpass(label).strip()
-        return input(label).strip()
-    except EOFError:
-        return ""
-
-
-def ensure_config():
-    """首次运行/占位未填时交互询问业务员名与账号密码；占位未填则不写空配置、直接报错。"""
-    cfg = load_config()
-    changed = False
-
-    name = cfg.get("my_name", "")
-    if _is_placeholder(name):
-        name = _ask("请输入你的业务员姓名（用于归属判定，可留空）: ")
-        cfg["my_name"] = name
-        changed = True
-
-    accounts = cfg.get("accounts") or {}
-    for which, acct in accounts.items():
-        if not isinstance(acct, dict):
-            continue
-        if _is_placeholder(acct.get("user")):
-            acct["user"] = _ask(f"请输入 {which} 账号: ")
-            changed = True
-        if _is_placeholder(acct.get("pwd")):
-            acct["pwd"] = _ask(f"请输入 {which} 密码: ", secret=True)
-            changed = True
-
-    # 仍有占位账号：先报错，不把空账号写进 config.json
-    for which, acct in accounts.items():
-        if isinstance(acct, dict) and (_is_placeholder(acct.get("user")) or _is_placeholder(acct.get("pwd"))):
-            raise SystemExit(f"账号未填写：请在 {PKG_ROOT}\\config.json 填入 {which} 的账号与密码（或在交互终端首次运行按提示输入）")
-
-    if changed:
-        cfg_path = os.path.join(PKG_ROOT, "config.json")
-        with open(cfg_path, "w", encoding="utf-8") as f:
-            json.dump(cfg, f, ensure_ascii=False, indent=2)
-        print("已写入本地 config.json（含账号密码，勿随包分发）")
-    return cfg
-
-
-CFG = ensure_config()
+CFG = load_config()
 MY_NAME = CFG.get("my_name", "")
 # 脚本目录优先级：config.scripts_dir > 本文件所在目录（SKILL 装到别处时用 config 指回来）
 SCRIPTS_DIR = CFG.get("scripts_dir") or os.path.dirname(os.path.abspath(__file__))
@@ -91,8 +33,10 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
 SESS_FILE = os.path.join(PKG_ROOT, ".session.json")
 
-# 店铺排序优先级：从 config.json 的 shop_priority 读取，默认空（不认店铺则按原顺序排列）
-SHOP_ORDER = CFG.get("shop_priority") or []
+SHOP_ORDER = CFG.get("shop_priority", [
+    "腾果居家", "腾果3C", "腾果户外", "腾果工业",
+    "LEA 3C", "LEA居家", "LEA户外", "LEA工业", "LEA消费品",
+])
 
 
 def md5(s):
@@ -171,7 +115,7 @@ class Session:
         elif chk.startswith("/"):
             chk = PASSPORT.rsplit("/", 1)[0] + chk
         chk_url = chk + ("&" if "?" in chk else "?") + "ReturnUrl=" + ret_enc + "&tk=" + tk
-        # 服务端 checkUrl 常是内网后端主机名，外网解析不到；
+        # 服务端 checkUrl 常是内网主机名（如 nginx_g3saas-manage-prod.tlwok.com:8001），外网解析不到；
         # 另外它还会 302 到内网地址，所以一律不跟随跳转，失败就换对外域名重试同一条路径
         from urllib.parse import urlsplit
         u = urlsplit(chk)

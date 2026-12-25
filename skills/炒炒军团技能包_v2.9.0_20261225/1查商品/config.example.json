@@ -10,10 +10,5 @@
     }
   },
   "font_path": "C:/Windows/Fonts/msyh.ttc",
-  "my_name": "你的名字",
-  "shop_priority": [],
-  "shops": {
-    "map": {},
-    "org_word": {}
-  }
+  "my_name": "你的名字"
 }

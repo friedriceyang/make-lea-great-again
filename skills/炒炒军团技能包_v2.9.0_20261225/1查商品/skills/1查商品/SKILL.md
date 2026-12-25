@@ -7,18 +7,10 @@ icon: 🛒
 
 # 1查商品 · 京东商品库选品
 
-> **🎯 技能效果**：口语说出选品需求，即在京东商品库里筛出符合关键词、规格、预算的 SKU 备选，并带回商品主图缩略图、挂网价、品牌、归属人与链接，看图就能确认款式颜色。
->
-> **💬 怎么用**：
-> - 直接对话：「商品库找 460 以内的汽油鼓风机，3 个备选」「A4 70克复印纸 100元5包一箱，找3个」「查 SKU 100xxxxxxxxxx 的信息」
-> - 脚本：`python <SCRIPTS>\jd_select.py --kw 关键词 [--must 正则] [--max-price 预算] [--top 数量]`
->
-> **📦 产出**：带商品主图缩略图的选品表格 PNG + 可直接复制转发的纯文本 TXT + 候选 SKU/价格/归属/链接清单（stdout 附 JSON）。
-
 ## 脚本（通用）
 ```
-python <SCRIPTS>\jd_select.py --kw 关键词1 关键词2 [--must "正则1" "正则2"] [--exclude "排除1"] [--max-price 460] [--min-price 100] [--min-shelf 90] [--top 6] [--sort near|cheap|exp]
-python <SCRIPTS>\jd_select.py --sku 100xxxxxxxxxx
+python D:\MLGA\1查商品\scripts\jd_select.py --kw 关键词1 关键词2 [--must "正则1" "正则2"] [--exclude "排除1"] [--max-price 460] [--min-price 100] [--min-shelf 90] [--top 6] [--sort near|cheap|exp]
+python D:\MLGA\1查商品\scripts\jd_select.py --sku 100224891923
 ```
 
 | 参数 | 含义 | 示例 |
@@ -47,7 +39,7 @@ python <SCRIPTS>\jd_select.py --sku 100xxxxxxxxxx
 ```
 京东选品：手提式汽油鼓风机 预算 ≤460   （候选67 → 符合3）
 | 备选 | SKU | 价格 | 品牌 | 归属 | 商品 |
-| 1 | 100xxxxxxxxxx | ¥351.82 | 示例品牌 | 张三 | 示例商品（接口返回全名） |
+| 1 | 100224891923 | ¥351.82 | NHZHIW | 杨帆 | 手提式大功率汽油吹风机 EB260 |
 ...
 ```
 
@@ -59,16 +51,16 @@ python <SCRIPTS>\jd_select.py --sku 100xxxxxxxxxx
 ```
 京东选品结果（5个）
 京东选品  长条桌 会议桌 ...  预算≤1300
-查询人：当前业务员　生成时间：2026-11-25 10:55
+查询人：杨帆　生成时间：2026-11-25 10:55
 
-1）100xxxxxxxxxx  ¥1050.00  示例品牌
-示例商品（接口返回全名，不截断）
+1）100092748901  ¥1050.00  勇夺
+勇夺 钢制办公桌铁皮桌子电脑桌1400*450*750
 上架：348天（约11个月）
-店铺：示例店铺
+店铺：珠海腾果居家
 品线：家具-桌类-办公桌
 品牌到期：2026-12-31(剩36天)
-归属：他人姓名
-https://item.jd.com/100xxxxxxxxxx.html
+归属：胡少伟
+https://item.jd.com/100092748901.html
 ...
 价格区间：¥780.00 ~ ¥1050.00（商品库挂网价）
 ```
@@ -90,14 +82,14 @@ https://item.jd.com/100xxxxxxxxxx.html
   `python <SCRIPTS>\build_expiry_asset.py "<新的品线表.xlsx>"`，会重写两个技能包各自的 `assets/品牌品线到期.json`
 - 口径：只吃 **状态=已生效 / 即将到期** 的行，`资质过期`、`无效` 的行不参与；同一键多条时取最早到期日
 - 展示：`2026-12-31(剩36天)`；剩 ≤60 天算「临期」并标红（已过期同样标红）；`9999-01-01` 视为「长期」
-- 店名映射在 `config.json` 的 `shops.map`（店铺全称→品线表简称）与 `shops.org_word`（机构前缀词→简称）；团队新增店铺名时在配置里补映射，无需改代码
+- 店名映射（品线表用简称，报备用全称）：`珠海腾果居家`→`腾果-居家`、`珠海腾果户外店`→`腾果-户外`、`珠海腾果3C数码`→`腾果-3C`、`腾果工业品店/共建`→`腾果-工业品/共建`、`深圳中逸居家`→`中逸-居家`、`LEA3C店/LEA居家店/LEA工业品店/LEA消费品店`→`乐活-3C/居家/工业品/消费品`、`乐创居家店`→`乐创-居家`。新增店铺名要同步改 `scripts/expiry.py` 的 `SHOP_MAP`
 - 该店铺该品牌有多条品线、多个到期日时，TXT 会加一句「注：…共N条品线、M个到期日，此处取最早」，提醒不是唯一值
 
 ## 注意
 - **G采通后台（g3-manage）登录**：`gct_common.login_manage()` 走后台自带接口
-  `POST /api/manage/admin/login`（`name=<后台登录名>&password=<32位小写md5>`，返回 `Set-Cookie: token`），
-  后台账号用 `config.accounts.manage.user`（后台登录名）；商品库账号是 `config.accounts.customer.user`，两者不同，不要混用。
-  以下的 CAS 换票路径已验证不通，别再试：`checkCAticket` 301 跳内网后端地址（公网 DNS 解析不了）、
+  `POST /api/manage/admin/login`（`name=杨帆&password=<32位小写md5>`，返回 `Set-Cookie: token`），
+  账号必须用**后台登录名 `杨帆`**；`accounts.customer.user` 仍是商品库账号 `LEA杨帆`。
+  以下的 CAS 换票路径已验证不通，别再试：`checkCAticket` 301 跳内网 `nginx_g3saas-manage-prod.tlwok.com:8001`（公网 DNS 解析不了）、
   IP 直连 + Host 头 → 400、`/checkCAticket/` → 200 无 Set-Cookie。直登也失败时才向用户要浏览器 cookie（`copy(document.cookie)`）。
 - 商品库接口：`GET /apinew/jd/item/getPage`（参数 name / wareId / brandName / minJdPrice / maxJdPrice / jdPriceSort / reportState / isFrontDisplay），需商品库 CAS 登录（config.accounts.customer）
 - 关键词搜索时 `maxJdPrice` 参数会先截断结果，脚本改为**不带价格参数拉全、本地过滤**，所以候选数会比直接筛选多

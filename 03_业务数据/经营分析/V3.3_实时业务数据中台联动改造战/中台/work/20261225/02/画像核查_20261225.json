@@ -1,0 +1,854 @@
+{
+  "date": "2026-12-25",
+  "role": "02杨炒粉",
+  "generated_at": "2026-12-25 08:41:12",
+  "status": "完成（公开口径）",
+  "basis": "公开来源 CCGP 2026-12-25 晨扫 21 条新在期 + 既有在期匹配底稿 + 现有 96 户底册；长期无权限不再等待，不再列阻断",
+  "new_inquiries_checked": 21,
+  "new_expired_skipped": 0,
+  "new_m2": 0,
+  "new_m2_detail": [],
+  "kept_m2": 5,
+  "kept_m2_detail": [
+    {
+      "customer": "沧州博畅商贸有限公司",
+      "cust_id": "B2946-HEJ390",
+      "inq_id": "WEB-20261222-004",
+      "title": "沧州市中心医院采购复印纸项目",
+      "buyer": "沧州市中心医院",
+      "deadline": "2027-01-13 09:00",
+      "level": "M2",
+      "budget": 1100000.0,
+      "source_url": null
+    },
+    {
+      "customer": "哈尔滨合智创达科技发展有限公司",
+      "cust_id": "B1775-HLA036",
+      "inq_id": "WEB-20261222-008",
+      "title": "黑龙江省高级人民法院院机关信息化耗材采购（三次）",
+      "buyer": "黑龙江省高级人民法院",
+      "deadline": "2026-12-25 09:00",
+      "level": "M2",
+      "budget": 643200.0,
+      "source_url": null
+    },
+    {
+      "customer": "领先时代(天津)科技有限公司",
+      "cust_id": "B3289-TJA348",
+      "inq_id": "WEB-20261223-027",
+      "title": "国家税务总局天津市税务局2026年计算机类耗材项目",
+      "buyer": "国家税务总局天津市税务局",
+      "deadline": "2027-01-12 08:30",
+      "level": "M2",
+      "budget": 380000,
+      "source_url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261222_27927199.htm"
+    },
+    {
+      "customer": "武汉步步通商贸",
+      "cust_id": "B4051-HBA486",
+      "inq_id": "WEB-20261223-020",
+      "title": "武汉市江夏区财政局机关办公用品（含卫生间低值易耗品）及耗材采购",
+      "buyer": "武汉市江夏区财政局本级",
+      "deadline": "2026-12-29 14:00",
+      "level": "M2",
+      "budget": 390000,
+      "source_url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261222_27925851.htm"
+    },
+    {
+      "customer": "广州铭轩文化科技有限公司",
+      "cust_id": "B3933-GDA624",
+      "inq_id": "WEB-20261223-006",
+      "title": "中山大学孙逸仙纪念医院打印设备及配件（询价）",
+      "buyer": "中山大学孙逸仙纪念医院",
+      "deadline": "2026-12-25 17:00",
+      "level": "M2",
+      "budget": 54500,
+      "source_url": "http://www.ccgp.gov.cn/cggg/zygg/xjgg/202612/t20261222_27923810.htm"
+    }
+  ],
+  "pruned_expired": 0,
+  "customers_total": 96,
+  "customers_with_matches": 5,
+  "result": "96 户底册全员比对；本轮新增 21 条在期公告无足够证据触发 M2，不硬配；保留旧 M2 弱匹配 5 条/5 户；91 户无匹配证据；零外联、零报价。",
+  "artifact": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261225\\02\\画像核查_20261225.json",
+  "customers": [
+    {
+      "customer": "陵水广纳达实业有限公司",
+      "cust_id": "B0861-HID041",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "厦门高誉新能源科技有限公司",
+      "cust_id": "B1466-FJD045",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "海南旭壹科技有限公司",
+      "cust_id": "B1729-HIB046",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "北京铭邦科技有限公司",
+      "cust_id": "B0512-BJA038",
+      "grade": "C",
+      "match_state": "弱匹配",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "江苏明之远安防网络智能科技有限公司",
+      "cust_id": "B1089-JSB035",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "吉林省安聚一方商贸有限公司",
+      "cust_id": "B1054-JLA013",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "云南阿帕柯蓝科技有限公司",
+      "cust_id": "B1793-YNA042",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "江门市领先未来科技有限公司",
+      "cust_id": "B1886-GDJ347",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "荆州仁聚电子商务有限公司",
+      "cust_id": "B1981-HBD084",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "东陆装备科技有限公司",
+      "cust_id": "B2048-AHC037",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "北京浩元优量科技有限公司",
+      "cust_id": "B2130-BJA195",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "定州市亚兴体育用品有限公司",
+      "cust_id": "B2150-HEF099",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "山西创世明威商贸有限公司",
+      "cust_id": "B2284-SXD035",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "诚和致远科技集团有限公司",
+      "cust_id": "B2314-BJA220",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "中科飞航（辽宁）信息科技有限公司",
+      "cust_id": "B2315-BJA221",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "领先未来（舟山定海）科技有限公司",
+      "cust_id": "B2316-BJA222",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "湖北远晟商贸有限公司",
+      "cust_id": "B2342-HBD093",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "舟山永捷贸易有限公司",
+      "cust_id": "B2356-ZJL057",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "大连恒春慧烽电子科技有限公司",
+      "cust_id": "B2567-LNB206",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "信创装备科技(辽宁)有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "南京菘蓝商贸有限公司",
+      "cust_id": "B2699-JSA327",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "石家庄点云网络科技有限公司",
+      "cust_id": "B2759-HEA387",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "衢州市保硕商贸有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "绥化市领先未来科技有限公司",
+      "cust_id": "B2821-HLM406",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "南京迈正智能科技有限公司",
+      "cust_id": "B2915-JSA447",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "辽宁雪辰科技有限公司",
+      "cust_id": "B2917-LNF450",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "长春RDC",
+      "cust_id": "B0027-JLA001",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "沈阳RDC",
+      "cust_id": "B0021-LNA001",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "哈市RDC",
+      "cust_id": "B0037-HLA001",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "长春裕泉经贸有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "武汉珂斯卡商贸有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "北京嘉禾本源商贸有限公司",
+      "cust_id": "B2463-BJA102",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "吉林市一方先锋商贸有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "烟台连归商贸有限公司",
+      "cust_id": "B2867-SDF433",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "天津普瑞云康科技发展有限公司",
+      "cust_id": "B2884-TJA339",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "吉林市聚智商贸有限责任公司",
+      "cust_id": "B2887-JLB416",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "沧州博畅商贸有限公司",
+      "cust_id": "B2946-HEJ390",
+      "grade": "D",
+      "match_state": "弱匹配",
+      "items_count": 1,
+      "inq_ids": [
+        "WEB-20261222-004"
+      ]
+    },
+    {
+      "customer": "中林科创茂源实业有限公司",
+      "cust_id": "B2351-BJA227",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "宜宾元科科技有限公司",
+      "cust_id": "B2480-SCQ119",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "四川聚信世纪科技有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "哈尔滨合智创达科技发展有限公司",
+      "cust_id": "B1775-HLA036",
+      "grade": "D",
+      "match_state": "弱匹配",
+      "items_count": 1,
+      "inq_ids": [
+        "WEB-20261222-008"
+      ]
+    },
+    {
+      "customer": "宁波臻庆信息技术有限公司",
+      "cust_id": "B2569-ZJB208",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "河南戎盛科技有限公司",
+      "cust_id": "B2916-HAA425",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "大连溢瑞数字科技有限公司",
+      "cust_id": "B2997-LNB455",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "荆门市卓越科技发展有限公司",
+      "cust_id": "B3077-HBH444",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "山石榴科技（辽宁）有限公司",
+      "cust_id": "B3120-LNA458",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "信华睿国际贸易（沈阳）有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "黑龙江睿隆贸易有限公司",
+      "cust_id": "B0976-HLM024",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "北京安天启天科技有限公司",
+      "cust_id": "B3230-BJA465",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "领先时代(天津)科技有限公司",
+      "cust_id": "B3289-TJA348",
+      "grade": "M2",
+      "match_state": "M2弱匹配（属地+品类/邻接）",
+      "items_count": 1,
+      "inq_ids": [
+        "WEB-20261223-027"
+      ]
+    },
+    {
+      "customer": "大连虎鲸智能科技有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "云南飞团商贸有限公司",
+      "cust_id": "B3425-YNA394",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "百色市五红商贸有限公司",
+      "cust_id": "B3473-GXL469",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "北京大秦国科技术有限公司",
+      "cust_id": "B3515-BJA562",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "四川柯们多科技有限公司",
+      "cust_id": "B3524-SCA470",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "大庆市泓皓科技有限公司",
+      "cust_id": "B3525-HLE459",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "天津市茂元电子商务有限公司",
+      "cust_id": "B3526-TJA351",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "湖南省三点水科技有限公司",
+      "cust_id": "B3551-HNA459",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "通化兰铭志商贸有限公司",
+      "cust_id": "B3566-JLE427",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "上海佰择维供应链科技集团有限公司",
+      "cust_id": "B3591-SHA476",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "四川外兴科技有限公司",
+      "cust_id": "B3602-SCA472",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "宁夏浚言智能科技有限责任公司",
+      "cust_id": "B3605-NXA117",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "宿州市畅栎信息科技有限公司",
+      "cust_id": "B3606-AHL479",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "广西丰大顺技术服务有限公司",
+      "cust_id": "B3612-GXA560",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "荣信源科技(大连)有限公司",
+      "cust_id": "B3637-LNB475",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "博思创伟（黑龙江）商贸有限责任公司",
+      "cust_id": "B3703-HLA462",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "四川欣益讯建筑有限责任公司",
+      "cust_id": "B3707-SCA477",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "云南佰仟亿实业贸易有限公司",
+      "cust_id": "B3797-YNA570",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "河北雄安崇古商贸有限公司",
+      "cust_id": "B3858-HEX561",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "河北水洵商贸有限公司",
+      "cust_id": "B3903-HEA564",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "中创智信（武汉）科技有限公司",
+      "cust_id": "B2317-BJA223",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "沈阳佰亿佳百货商贸有限公司",
+      "cust_id": "B4041-LNA485",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "武汉步步通商贸",
+      "cust_id": "B4051-HBA486",
+      "grade": "M2",
+      "match_state": "M2弱匹配（属地+品类/邻接）",
+      "items_count": 1,
+      "inq_ids": [
+        "WEB-20261223-020"
+      ]
+    },
+    {
+      "customer": "沈阳佰信达商贸有限公司",
+      "cust_id": "B4052-LNA487",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "长沙舜辰信息科技有限公司",
+      "cust_id": "B4053-HNA467",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "青岛晓和恒业贸易有限公司",
+      "cust_id": "B4015-SDB585",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "深圳市葆泉智能科技有限公司",
+      "cust_id": "B4021-GDB635",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "广州铭轩文化科技有限公司",
+      "cust_id": "B3933-GDA624",
+      "grade": "M2",
+      "match_state": "M2弱匹配（属地+品类/邻接）",
+      "items_count": 1,
+      "inq_ids": [
+        "WEB-20261223-006"
+      ]
+    },
+    {
+      "customer": "吉林省瀚汇高科有限责任公司",
+      "cust_id": "B4155-JLA440",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "寰宇纵横国际旅行社（山东）有限公司曲靖分公司",
+      "cust_id": "B4163-YND582",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "珠海奕源科技有限公司",
+      "cust_id": "B4194-GDC654",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "山东省济南市优集采商贸有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "江苏中融合胜商业管理有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "沈阳牧泽贸易有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "济南久恒光电科技有限公司",
+      "cust_id": "B4260-SDA601",
+      "grade": "B",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "湖南金悦科技发展有限公司",
+      "cust_id": "B4264-HNA476",
+      "grade": "D",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "珠海奕源材料技术有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "南京菡堡包信息科技有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "甘南领先未来科技有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "北京轻舟行国际旅行社有限公司",
+      "cust_id": "B4280-BJA628",
+      "grade": "A",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "天津华睿浩天高新科技有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "天津驰展科技发展有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "鞍山奈斯信息科技有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "山丹县驰纳商贸有限公司",
+      "cust_id": "B4370-GSG466",
+      "grade": "C",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "南通蓝洁纺织品有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    },
+    {
+      "customer": "沈阳新晟和供应链管理有限公司",
+      "cust_id": "",
+      "grade": "待评定",
+      "match_state": "无匹配证据",
+      "items_count": 0,
+      "inq_ids": []
+    }
+  ]
+}

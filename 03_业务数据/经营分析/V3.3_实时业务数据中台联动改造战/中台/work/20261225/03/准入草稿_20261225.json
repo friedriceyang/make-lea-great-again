@@ -1,0 +1,355 @@
+{
+  "date": "2026-12-25",
+  "role": "03杨炒饼",
+  "generated_at": "2026-12-25 08:41:12",
+  "status": "完成（内部准入）",
+  "basis": "5 条 M2 弱匹配（公开来源 + 96 户底册）；长期无权限不再等待，零外联/零报价/零投标/零承诺，仅交内部准入研究卡",
+  "admission_notes": "本轮仅登记 internal_only 内部研究卡，不产生任何对外动作；公告未列资格记待核；所有卡均不构成可投结论。",
+  "counts": {
+    "cards": 5,
+    "internal_only": 5,
+    "external_actions": 0
+  },
+  "zero_external": {
+    "contact": 0,
+    "quote": 0,
+    "bid": 0,
+    "promise": 0
+  },
+  "result": "生成 5 张 internal_only 内部准入研究卡；零外联、零报价、零投标、零承诺；待内部核对资格与授权。",
+  "artifact": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261225\\03\\准入草稿_20261225.json",
+  "action_cards": [
+    {
+      "card_id": "ADM-20261225-001",
+      "card_type": "internal_only",
+      "customer": "沧州博畅商贸有限公司",
+      "cust_id": "B2946-HEJ390",
+      "inq_id": "WEB-20261222-004",
+      "title": "沧州市中心医院采购复印纸项目",
+      "buyer": "沧州市中心医院",
+      "deadline": "2027-01-13 09:00",
+      "level": "M2",
+      "budget": 1100000.0,
+      "source_url": null,
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    },
+    {
+      "card_id": "ADM-20261225-002",
+      "card_type": "internal_only",
+      "customer": "哈尔滨合智创达科技发展有限公司",
+      "cust_id": "B1775-HLA036",
+      "inq_id": "WEB-20261222-008",
+      "title": "黑龙江省高级人民法院院机关信息化耗材采购（三次）",
+      "buyer": "黑龙江省高级人民法院",
+      "deadline": "2026-12-25 09:00",
+      "level": "M2",
+      "budget": 643200.0,
+      "source_url": null,
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    },
+    {
+      "card_id": "ADM-20261225-003",
+      "card_type": "internal_only",
+      "customer": "领先时代(天津)科技有限公司",
+      "cust_id": "B3289-TJA348",
+      "inq_id": "WEB-20261223-027",
+      "title": "国家税务总局天津市税务局2026年计算机类耗材项目",
+      "buyer": "国家税务总局天津市税务局",
+      "deadline": "2027-01-12 08:30",
+      "level": "M2",
+      "budget": 380000,
+      "source_url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261222_27927199.htm",
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    },
+    {
+      "card_id": "ADM-20261225-004",
+      "card_type": "internal_only",
+      "customer": "武汉步步通商贸",
+      "cust_id": "B4051-HBA486",
+      "inq_id": "WEB-20261223-020",
+      "title": "武汉市江夏区财政局机关办公用品（含卫生间低值易耗品）及耗材采购",
+      "buyer": "武汉市江夏区财政局本级",
+      "deadline": "2026-12-29 14:00",
+      "level": "M2",
+      "budget": 390000,
+      "source_url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261222_27925851.htm",
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    },
+    {
+      "card_id": "ADM-20261225-005",
+      "card_type": "internal_only",
+      "customer": "广州铭轩文化科技有限公司",
+      "cust_id": "B3933-GDA624",
+      "inq_id": "WEB-20261223-006",
+      "title": "中山大学孙逸仙纪念医院打印设备及配件（询价）",
+      "buyer": "中山大学孙逸仙纪念医院",
+      "deadline": "2026-12-25 17:00",
+      "level": "M2",
+      "budget": 54500,
+      "source_url": "http://www.ccgp.gov.cn/cggg/zygg/xjgg/202612/t20261222_27923810.htm",
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "ADM-20261225-001",
+      "card_type": "internal_only",
+      "customer": "沧州博畅商贸有限公司",
+      "cust_id": "B2946-HEJ390",
+      "inq_id": "WEB-20261222-004",
+      "title": "沧州市中心医院采购复印纸项目",
+      "buyer": "沧州市中心医院",
+      "deadline": "2027-01-13 09:00",
+      "level": "M2",
+      "budget": 1100000.0,
+      "source_url": null,
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    },
+    {
+      "card_id": "ADM-20261225-002",
+      "card_type": "internal_only",
+      "customer": "哈尔滨合智创达科技发展有限公司",
+      "cust_id": "B1775-HLA036",
+      "inq_id": "WEB-20261222-008",
+      "title": "黑龙江省高级人民法院院机关信息化耗材采购（三次）",
+      "buyer": "黑龙江省高级人民法院",
+      "deadline": "2026-12-25 09:00",
+      "level": "M2",
+      "budget": 643200.0,
+      "source_url": null,
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    },
+    {
+      "card_id": "ADM-20261225-003",
+      "card_type": "internal_only",
+      "customer": "领先时代(天津)科技有限公司",
+      "cust_id": "B3289-TJA348",
+      "inq_id": "WEB-20261223-027",
+      "title": "国家税务总局天津市税务局2026年计算机类耗材项目",
+      "buyer": "国家税务总局天津市税务局",
+      "deadline": "2027-01-12 08:30",
+      "level": "M2",
+      "budget": 380000,
+      "source_url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261222_27927199.htm",
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    },
+    {
+      "card_id": "ADM-20261225-004",
+      "card_type": "internal_only",
+      "customer": "武汉步步通商贸",
+      "cust_id": "B4051-HBA486",
+      "inq_id": "WEB-20261223-020",
+      "title": "武汉市江夏区财政局机关办公用品（含卫生间低值易耗品）及耗材采购",
+      "buyer": "武汉市江夏区财政局本级",
+      "deadline": "2026-12-29 14:00",
+      "level": "M2",
+      "budget": 390000,
+      "source_url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261222_27925851.htm",
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    },
+    {
+      "card_id": "ADM-20261225-005",
+      "card_type": "internal_only",
+      "customer": "广州铭轩文化科技有限公司",
+      "cust_id": "B3933-GDA624",
+      "inq_id": "WEB-20261223-006",
+      "title": "中山大学孙逸仙纪念医院打印设备及配件（询价）",
+      "buyer": "中山大学孙逸仙纪念医院",
+      "deadline": "2026-12-25 17:00",
+      "level": "M2",
+      "budget": 54500,
+      "source_url": "http://www.ccgp.gov.cn/cggg/zygg/xjgg/202612/t20261222_27923810.htm",
+      "allowed_actions": [
+        "内部资料整理",
+        "公开来源复核",
+        "资质与授权条件内部核对"
+      ],
+      "forbidden_actions": [
+        "外联客户",
+        "报价",
+        "投标",
+        "承诺供货/价格/交期"
+      ],
+      "admission_gaps": [
+        "公告未列特定资格项记待核",
+        "平台账号/CA 与品牌授权内部核查",
+        "历史成交证据弱，仅作观察"
+      ],
+      "external_contacted": false,
+      "quoted": false,
+      "bid_submitted": false,
+      "promised": false
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>03 内部准入包 · 2026-12-25</title>
+<style>
+:root{
+  --bg:#06060b;--pan:rgba(15,15,25,.88);--line:#262638;--tx:#e9e9f2;--dim:#7d7d95;
+  --y:#fcee0a;--c:#00f0ff;--m:#ff2a6d;--g:#39ff88;--o:#ff7a2f;--p:#8a5cff;
+  --acc:#8a5cff;
+  --hd:'Rajdhani','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  --mono:'Share Tech Mono','JetBrains Mono',ui-monospace,Menlo,Consolas,'Noto Sans Mono CJK SC',monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{
+  color:var(--tx);font:500 14px/1.7 var(--hd);min-height:100vh;
+  background:linear-gradient(rgba(5,5,12,.78),rgba(5,5,12,.78)),
+    radial-gradient(1200px 600px at 85% -10%,rgba(255,42,109,.12),transparent 60%),
+    radial-gradient(900px 500px at -10% 10%,rgba(0,240,255,.09),transparent 60%),var(--bg);
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 60px}
+header.site{position:sticky;top:0;z-index:30;padding:16px 0 12px;margin-bottom:18px;
+  background:linear-gradient(rgba(5,5,12,.94),rgba(5,5,12,.88));border-bottom:1px solid var(--line)}
+.site-in{max-width:1060px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:42px;height:42px;background:var(--acc);color:#000;font:700 18px/42px var(--hd);text-align:center;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));flex:none}
+.ttl{flex:1;min-width:200px}
+.ttl h1{font-size:20px;font-weight:700;letter-spacing:.02em}
+.ttl .meta{font:12px var(--mono);color:var(--dim);margin-top:3px;letter-spacing:.08em}
+.badge{font:12px var(--mono);padding:5px 13px;border:1px solid var(--acc);color:var(--acc);background:rgba(0,0,0,.4);
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));white-space:nowrap}
+article{display:block}
+article h2{font-size:17px;font-weight:700;margin:30px 0 12px;padding-left:12px;border-left:3px solid var(--acc);
+  letter-spacing:.02em}
+article h3{font-size:15px;font-weight:600;margin:18px 0 8px;color:#fff}
+article p{margin:8px 0;color:var(--tx)}
+article ul,article ol{margin:8px 0;padding-left:22px}
+article li{margin:6px 0}
+article strong{color:#fff}
+article code{font:12px var(--mono);background:rgba(255,255,255,.07);color:var(--acc);padding:1px 6px;border-radius:3px}
+article a{color:var(--c);text-decoration:none;border-bottom:1px dashed var(--c)}
+article blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:rgba(255,255,255,.04);
+  color:var(--dim);border-radius:0 6px 6px 0}
+article blockquote p{margin:2px 0;color:var(--dim)}
+article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#12121d;text-align:left;font:11px var(--mono);color:var(--acc);letter-spacing:.08em;
+  padding:8px 10px;border-bottom:1px solid var(--acc);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #1b1b29;white-space:normal;vertical-align:top;line-height:1.6}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(0,240,255,.06)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--dim);
+  display:flex;flex-wrap:wrap;gap:8px 22px}
+footer b{color:var(--acc);font-weight:400}
+@media (max-width:640px){
+  .wrap,.site-in{padding:0 14px 40px}
+  .ttl h1{font-size:16px}
+  article h2{font-size:15px}
+  th,td{padding:6px 8px;font-size:12px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .table-wrap{overflow:visible}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="site-in">
+    <div class="logo">炒</div>
+    <div class="ttl">
+      <h1>03 内部准入包 · 2026-12-25</h1>
+      <div class="meta">2026-12-25 ｜ 生成时间 2026-12-25 08:48:30 ｜ 数据源：中台只读台账</div>
+    </div>
+    <div class="badge">经营报告</div>
+  </div>
+</header>
+<div class="wrap">
+<article>
+<h2>03 内部准入包 · 2026-12-25</h2>
+<ul><li>岗位：03杨炒饼</li><li>状态：完成（内部准入）</li><li>口径：长期无权限不再等待；零外联、零报价、零投标、零承诺；仅登记 internal_only 内部研究卡。</li><li>依据：2026-12-25 晨扫 21 条新在期 + 96 户底册；保留 M2 弱匹配 5 条/5 户；新增 21 条无足够证据不硬配。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>卡号</th><th>客户</th><th>标讯</th><th>截止</th><th>等级</th><th>预算(元)</th><th>待核</th></tr></thead><tbody><tr><td>ADM-20261225-001</td><td>沧州博畅商贸有限公司</td><td>沧州市中心医院采购复印纸项目</td><td>2027-01-13 09:00</td><td>M2</td><td>1.1e+06</td><td>资格/授权待内部核</td></tr><tr><td>ADM-20261225-002</td><td>哈尔滨合智创达科技发展有限公司</td><td>黑龙江省高级人民法院院机关信息化耗材采购（三次）</td><td>2026-12-25 09:00</td><td>M2</td><td>643200</td><td>资格/授权待内部核</td></tr><tr><td>ADM-20261225-003</td><td>领先时代(天津)科技有限公司</td><td>国家税务总局天津市税务局2026年计算机类耗材项目</td><td>2027-01-12 08:30</td><td>M2</td><td>380000</td><td>资格/授权待内部核</td></tr><tr><td>ADM-20261225-004</td><td>武汉步步通商贸</td><td>武汉市江夏区财政局机关办公用品（含卫生间低值易耗品）及耗材采购</td><td>2026-12-29 14:00</td><td>M2</td><td>390000</td><td>资格/授权待内部核</td></tr><tr><td>ADM-20261225-005</td><td>广州铭轩文化科技有限公司</td><td>中山大学孙逸仙纪念医院打印设备及配件（询价）</td><td>2026-12-25 17:00</td><td>M2</td><td>54500</td><td>资格/授权待内部核</td></tr></tbody></table></div>
+<blockquote><p>以上均为内部研究卡，不构成可投结论；不外联、不报价、不投标、不承诺供货/价格/交期。</p></blockquote>
+</article>
+<footer>
+  <span>归档：<b>03_准入包_20261225.md</b></span>
+  <span>渲染器：<b>scripts/render_report_html.py</b></span>
+  <span>口径：G采通下单口径 ｜ BI 内部只读不外发</span>
+</footer>
+</div>
+</body>
+</html>

@@ -5,6 +5,9 @@ _v36prof0/
 Thumbs.db
 .DS_Store
 *.log
+# 调试输出（stdout/stderr 临时留档，不入库）
+*.out.txt
+*_stdout_*.txt
 
 # ---- 数据库与数据库备份（业务库不入库，单独备份） ----
 *.db

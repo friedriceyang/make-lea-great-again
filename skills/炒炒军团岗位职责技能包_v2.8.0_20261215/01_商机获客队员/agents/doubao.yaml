@@ -1,7 +1,0 @@
-interface:
-  display_name: "01_商机获客队员"
-  short_description: "政采军采商机检索与 A/B/C 评级"
-  default_prompt: "使用 $01_商机获客队员 帮我扫一批商机"
-
-policy:
-  allow_implicit_invocation: true

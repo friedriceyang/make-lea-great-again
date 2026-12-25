@@ -1,7 +1,0 @@
-interface:
-  display_name: "06杨炒勺·销售经营分析与复盘"
-  short_description: "销售经营诊断、异常预警、增长机会与验收复盘"
-  default_prompt: "使用 $06_销售经营分析与复盘 复盘本月的销售经营数据"
-
-policy:
-  allow_implicit_invocation: true

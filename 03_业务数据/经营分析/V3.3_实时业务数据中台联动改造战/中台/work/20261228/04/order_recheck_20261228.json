@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-28",
+  "role": "04杨炒蛋",
+  "generated_at": "2026-12-28 08:59:58",
+  "status": "完成（只读复核）",
+  "data_cutoff": "2026-12-25 17:06 取数（12-25 17:11:42 回填）；12-26~12-28 只读补核 0 单",
+  "basis": "只读 ops.db backend_monthly id=9/26/27 + v37_orders；并只读补核 G3 12-26~12-28 双源订单（0单）；不回填、不照抄昨日口头数",
+  "checks": {
+    "id9_eq_jw_plus_jd_cnt": true,
+    "id9_eq_jw_plus_jd_amt": true,
+    "finished_plus_transit_plus_cancel_cnt": true,
+    "finished_plus_transit_plus_cancel_amt": true,
+    "v37_max_order_date": "2026-12-25",
+    "weekend_no_new_orders": true
+  },
+  "weekend_check": {
+    "source": "G3只读补核（12-26至12-28）",
+    "pulled_at": "2026-12-28 08:59:27",
+    "range": [
+      "2026-12-26",
+      "2026-12-28"
+    ],
+    "jw_matched": 0,
+    "jd_matched": 0,
+    "note": "只读补核周末/周一早间订单，无新增，未写入v37_orders；v37最大订单日仍为2026-12-25（周五）"
+  },
+  "notes": "12月为进行中口径非终值；12-25新增5单JW业务员姓名为空，已按原始salespersonId=110留证，不按项目名推定；JD扫描1300/4851未全量；不把订单归属不明项推入个人台账。",
+  "result": "复核 3 行月度口径：backend_monthly#9 合计 379 单与 JW 129 单 + JD 250 单一致，金额 3,182,634.86 元可复算；v37 最大订单日 2026-12-25；12-26~12-28 只读补核双源 0 单。",
+  "artifact": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261228\\04\\order_recheck_20261228.json",
+  "rows": [
+    {
+      "scope": "backend_monthly#9 12月合计",
+      "order_cnt": 379,
+      "amt": 3182634.86,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 282,
+      "intransit_amt": 2728197.07,
+      "canceled_cnt": 3,
+      "canceled_amt": 727.2
+    },
+    {
+      "scope": "backend_monthly#26 JW军网",
+      "order_cnt": 129,
+      "amt": 1274794.0
+    },
+    {
+      "scope": "backend_monthly#27 JD京东",
+      "order_cnt": 250,
+      "amt": 1907840.86
+    }
+  ],
+  "v37_dec_by_source": [
+    {
+      "source": "JD京东",
+      "n": 250,
+      "amt": 1907840.86
+    },
+    {
+      "source": "JW军网",
+      "n": 129,
+      "amt": 1274794.0
+    }
+  ],
+  "v37_latest_orders": [
+    {
+      "order_code": "3714295006816145",
+      "source": "JD京东",
+      "order_date": "2026-12-25",
+      "amount": 260.0,
+      "status": "进行中"
+    },
+    {
+      "order_code": "3714295015739286",
+      "source": "JD京东",
+      "order_date": "2026-12-25",
+      "amount": 11505.56,
+      "status": "进行中"
+    },
+    {
+      "order_code": "3714295006806394",
+      "source": "JD京东",
+      "order_date": "2026-12-25",
+      "amount": 8391.67,
+      "status": "进行中"
+    },
+    {
+      "order_code": "TY202411-CG86-13",
+      "source": "JW军网",
+      "order_date": "2026-12-25",
+      "amount": 152555.62,
+      "status": "进行中"
+    },
+    {
+      "order_code": "20261225104753450001",
+      "source": "JW军网",
+      "order_date": "2026-12-25",
+      "amount": 485.0,
+      "status": "进行中"
+    }
+  ]
+}

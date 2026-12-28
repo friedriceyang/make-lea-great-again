@@ -150,8 +150,11 @@ def audit(day, do_http=True):
             if not (i_mtime and s_mtime and i_mtime >= s_mtime):
                 gate = "未上屏"; note.append("index.html 早于快照")
         elif code == "04":
-            if not om["m"] or om["m"] < (day - timedelta(days=1)).isoformat():
-                gate = "未上屏"; note.append("订单截止 %s（未取到当日）" % (om["m"] or "空"))
+            prev_bd = day - timedelta(days=1)
+            while prev_bd.weekday() >= 5:
+                prev_bd -= timedelta(days=1)
+            if not om["m"] or om["m"] < prev_bd.isoformat():
+                gate = "未上屏"; note.append("订单截止 %s（未取到上一工作日 %s 及以后）" % (om["m"] or "空", prev_bd.isoformat()))
         else:
             if not lg and not today_work:
                 gate = "未上屏"; note.append("当日无写入、无产物")

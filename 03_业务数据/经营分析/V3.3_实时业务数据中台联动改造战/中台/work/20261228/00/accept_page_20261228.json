@@ -1,0 +1,228 @@
+{
+  "url": "http://127.0.0.1:8899/",
+  "expected": {
+    "version": "V3.4-2026-12-28",
+    "chip": "SNAPSHOT 2026-12-28 09:01",
+    "public": "291条",
+    "caliber": "库内 170 + 联网核验 121",
+    "matched": "2条 · 2 户",
+    "levels": "M1 0 · M2 2",
+    "leads": "62条",
+    "foot": "线索层 10 条不计入"
+  },
+  "checks": {},
+  "items": [
+    {
+      "name": "HTTP 200",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "name": "版本 V3.4-2026-12-28",
+      "pass": true,
+      "detail": "V3.4-2026-12-28"
+    },
+    {
+      "name": "快照 chip 与 snapshot 一致",
+      "pass": true,
+      "detail": "SNAPSHOT 2026-12-28 09:01"
+    },
+    {
+      "name": "首页当月晶体 318.26万 / 105户",
+      "pass": true,
+      "detail": "12月晶体"
+    },
+    {
+      "name": "商机标签已激活",
+      "pass": true,
+      "detail": "tab.on"
+    },
+    {
+      "name": "公开标讯 291条",
+      "pass": true,
+      "detail": "291条"
+    },
+    {
+      "name": "口径 库内170 + 联网核验121",
+      "pass": true,
+      "detail": "页面口径"
+    },
+    {
+      "name": "已匹配 2条·2户",
+      "pass": true,
+      "detail": "2条 · 2 户"
+    },
+    {
+      "name": "等级 M1 0 · M2 2",
+      "pass": true,
+      "detail": "M1 0 · M2 2"
+    },
+    {
+      "name": "线索 62条 + 线索层10不计入",
+      "pass": true,
+      "detail": "62条"
+    },
+    {
+      "name": "数据版本与快照一致",
+      "pass": true,
+      "detail": "2026-12-28 09:01:14"
+    },
+    {
+      "name": "最新匹配池 Top12 行数=12",
+      "pass": true,
+      "detail": "12"
+    },
+    {
+      "name": "页面内嵌 feed 可解析",
+      "pass": true,
+      "detail": "291"
+    },
+    {
+      "name": "33条新增公告逐条在 feed 且字段与台账一致",
+      "pass": true,
+      "detail": "matched=33 mismatches="
+    },
+    {
+      "name": "新增公告来源均标联网核验",
+      "pass": true,
+      "detail": "src=联网核验"
+    },
+    {
+      "name": "无 console error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "无 pageerror",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1680 无横向滚动",
+      "pass": true,
+      "detail": "scrollWidth"
+    },
+    {
+      "name": "390 无横向滚动",
+      "pass": true,
+      "detail": "390"
+    },
+    {
+      "name": "390 无 pageerror",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "http_status": 200,
+  "title": "夜之城数据中台",
+  "opp_text_len": 9760,
+  "top12_count": 12,
+  "top12_first5": [
+    [
+      "鄂州市公共资源交易中心2027年度鄂州市预算单位家具框架协议采购开放式框架协议采购",
+      "湖北",
+      "0",
+      "368 天"
+    ],
+    [
+      "兰州大学榆中校区研究生2#公寓家具购置项目",
+      "甘肃",
+      "6,204,900",
+      "23 天"
+    ],
+    [
+      "2026-2027年度山西省复印纸封闭式框架协议采购项目（K1400010002026000063）征集",
+      "山西",
+      "0",
+      "22 天"
+    ],
+    [
+      "大湾区大学（滨海湾校区）一期学生宿舍家具采购项目",
+      "广东",
+      "13,876,050",
+      "22 天"
+    ],
+    [
+      "新疆西昆仑有色金属实验室建设项目-生活设备、实验办公和生活家居采购",
+      "新疆",
+      "2,495,700",
+      "22 天"
+    ]
+  ],
+  "feed_len": 291,
+  "mobile390_scrollWidth": 390,
+  "console_errors": [],
+  "page_errors": [],
+  "checks_map": {
+    "HTTP 200": true,
+    "版本 V3.4-2026-12-28": true,
+    "快照 chip 与 snapshot 一致": true,
+    "首页当月晶体 318.26万 / 105户": true,
+    "商机标签已激活": true,
+    "公开标讯 291条": true,
+    "口径 库内170 + 联网核验121": true,
+    "已匹配 2条·2户": true,
+    "等级 M1 0 · M2 2": true,
+    "线索 62条 + 线索层10不计入": true,
+    "数据版本与快照一致": true,
+    "最新匹配池 Top12 行数=12": true,
+    "页面内嵌 feed 可解析": true,
+    "33条新增公告逐条在 feed 且字段与台账一致": true,
+    "新增公告来源均标联网核验": true,
+    "无 console error": true,
+    "无 pageerror": true,
+    "1680 无横向滚动": true,
+    "390 无横向滚动": true,
+    "390 无 pageerror": true
+  },
+  "passed": true,
+  "failed_checks": [],
+  "feed_matched_new": [
+    "WEB-20261228-001",
+    "WEB-20261228-002",
+    "WEB-20261228-003",
+    "WEB-20261228-004",
+    "WEB-20261228-005",
+    "WEB-20261228-006",
+    "WEB-20261228-007",
+    "WEB-20261228-008",
+    "WEB-20261228-009",
+    "WEB-20261228-010",
+    "WEB-20261228-011",
+    "WEB-20261228-012",
+    "WEB-20261228-013",
+    "WEB-20261228-014",
+    "WEB-20261228-015",
+    "WEB-20261228-016",
+    "WEB-20261228-017",
+    "WEB-20261228-018",
+    "WEB-20261228-019",
+    "WEB-20261228-020",
+    "WEB-20261228-021",
+    "WEB-20261228-022",
+    "WEB-20261228-023",
+    "WEB-20261228-024",
+    "WEB-20261228-025",
+    "WEB-20261228-026",
+    "WEB-20261228-027",
+    "WEB-20261228-028",
+    "WEB-20261228-029",
+    "WEB-20261228-030",
+    "WEB-20261228-031",
+    "WEB-20261228-032",
+    "WEB-20261228-033"
+  ],
+  "feed_mismatches": [],
+  "new_items_checked": 33,
+  "page_numbers": {
+    "public": "291条",
+    "web": 121,
+    "existing": 170,
+    "matched_items": 2,
+    "matched_customers": 2,
+    "m1": 0,
+    "m2": 2,
+    "leads": 62,
+    "crystal_dec": "318.26万 / 105户"
+  }
+}

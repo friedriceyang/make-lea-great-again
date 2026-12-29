@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-12-29 17:04:25",
+  "salesperson_query_id": 110,
+  "note": "JW 新增订单 salesperson 姓名为空，但原始接口 salespersonId=110（杨帆）；不按项目名推定，按字段级 ID 留证。",
+  "count": 3,
+  "all_salesperson_id_110": true,
+  "rows": [
+    {
+      "order_code": "20261229091319365001",
+      "id": 334011,
+      "orderTime": "2026-12-29 09:13:20",
+      "orderPrice": "1265.00",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "得力集团有限公司",
+      "sourceType": 1,
+      "state": 20
+    },
+    {
+      "order_code": "20261229091337426001",
+      "id": 334017,
+      "orderTime": "2026-12-29 09:13:38",
+      "orderPrice": "1745.25",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "得力集团有限公司",
+      "sourceType": 1,
+      "state": 20
+    },
+    {
+      "order_code": "20261229091346270001",
+      "id": 334012,
+      "orderTime": "2026-12-29 09:13:47",
+      "orderPrice": "253.00",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "得力集团有限公司",
+      "sourceType": 1,
+      "state": 20
+    }
+  ]
+}

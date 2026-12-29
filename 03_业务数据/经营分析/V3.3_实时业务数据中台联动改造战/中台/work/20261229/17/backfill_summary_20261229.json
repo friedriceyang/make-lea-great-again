@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-29",
+  "role": "05杨炒锅",
+  "task": "12月双源订单增量回填与四步重建",
+  "pulled_at": "2026-12-29 17:08:30",
+  "source": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261229\\17\\g3_orders_pull_20261229_17.json",
+  "backup": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\backups\\ops.db.bak_20261229_171044",
+  "backup_bytes": 2961408,
+  "backup_sha256": "65c2b3f40b398de37af196bdcf00842e85404790ab1e04d665023d0c9911a1c7",
+  "inserted_count": 1,
+  "new_amount_sum": 3900.0,
+  "dec_before": {
+    "cnt": 384,
+    "amt": 3254174.11,
+    "fin_cnt": 94,
+    "fin_amt": 453710.59,
+    "can_cnt": 3,
+    "can_amt": 727.2
+  },
+  "dec_after": {
+    "cnt": 385,
+    "amt": 3258074.11,
+    "fin_cnt": 94,
+    "fin_amt": 453710.59,
+    "can_cnt": 3,
+    "can_amt": 727.2
+  },
+  "by_source": {
+    "JW": [
+      131,
+      1284538.45
+    ],
+    "JD": [
+      254,
+      1973535.66
+    ]
+  },
+  "by_date": {
+    "2026-12-28": {
+      "cnt": 1,
+      "amt": 3900.0
+    }
+  },
+  "canceled_new": [],
+  "deferred_blank_sales": [
+    {
+      "order_code": "20261229091337426001",
+      "order_date": "2026-12-29",
+      "amount": 1745.25,
+      "project": "LEA友商军采-得力",
+      "sales": "",
+      "states": [
+        20
+      ]
+    },
+    {
+      "order_code": "20261229091346270001",
+      "order_date": "2026-12-29",
+      "amount": 253.0,
+      "project": "LEA友商军采-得力",
+      "sales": "",
+      "states": [
+        20
+      ]
+    },
+    {
+      "order_code": "20261229091319365001",
+      "order_date": "2026-12-29",
+      "amount": 1265.0,
+      "project": "LEA友商军采-得力",
+      "sales": "",
+      "states": [
+        20
+      ]
+    }
+  ],
+  "sales_evidence": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261229\\17\\jw_sales_evidence_20261229.json",
+  "items": [
+    {
+      "order_code": "352435093666",
+      "source": "JD京东",
+      "order_date": "2026-12-28",
+      "amount": 3900.0,
+      "sales": "杨帆",
+      "status": "进行中"
+    }
+  ]
+}

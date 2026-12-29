@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-29",
+  "cutoff": "2026-12-29 08:35",
+  "status": "completed",
+  "counts": {
+    "existing_valid": 1,
+    "existing_expired": 169,
+    "web_collected": 160,
+    "web_expired": 92,
+    "rolling_expired_today": 7,
+    "new_verified": 45,
+    "new_expired": 0,
+    "non_core_excluded": 5,
+    "leads": 10,
+    "valid_total": 161,
+    "public_inquiry_count": 161,
+    "expired_total": 261,
+    "note": "公开标讯=库内存量(existing_filtered) + 联网已核验(web_collected)；excluded 条目仍按图例从有效标讯口径剔除；过期标讯按 expired 单列；线索层不计商机数。"
+  },
+  "ledger_counts": {
+    "new_verified": 45,
+    "new_expired": 0,
+    "rolling_expired_today": 7,
+    "expired_total": 92,
+    "leads_not_counted": 10,
+    "carried_open_existing": 1,
+    "web_valid_total": 160,
+    "web_expired_total": 92,
+    "public_inquiry_count": 161,
+    "non_core_excluded": 5,
+    "investable": 0
+  },
+  "backfill": {
+    "generated_at": "2026-12-29 08:36:26",
+    "backup": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\backups\\ops.db.bak_20261229_083626",
+    "backup_bytes": 2904064,
+    "backup_sha256": "7a09552e822ba469e79d47b428b2f2f1d23e3f99d9ac4828576a38b02fa22bd3",
+    "before": {
+      "v37_total": 950,
+      "web_total": 209,
+      "web_in_progress": 124,
+      "expired_total": 85,
+      "web_latest": "WEB-20261228-033"
+    },
+    "after": {
+      "v37_total": 995,
+      "web_total": 254,
+      "web_in_progress": 162,
+      "expired_total": 92,
+      "web_latest": "WEB-20261229-045"
+    },
+    "inserted_count": 45,
+    "updated_count": 207,
+    "new_20261229_in_db": 45,
+    "new_20261229_in_progress": 45,
+    "new_20261229_expired": 0,
+    "rolling_expired_confirmed": 7,
+    "audit_log": {
+      "record_id": "BF-05-20261229-0836",
+      "role": "05杨炒锅",
+      "changed_at": "2026-12-29 08:36:26"
+    }
+  },
+  "page": {
+    "public": 329,
+    "caliber": "库内 170 + 联网核验 159",
+    "matched": "2条 · 2 户",
+    "levels": "M1 0 · M2 2",
+    "leads": "62条",
+    "crystal_dec": "325.42万 / 106户"
+  },
+  "frontier": {
+    "items": 195,
+    "latest": "2026-12-29 08:59",
+    "hot_items": 6,
+    "before": 189
+  },
+  "verify": {
+    "nightcity_checks": 45,
+    "browser_checks": 20,
+    "browser_passed": true,
+    "feed_len": 329,
+    "new_checked": 45
+  },
+  "orders": {
+    "dec_cnt": 384,
+    "dec_amt": 3254174.11,
+    "jw_cnt": 131,
+    "jd_cnt": 253,
+    "data_cutoff": "2026-12-28 17:09:21"
+  },
+  "files_mtime": {
+    "ops_db": "2026-12-29 08:37:33",
+    "snapshot": "2026-12-29 08:37:33",
+    "fy": "2026-12-29 08:37:33",
+    "all_after_cutoff": true
+  },
+  "audit_exit": 0,
+  "audit_screen_up": {
+    "roles_ok": 7,
+    "orders_max_date": "2026-12-28",
+    "frontier_page": 195,
+    "frontier_source": 195,
+    "http_8899": 200
+  }
+}

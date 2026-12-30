@@ -26,6 +26,8 @@ REQUIRED = [
     "lib/store.py",
     "scripts/export_snapshot.py",
     "scripts/build_nightcity.py",
+    "scripts/build_edit.py",
+    "nightcity_edit/src/template.html",
     "scripts/verify_nightcity.py",
     "nightcity/src/template.html",
 ]

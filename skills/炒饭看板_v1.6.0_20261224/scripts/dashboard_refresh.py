@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-炒饭看板 · 中台三连重建 + 验收编排
+炒饭看板 · 中台四步重建 + 验收编排
 
-按顺序执行：预检 → 导快照 → 构建注入 → 四道闸验收。
+按顺序执行：预检 → 导快照 → 构建夜城 → 恢复可编辑首页 → 验收。
 本脚本只编排既有业务脚本，不回写业务表、不提交 Git、不启动服务。
 
 用法:
@@ -27,11 +27,12 @@ import mlga_root  # 根目录与解释器解析：--root/--python → MLGA_ROOT 
 DEFAULT_ROOT = mlga_root.DEFAULT_ROOT
 DEFAULT_PY = mlga_root.resolve_python()
 
-STAGES = ["precheck", "export", "build", "verify"]
+STAGES = ["precheck", "export", "build", "edit", "verify"]
 
 SCRIPTS = {
     "export": r"scripts\export_snapshot.py",
     "build": r"scripts\build_nightcity.py",
+    "edit": os.path.join("scripts", "build_edit.py"),
     "verify": r"scripts\verify_nightcity.py",
 }
 
@@ -88,7 +89,7 @@ def _privacy_check(out):
 def _sizes(root):
     out = []
     for rel in ARTIFACTS:
-        p = os.path.join(root, rel)
+        p = os.path.join(root, rel.replace(chr(92), os.sep))
         out.append((rel, os.path.getsize(p) if os.path.isfile(p) else -1))
     return out
 
@@ -118,22 +119,38 @@ def main():
         print("提示: 解释器不存在 %s，回退 %s" % (args.python, sys.executable))
         args.python = sys.executable
 
+    root = os.path.abspath(root)
+    os.environ["MLGA_ROOT"] = root
     stages = STAGES if args.stage == "all" else [args.stage]
 
     for stage in stages:
         if stage == "precheck":
             here = os.path.dirname(os.path.abspath(__file__))
             cmd = [args.python, os.path.join(here, "audit_freshness.py"), "--root", root]
-            rc = _run(cmd, "预检（只读）", args.dry_run)
+            rc, _ = _run(cmd, "预检（只读）", args.dry_run)
             # 退出码 2 = 存在陈旧岗：给警告但不阻断重建；1 = 库/文件缺失，中断
-            if rc == 1:
+            if rc not in (0, 2):
                 return 1
             if rc == 2:
                 print("  提示: 存在超过阈值未写入的岗位，重建前请人工确认新鲜度。")
             continue
 
+        if args.stage == "all" and not args.dry_run:
+            # 完整刷新与岗位发布共用锁和失败恢复逻辑。
+            import publish_role
+            if not publish_role.acquire_lock():
+                print("检测到发布锁，稍后重试", file=sys.stderr)
+                return 4
+            try:
+                ok, detail = publish_role.guarded_rebuild(args.python)
+            finally:
+                publish_role.release_lock()
+            print(detail)
+            if not ok:
+                return 1
+            break
         rel = SCRIPTS[stage]
-        cmd = [args.python, os.path.join(root, rel)]
+        cmd = [args.python, os.path.join(root, rel.replace(chr(92), os.sep))]
         rc, out = _run(cmd, stage, args.dry_run)
         if rc != 0:
             return 1

@@ -384,11 +384,11 @@ P.innov=()=>{
    <div class="rk-grid">
      <div class="f"><b>★ 星标</b><span>${n0(x.stars||0)}</span></div>
      <div class="f"><b>🍴 分叉</b><span>${n0(x.forks||0)}</span></div>
-     <div class="f"><b>今日新增</b><span style="color:var(--g)">+${n0(x.today||0)}</span></div>
+     <div class="f"><b>今日新增</b><span style="color:var(--g)">${x.today==null?'未提供':'+'+n0(x.today)}</span></div>
    </div></div>`).join('');
  const body=IN.length?`<div class="grid g2">${cards}</div>`:'<div class="news-empty">创新项目待 01杨炒面 每日联网回填 GitHub 高速上升仓库。</div>';
- return {h:`<div class="grid g4">${kpi('上榜项目',IN.length,'个','GitHub Trending · 每日更新','','innov')+kpi('覆盖语言',langs.size,'种','按仓库主语言去重','c','innov')+kpi('今日新增 Star',n0(todaySum),'颗','当日榜增量合计','g','innov')+kpi('采集来源',src?'公开榜单':'—','',src||'今日 Trending 榜','pp')}</div>
- <div class="note"><b>口径：</b>本页为 GitHub 公开仓库趋势情报，仅展示仓库元数据（名称/描述/语言/星标/分叉/当日增量），不代表采购推荐或我方立场；今日新增取自 Trending 当日榜，API 补齐条目当日增量记 0。数据由 01杨炒面 每日复跑采集脚本刷新。</div>
+ return {h:`<div class="grid g4">${kpi('上榜项目',IN.length,'个','GitHub · 公开项目','','innov')+kpi('覆盖语言',langs.size,'种','按仓库主语言去重','c','innov')+kpi('今日新增 Star',n0(todaySum),'颗','当日榜增量合计','g','innov')+kpi('采集来源',src?'公开项目':'—','',D.innov.fetched_at||src||'时间待核','pp')}</div>
+ <div class="note"><b>口径：</b>本页包含 GitHub 趋势榜和补充检索结果，仅展示仓库元数据（名称/描述/语言/星标/分叉/当日增量），不代表采购推荐或我方立场；今日新增取自 Trending 当日榜，补充检索条目未提供当日增量，不参与增量合计。数据由 01杨炒面 每日复跑采集脚本刷新。</div>
  ${body}`}};
 P.goods=()=>{const FRAMEWORK=[['品牌','待商品主数据品牌字段回填'],['SKU 编码','待商品主数据 SKU 字段回填'],['规格型号','待商品主数据规格字段回填'],['单价 · 控价','待价格体系表授权只读'],['授权资质','待资质核验与授权清单'],['库存','待库存接口接入'],['供货周期','待供应商供货周期数据'],['供应商','待供应商主数据接入']];const vc=Object.entries(D.v37cats).sort((a,b)=>b[1]-a[1]);const jdB=(B.channels.find(c=>c.name==='京东慧采')||{amt:0,cnt:0}),jwB=(B.channels.find(c=>c.name==='军网')||{amt:0,cnt:0});return {h:`<div class="grid g2">${panel('产品线金额','本地交易明细口径 · 万元',hbars(D.category.map((c,k)=>({l:c.name,v:c.amt,t:wan(c.amt)+' · '+c.cnt+'笔',c:PAL[k%6]}))),'c')}
  ${panel('商品大类订单数','V3.7 口径 · 笔',hbars(vc.map(([l,v],k)=>({l,v,c:PAL[k%6]}))))}</div>

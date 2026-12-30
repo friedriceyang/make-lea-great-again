@@ -8,14 +8,15 @@ snapshot.json / fy.json，再调用 build.py 注入单文件看板。
 - 两套口径（v37 去重整单 / orders 交易明细 / backend 后台实取）并列，不相加。
 """
 import json, os, re, glob, sqlite3, subprocess, sys
+from pathlib import Path
 from collections import Counter, defaultdict
 
 # 中台根：优先环境变量 MLGA_ROOT（换机器/多副本时用），否则从本文件位置推导（中台整体搬迁即可用）
 ROOT = os.environ.get('MLGA_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB = ROOT + r'\data\ops.db'
-SNAP = ROOT + r'\data\snapshot.json'
-NC = ROOT + r'\nightcity_edit'
-DATA = NC + r'\data'
+DB = os.path.join(ROOT, 'data', 'ops.db')
+SNAP = os.path.join(ROOT, 'data', 'snapshot.json')
+NC = os.path.join(ROOT, 'nightcity_edit')
+DATA = os.path.join(NC, 'data')
 os.makedirs(DATA, exist_ok=True)
 
 # INNOVBI-V1 分支数据回退：先读本分支 data，缺文件回读原版 nightcity\data
@@ -30,7 +31,7 @@ snap = json.load(open(SNAP, encoding='utf-8'))
 
 def _latest_ledger(prefix, fallback, exclude=('draft', 'section')):
     """自动取 data 目录下最新 prefix_YYYYMMDD.json（排除 draft / section）；无新版回退兜底。"""
-    fs = [f for f in glob.glob(ROOT + r'\data\\' + prefix + r'_*.json')
+    fs = [f for f in glob.glob(os.path.join(ROOT, 'data', prefix + '_*.json'))
           if not any(x in os.path.basename(f) for x in exclude)]
     fs.sort()
     return fs[-1] if fs else fallback
@@ -39,16 +40,16 @@ def _latest_ledger(prefix, fallback, exclude=('draft', 'section')):
 # 策略稿 / 客户底册：跟随日期滚动（2026-12-14 修）
 # 原来硬编码 customer_strategy_20261203.json，导致 03 当天补的策略稿只落 action_cards 表，
 # 看板策略页仍读 12-03 旧文件 —— 写了等于没上屏。现与采集清单同口径滚动。
-STRAT = _latest_ledger('customer_strategy', ROOT + r'\data\customer_strategy_20261203.json')
-ROSTER = _latest_ledger('customer_roster', ROOT + r'\data\customer_roster_20261203.json')
+STRAT = _latest_ledger('customer_strategy', os.path.join(ROOT, 'data', 'customer_strategy_20261203.json'))
+ROSTER = _latest_ledger('customer_roster', os.path.join(ROOT, 'data', 'customer_roster_20261203.json'))
 strategy = json.load(open(STRAT, encoding='utf-8'))
 strat_by_name = {n: v for n, v in strategy.get('customers', {}).items()}
 roster_doc = json.load(open(ROSTER, encoding='utf-8'))
 roster_by_name = {x['name']: x for x in roster_doc.get('customers', [])}
 
 # 商机采集清单 + 客户匹配台账（只读 JSON，不入库、不回写 ops.db）；随每日刷新自动滚动
-COLLECT = _latest_ledger('inquiry_collect', ROOT + r'\data\inquiry_collect_20261203.json')
-MATCHDOC = _latest_ledger('cust_inq_match', ROOT + r'\data\cust_inq_match_20261203.json')
+COLLECT = _latest_ledger('inquiry_collect', os.path.join(ROOT, 'data', 'inquiry_collect_20261203.json'))
+MATCHDOC = _latest_ledger('cust_inq_match', os.path.join(ROOT, 'data', 'cust_inq_match_20261203.json'))
 collect = json.load(open(COLLECT, encoding='utf-8'))
 matchdoc = json.load(open(MATCHDOC, encoding='utf-8'))
 
@@ -61,7 +62,7 @@ if _EXCL_DOC:
                  in json.load(open(_EXCL_DOC, encoding='utf-8')).get('excluded', [])}
     except Exception:
         _EXCL = {}
-con = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
+con = sqlite3.connect(Path(DB).resolve().as_uri()+'?mode=ro', uri=True)
 con.row_factory = sqlite3.Row
 
 # 策略 / 复盘对象字段归一：缺项给空串，不写联系人/电话，不改业务表
@@ -305,21 +306,18 @@ category = [{"name": cat["name"], "amt": round(cat["amt"], 2),
 
 # ---------- 标讯 feed（第二轮采集清单：库内 170 + 联网核验 10 = 180；剥离联系人/电话） ----------
 from datetime import datetime
-_meta_bd = (collect.get('meta') or {}).get('baseline_date')
-try:
-    BASELINE = datetime.strptime(_meta_bd[:10], '%Y-%m-%d') if _meta_bd else datetime.now()
-except ValueError:
-    BASELINE = datetime.now()
+# 两份页面共用导出时点，避免构建跨分钟时出现两个截止判断。
+_ASOF = datetime.fromisoformat(snap["meta"]["generated_at"])
 
-def _days_left(deadline):
-    if not deadline:
-        return None
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+
+def _deadline(value):
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
         try:
-            return (datetime.strptime(deadline[:19], fmt) - BASELINE).days
+            return datetime.strptime(str(value or "").strip().replace("T", " "), fmt)
         except ValueError:
             continue
     return None
+
 
 feed = []
 prov_cnt = Counter()
@@ -330,7 +328,9 @@ def _push_inquiry(q, mark):
     cat = q.get("cat_key") or "其他"
     # 口径纪律：临期天数一律按 deadline 现场重算，不信任台账里采集当时算好的 days_left
     # （否则台账停更后，"临期 ≤7 天"会基于旧快照继续出数，属于静默失真）
-    dl = _days_left(q.get("deadline"))
+    end = _deadline(q.get("deadline"))
+    dl = (end.date() - _ASOF.date()).days if end else None
+    closed = bool(q.get("expired")) or (end is not None and end <= _ASOF)
     feed.append({
         "n": q.get("name") or "未命名标讯",
         "b": q.get("buyer") or "未知采购单位",
@@ -342,7 +342,9 @@ def _push_inquiry(q, mark):
         "dl_raw": q.get("deadline") or "",
         "dl_type": q.get("deadline_type") or "",
         "src": mark,  # 库内 / 联网核验
-        "expired": bool(q.get("expired")),
+        "expired": closed,
+        "expired_at_collection": bool(q.get("expired")),
+        "window": "已截止" if closed else ("在窗" if end else "待核时点"),
     })
     prov_cnt[prov] += 1
     inq_cat[cat] += 1
@@ -361,21 +363,19 @@ inq_cat_list = [{"name": k, "value": v} for k, v in inq_cat.most_common()]
 
 # ---------- 第二轮客户匹配：按户分组（仅 items 非空）+ 口径台账 ----------
 # 2026-12-16 口径修复：投标截止已过（已开标）的标讯不再匹配客户，只保留截止时间晚于当前时刻的在期标讯
-_MATCH_NOW = datetime.now()
-def _match_deadline_open(deadline):
-    s = str(deadline or '').strip()
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
-        try:
-            return datetime.strptime(s[:19], fmt) > _MATCH_NOW
-        except ValueError:
-            continue
-    return False
+_open_keys = {(x["n"], x["dl_raw"], x["bg"]) for x in feed if x["window"] == "在窗"}
+
+
+def _match_open(item):
+    return (item.get("title"), item.get("deadline"), round(item.get("budget") or 0, 2)) in _open_keys
+
+
 inq_match_groups = []
 _m1 = _m2 = 0
 _match_pruned = 0
 for cname, rec in matchdoc.get("matches", {}).items():
     _all_items = rec.get("items") or []
-    items = [it for it in _all_items if _match_deadline_open(it.get("deadline"))]
+    items = [it for it in _all_items if _match_open(it)]
     _match_pruned += len(_all_items) - len(items)
     if not items:
         continue
@@ -421,7 +421,9 @@ inq_caliber = {
     "existing_expired": len(_ee),
     "web": len(_wv),
     "web_expired": len(_we),
-    "valid_total": len(_ev) + len(_wv),
+    "valid_at_collection": len(_ev) + len(_wv),
+    "valid_total": sum(x["window"] == "在窗" for x in feed),
+    "unknown_deadline": sum(x["window"] == "待核时点" for x in feed),
     "expired_total": len(_ee) + len(_we),
     "leads": len(collect.get("web_leads", [])),
     "excluded_non_target": len(_EXCL),
@@ -432,7 +434,7 @@ inq_caliber = {
     "match_pruned_expired": _match_pruned,
     "residual_tiejian": _mcal.get("residual_tiejian", 83),
     "alternative_filtered": _mcal.get("alternative_filtered", 87),
-    "note": "公开标讯=库内存量+联网已核验；过期标讯按 expired 标记单列，线索层不计入；客户分组只匹配未开标（截止时间晚于当前时刻）标讯，本轮剔除已截止匹配 %d 条；与台账/v37/后台三套业绩口径不相加" % _match_pruned,
+    "note": "在窗按快照时点重算，采集时已过期或时点不明均不入选。过期总量含展示池外记录。客户分组剔除已截止、时点不明或未在展示池找到的匹配 %d 条；与台账/v37/后台三套业绩口径不相加" % _match_pruned,
 }
 
 # ---------- 匹配等级 / 商机 ----------
@@ -514,10 +516,10 @@ for role, logs in agent_logs.items():
 # 六岗任务台账：直接读 agent_tasks 表（各岗收工自助发布的任务卡）
 # 2026-12-14 修：此前 build 只读 audit_log，任务卡写进了表却没进快照 → 看板看不到六岗今天干了什么
 try:
-    _c3 = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
+    _c3 = sqlite3.connect(Path(DB).resolve().as_uri()+'?mode=ro', uri=True)
     _c3.row_factory = sqlite3.Row
     _tk = _c3.execute("""select task_id, role, title, status, result, source, created_at, updated_at
-                         from agent_tasks order by updated_at desc limit 300""").fetchall()
+                         from agent_tasks order by updated_at desc, rowid desc limit 300""").fetchall()
     _c3.close()
 except Exception as _e:
     print('  ! agent_tasks 读取失败:', _e)
@@ -528,7 +530,7 @@ _seen_task = set()
 _flat = []
 for r in _tk:
     role = (r["role"] or "未标注").split("/")[0]
-    k = (role, r["title"])
+    k = (role, r["task_id"])
     if k in _seen_task:
         continue
     _seen_task.add(k)
@@ -689,7 +691,7 @@ _SLA = {
 
 def _max_txt(sql):
     try:
-        con = sqlite3.connect(DB, timeout=10)
+        con = sqlite3.connect(Path(DB).resolve().as_uri()+'?mode=ro', uri=True, timeout=10)
         try:
             r = con.execute(sql).fetchone()
             return (r[0] or "") if r else ""
@@ -744,7 +746,7 @@ else:
 #   差额 7,717,936.19 全部来自 585 个重复行的重复累加，不是口径未打通、不是客户缺失。
 _DEDUP_AMT = round(sum(m.get("amt") or 0 for m in snap["v37_summary"]["monthly"]), 2)
 try:
-    _con2 = sqlite3.connect(DB, timeout=10)
+    _con2 = sqlite3.connect(Path(DB).resolve().as_uri()+'?mode=ro', uri=True, timeout=10)
     _v37_row_amt = round(_con2.execute('select row_amt from v_src_v37_rows').fetchone()[0], 2)
     _amb = _con2.execute("""select count(*), round(sum(s)-sum(f),2) from (
         select order_code, count(distinct amount) d, sum(amount) s, (select amount from v37_orders v2
@@ -754,26 +756,29 @@ try:
 except Exception:
     _v37_row_amt, _amb = _DEDUP_AMT, (0, 0)
 
+_order_date = _max_txt("select max(order_date) from v37_orders") or "待核"
+_backend_period = max((m["period"] for m in snap["backend"]["monthly"]), default="待核")
+_order_count = sum(m.get("cnt", 0) for m in snap["v37_summary"]["monthly"])
 D["metrics"] = [
     {"id": "fy_net", "label": "FY 净额", "value": FY["net"], "unit": "元",
-     "can_sum": False, "as_of": "2026-12-14", "source": "v37_orders 去重整单 + orders 红冲",
-     "definition": "正向合计 + 红冲负向合计；负向行计入、不剔除；红冲 14 笔"},
+     "can_sum": False, "as_of": _order_date, "source": "v37_orders 去重整单 + orders 红冲",
+     "definition": "正向合计 + 红冲负向合计；负向行计入、不剔除；红冲 %d 笔" % FY["negativeRows"]},
     {"id": "orders_dedup_amt", "label": "v37 去重整单额（唯一正确的订单金额口径）",
-     "value": _DEDUP_AMT, "unit": "元", "can_sum": False, "as_of": "2026-12-14",
+     "value": _DEDUP_AMT, "unit": "元", "can_sum": False, "as_of": _order_date,
      "source": "v37_orders GROUP BY order_code",
-     "definition": "按 order_code 去重的整单金额，与 FY 正向聚合一致；对外引用业绩用这个"},
+     "definition": "按 order_code 去重。存在同单异额或财年差异时须先对账"},
     {"id": "v37_row_amt", "label": "v37 全表行金额（重复计数，仅审计）",
      "value": _v37_row_amt, "unit": "元", "can_sum": False, "redundant": True,
-     "as_of": "2026-12-14", "source": "v_src_v37_rows（全表 sum）",
+     "as_of": _order_date, "source": "v_src_v37_rows（全表 sum）",
      "definition": "一单多 SKU 时整单金额被重复写到每行，全表求和会重复累加；"
                    "比去重整单额多 %s，禁止当业绩、禁止与任何数字相加"
                    % (round(_v37_row_amt - _DEDUP_AMT, 2))},
     {"id": "backend_amt", "label": "后台实取金额", "value": snap["backend"]["total"]["amt"],
-     "unit": "元", "can_sum": False, "as_of": "2026-12-14", "source": "backend_monthly",
-     "definition": "后台订单口径（含取消/在途），与 v37 去重整单额差 160,773.26（差 101 单，待核）"},
+     "unit": "元", "can_sum": False, "as_of": _backend_period, "source": "backend_monthly",
+     "definition": "后台含取消和在途。后台金额减台账去重金额为 %+.2f 元，核对期间后再解释差异" % (snap["backend"]["total"]["amt"]-_DEDUP_AMT)},
     {"id": "backend_cnt", "label": "后台订单数", "value": snap["backend"]["total"]["cnt"],
-     "unit": "单", "can_sum": False, "as_of": "2026-12-14", "source": "backend_monthly",
-     "definition": "后台订单数，与 v37 去重整单数（2108）差 101 单，待核"},
+     "unit": "单", "can_sum": False, "as_of": _backend_period, "source": "backend_monthly",
+     "definition": "后台单数减台账去重单数为 %+d 单，两套口径不可加总" % (snap["backend"]["total"]["cnt"]-_order_count)},
 ]
 D["metrics_policy"] = {"allow_sum": [], "note": "登记在此的 id 才允许参与合计；不在名单一律禁止相加"}
 
@@ -783,7 +788,7 @@ if _gap > 0.01:
     D["metrics"].append({
         "id": "fy_net_gap", "label": "去重整单额与 FY 正向之差",
         "value": _gap, "unit": "元", "can_sum": False, "open": True,
-        "as_of": "2026-12-14", "source": "v37_orders GROUP BY order_code − snapshot.fy_month_customers",
+        "as_of": _order_date, "source": "v37_orders GROUP BY order_code − snapshot.fy_month_customers",
         "definition": "去重整单额 %s vs FY 正向聚合 %s，差 %s，待 05 逐条核"
                       % (_DEDUP_AMT, FY["positive"], _gap),
     })
@@ -793,15 +798,15 @@ if _amb and _amb[0]:
     D["metrics"].append({
         "id": "dedup_ambiguous", "label": "拆行金额不一致的订单（待核）",
         "value": int(_amb[0]), "unit": "单", "can_sum": False, "open": True,
-        "as_of": "2026-12-14", "source": "v37_orders GROUP BY order_code HAVING count(distinct amount)>1",
-        "definition": "这 %d 单同一 order_code 下金额不同且 SKU 为空，疑似重复导入或分次记录；"
-                      "当前按任意一行取值，行求和与首行差 %s 元，逐单核实前不并入任何汇总"
+        "as_of": _order_date, "source": "v37_orders GROUP BY order_code HAVING count(distinct amount)>1",
+        "definition": "这 %d 单同一 order_code 下金额不同，请逐单核对来源。"
+                      "当前按任意一行取值，行求和与首行差 %s 元，当前汇总含待核值，不可直接对外引用"
                       % (int(_amb[0]), _amb[1]),
     })
 
-json.dump(D, open(DATA + r"\snapshot.json", "w", encoding="utf-8"),
+json.dump(D, open(os.path.join(DATA, 'snapshot.json'), "w", encoding="utf-8"),
           ensure_ascii=False, separators=_SEP)
-json.dump(FY, open(DATA + r"\fy.json", "w", encoding="utf-8"),
+json.dump(FY, open(os.path.join(DATA, 'fy.json'), "w", encoding="utf-8"),
           ensure_ascii=False, separators=_SEP)
 
 print("D: cust", len(D["cust"]), "feed", len(D["feed"]), "roles", len(D["roles"]),
@@ -827,23 +832,23 @@ def _script_json(path):
         assert bad not in txt, "数据含 %r，无法安全内联到 script 块" % bad
     return txt.replace("</", "<\\/")
 
-tpl = open(NC + r"\src\template.html", encoding="utf-8").read()
+tpl = open(os.path.join(NC, 'src', 'template.html'), encoding="utf-8").read()
 for _k in ("__D__", "__FY__", "__MAP__", "__STALEBAR__"):
     assert _k in tpl, "模板缺少占位符 " + _k
-tpl = (tpl.replace("__D__", _script_json(DATA + r"\snapshot.json"))
-          .replace("__FY__", _script_json(DATA + r"\fy.json"))
-          .replace("__MAP__", _script_json(NC + r"\src\china-map.json"))
+tpl = (tpl.replace("__D__", _script_json(os.path.join(DATA, 'snapshot.json')))
+          .replace("__FY__", _script_json(os.path.join(DATA, 'fy.json')))
+          .replace("__MAP__", _script_json(os.path.join(NC, 'src', 'china-map.json')))
           .replace("__STALEBAR__", STALE_HTML))
-os.makedirs(NC + r"\dist", exist_ok=True)
-open(NC + r"\dist\index.html", "w", encoding="utf-8").write(tpl)
+os.makedirs(os.path.join(NC, 'dist'), exist_ok=True)
+open(os.path.join(NC, 'dist', 'index.html'), "w", encoding="utf-8").write(tpl)
 
 # ---------- 仅加“可拖拽编辑布局”的版本 ----------
 import shutil
-out = ROOT + r'\reports\中台V3.4_20261215.html'
+out = os.path.join(ROOT, 'reports', '中台V3.4_20261215.html')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w", encoding="utf-8").write(tpl)
-idx = ROOT + r'\index.html'
-old = ROOT + r'\index_old.html'
+idx = os.path.join(ROOT, 'index.html')
+old = os.path.join(ROOT, 'index_old.html')
 if os.path.exists(idx) and not os.path.exists(old):
     shutil.copyfile(idx, old)
     print("backup old ->", old)

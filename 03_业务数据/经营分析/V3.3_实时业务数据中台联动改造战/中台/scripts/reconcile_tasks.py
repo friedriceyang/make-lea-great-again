@@ -16,6 +16,8 @@
     - 不猜业务口径。声明「92 单」而文件里是 92 个客户，不会替你判定谁对，只标 MISMATCH 让人看。
     - 不修改任何任务卡。它只判，不改。
 """
+from pathlib import Path
+import csv
 import argparse
 import datetime as dt
 import json
@@ -30,11 +32,11 @@ ROOT = os.environ.get('MLGA_ROOT') or os.path.dirname(os.path.dirname(os.path.ab
 DB = os.path.join(ROOT, 'data', 'ops.db')
 
 PATH_RE = re.compile(r'(?:[A-Za-z]:[\\/][^\s，。；、）)\]"\']+|(?:[\w\u4e00-\u9fa5_.\-]+[\\/]){1,}[\w\u4e00-\u9fa5_.\-]+\.(?:md|json|csv|tsv|xlsx|docx|pptx|txt|html|png|jpg|py|sql))')
-QTY_RE = re.compile(r'(\d[\d,]*)\s*(条|单|户|张|行|项|份|个)')
+QTY_RE = re.compile(r'(\d[\d,]*)\s*(条|单|户|张|行|项|份|个|批)')
 
 
 def resolve(token):
-    t = token.strip().strip('"').strip("'").replace('/', os.sep)
+    t = token.strip().strip('"').strip("'").replace('/', os.sep).replace(chr(92), os.sep)
     cands = [t]
     if not os.path.isabs(t):
         cands += [os.path.join(ROOT, t),
@@ -54,7 +56,7 @@ def count_items(path):
     ext = os.path.splitext(path)[1].lower()
     try:
         if ext == '.json':
-            d = json.load(open(path, encoding='utf-8'))
+            d = json.loads(Path(path).read_text(encoding='utf-8-sig'))
             if isinstance(d, list):
                 return len(d), 'JSON 数组元素'
             if isinstance(d, dict):
@@ -65,8 +67,10 @@ def count_items(path):
                 return None, 'JSON 为对象且无已知列表键'
             return None, 'JSON 顶层类型 %s' % type(d).__name__
         if ext in ('.csv', '.tsv'):
-            n = sum(1 for i, _ in enumerate(open(path, encoding='utf-8', errors='ignore')))
-            return max(n - 1, 0), 'CSV 数据行'
+            with open(path, encoding='utf-8-sig', newline='') as stream:
+                reader = csv.reader(stream, delimiter=',' if ext == '.csv' else '\t', strict=True)
+                next(reader, None)
+                return sum(1 for row in reader if any(row)), '表格记录数'
         if ext in ('.md', '.txt'):
             # md 的「条目数」不存在唯一口径（多表、表头、跨表），不猜，留给人工。
             return None, 'Markdown 无唯一条目口径，只验存在'
@@ -77,14 +81,14 @@ def count_items(path):
 
 def reconcile(date_str=None, role=None, all_cards=False):
     date_str = date_str or dt.date.today().strftime('%Y%m%d')
-    con = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
+    con = sqlite3.connect(Path(DB).resolve().as_uri()+'?mode=ro', uri=True)
     con.row_factory = sqlite3.Row
-    sql = "select task_id, role, title, status, result from agent_tasks where task_id like ?"
-    args = ['TASK-%-' + date_str + '-%']
+    sql = "select task_id, role, title, status, result from agent_tasks where strftime('%Y%m%d', coalesce(nullif(updated_at,''),created_at))=?"
+    args = [date_str]
     if role:
         sql += " and role like ?"
         args.append(role + '%')
-    rows = [dict(r) for r in con.execute(sql + " order by task_id desc", args)]
+    rows = [dict(r) for r in con.execute(sql + " order by coalesce(nullif(updated_at,''),created_at) desc, rowid desc", args)]
     con.close()
 
     # 默认只看每岗当日最新一张：历史卡是既成事实，每天复检只会把红灯永久点亮，
@@ -109,7 +113,7 @@ def reconcile(date_str=None, role=None, all_cards=False):
         unit = qty.group(2) if qty else ''
 
         verdict, detail = 'PASS', ''
-        if r['status'] in ('已完成', '进行中'):
+        if r['status'] in ('已完成', '进行中', '跟踪中'):
             if not res:
                 verdict, detail = 'FAIL', 'result 为空'
             elif not good:
@@ -118,11 +122,16 @@ def reconcile(date_str=None, role=None, all_cards=False):
                 counted = None
                 for tok, real in good:
                     n, why = count_items(real)
+                    if why.startswith('解析失败'):
+                        verdict, detail = 'FAIL', why
+                        break
                     if n is not None:
                         counted, cunit = n, why
                         break
-                if counted is None:
-                    verdict, detail = 'PASS', '产物存在，条目数无法自动复算（留人工）'
+                if verdict == 'FAIL':
+                    pass
+                elif counted is None:
+                    verdict, detail = 'WARN', '产物存在，条目数无法自动复算（留人工）'
                 elif counted == declared:
                     verdict, detail = 'PASS', '声明 %d %s = 实测 %d（%s）' % (declared, unit, counted, cunit)
                 else:
@@ -131,6 +140,10 @@ def reconcile(date_str=None, role=None, all_cards=False):
             else:
                 verdict, detail = 'WARN', '产物存在但未声明数量，无从复算'
 
+        elif r['status'] != '阻断':
+            verdict, detail = 'WARN', '状态未识别，需人工核查'
+        else:
+            verdict, detail = 'WARN', '已记录阻断，业务尚未完成'
         out.append({
             'task_id': r['task_id'], 'role': r['role'], 'title': r['title'],
             'status': r['status'], 'declared': declared, 'unit': unit,

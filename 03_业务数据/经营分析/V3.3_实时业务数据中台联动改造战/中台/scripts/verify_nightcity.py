@@ -12,7 +12,9 @@ G5 上屏：agent_tasks 当日任务卡必须全进快照与页面（防写了�
 
 退出码：0 全过；2 有 FAIL（明细打印在 stdout）
 """
+import argparse
 import json, os, re, sys
+from pathlib import Path
 
 _ROOT = os.environ.get('MLGA_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NC = os.path.join(_ROOT, 'nightcity')
@@ -22,6 +24,9 @@ D = json.load(open(os.path.join(NC, 'data', 'snapshot.json'), encoding='utf-8'))
 FY = json.load(open(os.path.join(NC, 'data', 'fy.json'), encoding='utf-8'))
 html = open(HTML, encoding='utf-8').read()
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--published-task", help="仅验收刚发布的任务，不能代替七岗日终验收")
+task_id = parser.parse_args().published_task
 fails, checks = [], []
 
 
@@ -74,7 +79,7 @@ ok('G4 KPI 无复合数字', 'composite' not in D.get('kpi', {}), 'KPI 出现未
 # 与库直算比对 + 口径分叉登记（2026-12-14 已核清：全表行金额是重复计数，去重整单额才是业绩）
 try:
     import sqlite3
-    con = sqlite3.connect(DB, timeout=10)
+    con = sqlite3.connect(Path(DB).resolve().as_uri()+'?mode=ro', uri=True, timeout=10)
     row_amt = con.execute('select row_amt from v_src_v37_rows').fetchone()[0]
     neg = con.execute('select negative from v_src_orders_neg').fetchone()[0]
     dedup = con.execute('select round(sum(a),2) from (select amount a from v37_orders '
@@ -98,9 +103,11 @@ try:
        'v37_row_amt 未标 redundant=true')
     ok('G4 去重整单额已登记', bool(dedup_m) and abs(dedup_m[0]['value'] - dedup) < 0.01,
        'orders_dedup_amt 缺失或与库不符')
-    ok('G4 重复差额可复算',
-       bool(row_m) and abs((row_amt - dedup) - 7717936.19) < 0.01,
-       '行金额-去重额 = %s，与核实的 7,717,936.19 不符' % round(row_amt - dedup, 2))
+    # 分别对照数据库的两套口径。新增多行订单会改变差额，不能写死历史常量。
+    gap_rows = round(row_amt - dedup, 2)
+    dashboard_gap = round(row_m[0]['value'] - dedup_m[0]['value'], 2) if row_m and dedup_m else None
+    ok('G4 重复差额可复算', bool(row_m) and abs(row_m[0]['value'] - row_amt) < 0.01
+       and dashboard_gap == gap_rows, '页面差额 %s，库内差额 %s' % (dashboard_gap, gap_rows))
 
     ok('G4 红冲来源可追溯', abs((neg or 0) - FY['negative']) < 0.01,
        '视图红冲 %s vs 页面 %s' % (neg, FY['negative']))
@@ -111,18 +118,18 @@ except Exception as e:
 # 2026-12-14 新增：此前 build 只读 audit_log，任务卡写进表却不进快照，看板看不到六岗动作
 try:
     import sqlite3 as _sq
-    _c = _sq.connect('file:' + DB + '?mode=ro', uri=True)
+    _c = _sq.connect(Path(DB).resolve().as_uri()+'?mode=ro', uri=True)
     _c.row_factory = _sq.Row
     _today = (D['meta'].get('generated_at') or '')[:10]
-    _rows = _c.execute("""select role, title, status, updated_at from agent_tasks
+    _rows = _c.execute("""select task_id, role, title, status, updated_at from agent_tasks
                           where date(updated_at)=? order by updated_at""", (_today,)).fetchall()
     _c.close()
     _tb = D.get('task_board') or {}
-    _flat = {(x['role'], x['title'], x['status']) for x in (D.get('tasks') or [])}
+    _flat = {(x['id'], x['role'], x['title'], x['status']) for x in (D.get('tasks') or [])}
     _miss = []
     for _r in _rows:
         _role = (_r['role'] or '').split('/')[0]
-        if (_role, _r['title'], _r['status']) not in _flat:
+        if (_r['task_id'], _role, _r['title'], _r['status']) not in _flat:
             _miss.append('%s/%s' % (_role, _r['title'][:14]))
     ok('G5 当日任务卡全部上屏', not _miss,
        '未进快照 %d 条：%s' % (len(_miss), _miss[:3]))
@@ -152,14 +159,24 @@ try:
     _nf = [i for i in _items if i['verdict'] == 'FAIL']
     _nm = [i for i in _items if i['verdict'] == 'MISMATCH']
     _np = [i for i in _items if i['verdict'] == 'PASS']
-    ok('G6 每岗最新卡都有可核验产物', not _nf,
-       '；'.join('%s %s' % (i['role'], i['title'][:18]) for i in _nf) or '全部有产物')
-    ok('G6 声明数量与产物实测一致', not _nm,
-       '；'.join('%s %s' % (i['role'], i['detail']) for i in _nm) or '无不一致')
-    ok('G6 对账覆盖七岗', len(_items) >= 7,
-       '只对账到 %d 张（PASS %d）' % (len(_items), len(_np)))
-    ok('G6 至少一张做过精确对账', any('实测' in i['detail'] for i in _items),
-       '七张卡都只能验存在、没有一张能数出条目数')
+    if task_id:
+        selected = [i for i in _items if i["task_id"] == task_id]
+        ok("G6 本岗任务卡已进入快照且通过对账检查",
+           len(selected) == 1 and selected[0]["verdict"] in ("PASS", "WARN")
+           and any(x.get("id") == task_id for x in D.get("tasks", [])),
+           "指定任务未找到、未上屏或产物核验失败")
+        if selected and selected[0]["verdict"] == "WARN":
+            print("待人工核验", selected[0]["detail"])
+    else:
+        _codes = {i["role"][:2] for i in _items if i.get("role")}
+        _pending = [i for i in _items if i["verdict"] == "WARN"]
+        for i in _pending:
+            print("待人工核验", i["role"], i["detail"])
+        ok('G6 最新卡无产物缺失或解析失败', not _nf, '缺失或无效 %d 张' % len(_nf))
+        ok('G6 可复算数量一致', not _nm, '数量不一致 %d 张' % len(_nm))
+        ok('G6 对账覆盖七岗', set('%02d' % i for i in range(7)) <= _codes,
+           '只对账到 %d 张（精确复算 %d）' % (len(_items), len(_np)))
+        ok('G6 至少一张做过精确对账', bool(_np), '未找到数量复算通过的任务')
 except Exception as e:
     ok('G6 数字对账', False, '对账失败 %s' % e)
 
@@ -198,4 +215,7 @@ if fails:
     for f in fails:
         print('  FAIL ' + f)
     sys.exit(2)
-print('\n验收通过：%d 项全 PASS' % len(checks))
+if task_id:
+    print("本岗技术检查通过。尚未执行七岗总验收。")
+else:
+    print("七岗技术检查通过，待人工核验 %d 张" % len(_pending))

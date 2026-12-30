@@ -3,26 +3,15 @@
 """
 队员自助发布：谁干完活谁发布，不再等 00 统一重建。
 
-每岗收工后跑这一条，就会：
-  1) 把本次工作写进 agent_tasks（看板「Agent 监控」模块直接读这张表）
-  2) 在 audit_log 留一条带 role 的发布记录（驱动各岗新鲜度）
-  3) 自动跑三连重建：export_snapshot → build_nightcity → verify_nightcity
-  4) 回报看板 HTTP 状态与数据截止时间
-
-用法（在任意目录执行，路径自动推导）：
-  python publish_role.py --role 01 --title "全国盘标讯采集" --result "新增 3 条，过期 4 条"
-  python publish_role.py --role 05 --title "商机台账回填" --result "回填 62 条" --stage full
-  python publish_role.py --role all --title "全员巡检" --result "六岗无阻断"
-
-参数：
-  --role    00/01/02/03/04/05/06 或 all（也可写岗位全称）
-  --title   本次工作标题（必填，一行）
-  --result  结果摘要（建议一行）
-  --status  默认「已完成」，可选 进行中/跟踪中/阻断
-  --only-db 只写库不重建（网络/算力紧张时用）
-  --quiet   只输出一行结果
-退出码：0 成功；2 写库失败；3 重建失败；4 已有发布在进行（锁未释放）
+按岗提交一张任务卡。使用 --role 00 至 06、--title、--result 和可选 --status。
+填写结果时给出数量、当天真实产物路径与证据。单次失败只撤回本次写入。
+依次导出快照、构建夜城、恢复可编辑首页、验收。HTTP 探测只作提示。
+退出码 0 重建通过，2 输入或写库失败，3 构建失败，4 已有任务持锁。
 """
+from pathlib import Path
+import http.client
+import tempfile
+import shutil
 import argparse
 import datetime as dt
 import json
@@ -50,12 +39,10 @@ ALIAS = {
 
 def norm_role(v):
     v = (v or '').strip()
-    if v.lower() == 'all':
-        return 'all'
-    if v[:2] in ROLES:
+    if v in ROLES or v in ROLES.values():
         return v[:2]
     for k, code in ALIAS.items():
-        if k in v:
+        if k == v:
             return code
     return None
 
@@ -65,16 +52,12 @@ def now():
 
 
 def acquire_lock():
-    if os.path.isfile(LOCK):
-        try:
-            age = time.time() - os.path.getmtime(LOCK)
-            if age < 600:      # 10 分钟内视为有人正在发布
-                return False
-        except OSError:
-            pass
     os.makedirs(os.path.dirname(LOCK), exist_ok=True)
-    with open(LOCK, 'w', encoding='utf-8') as f:
-        f.write('%d %s\n' % (os.getpid(), now()))
+    try:
+        with open(LOCK, 'x', encoding='utf-8') as out:
+            out.write('%d %s\n' % (os.getpid(), now()))
+    except FileExistsError:
+        return False
     return True
 
 
@@ -89,15 +72,17 @@ def write_db(codes, title, result, status):
     """写 agent_tasks + audit_log；返回写入的任务号列表。"""
     ts = now()
     stamp = dt.datetime.now().strftime('%Y%m%d-%H%M')
-    c = sqlite3.connect(DB, timeout=15)
+    c = sqlite3.connect(Path(DB).resolve().as_uri() + '?mode=rw', uri=True, timeout=15)
     ids = []
     try:
+        c.execute('BEGIN IMMEDIATE')
         for code in codes:
             role = ROLES[code]
             tid = 'TASK-%s-%s' % (code, stamp)
             # 同一分钟内重复发布时补序号，避免主键冲突
             n = 1
-            while c.execute('select 1 from agent_tasks where task_id=?', (tid,)).fetchone():
+            while (c.execute('select 1 from agent_tasks where task_id=?', (tid,)).fetchone()
+                   or c.execute('select 1 from audit_log where record_id=?', ('ROLE-' + tid[5:],)).fetchone()):
                 n += 1
                 tid = 'TASK-%s-%s-%d' % (code, stamp, n)
             c.execute(
@@ -109,7 +94,7 @@ def write_db(codes, title, result, status):
                 'insert into audit_log(record_id, table_name, change_type, before_summary,'
                 ' after_summary, role, task, changed_at, basis)'
                 ' values(?,?,?,?,?,?,?,?,?)',
-                ('ROLE-%s-%s' % (code, stamp), 'agent_tasks', 'PUBLISH',
+                ('ROLE-' + tid[5:], 'agent_tasks', 'PUBLISH',
                  '发布前无本次记录', '%s｜%s' % (title, result), role, title, ts,
                  '队员收工自助发布（publish_role.py）'))
             ids.append(tid)
@@ -123,30 +108,35 @@ def undo_db(ids):
     """补偿事务：重建失败时回滚本次写入，避免库里留下"已完成"的假记录。"""
     if not ids:
         return
-    c = sqlite3.connect(DB, timeout=15)
+    c = sqlite3.connect(Path(DB).resolve().as_uri() + '?mode=rw', uri=True, timeout=15)
     try:
         for tid in ids:
             c.execute('delete from agent_tasks where task_id=?', (tid,))
-            c.execute("delete from audit_log where record_id like ?",
-                      ('ROLE-%-' + tid.split('-', 2)[-1] + '%',))
+            c.execute("delete from audit_log where record_id=? and change_type='PUBLISH' "
+                      "and table_name='agent_tasks'", ('ROLE-' + tid[5:],))
         c.commit()
     finally:
         c.close()
 
 
-def rebuild(python):
-    """三连重建：导出快照 → 构建看板 → 四道闸验收。"""
+def rebuild(python, task_id=None):
+    """四步重建：导出快照 → 构建夜城 → 恢复可编辑首页 → 验收。"""
     env = dict(os.environ)
     env['MLGA_ROOT'] = ROOT
-    steps = ['export_snapshot.py', 'build_nightcity.py', 'verify_nightcity.py']
+    env['PYTHONUTF8'] = '1'
+    steps = ['export_snapshot.py', 'build_nightcity.py', 'build_edit.py', 'verify_nightcity.py']
     out = []
     for s in steps:
         p = os.path.join(ROOT, 'scripts', s)
         if not os.path.isfile(p):
             return False, '缺少脚本 %s' % p
-        r = subprocess.run([python, p], cwd=ROOT, env=env, capture_output=True,
+        cmd = [python, p]
+        if s == 'verify_nightcity.py' and task_id:
+            cmd.extend(['--published-task', task_id])
+        r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True,
                            text=True, encoding='utf-8', errors='ignore', timeout=300)
-        tail = (r.stdout or '').strip().splitlines()[-2:]
+        lines = (r.stdout or '').strip().splitlines()
+        tail = [line for line in lines[:-2] if line.startswith('待人工核验')] + lines[-2:]
         out.append('%s → rc=%d %s' % (s, r.returncode, ' / '.join(tail)))
         if r.returncode != 0:
             return False, '\n'.join(out + [(r.stderr or '')[-400:]])
@@ -154,13 +144,41 @@ def rebuild(python):
 
 
 def http_ok(port=8899):
-    import socket
+    connection = http.client.HTTPConnection('127.0.0.1', port, timeout=3)
     try:
-        s = socket.create_connection(('127.0.0.1', port), timeout=3)
-        s.close()
-        return True
-    except OSError:
+        connection.request('GET', '/')
+        return connection.getresponse().status == 200
+    except (OSError, http.client.HTTPException):
         return False
+    finally:
+        connection.close()
+
+
+def guarded_rebuild(python, task_id=None):
+    """调用方持有发布锁。失败时还原两个版本、根首页和快照。"""
+    names = ['data/snapshot.json', 'data/data.js', 'index.html', 'index_old.html',
+             'reports/中台V3.4_20261215.html']
+    for edition in ('nightcity', 'nightcity_edit'):
+        names.extend(edition+'/'+part for part in ('data/fy.json', 'data/snapshot.json', 'dist/index.html'))
+    names += [p+'.gz' for p in names]
+    with tempfile.TemporaryDirectory(prefix='lea-rebuild-') as tmp:
+        files = [(Path(ROOT)/name, Path(tmp)/str(i)) for i, name in enumerate(names)]
+        for target, backup in files:
+            if target.exists():
+                shutil.copy2(target, backup)
+        try:
+            ok, detail = rebuild(python, task_id)
+            if ok and 'id="btnEdit"' not in (Path(ROOT)/'index.html').read_text(encoding='utf-8'):
+                ok, detail = False, '根首页缺少编辑入口'
+        except (OSError, subprocess.SubprocessError, UnicodeError) as exc:
+            ok, detail = False, str(exc)
+        if not ok:
+            for target, backup in files:
+                if backup.exists():
+                    shutil.copy2(backup, target)
+                elif target.is_file():
+                    target.unlink()
+        return ok, detail
 
 
 PATH_RE = re.compile(r'(?:[A-Za-z]:[\\/][^\s，。；、）)\]"\']+|(?:[\w\u4e00-\u9fa5_.\-]+[\\/]){1,}[\w\u4e00-\u9fa5_.\-]+\.(?:md|json|csv|tsv|xlsx|docx|pptx|txt|html|png|jpg|py|sql))')
@@ -169,7 +187,7 @@ QTY_RE = re.compile(r'(\d[\d,]*)\s*(条|单|户|张|行|项|份|个|批)')
 
 def resolve_artifact(token):
     """把 result 里写的路径解析成真实文件。绝对路径、中台根相对、仓库根相对都试。"""
-    t = token.strip().strip('"').strip("'").replace('/', os.sep)
+    t = token.strip().strip('"').strip("'").replace('/', os.sep).replace(chr(92), os.sep)
     cands = [t]
     if not os.path.isabs(t):
         cands += [os.path.join(ROOT, t),
@@ -201,7 +219,12 @@ def check_quality(title, result, status):
     if not any(c.isdigit() for c in t):
         bad.append('标题无数量：写成「核验 21 条并入 14 条」这种，别写「标讯巡检」')
 
-    if status in ('已完成', '进行中'):
+    if status not in ('已完成', '进行中', '跟踪中', '阻断'):
+        bad.append('状态须为已完成、进行中、跟踪中或阻断')
+    elif status == '阻断':
+        if not r:
+            bad.append('请记录阻断原因、解除人和解除条件')
+    else:
         if not r:
             bad.append('result 为空：已完成的任务必须写数量 + 产物路径 + 证据')
         else:
@@ -224,7 +247,7 @@ def check_quality(title, result, status):
                     fresh_hit = [h for h in hit
                                  if dt.datetime.fromtimestamp(os.path.getmtime(h)).strftime('%Y%m%d') == today]
                 except OSError:
-                    fresh_hit = hit   # 取不到 mtime 就不拦，别让护栏自己崩''',1)
+                    fresh_hit = []
                 if not fresh_hit:
                     bad.append('产物不是今天生成的：引用文件均为旧文件（mtime 非 %s）。'
                                '今天的卡必须指向今天动过的产物（reports/*_%s.md、work/%s/*）'
@@ -233,8 +256,8 @@ def check_quality(title, result, status):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='队员自助发布：写库 + 三连重建 + 验收')
-    ap.add_argument('--role', required=True, help='00-06 或 all，也可写岗位名')
+    ap = argparse.ArgumentParser(description='队员自助发布：写库 + 四步重建 + 验收')
+    ap.add_argument('--role', required=True, help='00-06，也可写对应岗位名')
     ap.add_argument('--title', required=True, help='本次工作标题')
     ap.add_argument('--result', default='', help='结果摘要')
     ap.add_argument('--status', default='已完成', help='已完成/进行中/跟踪中/阻断')
@@ -244,29 +267,36 @@ def main():
 
     code = norm_role(args.role)
     if not code:
-        print('错误: 无法识别岗位 %r，可用 00-06 / all' % args.role, file=sys.stderr)
+        print('错误: 无法识别岗位 %r，请按实际责任岗逐一发布 00-06' % args.role, file=sys.stderr)
         return 2
-    codes = list(ROLES) if code == 'all' else [code]
+    codes = [code]
 
     # 深度作业标准闸门：不合格直接拒发（exit 2），不允许「发个巡检糊弄过去」
     probs = check_quality(args.title, args.result, args.status)
     if probs:
-        print('发布被拒（深度作业标准 v2.4.0）：', file=sys.stderr)
-        for i, p in enumerate(probs, 1):
-            print('  %d) %s' % (i, p), file=sys.stderr)
-        print('\n示例 · 不合格: --title "标讯巡检" --result "已完成"', file=sys.stderr)
-        print('示例 · 合格  : --title "核验21条公告并入库3条" --result "通过16/需更正1/无法核验4；库内741→755行"', file=sys.stderr)
+        print('发布被拒', *probs, sep='\n', file=sys.stderr)
         return 2
 
+    if not os.path.isfile(DB) or not os.path.getsize(DB):
+        print("缺少非空业务库，未发布", file=sys.stderr)
+        return 2
     if not acquire_lock():
-        print('已有发布任务正在进行（锁 %s），本次跳过' % LOCK, file=sys.stderr)
+        print('检测到发布锁 %s，请核实进程。仅在确认原进程已退出后清理遗留锁' % LOCK, file=sys.stderr)
         return 4
     try:
-        ids = write_db(codes, args.title, args.result, args.status)
+        try:
+            ids = write_db(codes, args.title, args.result, args.status)
+        except sqlite3.Error as exc:
+            print('写库失败', exc, file=sys.stderr)
+            return 2
         if not args.quiet:
             print('已写库: %s' % ', '.join(ids))
 
-        ok, detail = rebuild(args.python)
+        try:
+            ok, detail = guarded_rebuild(args.python, ids[0])
+        except Exception:
+            undo_db(ids)
+            raise
         if not ok:
             undo_db(ids)
             print('重建失败，已回滚本次写入（%s）:\n%s' % (', '.join(ids), detail),
@@ -278,10 +308,12 @@ def main():
             meta = json.load(open(SNAP, encoding='utf-8')).get('meta', {})
         except Exception:
             pass
-        live = 'HTTP 200' if http_ok() else '服务未启动（8899 未监听）'
-        line = '发布完成 | %s | %s | 快照 %s | %s' % (
+        live = 'HTTP 200' if http_ok() else 'HTTP 未确认 200，请实读页面'
+        line = '本岗发布完成，七岗总验收另跑 | %s | %s | 快照 %s | %s' % (
             ', '.join(ROLES[c] for c in codes), args.title,
             meta.get('generated_at', '未知'), live)
+        if args.quiet and '待人工核验' in detail:
+            line += ' | 待人工核验'
         print(line if args.quiet else '\n' + line + '\n' + detail)
         return 0
     finally:

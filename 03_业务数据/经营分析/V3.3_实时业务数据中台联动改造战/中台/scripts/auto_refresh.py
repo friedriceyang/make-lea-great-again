@@ -44,7 +44,7 @@ def main():
         print('错误: 找不到 %s' % DB, file=sys.stderr)
         return 3
 
-    stale = args.force or snap_t < db_t or html_t < snap_t
+    stale = args.force or snap_t < db_t or html_t < snap_t or age(os.path.join(ROOT, 'index.html')) < html_t
     if not stale:
         if not args.quiet:
             print('无需刷新：快照与页面均不比库旧')
@@ -56,16 +56,18 @@ def main():
         print('需要刷新：db=%s snap=%s html=%s' % (t_db, t_snap, t_html))
         return 0
 
-    env = dict(os.environ, MLGA_ROOT=ROOT)
-    for s in ('export_snapshot.py', 'build_nightcity.py', 'verify_nightcity.py'):
-        p = os.path.join(ROOT, 'scripts', s)
-        r = subprocess.run([args.python, p], cwd=ROOT, env=env, capture_output=True,
-                           text=True, encoding='utf-8', errors='ignore', timeout=300)
-        if r.returncode != 0:
-            print('重建失败于 %s:\n%s' % (s, (r.stderr or r.stdout)[-400:]), file=sys.stderr)
-            return 3
-        if not args.quiet:
-            print('%s ok' % s)
+    import publish_role
+    if not publish_role.acquire_lock():
+        print("检测到发布锁，稍后重试", file=sys.stderr)
+        return 4
+    try:
+        ok, detail = publish_role.guarded_rebuild(args.python)
+    finally:
+        publish_role.release_lock()
+    if not ok or not args.quiet:
+        print(detail, file=sys.stdout if ok else sys.stderr)
+    if not ok:
+        return 3
     print('自动刷新完成：%s' % time.strftime('%Y-%m-%d %H:%M:%S'))
     return 0
 

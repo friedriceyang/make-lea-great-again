@@ -18,6 +18,7 @@
     3  存在未上屏岗位
     1  环境异常（中台根/库缺失）
 """
+from pathlib import Path
 import argparse
 import json
 import os
@@ -29,7 +30,7 @@ from datetime import date, datetime, timedelta
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.environ.get("MLGA_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROLES = [("00", "杨炒饭"), ("01", "杨炒面"), ("02", "杨炒粉"), ("03", "杨炒饼"),
          ("04", "杨炒蛋"), ("05", "杨炒锅"), ("06", "杨炒勺")]
 
@@ -40,39 +41,75 @@ def mtime(p):
 
 def read_json(p, default=None):
     try:
-        return json.load(open(p, encoding="utf-8"))
+        return json.loads(Path(p).read_text(encoding="utf-8-sig"))
     except Exception:
         return default
 
 
-def page_frontier_items(index_html):
-    """从 index.html 内嵌 JSON 抽 frontier 数组（前端按数组顺序全量渲染）。"""
-    if not os.path.exists(index_html):
-        return None
-    h = open(index_html, encoding="utf-8", errors="ignore").read()
-    i = h.find('"frontier":[')
-    if i < 0:
-        i = h.find("frontier:[")
-    if i < 0:
-        return None
-    j = h.find("[", i)
-    depth = 0
-    for k in range(j, len(h)):
-        if h[k] == "[":
-            depth += 1
-        elif h[k] == "]":
-            depth -= 1
-            if depth == 0:
-                try:
-                    return json.loads(h[j:k + 1])
-                except Exception:
-                    return None
-    return None
+def page_data(path):
+    """读取实际注入的 JSON。标题中的括号和同名样式不影响解析。"""
+    try:
+        html = Path(path).read_text(encoding="utf-8")
+        tag = re.search(r'<script\b[^>]*\bid="ncD"[^>]*>', html)
+        if tag:
+            doc, _ = json.JSONDecoder().raw_decode(html[tag.end():].lstrip())
+            if isinstance(doc, dict):
+                return doc
+    except (ValueError, OSError):
+        pass
+    return {}
 
 
-def page_frontier_count(index_html):
-    arr = page_frontier_items(index_html)
-    return len(arr) if arr is not None else None
+def page_frontier_items(path):
+    items = page_data(path).get("frontier")
+    return items if isinstance(items, list) else None
+
+
+def page_frontier_count(path):
+    items = page_frontier_items(path)
+    return len(items) if items is not None else None
+
+
+def screen_checks(base, day):
+    """仅核查发布文件，直接对比快照和两份 HTML，不推断业务已完成。"""
+    root = Path(base)
+    snapshot = read_json(root / "nightcity/data/snapshot.json") or {}
+    if not isinstance(snapshot, dict):
+        snapshot = {}
+    pages = [page_data(root / rel) for rel in ("index.html", "nightcity/dist/index.html")]
+    source = read_json(root / "nightcity/data/frontier.json")
+    if isinstance(source, dict):
+        source = source.get("items")
+    docs = [snapshot] + pages
+    problems = {code: [] for code, _ in ROLES}
+    if not isinstance(source, list) or not source or not all(isinstance(x, dict) for x in source):
+        problems["01"].append("资讯源缺失或格式异常")
+    elif max(str(i.get("time", ""))[:10] for i in source) != day.isoformat():
+        problems["01"].append("缺少当日最新资讯")
+    elif any(d.get("frontier") != source for d in docs):
+        problems["01"].append("首页、夜城或快照的资讯内容与源不一致")
+    if any(str(d.get("gen", ""))[:10] != day.isoformat() for d in docs) or any(
+            d.get("gen") != snapshot.get("gen") for d in pages):
+        problems["05"].append("快照与两个页面的生成时间缺失、跨日或不一致")
+    index = root / "index.html"
+    if not index.is_file() or 'id="btnEdit"' not in index.read_text(encoding="utf-8", errors="replace"):
+        problems["05"].append("根首页缺少编辑入口")
+    for code, name in ROLES:
+        key = code + name
+        def get_row(doc):
+            board = doc.get("task_board")
+            if not isinstance(board, dict):
+                return None
+            return board.get(key) or board.get(code)
+        row = get_row(snapshot)
+        items = row.get("items") if isinstance(row, dict) else None
+        if not isinstance(items, list) or not any(
+                isinstance(i, dict) and str(i.get("at"))[:10] == day.isoformat()
+                and i.get("title") and i.get("status") for i in items):
+            problems[code].append("快照中无当日任务卡")
+        elif any(get_row(d) != row for d in pages):
+            problems[code].append("任务卡与首页或夜城不一致")
+    return problems
 
 
 def http_status(url, timeout=4):
@@ -90,7 +127,7 @@ def audit(day, do_http=True):
     if not os.path.isfile(db):
         raise FileNotFoundError(db)
 
-    con = sqlite3.connect("file:" + db.replace("\\", "/") + "?mode=ro", uri=True)
+    con = sqlite3.connect(Path(db).resolve().as_uri() + "?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     logs = {}
     for r in con.execute("SELECT role, COUNT(*) c, MAX(changed_at) m FROM audit_log "
@@ -98,7 +135,8 @@ def audit(day, do_http=True):
         logs[(r["role"] or "").split("/")[0]] = dict(cnt=r["c"], last=r["m"])
     tasks = {}
     tcols = [x[1] for x in con.execute("PRAGMA table_info(agent_tasks)")]
-    tdate = "COALESCE(created_at, updated_at, '')" if "created_at" in tcols or "updated_at" in tcols else "''"
+    dates = ["NULLIF("+x+", '')" for x in ("updated_at", "created_at") if x in tcols]
+    tdate = "COALESCE(" + ", ".join(dates + ["''"]) + ")" if dates else "''"
     for r in con.execute("SELECT role, status, COUNT(*) c FROM agent_tasks "
                          "WHERE substr(%s,1,10)=? GROUP BY role, status" % tdate, (day.isoformat(),)):
         tasks.setdefault((r["role"] or "").split("/")[0], {})[r["status"]] = r["c"]
@@ -109,6 +147,8 @@ def audit(day, do_http=True):
     feasible = read_json(frontier_p, []) or []
     if isinstance(feasible, dict):
         feasible = feasible.get("items", [])
+    if not isinstance(feasible, list) or not all(isinstance(x, dict) for x in feasible):
+        feasible = []
     f_latest = max((str(x.get("time", "")) for x in feasible), default="")
     f_mtime = mtime(frontier_p)
 
@@ -117,10 +157,13 @@ def audit(day, do_http=True):
     index_p = os.path.join(BASE, "index.html")
     s_mtime, i_mtime = mtime(snap_p), mtime(index_p)
     page_items = page_frontier_items(index_p)
+    if page_items and not all(isinstance(x, dict) for x in page_items):
+        page_items = None
     page_cnt = len(page_items) if page_items is not None else None
     page_latest = max((str(x.get("time", "")) for x in page_items), default="") if page_items else ""
     http = http_status("http://127.0.0.1:8899/") if do_http else "skip"
 
+    problems = screen_checks(BASE, day)
     rows = []
     for code, name in ROLES:
         role_key = code + name
@@ -133,8 +176,8 @@ def audit(day, do_http=True):
         tk = tasks.get(role_key) or tasks.get(code) or {}
 
         if code == "01":
-            if not os.path.exists(ledger_p):
-                gate = "未上屏"; note.append("当日标讯台账缺失")
+            if not isinstance(read_json(ledger_p), dict) or not os.path.getsize(ledger_p):
+                gate = "未上屏"; note.append("当日标讯台账缺失或格式异常")
             if not (f_mtime and f_mtime.date() == day):
                 gate = "未上屏"; note.append("frontier.json 未回写（最近 %s）" %
                                              (f_mtime.strftime("%m-%d %H:%M") if f_mtime else "无"))
@@ -156,9 +199,16 @@ def audit(day, do_http=True):
             if not om["m"] or om["m"] < prev_bd.isoformat():
                 gate = "未上屏"; note.append("订单截止 %s（未取到上一工作日 %s 及以后）" % (om["m"] or "空", prev_bd.isoformat()))
         else:
-            if not lg and not today_work:
+            if not lg and not today_work and not tk:
                 gate = "未上屏"; note.append("当日无写入、无产物")
 
+        if do_http and http != 200 and code == "05":
+            problems[code].append("首页服务未返回 HTTP 200")
+        if not tk:
+            problems[code].append("数据库缺少当日任务卡")
+        if problems[code]:
+            gate = "未上屏"
+            note.extend(problems[code])
         if lg:
             note.append("audit_log %d 条" % lg["cnt"])
         if today_work:
@@ -193,13 +243,18 @@ def main():
     ap.add_argument("--date", default=None, help="YYYYMMDD，缺省今天")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--no-http", action="store_true")
+    ap.add_argument("--files-only", action="store_true", help="比对快照、资讯与两个页面，不读库，不证明业务验收")
     args = ap.parse_args()
     day = datetime.strptime(args.date, "%Y%m%d").date() if args.date else date.today()
 
+    if args.files_only:
+        issues = screen_checks(BASE, day)
+        print(json.dumps({"scope":"files-only", "date":day.isoformat(), "issues":issues}, ensure_ascii=False))
+        return 3 if any(issues.values()) else 0
     try:
         data = audit(day, do_http=not args.no_http)
-    except FileNotFoundError as e:
-        print("错误：中台库缺失 %s" % e, file=sys.stderr)
+    except (FileNotFoundError, sqlite3.Error) as e:
+        print("错误：中台库缺失或不可读 %s" % e, file=sys.stderr)
         return 1
     if args.json:
         print(json.dumps(data, ensure_ascii=False, indent=2))

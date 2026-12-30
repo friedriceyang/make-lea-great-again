@@ -27,6 +27,8 @@
 
 一条智慧教室采购公告还剩 7 小时截止。跟着普通话旁白走过八个模块，看看七个岗位怎样核实商机、交接任务和复查结果。
 
+**播放时请点播放器的扬声器图标，开启普通话旁白。**
+
 https://github.com/user-attachments/assets/0e44cc6c-d34d-4f50-8f9d-622001c7d30d
 
 [下载中文旁白版 MP4](https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/11_资料库/lea91-tour.mp4)　·　[在线翻阅项目介绍](11_资料库/炒炒军团-销售指挥台V9.1-项目介绍.pdf)　·　[下载 PPTX](https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/11_资料库/炒炒军团-销售指挥台V9.1-项目介绍.pptx)

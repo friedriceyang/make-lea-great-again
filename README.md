@@ -3,7 +3,13 @@
 ![炒炒军团 · 军政企电商 AI 大客户销售指挥台](docs/lea-command.webp)
 
 <h1 align="center">炒炒军团 · 销售指挥台 V9.1</h1>
-<p align="center">Make LEA Great Again　·　8 个看板模块　·　7 个 AI 岗位　·　16 项技能</p>
+<p align="center">
+  <a href="#start"><img src="docs/badge-release.svg" height="30" alt="版本 V9.1"></a>
+  <a href="#cloud"><img src="docs/badge-views.svg" height="30" alt="看板模块 8"></a>
+  <a href="#sec1"><img src="docs/badge-crew.svg" height="30" alt="AI 岗位 7"></a>
+  <a href="#sec2"><img src="docs/badge-skills.svg" height="30" alt="业务技能 16"></a>
+  <a href="lea-command/README.md"><img src="docs/badge-local.svg" height="30" alt="单文件 离线可用"></a>
+</p>
 
 <p align="center">
   <a href="https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/lea-command/index.html"><b>下载单文件看板</b></a>　·　

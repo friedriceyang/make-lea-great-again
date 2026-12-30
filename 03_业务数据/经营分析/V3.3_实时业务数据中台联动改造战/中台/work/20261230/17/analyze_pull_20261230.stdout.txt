@@ -1,0 +1,35 @@
+﻿pull unique 388 amount 3262819.7
+jw rows/unique/amt 144 137 1415736.34
+jd rows/unique/amt 251 251 1847083.36
+overlap set()
+db total rows 2305 dec unique 385
+db_only in Dec 2
+NEW count 5 amount 64863.25
+NEW 2026-12-29 JW军网 20261229091319365001 1265.0 '' LEA友商军采-得力
+NEW 2026-12-29 JW军网 20261229091337426001 1745.25 '' LEA友商军采-得力
+NEW 2026-12-29 JW军网 20261229091346270001 253.0 '' LEA友商军采-得力
+NEW 2026-12-30 JW军网 100050950845 30600.0 '' 苏宁-电信
+NEW 2026-12-30 JW军网 100050954963 31000.0 '' 苏宁-电信
+--- NEW date 12-30 ---
+NEW2 2026-12-29 JW军网 20261229091337426001 1745.25 '' LEA友商军采-得力 
+NEW2 2026-12-29 JW军网 20261229091346270001 253.0 '' LEA友商军采-得力 
+NEW2 2026-12-29 JW军网 20261229091319365001 1265.0 '' LEA友商军采-得力 
+NEW2 2026-12-30 JW军网 100050954963 31000.0 '' 苏宁-电信 
+NEW2 2026-12-30 JW军网 100050950845 30600.0 '' 苏宁-电信 
+--- DB Dec stats ---
+{'c': 385, 'a': 3258074.11, 'av': 8462.53}
+{'source': 'JD京东', 'c': 254, 'a': 1973535.66}
+{'source': 'JW军网', 'c': 131, 'a': 1284538.45}
+{'status': '完成', 'c': 94, 'a': 453710.59}
+{'status': '已取消', 'c': 3, 'a': 727.2}
+{'status': '进行中', 'c': 288, 'a': 2803636.32}
+max order_date 2026-12-28
+{'order_date': '2026-12-24', 'c': 9, 'a': 48910.7}
+{'order_date': '2026-12-25', 'c': 8, 'a': 234964.6}
+{'order_date': '2026-12-26', 'c': 1, 'a': 1116.8}
+{'order_date': '2026-12-28', 'c': 2, 'a': 12763.65}
+backend_monthly 9/26/27:
+{'id': 9, 'source': '合计', 'order_cnt': 385, 'amt': 3258074.11, 'finished_cnt': 94, 'finished_amt': 453710.59, 'intransit_cnt': 288, 'intransit_amt': 2803636.32, 'canceled_cnt': 3, 'canceled_amt': 727.2, 'updated_at': '2026-12-29 17:10:44'}
+{'id': 26, 'source': 'JW军网', 'order_cnt': 131, 'amt': 1284538.45, 'finished_cnt': None, 'finished_amt': None, 'intransit_cnt': None, 'intransit_amt': None, 'canceled_cnt': None, 'canceled_amt': None, 'updated_at': '2026-12-29 17:10:44'}
+{'id': 27, 'source': 'JD京东', 'order_cnt': 254, 'amt': 1973535.66, 'finished_cnt': None, 'finished_amt': None, 'intransit_cnt': None, 'intransit_amt': None, 'canceled_cnt': None, 'canceled_amt': None, 'updated_at': '2026-12-29 17:10:44'}
+existing pull orders: 383

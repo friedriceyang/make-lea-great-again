@@ -1,0 +1,69 @@
+﻿{
+  "checked_at": "2026-12-30 17:08:26",
+  "salesperson_query_id": 110,
+  "note": "JW 新增订单 salesperson 姓名为空，但原始接口 salespersonId=110（杨帆）；不按项目名推定，按字段级 ID 留证。",
+  "count": 5,
+  "all_salesperson_id_110": true,
+  "rows": [
+    {
+      "order_code": "20261229091319365001",
+      "id": 334011,
+      "orderTime": "2026-12-29 09:13:20",
+      "orderPrice": "1265.00",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "得力集团有限公司",
+      "sourceType": 1,
+      "state": 20
+    },
+    {
+      "order_code": "20261229091337426001",
+      "id": 334017,
+      "orderTime": "2026-12-29 09:13:38",
+      "orderPrice": "1745.25",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "得力集团有限公司",
+      "sourceType": 1,
+      "state": 20
+    },
+    {
+      "order_code": "20261229091346270001",
+      "id": 334012,
+      "orderTime": "2026-12-29 09:13:47",
+      "orderPrice": "253.00",
+      "projectName": "LEA友商军采-得力",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "得力集团有限公司",
+      "sourceType": 1,
+      "state": 20
+    },
+    {
+      "order_code": "100050950845",
+      "id": 334099,
+      "orderTime": "2026-12-30 10:16:46",
+      "orderPrice": "30600.00",
+      "projectName": "苏宁-电信",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "苏宁易购集团股份有限公司苏宁采购中心",
+      "sourceType": 1,
+      "state": -10
+    },
+    {
+      "order_code": "100050954963",
+      "id": 334123,
+      "orderTime": "2026-12-30 16:06:10",
+      "orderPrice": "31000.00",
+      "projectName": "苏宁-电信",
+      "salesperson": null,
+      "salespersonId": 110,
+      "targetPlatformName": "苏宁易购集团股份有限公司苏宁采购中心",
+      "sourceType": 1,
+      "state": 20
+    }
+  ]
+}

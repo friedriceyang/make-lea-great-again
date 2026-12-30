@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-30",
+  "role": "05杨炒锅",
+  "task": "12月双源订单复核回填（0条入账）与四步重建",
+  "pulled_at": "2026-12-30 17:07:45",
+  "source": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261230\\17\\g3_orders_pull_20261230_17.json",
+  "backup": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\backups\\ops.db.bak_20261230_171303",
+  "backup_bytes": 2994176,
+  "backup_sha256": "986e022c9eab6b16c275809fb292286b41a4a2eb4d07b77f952255cadf3f8c7e",
+  "inserted_count": 0,
+  "new_amount_sum": 0.0,
+  "dec_before": {
+    "cnt": 385,
+    "amt": 3258074.11,
+    "fin_cnt": 94,
+    "fin_amt": 453710.59,
+    "can_cnt": 3,
+    "can_amt": 727.2
+  },
+  "dec_after": {
+    "cnt": 385,
+    "amt": 3258074.11,
+    "fin_cnt": 94,
+    "fin_amt": 453710.59,
+    "can_cnt": 3,
+    "can_amt": 727.2
+  },
+  "by_source": {
+    "JW": [
+      131,
+      1284538.45
+    ],
+    "JD": [
+      254,
+      1973535.66
+    ]
+  },
+  "deferred_blank_sales": [
+    {
+      "order_code": "20261229091319365001",
+      "source": "JW军网",
+      "order_date": "2026-12-29",
+      "amount": 1265.0,
+      "sales": "",
+      "project": "LEA友商军采-得力",
+      "customer": ""
+    },
+    {
+      "order_code": "20261229091337426001",
+      "source": "JW军网",
+      "order_date": "2026-12-29",
+      "amount": 1745.25,
+      "sales": "",
+      "project": "LEA友商军采-得力",
+      "customer": ""
+    },
+    {
+      "order_code": "20261229091346270001",
+      "source": "JW军网",
+      "order_date": "2026-12-29",
+      "amount": 253.0,
+      "sales": "",
+      "project": "LEA友商军采-得力",
+      "customer": ""
+    },
+    {
+      "order_code": "100050950845",
+      "source": "JW军网",
+      "order_date": "2026-12-30",
+      "amount": 30600.0,
+      "sales": "",
+      "project": "苏宁-电信",
+      "customer": ""
+    },
+    {
+      "order_code": "100050954963",
+      "source": "JW军网",
+      "order_date": "2026-12-30",
+      "amount": 31000.0,
+      "sales": "",
+      "project": "苏宁-电信",
+      "customer": ""
+    }
+  ],
+  "deferred_sum": 64863.25,
+  "sales_evidence": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20261230\\17\\jw_sales_evidence_20261230.json",
+  "items": []
+}

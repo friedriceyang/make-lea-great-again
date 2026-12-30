@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/lea-command/index.html"><b>下载单文件看板</b></a>　·　
-  <a href="#film">看 3 分钟演示</a>　·　
+  <a href="#film">看 3 分钟中文讲解</a>　·　
   <a href="#cloud">看实机截图</a>　·　
   <a href="lea-command/README.md">数据接入与命令行</a>　·　
   <a href="lea-command/SKILL.md">智能体使用指南</a>
@@ -25,11 +25,11 @@
 
 ## 3 分钟看懂销售指挥台
 
-一条智慧教室采购公告还剩 7 小时截止。跟着演示核对客户线索、检查商品授权，再把待办交给交付岗。
+一条智慧教室采购公告还剩 7 小时截止。跟着普通话旁白走过八个模块，看看七个岗位怎样核实商机、交接任务和复查结果。
 
-https://github.com/user-attachments/assets/9ffa6454-2822-45d3-b07f-951a03b8d65f
+https://github.com/user-attachments/assets/0e44cc6c-d34d-4f50-8f9d-622001c7d30d
 
-[下载视频](https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/11_资料库/lea91-tour.mp4)　·　[在线翻阅项目介绍](11_资料库/炒炒军团-销售指挥台V9.1-项目介绍.pdf)　·　[下载 PPTX](https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/11_资料库/炒炒军团-销售指挥台V9.1-项目介绍.pptx)
+[下载中文旁白版 MP4](https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/11_资料库/lea91-tour.mp4)　·　[在线翻阅项目介绍](11_资料库/炒炒军团-销售指挥台V9.1-项目介绍.pdf)　·　[下载 PPTX](https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/11_资料库/炒炒军团-销售指挥台V9.1-项目介绍.pptx)
 
 <details>
 <summary>查看视频章节</summary>
@@ -41,8 +41,8 @@ https://github.com/user-attachments/assets/9ffa6454-2822-45d3-b07f-951a03b8d65f
 | 00:53 | 查客户档案和关联依据，准备拜访问题 |
 | 01:12 | 对照授权与交付日期，筛查异常公告 |
 | 01:37 | 保存跟进，在七岗协同核对责任岗与凭据 |
-| 02:04 | 拆分月度订单，查资料和学习进度 |
-| 02:31 | 浏览器导入数据，智能体运行最小样例 |
+| 02:04 | 台账岗核对订单金额，复盘岗整理回访问题 |
+| 02:31 | 切换数据前导出记录，智能体运行样例命令 |
 
 </details>
 

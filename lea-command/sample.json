@@ -1,0 +1,21 @@
+{
+  "gen": "2026-12-29 09:00:00",
+  "feed": [
+    {"n":"演示学校投影设备采购","p":"江苏","b":"演示学校","c":"办公设备","bg":80000,"dl_raw":"2026-12-30 09:00","expired":false},
+    {"n":"演示单位办公耗材采购","p":"广东","b":"演示单位","c":"办公耗材","bg":12000,"dl_raw":"2026-12-29 08:00","expired":true}
+  ],
+  "cust": [{"n":"示例客户甲","p":"江苏","o":3,"ld":"2026-08-01","t":"A","t1":"办公设备"}],
+  "backend": {"monthly":[{"period":"2026-12","cnt":3,"amt":21000,"finished_amt":18000,"intransit_amt":3000,"canceled_amt":0,"finished_cnt":2,"intransit_cnt":1,"canceled_cnt":0}]},
+  "inq_match_groups": [{"name":"示例客户甲","items":[{"title":"演示学校投影设备采购","deadline":"2026-12-30 09:00","budget":80000,"level":"M1","reason":"演示关联","next":"核实需求"}]}],
+  "task_board": {
+    "00杨炒饭":{"today_n":1,"items":[{"at":"2026-12-29 08:55","title":"演示任务","status":"已记录","result":"核对截止时间"}]},
+    "01杨炒面":{"today_n":0,"items":[]},
+    "02杨炒粉":{"today_n":0,"items":[]},
+    "03杨炒饼":{"today_n":0,"items":[]},
+    "04杨炒蛋":{"today_n":0,"items":[]},
+    "05杨炒锅":{"today_n":0,"items":[]},
+    "06杨炒勺":{"today_n":0,"items":[]}
+  },
+  "frontier": [], "daily_push":{"items":[]}, "innov":{"items":[]},
+  "metrics":[], "cat_stats":[], "opp_list":[]
+}

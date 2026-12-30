@@ -1,0 +1,8 @@
+# Keep generated dashboards, snapshots and internal reports out of Git.
+*.html
+!index.html
+*.json
+!sample.json
+*.md
+!SKILL.md
+!README.md

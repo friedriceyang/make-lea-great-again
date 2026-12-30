@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """七岗只读复验。01、04、05 独立取证，00 关联三岗联审和发布证据。"""
 import argparse
+import tempfile
+import repair_evidence as repair
 import hashlib
 import json
 import re
@@ -381,6 +383,9 @@ def control(b, result):
     screen = audit_screen_up.screen_checks(b.root, b.now.date())
     for rel in ("index.html","nightcity/dist/index.html"):
         page = audit_screen_up.page_data(b.root/rel)
+        if page.get("innov") != b.board["innov"]:
+            screen["01"].append(rel+" 创新项目内容与快照不符")
+            result["01"]["innovation_accepted"] = False
         if page.get("feed") != b.board["feed"]:
             screen["05"].append(rel+" 标讯列表与快照不同")
     cards = {}
@@ -401,7 +406,10 @@ def control(b, result):
         flags.append(dict(code=code, owner=owner, reason=reason, close=close))
     if any(screen.values()) or any(not x["mapped"] or not x["publish_events"] for x in cards.values()):
         flag("SCREEN","00/05","发布卡、审计或页面对账异常","核原任务号和发布记录，重建后双页通过")
-    if any("晚于节点" in x["node"] for x in cards.values()):
+    late = [k for k,x in cards.items() if "晚于节点" in x["node"]]
+    if late==["01"] and result["01"].get("timing_evidence"):
+        cards["01"]["evidence"] = result["01"]["timing_evidence"]
+    elif late:
         flag("TIME","00","卡片时间晚于交付节点","核原始交付时间，不能只按发布时间判迟交")
     s,d,l = result["01"],result["04"],result["05"]
     if a_exit := b.summary.get("frontier",{}).get("audit_exit"):
@@ -412,6 +420,8 @@ def control(b, result):
         flag("CLOCK","01/05","剩余天数字段与自然日差不一致或为空","只按响应截止时分计算临期，更新衍生字段口径")
     if not s["innovation_today"]:
         flag("NEWS","01","创新项目取数跨日","按实际采集日期标注，补采后再计今日")
+    elif not s.get("innovation_accepted",True):
+        flag("NEWS","01","创新项目条数、双语或双页不一致","补齐20项双语并重建双页")
     if s["groups"].get("先查清单"):
         flag("RECALL","01/02","存在标题命中但未核原文的候选","查项目清单和资格后再交接")
     if s["news_today"] == 0 or s["unique_news"] != s["news"]:
@@ -439,7 +449,7 @@ def control(b, result):
                 db_verified=False, external_actions=0)
 
 
-def run(root=prior.ROOT, day=None):
+def verify_batch(root=prior.ROOT, day=None, changes=None):
     b = Batch(root, day)
     research, strategy, review = prior.run(b.root, b.day)
     for rel, digest in review["sources"].items():
@@ -449,6 +459,8 @@ def run(root=prior.ROOT, day=None):
               "04":delivery(b, review["financial"], review["order_as_of"]), "05":ledger_check(b)}
     for rel in ("index.html","nightcity/dist/index.html","nightcity/data/frontier.json"):
         b.read(rel, raw=True)
+    if changes is not None:
+        repair.enrich(result, changes, b)
     result["00"] = control(b, result)
     routes = {x["inq_id"]:x for x in result["01"]["handoff"]}
     for card in strategy["action_cards"]:
@@ -464,6 +476,22 @@ def run(root=prior.ROOT, day=None):
                     data_cutoff=str(b.now), read_only=True)
     result["00"]["sources"] = b.sources
     return result
+
+
+def run(root=prior.ROOT, day=None, preview=None):
+    baseline = verify_batch(root,day)
+    with tempfile.TemporaryDirectory(prefix="ops-replay-") as path:
+        dest = Path(path)
+        changes = repair.prepare(Path(root).resolve(),dest,baseline,prior.inspect_pool)
+        revised = verify_batch(dest,day,changes)
+        if preview is not None:
+            output = Path(preview).resolve()
+            require(not output.is_relative_to(prior.REPO) and not output.is_relative_to(Path(root).resolve()),
+                    "预览目录应在仓库之外")
+            output.mkdir(parents=True,exist_ok=False,mode=0o700)
+            for name,rel in (("home.html","index.html"),("night.html","nightcity/dist/index.html")):
+                (output/name).write_bytes((dest/rel).read_bytes())
+    return repair.finalize(baseline,revised,changes)
 
 
 def report(result):
@@ -483,12 +511,14 @@ def report(result):
     lines += ["", "## 01 获客", "",
               f"近窗 {c['window_hits']} 条，关键词命中 {c['keyword_hits']} 条，候选 {c['new_candidates']} 条。"
               f"归档原文中项目编号与时点核对通过 {s['checked']}/{c['new_verified']} 条。"
-              f"其余候选共 {len(s['candidates'])} 条，按标题分为{prior.labels(s['groups'])}，均不计新增。",
+              f"事后补查 {len(s.get('supplement',[]))} 条。剩余候选共 {len(s['candidates'])} 条，按标题分为{prior.labels(s['groups'])}，均不计新增。",
               "", f"展示池 {s['displayed']} 条，响应在期 {s['active']} 条，48 小时内截止 {s['due48']} 条。"
               f"独立线索池 {s['leads']} 条。获取期已过的在期标讯 {result['06']['windows'].get('已过',0)} 条，先查回执或延期。"
               f"历史剩余天数与自然日差不一致 {len(s['legacy_days_differ'])} 条、缺值 {s['missing_days']} 条，按原始时分复算。",
               "", f"资讯 {s['news']} 条，其中当日 {s['news_today']} 条。创新项目抓取于 {s['innovation_at']}。"
               f"覆盖限制包括{'、'.join(s['scope_exclusions'])}。", "", "### 下一轮补查", ""]
+    if not any(x["signals"] for x in s["candidates"]):
+        lines.append("本轮优先候选已逐条核原文，见整改复验。剩余未命中标题仍待筛。")
     for row in s["candidates"]:
         if row["signals"]:
             title = row["title"].replace("[","［").replace("]","］")
@@ -535,6 +565,7 @@ def save(result, dest, root):
             "输出需在仓库和数据目录之外")
     files = {f"{k}.json":json.dumps(v, ensure_ascii=False, indent=2)+"\n" for k,v in result.items()}
     files["七岗联审.md"] = report(result)
+    files["整改复验.md"] = repair.summary(result)
     files["三岗复盘.md"] = prior.report(result["02"],result["03"],result["06"])
     files["准入包.md"] = prior.admission(result["03"])
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -547,10 +578,11 @@ def main():
     parser.add_argument("--root", type=Path, default=prior.ROOT)
     parser.add_argument("--date", help="校验仓库快照日期 YYYYMMDD")
     parser.add_argument("--out", type=Path, required=True, help="仓库外的新目录")
+    parser.add_argument("--preview", type=Path, help="私有双页预览输出目录，不得上传")
     parser.add_argument("--strict", action="store_true", help="发现待办时保留产物并返回 3")
     args = parser.parse_args()
     try:
-        result = run(args.root, args.date)
+        result = run(args.root, args.date,args.preview)
         save(result, args.out, args.root)
     except (ValueError, OSError, TypeError, KeyError, StopIteration, ArithmeticError) as exc:
         parser.error(f"未通过，检查输入与目录 {exc}")

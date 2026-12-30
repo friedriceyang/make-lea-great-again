@@ -87,8 +87,6 @@ class G3OrderClient:
         self._cfg = self._load_config()
         self.base = self._cfg["site"].rstrip("/")
         self._ctx = ssl.create_default_context()
-        self._ctx.check_hostname = False
-        self._ctx.verify_mode = ssl.CERT_NONE
         self._jar = http.cookiejar.CookieJar()
         self._opener = urllib.request.build_opener(
             urllib.request.HTTPCookieProcessor(self._jar),
@@ -159,8 +157,10 @@ class G3OrderClient:
             raise G3AuthError("NO_SESSION", "会话未登录（00001），请重新登录")
         if not j.get("success", True) and j.get("code"):
             raise G3Error(j.get("code"), "JW 列表接口返回错误: %s" % j.get("desc"))
+        if j.get("success") is False:
+            raise G3Error("LIST_FAILED", "订单接口未返回有效列表")
         result = j.get("result") or {}
-        return result.get("total") or 0, result.get("list") or []
+        return result.get("total"), result.get("list") or []
 
     # -- JD 京东订单分页 --
     def _jd_page(self, page):
@@ -173,32 +173,69 @@ class G3OrderClient:
         j = json.loads(body.decode("utf-8", "replace"))
         if j.get("code") == "00001":
             raise G3AuthError("NO_SESSION", "会话未登录（00001），请重新登录")
+        if j.get("success") is False:
+            raise G3Error("LIST_FAILED", "订单接口未返回有效列表")
         result = j.get("result") or {}
-        return result.get("total") or 0, result.get("jdPtradeOrders") or []
+        return result.get("total"), result.get("jdPtradeOrders") or []
 
     # -- 分页拉全 --
     def _paginate(self, page_fn):
-        page = 1
-        scanned = 0
-        total = 0
-        rows = []
-        empty_retried = False
-        while True:
-            page_total, page_rows = page_fn(page)
-            if page_total:
-                total = page_total  # 保留首个非零总数，避免空页把 total 覆盖为 0
-            if not page_rows:
-                # 空页多为瞬时 result=null；同页重试一次后再判定翻页结束
-                if not empty_retried:
-                    empty_retried = True
+        """按偏移核覆盖。每页独立重试，缺页按半页重取，整批不齐禁止输出。"""
+        size = self.page_size
+        if not isinstance(size, int) or size < 1:
+            raise G3Error("PAGE_SIZE", "分页大小无效")
+        total = None
+        rows, seen = [], set()
+
+        def fetch(page, width):
+            nonlocal total
+            self.page_size = width
+            start = (page-1)*width
+            for _ in range(2):
+                reported, data = page_fn(page)
+                if reported is None or not isinstance(data, list):
                     continue
-                break
-            rows.extend(page_rows)
-            scanned += len(page_rows)
-            if scanned >= total or len(page_rows) < self.page_size:
-                break
-            page += 1
-        return total, scanned, rows
+                if not str(reported).isdigit():
+                    raise G3Error("PAGE_TOTAL", "总行数格式异常")
+                n = int(reported)
+                if total is None:
+                    total = n
+                if total != n:
+                    if not n and not data:
+                        continue
+                    raise G3Error("PAGE_DRIFT", "翻页时总数变化，需重新获取同批次")
+                if len(data)==min(width,total-start):
+                    return data
+            return None
+
+        try:
+            page = 1
+            while total is None or len(rows)<total:
+                chunk = fetch(page,size)
+                if chunk is None and total is not None and size%2==0:
+                    chunk = []
+                    half = size//2
+                    for sub in (2*page-1,2*page):
+                        if (sub-1)*half >= total:
+                            break
+                        part = fetch(sub,half)
+                        if part is None:
+                            raise G3Error("PAGE_GAP", f"缺第{sub}页（每页{half}行），保留上次结果")
+                        chunk.extend(part)
+                if chunk is None or total is None or (not chunk and total):
+                    raise G3Error("PAGE_GAP", f"第{page}页不完整，保留上次结果")
+                if len(chunk)>1:
+                    signature = json.dumps(chunk,sort_keys=True,ensure_ascii=False)
+                    if signature in seen:
+                        raise G3Error("PAGE_REPEAT","检测到整页重复，暂停回填")
+                    seen.add(signature)
+                rows.extend(chunk)
+                page += 1
+            if total != len(rows):
+                raise G3Error("PAGE_GAP", "扫描条数不平")
+            return total,len(rows),rows
+        finally:
+            self.page_size = size
 
     # -- 时间口径 --
     @staticmethod

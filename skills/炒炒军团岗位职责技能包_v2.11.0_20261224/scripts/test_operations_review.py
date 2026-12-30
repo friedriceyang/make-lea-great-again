@@ -118,9 +118,16 @@ class ControlTests(unittest.TestCase):
         self.assertFalse(r["00"]["db_verified"])
         self.assertEqual(len(r["05"]["review_view"]),r["05"]["inspected"])
         self.assertTrue(all(not x["investable"] for x in r["01"]["handoff"]))
-        self.assertEqual(len(r["01"]["candidates"])+r["01"]["counts"]["new_verified"],
+        self.assertEqual(len(r["01"]["candidates"])+len(r["01"]["supplement"])+r["01"]["counts"]["new_verified"],
                          r["01"]["counts"]["new_candidates"])
-        if r["00"]["batch_id"]=="OPS-20261230-b17ac9a0a65c":
+        if r["00"]["changes"]["original_batch"]=="OPS-20261230-b17ac9a0a65c":
+            self.assertEqual(len(r["00"]["resolution"]),16)
+            self.assertEqual(len(r["01"]["supplement"]),6)
+            self.assertEqual(r["04"]["previous_pull"]["extracted"]["jd"]["gap"],50)
+            self.assertEqual(r["00"]["changes"]["funnel"]["after"]["items_m2"],2)
+            self.assertEqual(len(r["00"]["changes"]["date_changes"]),5)
+            self.assertTrue({"PREVIOUS","ORDERS","SKU","LEDGER","SOURCE"} <=
+                            {x["code"] for x in r["00"]["open_items"]})
             self.assertEqual(r["01"]["checked"],22)
             self.assertEqual(len(r["05"]["aliases"]),2)
             self.assertEqual(r["05"]["filtered_overdue"],169)

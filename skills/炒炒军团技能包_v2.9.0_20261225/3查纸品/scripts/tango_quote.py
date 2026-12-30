@@ -335,8 +335,8 @@ def render(rec, d):
                 L.append("　" + "｜".join(codes))
     L.append("")
     L.append("【如果是甲方订单，请在备注处附上单号】")
-    L.append("【线下对公付款需给我发采购单号及水单】")
-    L.append("【需要得力科力普军网厂控转单发我单号】")
+    L.append("【线下对公付款需在群内发采购单号及水单】")
+    L.append("【需要得力科力普军网厂控转单请在群内发单号】")
     L.append("━━━━━━━━━━━━━━━━━━━")
     return "\n".join(L)
 

@@ -17,12 +17,13 @@ import re
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+import tempfile
 
-import requests
-
-ROOT = r'D:\makeleagreatagain\03_业务数据\经营分析\V3.3_实时业务数据中台联动改造战\中台'
-OUT = os.path.join(ROOT, r'nightcity\data\innov.json')
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "nightcity/data/innov.json"
+BEIJING = timezone(timedelta(hours=8))
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) mlga-sales-grid',
       'Accept': 'text/html,application/json'}
 TOP_N = 20
@@ -75,13 +76,34 @@ ZH = {
 }
 
 
+# 双语校订。标题和厂商声明来自仓库自身，不能替代技术评估。
+ZH.update({
+    "0x0funky/agent-sprite-forge":"把文字需求转为二维游戏素材，可生成角色、动作和地图。",
+    "BitterSecurity/Decepticon":"面向红队的自动化安全测试项目。",
+    "Thysrael/Horizon":"个人新闻聚合工具，用 AI 筛选值得关注的消息。",
+    "thisnick/agent-wechat":"提供桌面、命令行及智能体接口的开源微信客户端项目。",
+    "shinyobjectz/raea":"用 React 和 TypeScript 编排视频、动效、三维场景和游戏，在本机显卡上渲染。",
+    "infiniflow/ragflow":"面向智能体的数据库和检索增强生成工具，用来管理模型所需上下文。",
+    "Panniantong/Agent-Reach":"为智能体提供跨站公开信息检索和阅读的命令行接口。",
+    "mattpocock/skills":"开发者整理的工程实践技能集合，可供编码智能体使用。",
+    "pbakaus/impeccable":"面向编码智能体的设计指南和界面审查工具。",
+    "HeyPuter/everything":"从头重建常用软件并开放源代码的项目。",
+    "BaaRai/ARTEX":"支持自行部署的安全测试项目，可使用不同模型并记录发现依据。",
+    "yetone/magpie":"集中管理多个编程助手订阅的工具。",
+})
+EN_OVERRIDE.update({
+    "Ebony-Vinyl/dsh-our-free-model":"Local AI routing gateway with integrations for agent clients and multiple model providers.",
+    "eternity4719/HowToLiveBetter":"A reference guide to everyday decisions, comparing cost, benefit and evidence across topics.",
+})
+
+
 def _http_get(url, timeout=25, retries=2):
     last = None
     for attempt in range(retries + 1):
         try:
-            r = requests.get(url, headers=UA, timeout=timeout)
-            r.raise_for_status()
-            return r.text
+            req = urllib.request.Request(url,headers=UA)
+            with urllib.request.urlopen(req,timeout=timeout) as response:
+                return response.read().decode("utf-8")
         except Exception as e:  # 网络抖动/截断则退避重试
             last = e
             time.sleep(1.5 * (attempt + 1))
@@ -129,7 +151,7 @@ def parse_trending(html):
         fm = re.search(r'href="/' + re.escape(repo) + r'/forks"[^>]*>\s*(?:<[^>]+>\s*)*([\d,]+)', blk)
         if fm:
             forks = _num(fm.group(1))
-        today = 0
+        today = None
         tm = re.search(r'([\d,]+)\s+stars today', blk)
         if tm:
             today = _num(tm.group(1))
@@ -162,10 +184,25 @@ def fallback_search():
             'lang': it.get('language') or '',
             'stars': it.get('stargazers_count', 0),
             'forks': it.get('forks_count', 0),
-            'today': 0,
+            'today': None,
             'created_at': (it.get('created_at') or '')[:10],
         })
     return items
+
+
+def store_checked(payload, path):
+    items = payload["items"]
+    path = Path(path)
+    valid = (len(items)==TOP_N and len({x["repo"].casefold() for x in items})==TOP_N
+             and not payload["missing_zh"]
+             and all(x["repo"].strip() and x["desc"].strip() and x["desc_zh"].strip() for x in items))
+    target = path if valid else path.with_suffix(".pending.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=target.parent,delete=False) as fp:
+        json.dump(payload, fp, ensure_ascii=False, indent=1)
+    os.replace(fp.name,target)
+    if not valid:
+        raise ValueError("条数、去重或双语不合格，保留上次正式版本。候选见 "+target.name)
 
 
 def main():
@@ -177,6 +214,7 @@ def main():
     except Exception as e:
         print('trending 解析失败，回退 Search API：', repr(e))
 
+    trending = {x["repo"] for x in items}
     # Trending 单日榜条目常不足 20；用近期新建高星仓库去重补齐到 TOP_N
     if len(items) < TOP_N:
         seen = {x['repo'] for x in items}
@@ -188,12 +226,17 @@ def main():
                     continue
                 seen.add(it['repo'])
                 items.append(it)
-            if len(items) < 10:
+            if not any(i.get('today') is not None for i in items):
                 source = 'github-search-recent-high-stars'
         except Exception as e:
             print('Search API 兜底也失败：', repr(e))
 
     items = items[:TOP_N]
+    for it in items:
+        it["source"] = "trending" if it["repo"] in trending else "search"
+        it["today_star"] = it["today"]
+    if any(x["source"]=="search" for x in items) and trending:
+        source = "github-trending-and-search"
     # 中文原文条目补英文译写，保证英文在上字段、中文进 desc_zh
     for it in items:
         it['desc_zh'] = ZH.get(it['repo'], '')
@@ -204,15 +247,13 @@ def main():
     if missing:
         print('!! 缺中文译校 %d 条（须补齐 ZH 后重跑）：%s' % (len(missing), ', '.join(missing)))
     payload = {
-        'fetched_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'fetched_at': datetime.now(BEIJING).strftime('%Y-%m-%d %H:%M:%S'),
         'source': source,
         'note': 'GitHub 公开仓库元数据；今日新增=Trending 当日榜新增 star；不代表采购推荐或我方立场。',
         'items': items,
         'missing_zh': missing,
     }
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(payload, f, ensure_ascii=False, indent=1)
+    store_checked(payload, OUT)
     print('innov items:', len(items), '| source:', source, '| ->', OUT)
 
 

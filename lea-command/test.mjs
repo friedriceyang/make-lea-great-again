@@ -145,3 +145,29 @@ test('七岗复查只用明确时间，创新卡给出验证问题',()=>exercise
  assert.ok(timeNote9({...all[0],previous:{deadline:'2026-12-29 07:15'}}).includes('原截止'))
  assert.ok(detail9(sample.cust[0],0).includes('距最近交易'))
 `))
+test('首页晶体始终在业务指标前，切换定位保留晶体',()=>{
+ const elements=new Map(),events={}
+ const get=k=>{
+  if(!elements.has(k))elements.set(k,{style:{},dataset:{},classList:{toggle(){}},close(){},focus(){},scrollIntoView(){this.seen=true}})
+  return elements.get(k)
+ }
+ const document={body:get('body'),querySelector:get,getElementById:()=>null,addEventListener:(k,fn)=>{(events[k]??=[]).push(fn)}}
+ const history={scrollRestoration:'auto'}
+ const click=a=>events.click.forEach(fn=>fn({target:{closest:s=>s==='[data-a]'?{dataset:{a}}:null}}))
+ assert.ok(template.indexOf('id="crystalHero"')<template.indexOf('id="heading"'))
+ runInNewContext(template.split('<script>')[1].split('</script>')[0]+`
+  for(const s of [null,sample]){
+   if(s)load(s,true)
+   const orig=$('#crystalHero').innerHTML
+   assert.ok(orig.includes('id="energyCanvas"'))
+   assert.ok(orig.indexOf('财年晶体汇报')<orig.indexOf('日常指挥'))
+   click('daily9')
+   assert.ok($('#dailyDesk').seen)
+   assert.equal($('#crystalHero').innerHTML,orig)
+   click('report9')
+   go(1);assert.equal($('#crystalHero').innerHTML,'')
+   jumpHub(0);assert.equal($('#crystalHero').innerHTML,orig)
+  }
+ `,{document,history,click,assert,sample,matchMedia:()=>({matches:false}),scrollTo(){},location:{protocol:'file:'}})
+ assert.equal(history.scrollRestoration,'manual')
+})

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="30" viewBox="0 0 150 30" role="img" aria-label="单文件 离线可用">
+<title>单文件 离线可用</title>
+<rect x=".5" y=".5" width="149" height="29" rx="7" fill="#0c1d32" stroke="#384d66"/>
+<path d="M78 1H143Q149 1 149 7V23Q149 29 143 29H78Z" fill="#61E2B7" fill-opacity=".12"/>
+<path transform="translate(9 6)" d="M2 2H16V12H2Z M6 16H12 M9 12V16 M6 7L8 9 12 5" stroke="#61E2B7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600"><text x="33" y="19.5" fill="#e4edf8">单文件</text><text x="114.0" y="19.5" text-anchor="middle" font-weight="700" fill="#61E2B7">离线可用</text></g>
+</svg>

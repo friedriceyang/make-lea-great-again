@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="30" viewBox="0 0 130 30" role="img" aria-label="看板模块 8">
+<title>看板模块 8</title>
+<rect x=".5" y=".5" width="129" height="29" rx="7" fill="#0c1d32" stroke="#384d66"/>
+<path d="M94 1H123Q129 1 129 7V23Q129 29 123 29H94Z" fill="#63CCFF" fill-opacity=".12"/>
+<path transform="translate(9 6)" d="M2 2H7V7H2Z M11 2H16V7H11Z M2 11H7V16H2Z M11 11H16V16H11Z" stroke="#63CCFF" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600"><text x="33" y="19.5" fill="#e4edf8">看板模块</text><text x="112.0" y="19.5" text-anchor="middle" font-weight="700" fill="#63CCFF">8</text></g>
+</svg>

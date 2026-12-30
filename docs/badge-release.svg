@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="30" viewBox="0 0 112 30" role="img" aria-label="版本 V9.1">
+<title>版本 V9.1</title>
+<rect x=".5" y=".5" width="111" height="29" rx="7" fill="#0c1d32" stroke="#384d66"/>
+<path d="M64 1H105Q111 1 111 7V23Q111 29 105 29H64Z" fill="#4AF3D0" fill-opacity=".12"/>
+<path transform="translate(9 6)" d="M9 1 16 6 13 14 9 17 5 14 2 6 Z M2 6 9 8 16 6 M9 1 9 8 9 17" stroke="#4AF3D0" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600"><text x="33" y="19.5" fill="#e4edf8">版本</text><text x="88.0" y="19.5" text-anchor="middle" font-weight="700" fill="#4AF3D0">V9.1</text></g>
+</svg>

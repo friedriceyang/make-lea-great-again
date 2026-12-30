@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="133" height="30" viewBox="0 0 133 30" role="img" aria-label="业务技能 16">
+<title>业务技能 16</title>
+<rect x=".5" y=".5" width="132" height="29" rx="7" fill="#0c1d32" stroke="#384d66"/>
+<path d="M94 1H126Q132 1 132 7V23Q132 29 126 29H94Z" fill="#F3BD70" fill-opacity=".12"/>
+<path transform="translate(9 6)" d="M9 1 17 5 9 9 1 5Z M1 9 9 13 17 9 M1 13 9 17 17 13" stroke="#F3BD70" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600"><text x="33" y="19.5" fill="#e4edf8">业务技能</text><text x="113.5" y="19.5" text-anchor="middle" font-weight="700" fill="#F3BD70">16</text></g>
+</svg>

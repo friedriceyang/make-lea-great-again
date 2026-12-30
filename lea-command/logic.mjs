@@ -90,6 +90,8 @@ const seaPeriod=()=>periodRows?periodRows.start+' 至 '+periodRows.end:'在窗�
  return {...x,p:shortProv(x.p)||x.p,id,key:JSON.stringify([x.n,x.b,x.p,x.dl_raw,x.bg,id]),bg:+x.bg,h:(time(x.dl_raw)-asof)/36e5,match:!ambig?matches[0]:null,ambig}})
  if(s.v37m!=null&&(!Array.isArray(s.v37m)||s.v37m.some(m=>!m||typeof m.period!=='string'||!Number.isFinite(m.amt))))throw Error('V37 月表格式错误。')
  if(s.backend.monthly.some(m=>+m.period.slice(-2)<1||+m.period.slice(-2)>12))throw Error('月份无效')
+ if(new Set(s.backend.monthly.map(m=>m.period)).size!==s.backend.monthly.length)throw Error('月表期间重复，请核实。')
+ s={...s,backend:{...s.backend,monthly:[...s.backend.monthly].sort((a,b)=>a.period.localeCompare(b.period))}}
  const data=s,active=raw.filter(eligible)
 function morning(){
  const day=runDay||data.gen.slice(0,10),stamp=Date.parse(day),tick=Math.floor(stamp/86400000),jobs=ranked().slice(0,3)

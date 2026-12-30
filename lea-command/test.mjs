@@ -57,7 +57,7 @@ test('本地输出不会覆盖现有文件或将 JSON 解释为脚本', t => {
 })
 
 // Run the bundled UI functions with a minimal DOM. Canvas drawing is skipped.
-test('演示与导入模式下七个页面、九个总览入口和晨报均可渲染', () => {
+test('演示与导入模式下八个页面、九个总览入口和晨报均可渲染', () => {
   const el = {classList:{toggle(){}}, scrollIntoView(){}, dataset:{}, style:{},
     showModal(){}, close(){}, addEventListener(){}, getBoundingClientRect(){}}
   const document = {body:el, querySelector:()=>el, addEventListener(){}, getElementById:()=>null}
@@ -66,8 +66,8 @@ test('演示与导入模式下七个页面、九个总览入口和晨报均可�
   runInNewContext(script + `
     for (const input of [null, sample]) {
       if (input) load(input,true)
-      assert.equal(navs.length,7)
-      for (let i=0;i<7;i++) { go(i); assert.ok($('main').innerHTML.length) }
+      assert.equal(navs.length,8)
+      for (let i=0;i<8;i++) { go(i); assert.ok($('main').innerHTML.length) }
       for (let i=0;i<9;i++) jumpHub(i)
       showCatalog()
       assert.equal(liveCatalog.length,16)
@@ -108,4 +108,40 @@ test('三种角色各三轮离线训练，承诺风险单列',()=>exercise(`
   restart8(0);talk8.draft='保证没问题，规格一致';await say8()
   assert.ok(talk8.log[0].warn&&!talk8.log[0].ok)
  })()
+`))
+test('原方案八个主入口的顺序与四类风险',()=>exercise(`
+ load(sample,true)
+ assert.equal(menu9.map(i=>navs[i]).join('/'),'指挥总览/商机雷达/客户档案/经营分析/主营及商品/风险与决策/七岗协同/情报站')
+ const x={...all[0],expired:true,h:6,bg:0,ambig:true}
+ assert.equal(issue9(x).join('/'),'时点冲突/预算待核/重复候选')
+ assert.ok(risk9().includes('同单异额'))
+ assert.ok(risk9().includes('待补来源'))
+ assert.equal(issue9({...x,h:NaN})[0],'时点待核')
+`))
+test('授权日期按快照日计算，缺失与明确阻断分列',()=>exercise(`
+ load(sample,true)
+ assert.equal(status9({expires:'2026-12-28'})[1],'red')
+ assert.equal(status9({expires:'2026-12-31',delivery:'2027-01-01'})[1],'red')
+ assert.equal(status9({expires:'',delivery:'2027-01-01'})[1],'warn')
+ assert.throws(()=>normalize9([{sku:'A',expires:'2026-02-30'}]))
+ assert.ok(authority9('').includes('没有可定位的到期日'))
+`))
+test('月表按期间排序，不补造缺失月份的金额',()=>{
+ const row=sample.backend.monthly[0]
+ assert.throws(()=>analyze({...sample,backend:{monthly:[row,row]}}),/期间重复/)
+ exercise(`
+  const m=sample.backend.monthly[0]
+  load({...sample,backend:{monthly:[m,{...m,period:'2026-10'}]}},true)
+  assert.equal(data.backend.monthly[0].period,'2026-10')
+  assert.ok(chart().includes('2026-11 无数据'))
+ `)
+})
+test('七岗复查只用明确时间，创新卡给出验证问题',()=>exercise(`
+ load(sample,true)
+ const x={title:'核实库存',at:'2026-12-28 10:00',status:'阻断中'}
+ assert.ok(task9(x).includes('缺少有效起止时点'))
+ assert.ok(task9({...x,blocked_at:'2026-12-29 07:15',review_result:'待核库存'}).includes('1 小时 45 分钟'))
+ assert.ok(lens9({repo:'demo/pdf',desc:'文档'}).includes('验证问题'))
+ assert.ok(timeNote9({...all[0],previous:{deadline:'2026-12-29 07:15'}}).includes('原截止'))
+ assert.ok(detail9(sample.cust[0],0).includes('距最近交易'))
 `))

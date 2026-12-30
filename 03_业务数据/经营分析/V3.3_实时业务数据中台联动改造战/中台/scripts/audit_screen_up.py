@@ -11,7 +11,7 @@
     python audit_screen_up.py                  # 今天
     python audit_screen_up.py --date 20261215
     python audit_screen_up.py --json
-    python audit_screen_up.py --no-http        # 跳过 8899 探测
+    python audit_screen_up.py --no-http        # 跳过 8899（旧夜城·内部）/8900（销售指挥台 V9.1·对外）探测
 
 退出码:
     0  七岗全部上屏
@@ -162,6 +162,8 @@ def audit(day, do_http=True):
     page_cnt = len(page_items) if page_items is not None else None
     page_latest = max((str(x.get("time", "")) for x in page_items), default="") if page_items else ""
     http = http_status("http://127.0.0.1:8899/") if do_http else "skip"
+    # 8900 = 对外看板「炒炒军团 · 销售指挥台 V9.1」（2026-12-30 起；对外链接由 dashboard_link.py 生成）
+    http8900 = http_status("http://127.0.0.1:8900/") if do_http else "skip"
 
     problems = screen_checks(BASE, day)
     rows = []
@@ -232,6 +234,7 @@ def audit(day, do_http=True):
             "snapshot_mtime": s_mtime.strftime("%Y-%m-%d %H:%M:%S") if s_mtime else None,
             "index_mtime": i_mtime.strftime("%Y-%m-%d %H:%M:%S") if i_mtime else None,
             "http_8899": http,
+            "http_8900": http8900,
             "orders_max_date": om["m"],
             "orders_rows": om["c"],
         },
@@ -265,9 +268,9 @@ def main():
             print("%-10s %-6s %s" % (r["role"], r["gate"], r["notes"]))
         g = data["globals"]
         print("\n-- 全局 --")
-        print("资讯 %d 条（最新 %s）｜页面 %s 条｜快照 %s｜首页 %s｜8899 %s" % (
+        print("资讯 %d 条（最新 %s）｜页面 %s 条｜快照 %s｜首页 %s｜8899(内·夜城) %s｜8900(外·指挥台V9.1) %s" % (
             g["frontier_items"], g["frontier_latest"] or "空", g["page_frontier_items"],
-            g["snapshot_mtime"], g["index_mtime"], g["http_8899"]))
+            g["snapshot_mtime"], g["index_mtime"], g["http_8899"], g["http_8900"]))
         print("订单最大单日 %s（%d 行）" % (g["orders_max_date"], g["orders_rows"]))
         bad = [r for r in data["roles"] if r["gate"] != "上屏"]
         print("\n-- 未上屏 %d 岗 --" % len(bad) if bad else "\n-- 七岗全部上屏 --")

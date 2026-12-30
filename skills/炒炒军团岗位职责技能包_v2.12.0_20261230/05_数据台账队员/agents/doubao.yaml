@@ -1,0 +1,8 @@
+---
+interface:
+  display_name: "05_数据台账队员"
+  short_description: "数据治理、口径复算与中台回填"
+  default_prompt: "使用 $05_数据台账队员 帮我复算本月业绩口径并回填中台"
+
+policy:
+  allow_implicit_invocation: true

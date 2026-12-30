@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-30",
+  "status": "morning_done_audit_exit3_04_blocked",
+  "generated_at": "2026-12-30 08:43:23",
+  "scan": {
+    "raw": 3599,
+    "window_hits": 2344,
+    "keyword_hits": 242,
+    "new_candidates": 75,
+    "fetched": 22,
+    "new_verified": 22,
+    "new_expired": 0,
+    "rolling_expired": 8,
+    "non_core": 0,
+    "web_collected": 174,
+    "web_expired": 100,
+    "public": 175,
+    "rolling_ids": [
+      "WEB-20261213-004",
+      "WEB-20261222-012",
+      "WEB-20261223-019",
+      "WEB-20261224-006",
+      "WEB-20261224-007",
+      "WEB-20261224-008",
+      "WEB-20261224-009",
+      "WEB-20261225-001"
+    ]
+  },
+  "backfill": {
+    "backup": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\data\\backups\\ops.db.bak_20261230_083951",
+    "backup_bytes": 2961408,
+    "sha256": "c3d239f28cc424e41bd9cc1cb30bb3853688519301d32867dac3af75d24b1110",
+    "before": {
+      "v37_total": 995,
+      "web_total": 254,
+      "web_in_progress": 162,
+      "expired_total": 92,
+      "web_latest": "WEB-20261229-045"
+    },
+    "after": {
+      "v37_total": 1017,
+      "web_total": 276,
+      "web_in_progress": 176,
+      "expired_total": 100,
+      "web_latest": "WEB-20261230-022"
+    },
+    "inserted": 22,
+    "updated": 252,
+    "audit": "BF-05-20261230-0839"
+  },
+  "bucket": {
+    "new_verified": 22,
+    "new_expired": 0,
+    "rolling_expired_today": 8,
+    "expired_total": 100,
+    "leads_not_counted": 10,
+    "carried_open_existing": 1,
+    "web_valid_total": 174,
+    "web_expired_total": 100,
+    "public_inquiry_count": 175,
+    "non_core_excluded": 0,
+    "investable": 0
+  },
+  "page": {
+    "public": 344,
+    "matched": "2条 · 2 户",
+    "levels": "M1 0 · M2 2",
+    "leads": 62,
+    "browser_checks_total": 12,
+    "browser_passed": true,
+    "browser_failed": [],
+    "feed_len": 344,
+    "new_items_checked": 22,
+    "feed_mismatches": 0
+  },
+  "frontier": {
+    "items": 200,
+    "latest": "2026-12-30 08:27",
+    "hot_items": 6,
+    "audit_exit": 3,
+    "audit_note": "仅04杨炒蛋未上屏：订单截止2026-12-28；资讯200/页面200一致"
+  },
+  "verify": {
+    "nightcity_checks": 45,
+    "pass": 45,
+    "exit": 0
+  },
+  "orders": {
+    "data_cutoff": "2026-12-28 17:09:21",
+    "dec_orders": 385,
+    "dec_amount": 3258074.11,
+    "jw": 131,
+    "jd": 254
+  },
+  "reports": [
+    "reports/晨间扫描_20261230.md",
+    "reports/晨间扫描_20261230.html",
+    "reports/商机更新_20261230.md",
+    "reports/01_标讯台账_20261230.md",
+    "reports/03_准入包_20261230.md",
+    "reports/前沿资讯大屏更新_20261230.md",
+    "reports/上屏复查_20261230.md"
+  ]
+}

@@ -57,7 +57,7 @@ test('本地输出不会覆盖现有文件或将 JSON 解释为脚本', t => {
 })
 
 // Run the bundled UI functions with a minimal DOM. Canvas drawing is skipped.
-test('演示与导入模式下七个页面、四个总览入口和晨报均可渲染', () => {
+test('演示与导入模式下七个页面、九个总览入口和晨报均可渲染', () => {
   const el = {classList:{toggle(){}}, scrollIntoView(){}, dataset:{}, style:{},
     showModal(){}, close(){}, addEventListener(){}, getBoundingClientRect(){}}
   const document = {body:el, querySelector:()=>el, addEventListener(){}, getElementById:()=>null}
@@ -68,7 +68,7 @@ test('演示与导入模式下七个页面、四个总览入口和晨报均可�
       if (input) load(input,true)
       assert.equal(navs.length,7)
       for (let i=0;i<7;i++) { go(i); assert.ok($('main').innerHTML.length) }
-      for (let i=0;i<4;i++) jumpHub(i)
+      for (let i=0;i<9;i++) jumpHub(i)
       showCatalog()
       assert.equal(liveCatalog.length,16)
       assert.equal(active.length, input ? 1 : 180)
@@ -76,3 +76,36 @@ test('演示与导入模式下七个页面、四个总览入口和晨报均可�
     }
   `, {document, sample, assert, matchMedia:()=>({matches:false}), scrollTo(){}, location:{protocol:'file:'}})
 })
+
+function exercise(body){
+  const el={classList:{toggle(){}},style:{},dataset:{},scrollIntoView(){},close(){},addEventListener(){}}
+  const document={body:el,querySelector:()=>el,addEventListener(){},getElementById:()=>null}
+  const s=template.split('<script>')[1].split('</script>')[0]
+  return runInNewContext(s+body,{assert,sample,document,URL,matchMedia:()=>({matches:false}),scrollTo(){},location:{protocol:'file:'}})
+}
+test('试算按占款天数计息，拦截空字段、超额让利及负费率',()=>exercise(`
+ assert.equal(calc8([10,100,70,10,100,365,10]).profit,20)
+ assert.equal(calc8([10,100,70,100,100,365,10]).rate,null)
+ for (const v of ['',101,-1])assert.equal(calc8([1,100,70,v,0,0,0]),null)
+`))
+test('中标样本去重、校验和快照隔离',()=>exercise(`
+ const record={day:'2026-12-20',region:'江苏',buyer:'演示学校',winner:'演示中标方',item:'第 1 包',amount:8900,source:'https://example.org/1'}
+ assert.equal(clean8([record,record]).length,1)
+ for(const x of [{source:'javascript:alert(1)'},{amount:0},{day:'2026-02-30'}])assert.throws(()=>clean8([{...record,...x}]))
+ load({...sample,awards:[record]},true)
+ assert.ok(graph8().includes('演示中标方'))
+ load(sample,true)
+ assert.equal(awards8.length,0)
+ tab8=1;assert.ok(market8().includes('未提供中标结果'))
+`))
+test('三种角色各三轮离线训练，承诺风险单列',()=>exercise(`
+ ;(async()=>{
+  for(let i=0;i<3;i++){
+   restart8(i)
+   for(const answer of hints8[i]){talk8.draft=answer;await say8()}
+   assert.equal(talk8.log.filter(x=>x.ok).length,3)
+  }
+  restart8(0);talk8.draft='保证没问题，规格一致';await say8()
+  assert.ok(talk8.log[0].warn&&!talk8.log[0].ok)
+ })()
+`))

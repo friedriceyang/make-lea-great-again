@@ -15,6 +15,8 @@
   <a href="#film">项目视频</a> · <a href="#cloud">新版指挥台</a> · <a href="#night">夜城看板</a> · <a href="#sec3">流程与泳道</a> · <a href="#sec5">晨报与晚报</a> · <a href="#start">快速开始</a>
 </p>
 
+**新版销售指挥台 V7**　[下载单文件看板](https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/lea-command/index.html) · [源码与运行说明](lea-command/) · [智能体接入指南](lea-command/SKILL.md)　下载后可离线打开，也可导入自己的快照生成晨报。
+
 **今天先跟哪条标讯、联系哪家客户、报价前还差哪项核验？** 我做军政企电商大客户销售，每天都要在公告、订单和客户档案之间反复查证。炒炒军团把这些工作分给七个 AI 岗位，让每条跟进建议都能回到具体项目、历史记录和责任人。
 
 ![财年回放与知识星图联动演示](docs/readme/lea-orbit.gif)

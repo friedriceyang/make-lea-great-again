@@ -13,12 +13,38 @@
 
 <p align="center">
   <a href="https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/lea-command/index.html"><b>下载单文件看板</b></a>　·　
+  <a href="#film">看 3 分钟演示</a>　·　
   <a href="#cloud">看实机截图</a>　·　
   <a href="lea-command/README.md">数据接入与命令行</a>　·　
   <a href="lea-command/SKILL.md">智能体使用指南</a>
 </p>
 
 **今天先跟哪条标讯？找哪家客户？报价前还缺哪些证据？** 炒炒军团把公告、客户档案、商品授权和订单放在同一张销售看板里。选中一个项目，就能查依据、指定责任岗、记录下一步，再到七岗协同查看进展。
+
+<a id="film"></a>
+
+## 3 分钟看懂销售指挥台
+
+一条智慧教室采购公告还剩 7 小时截止。跟着演示核对客户线索、检查商品授权，再把待办交给交付岗。
+
+https://github.com/user-attachments/assets/9ffa6454-2822-45d3-b07f-951a03b8d65f
+
+[下载视频](https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/11_资料库/lea91-tour.mp4)　·　[在线翻阅项目介绍](11_资料库/炒炒军团-销售指挥台V9.1-项目介绍.pdf)　·　[下载 PPTX](https://github.com/friedriceyang/make-lea-great-again/raw/refs/heads/main/11_资料库/炒炒军团-销售指挥台V9.1-项目介绍.pptx)
+
+<details>
+<summary>查看视频章节</summary>
+
+| 时间 | 内容 |
+| --- | --- |
+| 00:06 | 在财年晶体查看月度进度 |
+| 00:22 | 从日常指挥进入商机雷达，核实临期公告 |
+| 00:53 | 查客户档案和关联依据，准备拜访问题 |
+| 01:12 | 对照授权与交付日期，筛查异常公告 |
+| 01:37 | 保存跟进，在七岗协同核对责任岗与凭据 |
+| 02:04 | 拆分月度订单，查资料和学习进度 |
+| 02:31 | 浏览器导入数据，智能体运行最小样例 |
+
+</details>
 
 <a id="start"></a>
 
@@ -237,7 +263,7 @@ node --test test.mjs
 | [03_业务数据](03_业务数据/) | 经营分析、标讯、订单与客户研究 |
 | [04_工作成果](04_工作成果/) | 工作简报、销售策略与汇报材料 |
 | [05_PPT课件](05_PPT课件/) | 技能讲解材料 |
-| [11_资料库](11_资料库/) | 技能读取的共享资料与路径工具 |
+| [11_资料库](11_资料库/) | 项目视频、演示文稿、共享资料与路径工具 |
 | [skills](skills/) | 七岗职责和专项技能 |
 
 使用业务技能前，可在仓库根目录运行 `python 11_资料库/lib/mlga_data.py --check` 检查资料路径。仅体验指挥台时无需配置业务资料。

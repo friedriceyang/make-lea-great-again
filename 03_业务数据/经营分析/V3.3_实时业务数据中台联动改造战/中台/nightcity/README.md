@@ -1,37 +1,18 @@
-# NIGHT CITY · 数据中台
+# 销售指挥台的数据与七岗校验
 
-赛博朋克风的 B 端经营数据看板。**单文件 HTML、零依赖、无需服务器**，双击 `dist/index.html` 即可打开。
+使用看板请前往 [销售指挥台 V9.1](../../../../../lea-command/README.md)。这里的文件供同步、发布和复核程序使用。
 
-首页（经营总览）= **财年能量晶体** + **客户省份地图** + 经营指标；另有 9 个页面：业绩视图、客户视图、投标项目、商机视图、Agent 监控、风险与决策、商品情报、主营分析、标讯匹配。
+| 文件 | 调用方与用途 |
+| --- | --- |
+| `data/snapshot.json` | 同步服务与七岗联审读取同一份业务快照。变更路径前须同步迁移读取方。 |
+| `data/fy.json`、`frontier.json`、`innov.json`、`daily_push.json` | 分别为财年、情报、创新业务和每日推送提供数据。 |
+| `src/` 和相邻的 `nightcity_edit/src/` | 发布脚本与证据复验使用模板和地图生成校验页面。 |
+| `dist/index.html`、中台根目录的 `index.html` 和 V3.4 报告 | 七岗发布、上屏检查或回滚使用。请勿手工替换为演示页面。 |
 
-- 能量晶体：随财年（4月→次年3月）累计业绩成长；12 条月份线，线越粗该月业绩越好；线上周期性出现心电图脉冲注入晶体；点月份弹出月度经营舱（汇总、环比、新增/流失客户、产品结构、客户贡献）。
-- 中国地图：按客户所在省份的业绩分 5 档着色，可切换月份，点省份看省内客户。
+## 维护与验收
 
-## 快速开始
-```bash
-python3 build.py            # 用 data/ 里的演示数据生成 dist/index.html
-open dist/index.html        # 或直接双击
-```
-`data/` 里是**脱敏演示数据**（客户名已替换、金额已扰动），不是真实业务数据。
+- [发布流程](../scripts/publish_role.py)先导出数据，再生成校验页并核验内容。在隔离环境运行 [发布回归测试](../scripts/test_role_flow.py)。
+- 修改[数据契约](docs/DATA_SCHEMA.md)时，核对来源、覆盖月份、冲销记录和业务主体。未覆盖月份不能填零，未接入的成本、毛利和库存保持空白。
+- 真实业务快照及其生成页面只在授权环境使用。对外演示使用 [sample.json](../../../../../lea-command/sample.json)，不得包含客户明细、标讯联系人和电话。
 
-## 接你自己的数据
-1. 按 [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) 生成 `snapshot.json` 和 `fy.json`
-2. `python3 build.py --snap 你的snapshot.json --fy 你的fy.json`
-3. 要公开分享：先 `python3 tools/anonymize.py --snap … --fy … --out data/` 脱敏
-
-## 目录
-```
-src/template.html      页面本体（HTML+CSS+JS，占位符 __D__ __FY__ __MAP__）
-src/china-map.json     预投影的省份 SVG 路径（34 省）
-data/                  演示数据
-tools/anonymize.py     脱敏工具
-build.py               注入数据 → 单文件
-docs/DATA_SCHEMA.md    数据契约
-AGENTS.md              给其他 AI 智能体的使用与改造说明
-```
-
-## 数据口径（必须保留）
-历史累计快照，非实时订单；动效仅为演示，不改动任何数值；成本/毛利/库存未接入保持空态；红冲单独统计；未覆盖月份不按 0 计；不展示标讯联系人和电话。
-
-## License
-MIT。地图数据源自 Apache ECharts 4.9.0 `china.json`（Apache-2.0）。
+本目录沿用 [MIT 许可](LICENSE)。地图数据来自 Apache ECharts 4.9.0 的 `china.json`（Apache-2.0）。

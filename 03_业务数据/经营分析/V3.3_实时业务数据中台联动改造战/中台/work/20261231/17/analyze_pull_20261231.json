@@ -1,0 +1,223 @@
+{
+  "pulled_at": "2026-12-31 17:08:57",
+  "range": [
+    "2026-12-01",
+    "2026-12-31"
+  ],
+  "salespersonId": 110,
+  "jw_api_total": 2759,
+  "jd_api_total": 4861,
+  "jw_scanned": 2759,
+  "jd_scanned": 4811,
+  "jw_rows": 144,
+  "jd_rows": 258,
+  "jw_unique": 137,
+  "jd_unique": 258,
+  "overlap": 0,
+  "pull_unique_cnt": 395,
+  "pull_unique_amount": 3351370.7,
+  "new_count": 12,
+  "new_amount": 153414.25,
+  "new_items": [
+    {
+      "order_code": "20261229091319365001",
+      "source": "JW军网",
+      "order_date": "2026-12-29",
+      "amount": 1265.0,
+      "sales": "",
+      "project": "LEA友商军采-得力",
+      "customer": ""
+    },
+    {
+      "order_code": "20261229091337426001",
+      "source": "JW军网",
+      "order_date": "2026-12-29",
+      "amount": 1745.25,
+      "sales": "",
+      "project": "LEA友商军采-得力",
+      "customer": ""
+    },
+    {
+      "order_code": "20261229091346270001",
+      "source": "JW军网",
+      "order_date": "2026-12-29",
+      "amount": 253.0,
+      "sales": "",
+      "project": "LEA友商军采-得力",
+      "customer": ""
+    },
+    {
+      "order_code": "352451173891",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 3800.0,
+      "sales": "杨帆",
+      "project": "LEA-腾果-JD-居家-军采",
+      "customer": "四川外兴科技有限公司"
+    },
+    {
+      "order_code": "352458013890",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 1512.0,
+      "sales": "杨帆",
+      "project": "LEA-腾果-JD-工业品-军采",
+      "customer": "四川外兴科技有限公司"
+    },
+    {
+      "order_code": "352462833248",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 59055.0,
+      "sales": "杨帆",
+      "project": "LEA-腾果-JD-户外-军采",
+      "customer": "四川外兴科技有限公司"
+    },
+    {
+      "order_code": "352462833280",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 2100.0,
+      "sales": "杨帆",
+      "project": "LEA-腾果-JD-居家-军采",
+      "customer": "四川外兴科技有限公司"
+    },
+    {
+      "order_code": "352464978849",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 17980.0,
+      "sales": "杨帆",
+      "project": "LEA-腾果-JD-工业品-军采",
+      "customer": "四川外兴科技有限公司"
+    },
+    {
+      "order_code": "352670923786",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 304.0,
+      "sales": "杨帆",
+      "project": "LEA-腾果-JD-3C-军采",
+      "customer": "沈阳牧泽贸易有限公司"
+    },
+    {
+      "order_code": "352685315720",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 3800.0,
+      "sales": "杨帆",
+      "project": "LEA-腾果-JD-户外-军采",
+      "customer": "四川外兴科技有限公司"
+    },
+    {
+      "order_code": "100050950845",
+      "source": "JW军网",
+      "order_date": "2026-12-30",
+      "amount": 30600.0,
+      "sales": "",
+      "project": "苏宁-电信",
+      "customer": ""
+    },
+    {
+      "order_code": "100050954963",
+      "source": "JW军网",
+      "order_date": "2026-12-30",
+      "amount": 31000.0,
+      "sales": "",
+      "project": "苏宁-电信",
+      "customer": ""
+    }
+  ],
+  "db_new_12_30": [
+    {
+      "order_code": "100050954963",
+      "source": "JW军网",
+      "order_date": "2026-12-30",
+      "amount": 31000.0,
+      "sales": "",
+      "project": "苏宁-电信",
+      "_dups": 0
+    },
+    {
+      "order_code": "100050950845",
+      "source": "JW军网",
+      "order_date": "2026-12-30",
+      "amount": 30600.0,
+      "sales": "",
+      "project": "苏宁-电信",
+      "_dups": 0
+    },
+    {
+      "order_code": "352458013890",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 1512.0,
+      "sales": "杨帆",
+      "customer": "四川外兴科技有限公司",
+      "project": "LEA-腾果-JD-工业品-军采",
+      "_dups": 0
+    },
+    {
+      "order_code": "352685315720",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 3800.0,
+      "sales": "杨帆",
+      "customer": "四川外兴科技有限公司",
+      "project": "LEA-腾果-JD-户外-军采",
+      "_dups": 0
+    },
+    {
+      "order_code": "352464978849",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 17980.0,
+      "sales": "杨帆",
+      "customer": "四川外兴科技有限公司",
+      "project": "LEA-腾果-JD-工业品-军采",
+      "_dups": 0
+    },
+    {
+      "order_code": "352462833248",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 59055.0,
+      "sales": "杨帆",
+      "customer": "四川外兴科技有限公司",
+      "project": "LEA-腾果-JD-户外-军采",
+      "_dups": 0
+    },
+    {
+      "order_code": "352451173891",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 3800.0,
+      "sales": "杨帆",
+      "customer": "四川外兴科技有限公司",
+      "project": "LEA-腾果-JD-居家-军采",
+      "_dups": 0
+    },
+    {
+      "order_code": "352462833280",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 2100.0,
+      "sales": "杨帆",
+      "customer": "四川外兴科技有限公司",
+      "project": "LEA-腾果-JD-居家-军采",
+      "_dups": 0
+    },
+    {
+      "order_code": "352670923786",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 304.0,
+      "sales": "杨帆",
+      "customer": "沈阳牧泽贸易有限公司",
+      "project": "LEA-腾果-JD-3C-军采",
+      "_dups": 0
+    }
+  ],
+  "db_new_12_31": [],
+  "db_dec_only_count": 2
+}

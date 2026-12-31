@@ -1,0 +1,43 @@
+{
+  "pulled_at": "2026-12-31 17:08:57",
+  "count": 5,
+  "all_salesperson_id_110": true,
+  "note": "JW 业务员姓名字段为空；接口按 salespersonId=110 筛选仅作留证，不按项目名推定入个人台账。",
+  "rows": [
+    {
+      "order_code": "100050950845",
+      "order_date": "2026-12-30",
+      "amount": 30600.0,
+      "project": "苏宁-电信",
+      "sales": ""
+    },
+    {
+      "order_code": "100050954963",
+      "order_date": "2026-12-30",
+      "amount": 31000.0,
+      "project": "苏宁-电信",
+      "sales": ""
+    },
+    {
+      "order_code": "20261229091319365001",
+      "order_date": "2026-12-29",
+      "amount": 1265.0,
+      "project": "LEA友商军采-得力",
+      "sales": ""
+    },
+    {
+      "order_code": "20261229091337426001",
+      "order_date": "2026-12-29",
+      "amount": 1745.25,
+      "project": "LEA友商军采-得力",
+      "sales": ""
+    },
+    {
+      "order_code": "20261229091346270001",
+      "order_date": "2026-12-29",
+      "amount": 253.0,
+      "project": "LEA友商军采-得力",
+      "sales": ""
+    }
+  ]
+}

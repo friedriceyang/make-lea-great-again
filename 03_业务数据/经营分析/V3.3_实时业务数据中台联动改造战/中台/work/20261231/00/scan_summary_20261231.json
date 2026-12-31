@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-31",
+ "status": "completed_with_04_exception",
+ "completed_at": "2026-12-31 08:43:19",
+ "stats": {
+  "fetched_unique": 3600,
+  "window_recent": 2330,
+  "keyword_hits": 292,
+  "new_candidates": 153,
+  "fetched_pages": 26,
+  "new_verified": 26,
+  "new_expired": 0,
+  "rolling_expired": 14,
+  "non_core": 0,
+  "leads": 10,
+  "new_budget": 54824801.68,
+  "valid_total": 187,
+  "expired_total": 283
+ },
+ "db": {
+  "v37_inquiry_before": 1017,
+  "after": 1043,
+  "inserted": 26,
+  "updated": 274,
+  "web_total": 302,
+  "web_in_progress": 188,
+  "web_expired": 114
+ },
+ "frontier": {
+  "count": 200,
+  "latest": "2026-12-31 08:17"
+ },
+ "verify": {
+  "nightcity": "45 PASS / 0 FAIL",
+  "browser": "12/12 PASS",
+  "feed_len": 356,
+  "audit_exit": 3,
+  "audit_note": "仅04未上屏：订单截止2026-12-28"
+ },
+ "artifacts": {
+  "report_md": "reports/晨间扫描_20261231.md",
+  "inquiry": "data/inquiry_collect_20261231.json",
+  "accept": "work/20261231/00/accept_page_20261231.json"
+ }
+}

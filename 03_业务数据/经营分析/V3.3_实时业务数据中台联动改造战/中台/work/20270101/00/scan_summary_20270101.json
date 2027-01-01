@@ -1,0 +1,50 @@
+{
+ "date": "2027-01-01",
+ "status": "completed_with_04_exception",
+ "completed_at": "2027-01-01 08:47:56",
+ "stats": {
+  "ccgp_requests": 180,
+  "new_candidates": 136,
+  "selected_for_fetch": 47,
+  "fetch_ok_first": 46,
+  "timeout_retried": 1,
+  "fetched_pages_ok": 47,
+  "new_verified": 40,
+  "new_expired": 0,
+  "rolling_expired": 27,
+  "non_core": 3,
+  "leads": 10,
+  "new_budget": 94395938.2,
+  "valid_total": 200,
+  "expired_total": 310
+ },
+ "db": {
+  "v37_inquiry_before": 1043,
+  "after": 1083,
+  "inserted": 40,
+  "updated": 300,
+  "web_total": 342,
+  "web_in_progress": 201,
+  "web_expired": 141
+ },
+ "frontier": {
+  "count": 200,
+  "latest": "2027-01-01 07:37",
+  "hot_items": 6,
+  "today_items": 4
+ },
+ "verify": {
+  "nightcity": "45 PASS / 0 FAIL; 2 WARN manual",
+  "nightcity_exit": 0,
+  "browser": "12/12 PASS",
+  "feed_len": 369,
+  "audit_exit": 3,
+  "audit_note": "仅04未上屏：订单截止2026-12-30，未取到上一工作日2026-12-31及以后"
+ },
+ "artifacts": {
+  "report_md": "reports/晨间扫描_20270101.md",
+  "inquiry": "data/inquiry_collect_20270101.json",
+  "accept": "work/20270101/00/accept_page_20270101.json",
+  "hot": "reports/热点_20270101.json"
+ }
+}

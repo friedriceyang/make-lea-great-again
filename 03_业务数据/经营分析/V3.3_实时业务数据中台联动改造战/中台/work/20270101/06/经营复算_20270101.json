@@ -1,0 +1,48 @@
+{
+  "date": "2027-01-01",
+  "role": "06杨炒勺",
+  "generated_at": "2027-01-01 08:43:50",
+  "status": "完成（口径复算）",
+  "basis": "只读 ops.db backend_monthly id=9（2026-12，截至12-30）与 id=8（2026-11）；不与 v37 其他批次行相加；12月为进行中非终值",
+  "result": "复算 2 行月度口径：12月 392 单/3,346,625.11 元（客单 8,537.31，已完成占 13.56%、进行中占 86.42%）；11月 513 单/3,082,866.20 元（客单 6,009.49）；12月较11月金额 +8.56%、单量 -23.59%。",
+  "artifact": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20270101\\06\\经营复算_20270101.json",
+  "rows": [
+    {
+      "period": "2026-12",
+      "source": "合计",
+      "order_cnt": 392,
+      "amt": 3346625.11,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 295,
+      "intransit_amt": 2892187.32,
+      "canceled_cnt": 3,
+      "canceled_amt": 727.2,
+      "avg_ticket": 8537.31,
+      "finished_share_pct": 13.56,
+      "intransit_share_pct": 86.42,
+      "updated_at": "2026-12-31 17:10:10"
+    },
+    {
+      "period": "2026-11",
+      "source": "合计",
+      "order_cnt": 513,
+      "amt": 3082866.2,
+      "finished_cnt": 416,
+      "finished_amt": 2585000.0,
+      "intransit_cnt": 95,
+      "intransit_amt": 401300.0,
+      "canceled_cnt": 2,
+      "canceled_amt": 96600.0,
+      "avg_ticket": 6009.49,
+      "finished_share_pct": 83.85,
+      "intransit_share_pct": 13.02,
+      "updated_at": "2026-12-02 10:10:00"
+    }
+  ],
+  "mom": {
+    "amount_pct": 8.56,
+    "count_pct": -23.59
+  },
+  "notes": "12月为 12-01~12-30 进行中口径（非终值），不含 12-31 新单；不将内部任务完成率当销售成功率；不复述未经库内验证的对外口径。"
+}

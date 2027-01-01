@@ -1,0 +1,472 @@
+[
+ {
+  "scope": "local",
+  "cat": "gkzb",
+  "title": "天津市海河医院 天津市海河医院打印耗材采购项目（2027-2029年） (项目编号:TJJH-HH-2026006)公开招标公告",
+  "time": "2026-12-31 23:50",
+  "region": "天津",
+  "buyer": "天津市海河医院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261231_27984056.htm",
+  "cand_no": 14
+ },
+ {
+  "scope": "local",
+  "cat": "gkzb",
+  "title": "济南市妇幼保健院家具及智能柜 二次招标公开招标公告",
+  "time": "2026-12-31 23:49",
+  "region": "山东",
+  "buyer": "济南市妇幼保健院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261231_27984101.htm",
+  "cand_no": 16
+ },
+ {
+  "scope": "local",
+  "cat": "jzxcs",
+  "title": "青岛市黄岛区人大办公室2027年人代会材料印刷项目竞争性磋商公告",
+  "time": "2026-12-31 23:48",
+  "region": "山东",
+  "buyer": "青岛市黄岛区人大办公室",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxcs/202612/t20261231_27983995.htm",
+  "cand_no": 24
+ },
+ {
+  "scope": "local",
+  "cat": "gkzb",
+  "title": "烟台市中心血站血细胞分离机、工业级条码打印机及EDTA K2分离胶真空采血管采购公开招标公告",
+  "time": "2026-12-31 23:46",
+  "region": "山东",
+  "buyer": "烟台市中心血站",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261231_27983747.htm",
+  "cand_no": 27
+ },
+ {
+  "scope": "local",
+  "cat": "gkzb",
+  "title": "日照市岚山区人民医院电脑打印耗材采购项目公开招标招标公告",
+  "time": "2026-12-31 23:46",
+  "region": "山东",
+  "buyer": "日照市岚山区人民医院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261231_27983788.htm",
+  "cand_no": 28
+ },
+ {
+  "scope": "local",
+  "cat": "jzxcs",
+  "title": "潍坊市公安局峡山生态经济开发区分局档案室改造提升建设项目竞争性磋商公告",
+  "time": "2026-12-31 23:45",
+  "region": "山东",
+  "buyer": "潍坊市公安局峡山生态经济开发区分局",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxcs/202612/t20261231_27983839.htm",
+  "cand_no": 31
+ },
+ {
+  "scope": "local",
+  "cat": "gkzb",
+  "title": "陆丰市中小学办公设备更新采购项目（CZ2026-2074）招标公告",
+  "time": "2026-12-31 21:48",
+  "region": "广东",
+  "buyer": "陆丰市教育局",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261231_27983573.htm",
+  "cand_no": 33
+ },
+ {
+  "scope": "local",
+  "cat": "gkzb",
+  "title": "咸阳市政府采购中心咸阳市关于2026-2027年视频会议系统设备框架协议采购项目征集公告",
+  "time": "2026-12-31 20:09",
+  "region": "陕西",
+  "buyer": "咸阳市政府采购中心",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261231_27983401.htm",
+  "cand_no": 41
+ },
+ {
+  "scope": "local",
+  "cat": "gkzb",
+  "title": "喀什市乃则尔巴格镇卫生院办公设备采购项目（三次）公开招标公告",
+  "time": "2026-12-31 19:52",
+  "region": "新疆",
+  "buyer": "喀什市卫生健康委员会",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261231_27983334.htm",
+  "cand_no": 45
+ },
+ {
+  "scope": "local",
+  "cat": "gkzb",
+  "title": "GK2026-322新疆医科大学附属肿瘤医院2026年度台式计算机及便携式计算机采购项目公开招标公告",
+  "time": "2026-12-31 19:31",
+  "region": "新疆",
+  "buyer": "新疆医科大学附属肿瘤医院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261231_27983272.htm",
+  "cand_no": 47
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "北京林业大学雄安校区医务室公共、诊疗及其他区域家具采购项目公开招标公告",
+  "time": "2026-12-31 18:44",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27983036.htm",
+  "cand_no": 55
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "宜宾医药健康职业学院产教融合实训基地一期（三批次）项目-教学、办公、生活等家具采购项目竞争性谈判公告",
+  "time": "2026-12-31 17:42",
+  "region": "四川",
+  "buyer": "宜宾医药健康职业学院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27982518.htm",
+  "cand_no": 68
+ },
+ {
+  "scope": "local",
+  "cat": "xjgg",
+  "title": "重庆市璧山区枫香湖小学校采购A4黑白打印机（BSQ26A00697）框架协议二次竞价公告",
+  "time": "2026-12-31 17:30",
+  "region": "重庆",
+  "buyer": "重庆市璧山区枫香湖小学校",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261231_27982279.htm",
+  "cand_no": 71
+ },
+ {
+  "scope": "local",
+  "cat": "jzxcs",
+  "title": "新疆维吾尔自治区第六人民医院智慧综合档案室建设项目竞争性磋商公告",
+  "time": "2026-12-31 17:30",
+  "region": "新疆",
+  "buyer": "新疆维吾尔自治区第六人民医院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxcs/202612/t20261231_27982313.htm",
+  "cand_no": 72
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "遂川县左安中学仪器设备购置(2个计算机教室)项目第二次",
+  "time": "2026-12-31 17:23",
+  "region": "江西",
+  "buyer": "遂川县左安中学",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27982164.htm",
+  "cand_no": 74
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "广西壮族自治区政府采购中心关于广西壮族自治区妇幼保健院电脑采购（GXZC2026-J1-004300-CGZX）的竞争性谈判公告",
+  "time": "2026-12-31 16:58",
+  "region": "广西",
+  "buyer": "广西壮族自治区妇幼保健院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27981553.htm",
+  "cand_no": 78
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "云和县公共资源交易中心关于浙江省消防救援总队丽水支队2026年度消防装备（防护、破拆类）采购项目的公开招标公告",
+  "time": "2026-12-31 16:45",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27981017.htm",
+  "cand_no": 80
+ },
+ {
+  "scope": "local",
+  "cat": "xjgg",
+  "title": "安徽省舒城中学办公家具采购项目询价公告",
+  "time": "2026-12-31 16:35",
+  "region": "安徽",
+  "buyer": "安徽省舒城中学",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261231_27980949.htm",
+  "cand_no": 84
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "河北省消防救援总队承德市消防救援支队2026年装备集中采购项目4包公开招标招标公告",
+  "time": "2026-12-31 16:17",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27980267.htm",
+  "cand_no": 86
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "河北省消防救援总队承德市消防救援支队2026年装备集中采购项目3包公开招标招标公告",
+  "time": "2026-12-31 16:17",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27980256.htm",
+  "cand_no": 87
+ },
+ {
+  "scope": "central",
+  "cat": "jzxcs",
+  "title": "四川省凉山彝族自治州布拖县消防救援大队2027年度车辆定点维修采购项目竞争性磋商",
+  "time": "2026-12-31 16:17",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/jzxcs/202612/t20261231_27980265.htm",
+  "cand_no": 88
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "河北省消防救援总队承德市消防救援支队2026年装备集中采购项目2包公开招标招标公告",
+  "time": "2026-12-31 16:16",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27980261.htm",
+  "cand_no": 89
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "河北省消防救援总队承德市消防救援支队2026年装备集中采购项目1包公开招标招标公告",
+  "time": "2026-12-31 16:16",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27980159.htm",
+  "cand_no": 90
+ },
+ {
+  "scope": "local",
+  "cat": "xjgg",
+  "title": "雅安职业技术学院青年路维修改造项目教学家具采购项目询价公告",
+  "time": "2026-12-31 16:12",
+  "region": "四川",
+  "buyer": "雅安职业技术学院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261231_27980280.htm",
+  "cand_no": 91
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "12328国际道路运输投诉即办办公设施及网络提升改造（信息化设备类）采购项目（二次）竞争性谈判公告",
+  "time": "2026-12-31 16:12",
+  "region": "云南",
+  "buyer": "云南省交通运输厅",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27980274.htm",
+  "cand_no": 92
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "GZ2026-C047赣州市妇幼保健院托育综合服务中心教学、办公家具采购竞争性磋商公告",
+  "time": "2026-12-31 16:02",
+  "region": "江西",
+  "buyer": "赣州市妇幼保健院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27980027.htm",
+  "cand_no": 94
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "遂川县雩田中学计算机教室设备采购第二次",
+  "time": "2026-12-31 16:00",
+  "region": "江西",
+  "buyer": "遂川县雩田中学",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27979979.htm",
+  "cand_no": 95
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "复旦大学附属眼耳鼻喉科医院实验家具一批公开招标公告",
+  "time": "2026-12-31 16:00",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27979860.htm",
+  "cand_no": 96
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "应急总医院超融合平台及灾备一体机内存硬盘扩容采购公开招标公告",
+  "time": "2026-12-31 15:43",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27979520.htm",
+  "cand_no": 99
+ },
+ {
+  "scope": "local",
+  "cat": "xjgg",
+  "title": "邻水县城南镇人民政府城南镇原西天乡还迁大楼办公设备购置询价公告",
+  "time": "2026-12-31 15:35",
+  "region": "四川",
+  "buyer": "邻水县城南镇人民政府",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261231_27979503.htm",
+  "cand_no": 100
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "江西中盈项目管理有限公司关于宁都县专业森林消防大队营房家具采购项目（项目编号：JXZY2026-ND-C004）的竞争性磋商公告",
+  "time": "2026-12-31 15:27",
+  "region": "江西",
+  "buyer": "宁都县应急管理局",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27979330.htm",
+  "cand_no": 103
+ },
+ {
+  "scope": "local",
+  "cat": "xjgg",
+  "title": "重庆建设医院采购复印纸（JLP26A01237）框架协议二次竞价公告",
+  "time": "2026-12-31 14:50",
+  "region": "重庆",
+  "buyer": "重庆建设医院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261231_27978617.htm",
+  "cand_no": 108
+ },
+ {
+  "scope": "local",
+  "cat": "xjgg",
+  "title": "江西鑫磊工程造价咨询有限公司关于安福中专综合高中部电脑设备采购项目（项目编号：赣鑫磊政采字[2026]29号）询价公告",
+  "time": "2026-12-31 14:48",
+  "region": "江西",
+  "buyer": "安福中等专业学校",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261231_27978595.htm",
+  "cand_no": 110
+ },
+ {
+  "scope": "central",
+  "cat": "jzxcs",
+  "title": "沈阳铁路公安局丹东公安处电脑耗材采购及维修项目竞争性磋商",
+  "time": "2026-12-31 14:48",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/jzxcs/202612/t20261231_27978522.htm",
+  "cand_no": 113
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "上海市消防救援总队2026年度特种灾害救援类装备集中采购项目公开招标公告",
+  "time": "2026-12-31 14:36",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27978403.htm",
+  "cand_no": 117
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "四川省凉山州消防救援支队2026年下半年装备采购项目（基本防护类）公开招标公告",
+  "time": "2026-12-31 14:27",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27978313.htm",
+  "cand_no": 119
+ },
+ {
+  "scope": "local",
+  "cat": "xjgg",
+  "title": "新余市公共资源交易中心关于新余市老干部中心家具和用具采购项目（项目编号：XYJC2026.XJ.NO.10）的询价公告",
+  "time": "2026-12-31 14:06",
+  "region": "江西",
+  "buyer": "新余市老干部活动中心",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261231_27978190.htm",
+  "cand_no": 120
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "广西恒固建设工程咨询有限公司关于柳州市人民医院卫生用纸制品采购项目的竞争性谈判公告",
+  "time": "2026-12-31 12:31",
+  "region": "广西",
+  "buyer": "柳州市人民医院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27977845.htm",
+  "cand_no": 122
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "江西省机电设备招标有限公司关于南昌市新建区望城中心小学（贤德学校）台式计算机采购项目（JXTC2026200602）竞争性谈判公告",
+  "time": "2026-12-31 12:00",
+  "region": "江西",
+  "buyer": "南昌市新建区望城中心小学（贤德学校）",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27977670.htm",
+  "cand_no": 123
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "江西省机电设备招标有限公司关于南昌市新建区望城中心小学（贤德学校）办公设备采购项目（JXTC2026200601）竞争性谈判公告",
+  "time": "2026-12-31 12:00",
+  "region": "江西",
+  "buyer": "南昌市新建区望城中心小学（贤德学校）",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27977671.htm",
+  "cand_no": 124
+ },
+ {
+  "scope": "local",
+  "cat": "xjgg",
+  "title": "重庆市璧山区枫香湖小学校采购A4黑白打印机（BSQ26A00697）框架协议二次竞价公告",
+  "time": "2026-12-31 11:45",
+  "region": "重庆",
+  "buyer": "重庆市璧山区枫香湖小学校",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261231_27977499.htm",
+  "cand_no": 127
+ },
+ {
+  "scope": "local",
+  "cat": "xjgg",
+  "title": "计算机耗材采购询价公告",
+  "time": "2026-12-31 11:45",
+  "region": "福建",
+  "buyer": "莆田学院附属医院",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/xjgg/202612/t20261231_27977469.htm",
+  "cand_no": 128
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "鞍山市机关事务保障服务中心生活电器及办公设备采购项目（第六次）竞争性谈判公告",
+  "time": "2026-12-31 11:31",
+  "region": "辽宁",
+  "buyer": "鞍山市机关事务保障服务中心",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27977301.htm",
+  "cand_no": 130
+ },
+ {
+  "scope": "local",
+  "cat": "jzxtpgg",
+  "title": "YZCG-T2026021-1禹州市档案馆档案信息化系统及配套设备采购项目（二次）-竞争性谈判公告",
+  "time": "2026-12-31 11:14",
+  "region": "河南",
+  "buyer": "禹州市档案馆",
+  "url": "http://www.ccgp.gov.cn/cggg/dfgg/jzxtpgg/202612/t20261231_27977035.htm",
+  "cand_no": 131
+ },
+ {
+  "scope": "central",
+  "cat": "gkzb",
+  "title": "国家卫星海洋应用中心海洋卫星区域数据快速处理系统计算机支撑平台公开招标公告（二次）",
+  "time": "2026-12-31 10:36",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/gkzb/202612/t20261231_27976591.htm",
+  "cand_no": 134
+ },
+ {
+  "scope": "central",
+  "cat": "jzxcs",
+  "title": "淄博市临淄区消防救援大队零星维修、广告宣传及印刷用品、百货及办公用品定点采购服务项目竞争性磋商公告",
+  "time": "2026-12-31 09:44",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/jzxcs/202612/t20261231_27976128.htm",
+  "cand_no": 135
+ },
+ {
+  "scope": "central",
+  "cat": "jzxcs",
+  "title": "秦皇岛海关煤炭检测技术中心2027年度劳保用品采购竞争性磋商",
+  "time": "2026-12-31 08:49",
+  "region": "中央",
+  "buyer": "",
+  "url": "http://www.ccgp.gov.cn/cggg/zygg/jzxcs/202612/t20261231_27975912.htm",
+  "cand_no": 136
+ }
+]

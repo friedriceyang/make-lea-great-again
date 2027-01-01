@@ -1,0 +1,92 @@
+{
+  "date": "2027-01-01",
+  "role": "04杨炒蛋",
+  "generated_at": "2027-01-01 08:43:50",
+  "status": "完成（只读复核）",
+  "data_cutoff": "库内订单最新回填 2026-12-31 17:10:10（月度汇总截至12-30，12-01~12-30 进行中口径）；本晨扫未新拉 G3，仅只读复核",
+  "basis": "只读 ops.db backend_monthly id=9/26/27 + v37_orders；不写库、不照抄昨日口头数；未做今日增量 G3 拉取，不宣称今日新单",
+  "checks": {
+    "id9_eq_jw_plus_jd_cnt": true,
+    "id9_eq_jw_plus_jd_amt": true,
+    "finished_plus_transit_plus_cancel_cnt": true,
+    "finished_plus_transit_plus_cancel_amt": true,
+    "v37_max_order_date": "2026-12-30",
+    "v37_dec_source_matches_backend": true,
+    "g3_pull_today": false
+  },
+  "notes": "12月为 2026-12-01~12-30 进行中口径非终值；JW 2 单 sales 姓名为空，原始 salespersonId=110 已留证，不按项目名推定个人归属；JD 扫描1300/4853未全量；未署名/归属不明订单单列，不推入个人台账。",
+  "result": "复核 3 行月度口径：backend_monthly#9 合计 392 单与 JW 131 单 + JD 261 单一致，金额 3,346,625.11 元可复算；v37 最大订单日 2026-12-30；本次未新拉 G3，数据截止 2026-12-31 17:10:10（订单日期截至 2026-12-30）。",
+  "artifact": "D:\\makeleagreatagain\\03_业务数据\\经营分析\\V3.3_实时业务数据中台联动改造战\\中台\\work\\20270101\\04\\order_recheck_20270101.json",
+  "rows": [
+    {
+      "scope": "backend_monthly#9 12月合计",
+      "order_cnt": 392,
+      "amt": 3346625.11,
+      "finished_cnt": 94,
+      "finished_amt": 453710.59,
+      "intransit_cnt": 295,
+      "intransit_amt": 2892187.32,
+      "canceled_cnt": 3,
+      "canceled_amt": 727.2
+    },
+    {
+      "scope": "backend_monthly#26 JW军网",
+      "order_cnt": 131,
+      "amt": 1284538.45
+    },
+    {
+      "scope": "backend_monthly#27 JD京东",
+      "order_cnt": 261,
+      "amt": 2062086.66
+    }
+  ],
+  "v37_dec_by_source": [
+    {
+      "source": "JD京东",
+      "n": 261,
+      "amt": 2062086.66
+    },
+    {
+      "source": "JW军网",
+      "n": 131,
+      "amt": 1284538.45
+    }
+  ],
+  "v37_latest_orders": [
+    {
+      "order_code": "352670923786",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 304.0,
+      "status": "进行中"
+    },
+    {
+      "order_code": "352462833280",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 2100.0,
+      "status": "进行中"
+    },
+    {
+      "order_code": "352451173891",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 3800.0,
+      "status": "进行中"
+    },
+    {
+      "order_code": "352462833248",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 59055.0,
+      "status": "进行中"
+    },
+    {
+      "order_code": "352464978849",
+      "source": "JD京东",
+      "order_date": "2026-12-30",
+      "amount": 17980.0,
+      "status": "进行中"
+    }
+  ]
+}
